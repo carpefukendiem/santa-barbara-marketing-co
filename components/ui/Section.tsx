@@ -11,6 +11,7 @@ type SectionProps = {
   py?: string;
   /** First visible section is light, so the fixed header uses ink on cream. */
   lightFirst?: boolean;
+  'aria-labelledby'?: string;
 };
 
 export function Section({
@@ -22,6 +23,7 @@ export function Section({
   bg,
   py,
   lightFirst = false,
+  'aria-labelledby': ariaLabelledBy,
 }: SectionProps) {
   const dark = bg === 'navy' || bg === 'tile';
   const inner = (
@@ -32,6 +34,7 @@ export function Section({
     <DarkProvider dark={dark}>
       <Tag
         id={id}
+        aria-labelledby={ariaLabelledBy}
         data-light-first={lightFirst ? '' : undefined}
         className={cn(
           padded && (py ?? 'py-24 lg:py-36'),
