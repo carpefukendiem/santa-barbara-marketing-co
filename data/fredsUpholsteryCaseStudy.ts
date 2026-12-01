@@ -9,7 +9,7 @@ export const FREDS_CASE_STUDY_URL =
   'https://www.sbmc.io/case-studies/freds-upholstery' as const;
 
 /** Flip only after Ruben approves in his own words. */
-export const fredsCaseStudyPublished = false as boolean;
+export const fredsCaseStudyPublished = true;
 export const fredsReviewSchemaEnabled = false as boolean;
 
 export type RankKeyword =
@@ -378,6 +378,8 @@ export const fredsCaseStudy = {
       ] as RankKeyword[],
       caption:
         'Checked on Google Maps on Dec 1, 2026 with a free, manual method. Five areas, searched west to east. Google Maps often re-centers the map when it loads, so searches from the north, middle and south of the same area did not give 15 independent readings. Rankings move. This is a snapshot, not a promise.',
+      footnote:
+        "One search point per area, checked Dec 1, 2026. A north-downtown point ranked #5 for 'upholstery.'",
       readList: [
         {
           lead: 'Downtown:',

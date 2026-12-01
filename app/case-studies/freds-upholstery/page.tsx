@@ -339,6 +339,7 @@ export default function FredsUpholsteryCaseStudyPage() {
                 areas={[...study.results.areaGrid.areas]}
                 keywords={[...study.results.areaGrid.keywords]}
                 caption={study.results.areaGrid.caption}
+                footnote={study.results.areaGrid.footnote}
               />
             </div>
             <ReadList items={study.results.areaGrid.readList} />

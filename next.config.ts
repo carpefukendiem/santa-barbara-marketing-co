@@ -117,16 +117,6 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // Unpublished Fred's case study preview. Remove when published=true.
-      {
-        source: '/case-studies/freds-upholstery',
-        headers: [
-          {
-            key: 'X-Robots-Tag',
-            value: 'noindex',
-          },
-        ],
-      },
     ];
   },
 };

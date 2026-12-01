@@ -25,10 +25,12 @@ export function RankGridTable({
   areas,
   keywords,
   caption,
+  footnote,
 }: {
   areas: ReadonlyArray<RankArea>;
   keywords: ReadonlyArray<RankKeyword>;
   caption: string;
+  footnote?: string;
 }) {
   return (
     <div className="min-w-0">
@@ -81,6 +83,11 @@ export function RankGridTable({
           </tbody>
         </table>
       </div>
+      {footnote ? (
+        <p className="mt-3 max-w-3xl text-body-sm leading-[1.55] text-stone">
+          {footnote}
+        </p>
+      ) : null}
       <RankGridCaption>{caption}</RankGridCaption>
     </div>
   );
