@@ -1,0 +1,129 @@
+{
+ "checked": "2026-12-01",
+ "method": "Google Maps list position, 3 search points (north, mid, south) per area, 3 keywords. Maps often re-centered on load so same-longitude points are not independent. Free method, manual.",
+ "areas": [
+  {
+   "area": "Goleta",
+   "keywords": {
+    "upholstery": {
+     "north": 16,
+     "mid": 16,
+     "south": 16
+    },
+    "furniture upholstery": {
+     "north": 7,
+     "mid": 7,
+     "south": 7
+    },
+    "boat upholstery": {
+     "north": 5,
+     "mid": 5,
+     "south": 5
+    }
+   },
+   "leader_when_not_first": {
+    "upholstery": "Jm Upholstery Services",
+    "furniture upholstery": "Jm Upholstery Services",
+    "boat upholstery": "Jm Upholstery Services"
+   }
+  },
+  {
+   "area": "La Cumbre / Hope Ranch",
+   "keywords": {
+    "upholstery": {
+     "north": 9,
+     "mid": 9,
+     "south": 9
+    },
+    "furniture upholstery": {
+     "north": 8,
+     "mid": 8,
+     "south": 8
+    },
+    "boat upholstery": {
+     "north": 5,
+     "mid": 5,
+     "south": 5
+    }
+   },
+   "leader_when_not_first": {
+    "upholstery": "FoamOnline",
+    "furniture upholstery": "Jm Upholstery Services",
+    "boat upholstery": "Jm Upholstery Services"
+   }
+  },
+  {
+   "area": "Downtown Santa Barbara",
+   "keywords": {
+    "upholstery": {
+     "north": 5,
+     "mid": 1,
+     "south": 1
+    },
+    "furniture upholstery": {
+     "north": 4,
+     "mid": 1,
+     "south": 1
+    },
+    "boat upholstery": {
+     "north": 1,
+     "mid": 1,
+     "south": 1
+    }
+   },
+   "leader_when_not_first": {
+    "upholstery": "Raul's Upholstery",
+    "furniture upholstery": "Raul's Upholstery"
+   }
+  },
+  {
+   "area": "Montecito",
+   "keywords": {
+    "upholstery": {
+     "north": 2,
+     "mid": 2,
+     "south": 2
+    },
+    "furniture upholstery": {
+     "north": 2,
+     "mid": 1,
+     "south": 1
+    },
+    "boat upholstery": {
+     "north": 1,
+     "mid": 1,
+     "south": 1
+    }
+   },
+   "leader_when_not_first": {
+    "upholstery": "J A Quality Upholstery",
+    "furniture upholstery": "J A Quality Upholstery"
+   }
+  },
+  {
+   "area": "Carpinteria",
+   "keywords": {
+    "upholstery": {
+     "north": 4,
+     "mid": 4,
+     "south": 4
+    },
+    "furniture upholstery": {
+     "north": 3,
+     "mid": 2,
+     "south": 2
+    },
+    "boat upholstery": {
+     "north": 2,
+     "mid": 1,
+     "south": 1
+    }
+   },
+   "leader_when_not_first": {
+    "upholstery": "Sofa Collection Jan Bixler",
+    "furniture upholstery": "Sofa Collection Jan Bixler",
+    "boat upholstery": "Jm Upholstery Services"
+   }
+  }
+ ]
+}

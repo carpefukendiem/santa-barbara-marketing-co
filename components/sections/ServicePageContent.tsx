@@ -10,6 +10,10 @@ import { CtaBand } from '@/components/sections/CtaBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import {
+  FREDS_CASE_STUDY_PATH,
+  fredsCaseStudyPublished,
+} from '@/data/fredsUpholsteryCaseStudy';
 import { getLocation } from '@/data/locations';
 import { primaryCta } from '@/data/navigation';
 import { getResource, resourceCategoryLabels, type Resource } from '@/data/resources';
@@ -105,6 +109,22 @@ export function ServicePageContent({ service }: { service: Service }) {
       <AnswerFirst
         answer={`${service.shortName} from Santa Barbara Marketing Co for businesses across Santa Barbara County. Part of The Local Lead Plan at $${pricingPlan.monthlyAmount}/mo, or scoped on its own after a 20-Minute Call.`}
       />
+
+      {fredsCaseStudyPublished && service.slug === 'local-seo' ? (
+        <Section className="!py-10">
+          <p className="max-w-3xl text-lg leading-[1.6] text-ink">
+            See how Fred&apos;s Upholstery ranks #1 on Google Maps in downtown Santa
+            Barbara.{' '}
+            <Link
+              href={FREDS_CASE_STUDY_PATH}
+              className="font-medium text-tile underline underline-offset-4 hover:text-navy"
+            >
+              Read the Fred&apos;s Upholstery case study
+            </Link>
+            .
+          </p>
+        </Section>
+      ) : null}
 
       <Section>
         <Reveal>

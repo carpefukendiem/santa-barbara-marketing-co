@@ -1,0 +1,32 @@
+{
+ "property": "sc-domain:fredsupholstery.com",
+ "permission": "siteOwner (verified)",
+ "pulled": "2026-12-01",
+ "range": "2025-10-21 to 2026-11-30 (earliest date the property returns data; asked for Aug 2025 on)",
+ "totals": {"clicks": 1423, "impressions": 21970, "ctr_pct": 6.5, "avg_position_all_queries": 7.6},
+ "monthly_clicks_impressions": {
+  "2025-10 (Oct 21-31 only)": [45, 600], "2025-11": [92, 1404], "2025-12": [79, 1429], "2026-01": [145, 1848],
+  "2026-02": [124, 1744], "2026-03": [111, 1652], "2026-04": [127, 2040], "2026-05": [90, 1847],
+  "2026-06": [117, 2039], "2026-07": [114, 1960], "2026-08": [107, 1721], "2026-09": [103, 1339],
+  "2026-10": [81, 1186], "2026-11": [88, 1161]},
+ "top_queries": [
+  {"query": "upholstery santa barbara", "clicks": 141, "impressions": 1359, "avg_position": 2.9},
+  {"query": "fred's upholstery (brand)", "clicks": 126, "impressions": 773, "avg_position": 4.1},
+  {"query": "santa barbara upholstery", "clicks": 36, "impressions": 782, "avg_position": 6.4},
+  {"query": "furniture repair santa barbara", "clicks": 20, "impressions": 338, "avg_position": 5.1},
+  {"query": "freds upholstery (brand)", "clicks": 18, "impressions": 123, "avg_position": 5.1},
+  {"query": "auto upholstery santa barbara", "clicks": 17, "impressions": 156, "avg_position": 4.0},
+  {"query": "upholstery shop near me", "clicks": 9, "impressions": 205, "avg_position": 5.2},
+  {"query": "upholstery goleta", "clicks": 7, "impressions": 47, "avg_position": 3.9},
+  {"query": "marine upholstery near me", "clicks": 5, "impressions": 78, "avg_position": 14.6},
+  {"query": "boat upholstery near me", "clicks": 2, "impressions": 74, "avg_position": 9.6}
+ ],
+ "top_pages": [
+  {"page": "fredsupholstery.com/", "clicks": 1206, "impressions": 15757},
+  {"page": "www.fredsupholstery.com/", "clicks": 152, "impressions": 6362},
+  {"page": "/marine-reupholstery-santa-barbara", "clicks": 46, "impressions": 2562, "avg_position": 14.0},
+  {"page": "/fine-furniture-reupholstery-santa-barbara", "clicks": 20, "impressions": 1600, "avg_position": 8.2}
+ ],
+ "device_clicks": {"desktop": 759, "mobile": 636, "tablet": 28},
+ "notes": "Monthly clicks are flat to slightly down across the window. This is NOT a growth story. Use as 'steady inbound from search' only. Totals include brand searches (about 144 clicks from the two brand spellings above)."
+}

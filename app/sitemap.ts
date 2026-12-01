@@ -1,5 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { caseStudies } from '@/data/caseStudies';
+import {
+  FREDS_CASE_STUDY_PATH,
+  fredsCaseStudyPublished,
+} from '@/data/fredsUpholsteryCaseStudy';
 import { industries } from '@/data/industries';
 import { locations } from '@/data/locations';
 import { publishedResources } from '@/data/resources';
@@ -74,6 +78,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/resources/${resource.slug}`, 0.6, 'monthly'),
   );
 
+  const caseStudyEntries = fredsCaseStudyPublished
+    ? [entry(FREDS_CASE_STUDY_PATH, 0.7, 'monthly')]
+    : [];
+
   return [
     ...staticEntries,
     ...serviceEntries,
@@ -81,5 +89,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...industryEntries,
     ...workEntries,
     ...resourceEntries,
+    ...caseStudyEntries,
   ];
 }

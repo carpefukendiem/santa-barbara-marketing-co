@@ -7,6 +7,10 @@ import { Chip } from '@/components/ui/Chip';
 import { Reveal } from '@/components/ui/Reveal';
 import type { CaseStudy } from '@/data/caseStudies';
 import { visibleMetrics } from '@/data/caseStudies';
+import {
+  FREDS_CASE_STUDY_PATH,
+  fredsCaseStudyPublished,
+} from '@/data/fredsUpholsteryCaseStudy';
 import { cn } from '@/lib/utils';
 
 const filters = [
@@ -101,6 +105,14 @@ export function WorkGrid({ studies }: { studies: CaseStudy[] }) {
                 >
                   Visit site ↗
                 </a>
+              ) : null}
+              {fredsCaseStudyPublished && study.slug === 'freds-upholstery' ? (
+                <Link
+                  href={FREDS_CASE_STUDY_PATH}
+                  className="mt-3 inline-flex text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
+                >
+                  Read the full case study
+                </Link>
               ) : null}
             </Card>
           );

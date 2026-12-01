@@ -20,6 +20,7 @@ export type ButtonProps = {
   onClick?: () => void;
   'aria-label'?: string;
   'aria-busy'?: boolean;
+  'data-cta'?: string;
 };
 
 export function Button({
@@ -33,6 +34,7 @@ export function Button({
   onClick,
   'aria-label': ariaLabel,
   'aria-busy': ariaBusy,
+  'data-cta': dataCta,
 }: ButtonProps) {
   const inDark = useDark();
   const { openModal, warm } = useBookCall();
@@ -86,7 +88,13 @@ export function Button({
       href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:');
     if (isExternal) {
       return (
-        <a href={href} className={classes} aria-label={ariaLabel} onClick={handleClick}>
+        <a
+          href={href}
+          className={classes}
+          aria-label={ariaLabel}
+          data-cta={dataCta}
+          onClick={handleClick}
+        >
           {content}
         </a>
       );
@@ -96,6 +104,7 @@ export function Button({
           href={href}
           className={classes}
           aria-label={ariaLabel}
+          data-cta={dataCta}
           onClick={handleClick}
           onMouseEnter={href === '/book-a-call' ? warm : undefined}
           onFocus={href === '/book-a-call' ? warm : undefined}
@@ -113,6 +122,7 @@ export function Button({
       onClick={onClick}
       aria-label={ariaLabel}
       aria-busy={ariaBusy}
+      data-cta={dataCta}
     >
       {content}
     </button>

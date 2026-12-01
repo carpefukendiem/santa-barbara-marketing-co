@@ -16,6 +16,10 @@ import {
   serviceSlugFromName,
   visibleMetrics,
 } from '@/data/caseStudies';
+import {
+  FREDS_CASE_STUDY_PATH,
+  fredsCaseStudyPublished,
+} from '@/data/fredsUpholsteryCaseStudy';
 import { testimonials } from '@/data/testimonials';
 import { articleSchema, breadcrumbSchema, personId } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
@@ -131,6 +135,16 @@ export default async function CaseStudyPage({ params }: Props) {
               >
                 Visit site ↗
               </a>
+            </p>
+          ) : null}
+          {fredsCaseStudyPublished && study.slug === 'freds-upholstery' ? (
+            <p className="mt-4">
+              <Link
+                href={FREDS_CASE_STUDY_PATH}
+                className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
+              >
+                Read the full case study
+              </Link>
             </p>
           ) : null}
         </Container>
