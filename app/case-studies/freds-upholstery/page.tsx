@@ -58,7 +58,7 @@ export function generateMetadata(): Metadata {
           url: study.seo.ogImage,
           width: 1200,
           height: 630,
-          alt: "Fred's Upholstery Google Maps rank grid for Santa Barbara County.",
+          alt: "Fred's Upholstery Google Maps rank grid for boat upholstery in Santa Barbara County.",
         },
       ],
     },
@@ -167,6 +167,9 @@ export default function FredsUpholsteryCaseStudyPage() {
             >
               <span id="freds-hero-heading">{study.hero.headline}</span>
             </Heading>
+            <p className="mt-4 max-w-3xl text-body-sm leading-[1.55] text-ink">
+              {study.hero.leadDisclosure}
+            </p>
             <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-ink">
               {study.hero.subhead}
             </p>

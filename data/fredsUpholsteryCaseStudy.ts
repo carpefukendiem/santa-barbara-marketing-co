@@ -154,18 +154,21 @@ export const fredsCaseStudy = {
   checkedLabel: 'Checked Dec 1, 2026',
   searchConsoleThroughLabel: 'Search Console data through Nov 30, 2026',
   seo: {
-    title: "Fred's Upholstery Case Study: #1 on Google Maps | SBMC",
+    title:
+      "Fred's Upholstery Case Study: #1 for Boat Upholstery | SBMC",
     description:
-      "How Fred's Upholstery ranks #1 on Google Maps in downtown Santa Barbara. See the rank grid, the real numbers and what runs behind it.",
-    ogTitle: "Fred's Upholstery: #1 on Google Maps in downtown Santa Barbara",
-    ogDescription: 'The map, the numbers, and what runs behind it. Checked Dec 1, 2026.',
+      "How Fred's Upholstery ranks #1 on Google Maps for boat upholstery in Santa Barbara. See the rank grid, the real numbers and what runs behind it.",
+    ogTitle:
+      "Fred's Upholstery: #1 on Google Maps for boat upholstery in Santa Barbara",
+    ogDescription:
+      'The map, the numbers, and what runs behind it. Checked Dec 1, 2026. 12 of 14 Santa Barbara points ranked #1 for boat upholstery.',
     ogImage: `${IMAGE_BASE}/og-freds-upholstery-1200x630.png`,
   },
   schema: {
     headline:
-      "Fred's Upholstery case study: #1 on Google Maps in downtown Santa Barbara",
+      "Fred's Upholstery case study: #1 on Google Maps for boat upholstery in Santa Barbara",
     description:
-      "How Fred's Upholstery ranks #1 on Google Maps in downtown Santa Barbara. See the rank grid, the real numbers and what runs behind it.",
+      "How Fred's Upholstery ranks #1 on Google Maps for boat upholstery in Santa Barbara. See the rank grid, the real numbers and what runs behind it.",
     datePublishedPlaceholder: 'PUBLISH_DATE_ISO',
     about: {
       name: "Fred's Upholstery",
@@ -180,9 +183,11 @@ export const fredsCaseStudy = {
   },
   hero: {
     eyebrow: 'Case study · Upholstery · Santa Barbara',
-    headline: '#1 on Google Maps in downtown Santa Barbara',
+    headline: '#1 on Google Maps for boat upholstery in Santa Barbara',
+    leadDisclosure:
+      'Checked Dec 1, 2026. 12 of 14 Santa Barbara points ranked #1. 14 of 14 in the top 3.',
     subhead:
-      'Fred\'s Upholstery comes up first when people downtown search "upholstery," "furniture upholstery" and "boat upholstery." Here is the map, the real numbers, and where they are not #1 yet.',
+      'Fred\'s Upholstery ranks first on Google Maps for "boat upholstery" across most of Santa Barbara. Here is the map, the real numbers, and where they are not #1 yet.',
     metaLine:
       'Rank checked on Google Maps, Dec 1, 2026. Search Console data through Nov 30, 2026.',
     primaryCta: {
@@ -199,16 +204,16 @@ export const fredsCaseStudy = {
       src: `${IMAGE_BASE}/grid-boat-upholstery.png`,
       width: 2000,
       height: 920,
-      alt: "Map grid of Santa Barbara County showing Fred's Upholstery Google Maps rank for boat upholstery across 21 points, checked Dec 1, 2026. Strongest near downtown and the waterfront.",
+      alt: "Map grid of Santa Barbara County showing Fred's Upholstery Google Maps rank for boat upholstery across 21 points, checked Dec 1, 2026. Strongest across the Santa Barbara grid; Goleta is weaker.",
       caption:
-        "Google Maps rank grid for Fred's Upholstery on \"boat upholstery,\" checked Dec 1, 2026. Green is 1 to 3. Gold is 4 to 10. Red is 11 or lower. 21 land points across Santa Barbara and Goleta.",
+        "Google Maps rank grid for Fred's Upholstery on \"boat upholstery,\" checked Dec 1, 2026. Green is 1 to 3. Gold is 4 to 10. Red is 11 or lower. 12 of 14 Santa Barbara points ranked #1; Goleta's 7 points are separate and weaker.",
     } satisfies CaseStudyImage,
   },
   factStrip: [
     {
-      value: '#1',
+      value: '12 of 14',
       label:
-        'on Google Maps in downtown Santa Barbara for all 3 keywords we checked (city-center search)',
+        'Santa Barbara grid points at #1 for boat upholstery (Google Maps, Dec 1, 2026)',
     },
     {
       value: '5.0 stars',
@@ -362,9 +367,9 @@ export const fredsCaseStudy = {
       ],
     },
     areaGrid: {
-      heading: 'Downtown snapshot: five areas, three keywords',
+      heading: 'Five-area check: three keywords, mid-area search',
       intro:
-        'A second, smaller check on the same day looked at five Santa Barbara County areas for three keywords. Mid-area search is shown. "North" is a second search point farther north in the same area.',
+        'A second, smaller check on the same day looked at five Santa Barbara County areas for three keywords. Mid-area search is shown. "North" is a second search point farther north in the same area. This snapshot is not a claim of #1 across every keyword downtown.',
       areas: rankGrid.areas,
       keywords: [
         'upholstery',

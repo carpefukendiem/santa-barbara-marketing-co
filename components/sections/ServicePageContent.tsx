@@ -113,8 +113,8 @@ export function ServicePageContent({ service }: { service: Service }) {
       {fredsCaseStudyPublished && service.slug === 'local-seo' ? (
         <Section className="!py-10">
           <p className="max-w-3xl text-lg leading-[1.6] text-ink">
-            See how Fred&apos;s Upholstery ranks #1 on Google Maps in downtown Santa
-            Barbara.{' '}
+            See how Fred&apos;s Upholstery ranks #1 on Google Maps for boat
+            upholstery in Santa Barbara.{' '}
             <Link
               href={FREDS_CASE_STUDY_PATH}
               className="font-medium text-tile underline underline-offset-4 hover:text-navy"
