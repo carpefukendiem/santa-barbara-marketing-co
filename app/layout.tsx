@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter_Tight, JetBrains_Mono, Source_Serif_4 } from 'next/font/google';
 import { SiteChrome } from '@/components/layout/SiteChrome';
+import { ClarityScript } from '@/components/seo/ClarityScript';
 import { SITE_URL } from '@/lib/siteUrl';
 import { booking } from '@/lib/booking';
 import './globals.css';
@@ -71,6 +72,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href={booking.origin} />
       </head>
       <body className="font-sans antialiased">
+        <ClarityScript />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
