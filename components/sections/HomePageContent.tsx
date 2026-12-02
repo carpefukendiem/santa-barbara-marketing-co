@@ -1,3 +1,4 @@
+import { ClarityHomepageVariant } from '@/components/analytics/ClarityHomepageVariant';
 import { Hero } from '@/components/sections/Hero';
 import { HomeTrim } from '@/components/sections/HomeTrim';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
@@ -14,6 +15,7 @@ export function HomePageContent({ variant }: { variant: HomepageVariantId }) {
 
   return (
     <>
+      <ClarityHomepageVariant variant={variant} />
       <JsonLd
         data={[
           webPageSchema({

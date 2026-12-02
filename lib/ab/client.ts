@@ -8,6 +8,7 @@ import {
   type AbEventName,
 } from '@/lib/ab/constants';
 import type { HomepageVariantId } from '@/data/homepage-variants';
+import { clarityEvent } from '@/lib/clarity';
 
 function readCookie(name: string): string | null {
   if (typeof document === 'undefined') return null;
@@ -62,17 +63,20 @@ export function trackAbEvent(
     if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
       const blob = new Blob([body], { type: 'application/json' });
       navigator.sendBeacon('/api/ab-event', blob);
-      return;
+    } else {
+      void fetch('/api/ab-event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        keepalive: true,
+      });
     }
-    void fetch('/api/ab-event', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body,
-      keepalive: true,
-    });
   } catch {
     // ignore network failures
   }
+
+  // Alongside hp_ab_events. Failures here do not change that tracking.
+  clarityEvent(event);
 }
 
 const EXPOSURE_KEY = 'sbmc_hp_exposure_day';
