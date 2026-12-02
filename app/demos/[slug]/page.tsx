@@ -34,6 +34,7 @@ import { ShearEnvyPage } from '@/components/demos/shear-envy/ShearEnvyPage';
 import { StarNailsPage } from '@/components/demos/star-nails/StarNailsPage';
 
 import { NoSitePage } from '@/components/demos/nosite/NoSitePage';
+import { ExternalDemoPage } from '@/components/demos/external/ExternalDemoPage';
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -96,6 +97,8 @@ const FONT_LINKS: Record<DemoSlug, string> = {
     'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap',
   'today-nails':
     'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap',
+  // External embed: fonts load inside the iframe host, not this shell.
+  'qf-and-supplies': '',
 
   'dimauros-independent-honda-acura-repair':
     'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=IBM+Plex+Mono:wght@400;600&display=swap',
@@ -308,6 +311,9 @@ export default async function DemoSlugPage({ params }: PageProps) {
     case 'roundin-third-sports-bar':
       page = <RoundinThirdPage demo={demo} />;
       break;
+    case 'qf-and-supplies':
+      page = <ExternalDemoPage demo={demo} />;
+      break;
     default: {
       const _exhaustive: never = demo.slug;
       void _exhaustive;
@@ -317,9 +323,17 @@ export default async function DemoSlugPage({ params }: PageProps) {
 
   return (
     <>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link rel="stylesheet" href={fontHref} />
+      {fontHref ? (
+        <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossOrigin="anonymous"
+          />
+          <link rel="stylesheet" href={fontHref} />
+        </>
+      ) : null}
       {page}
     </>
   );

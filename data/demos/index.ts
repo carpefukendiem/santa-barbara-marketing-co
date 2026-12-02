@@ -68,6 +68,7 @@ import { sheepskinTradingPostDemo } from './sheepskin-trading-post';
 import { bobsCanvasShopDemo } from './bobs-canvas-shop';
 import { milpasTaqueriaDemo } from './milpas-taqueria';
 import { todayNailsDemo } from './today-nails';
+import { qfAndSuppliesDemo } from './qf-and-supplies';
 import type { DemoData, DemoSlug } from './types';
 
 export type { DemoChromeLocale, DemoData, DemoHourRow, DemoReview, DemoSlug } from './types';
@@ -131,6 +132,7 @@ const demos = {
   [bobsCanvasShopDemo.slug]: bobsCanvasShopDemo,
   [milpasTaqueriaDemo.slug]: milpasTaqueriaDemo,
   [todayNailsDemo.slug]: todayNailsDemo,
+  [qfAndSuppliesDemo.slug]: qfAndSuppliesDemo,
 } as const satisfies Record<string, DemoData>;
 
 export function getDemo(slug: string): DemoData | undefined {

@@ -43,6 +43,11 @@ export default function DemosIndexPage() {
               <p className="mt-1.5 text-sm leading-relaxed text-stone sm:text-base">
                 {demo.listingDescription}
               </p>
+              {demo.statusNote ? (
+                <p className="mt-1.5 text-sm leading-relaxed text-stone/80">
+                  {demo.statusNote}
+                </p>
+              ) : null}
               <p className="mt-2 font-mono text-xs uppercase tracking-[0.08em] text-stone">
                 {demo.category}
                 <span className="mx-2 text-line" aria-hidden="true">
