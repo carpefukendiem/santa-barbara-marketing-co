@@ -1,0 +1,38 @@
+.sbmc-demo-external {
+  min-height: 100vh;
+  background: #0f0f0f;
+  color: #e8e8e8;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.sbmc-demo-external__frame-wrap {
+  height: calc(100vh - var(--sbmc-demo-bar-h) - var(--sbmc-demo-call-h) - 36px);
+  min-height: 320px;
+}
+
+.sbmc-demo-external__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.sbmc-demo-external__open {
+  margin: 0;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #bbb;
+}
+
+.sbmc-demo-external__open a {
+  color: #f2f2f2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sbmc-demo-external__open a:hover {
+  color: #fff;
+}

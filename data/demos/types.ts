@@ -56,7 +56,8 @@ export type DemoSlug =
   | 'sheepskin-trading-post'
   | 'bobs-canvas-shop'
   | 'milpas-taqueria'
-  | 'today-nails';
+  | 'today-nails'
+  | 'qf-and-supplies';
 
 export type DemoHourRow = {
   day: 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';
@@ -89,6 +90,16 @@ export type DemoData = {
   category: string;
   /** City shown on the /demos index (derived from the shop address). */
   city: string;
+  /**
+   * Optional short status line on the /demos index (e.g. concept caveats).
+   * Factual only — no invented claims, metrics, or client language.
+   */
+  statusNote?: string;
+  /**
+   * When set, /demos/<slug> embeds this hosted preview in DemoPreviewChrome
+   * instead of an in-repo mockup. The index still links to the internal slug.
+   */
+  externalUrl?: string;
   address: string;
   /** Display phone; all tel: hrefs must come from telHref(phone). */
   phone: string;
