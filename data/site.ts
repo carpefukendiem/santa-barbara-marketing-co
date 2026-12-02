@@ -24,7 +24,7 @@ export const site = {
   shortName: 'SBMC',
   alternateNames: ['SBMC', 'Ranking SB'] as const,
   url: SITE_URL,
-  tagline: 'Local Businesses. Lasting Growth.',
+  tagline: 'More calls. Fewer lost leads.',
   description:
     'Marketing agency based in Santa Barbara, serving all of Santa Barbara County. Websites live in 30 days, local SEO, Google Business Profile, ads and a full CRM for local businesses. English and Spanish.',
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'info@sbmc.io',

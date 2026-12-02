@@ -6,7 +6,7 @@ const BOT_UA =
   /(?:^|[^a-z])(?:googlebot|bingbot|yandex(?:bot)?|baiduspider|duckduckbot|semrushbot|ahrefsbot|mj12bot|dotbot|petalbot|bytespider|gptbot|claudebot|anthropic-ai|perplexitybot|applebot|twitterbot|rogerbot|facebookexternalhit|linkedinbot|pinterestbot|slackbot|discordbot|whatsapp|telegrambot|embedly|quora link preview|vkshare|w3c_validator|screaming frog|chrome-lighthouse|pagespeed)(?:[^a-z]|$)|(?:bot|crawl|spider|slurp)(?:[^a-z]|$)/i;
 
 /**
- * Bots and crawlers always get control (A) and never receive a variant cookie.
+ * Crawler and link-preview detection. The homepage no longer branches on this.
  * Also honors Vercel bot flags when present.
  */
 export function isBotRequest(request: NextRequest): boolean {
