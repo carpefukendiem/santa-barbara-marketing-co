@@ -1,4 +1,43 @@
-/* Case study pages, below the desktop layout. 1024px and up keep the component classes. */
+/* Shared case study template. Fred's page and any future /case-studies route use this. */
+
+.case-study {
+  max-width: 100%;
+}
+
+.case-study h1.text-h2,
+.case-study .case-study-hero h1 {
+  font-size: clamp(1.875rem, 4vw, 3.35rem);
+  line-height: 1.08;
+}
+
+.case-study h2.text-h2 {
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  line-height: 1.12;
+}
+
+.case-study-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(38vh, 300px);
+  object-fit: contain;
+  object-position: center;
+  background: var(--cream-2);
+}
+
+@media (min-width: 1024px) {
+  .case-study-hero-img {
+    max-height: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .case-study-hero-actions > a {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
 
 @media (max-width: 1023px) {
   .case-study {
@@ -18,16 +57,6 @@
   .case-study h2,
   .case-study h3 {
     text-wrap: balance;
-  }
-
-  .case-study h1.text-h2 {
-    font-size: clamp(2.25rem, 9.6vw, 2.75rem);
-    line-height: 1.08;
-  }
-
-  .case-study h2.text-h2 {
-    font-size: clamp(1.75rem, 6.6vw, 2.125rem);
-    line-height: 1.16;
   }
 
   .case-study .text-h3 {
@@ -54,32 +83,8 @@
   }
 
   .case-study article > section.hero-pad {
-    --hero-gap: 8px;
-    padding-bottom: 2.75rem;
-  }
-
-  .case-study .hero-pad .mt-8 {
-    margin-top: 0.75rem;
-  }
-
-  .case-study .hero-pad .mt-5 {
-    margin-top: 0.65rem;
-  }
-
-  .case-study .hero-pad .mt-4 {
-    margin-top: 0.5rem;
-  }
-
-  .case-study .hero-pad .mt-3 {
-    margin-top: 0.45rem;
-  }
-
-  .case-study .hero-pad .text-\[12px\] {
-    line-height: 1.35;
-  }
-
-  .case-study .hero-pad .flex-col {
-    gap: 0.5rem;
+    --hero-gap: 16px;
+    padding-bottom: 2.5rem;
   }
 
   .case-study article > section:not(.hero-pad) {

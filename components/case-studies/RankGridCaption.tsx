@@ -12,13 +12,13 @@ export function RankGridCaption({
   }
 
   return (
-    <p
-      className={cn(
-        'mt-3 max-w-3xl text-body-sm leading-[1.55]',
-        className ?? 'text-stone',
-      )}
-    >
-      {children}
-    </p>
+    <details className="mt-4 max-w-3xl">
+      <summary className="flex min-h-11 cursor-pointer items-center font-mono text-sm uppercase tracking-[0.08em] text-stone">
+        How we measured
+      </summary>
+      <p className={cn('mt-2 text-base leading-[1.55]', className ?? 'text-stone')}>
+        {children}
+      </p>
+    </details>
   );
 }

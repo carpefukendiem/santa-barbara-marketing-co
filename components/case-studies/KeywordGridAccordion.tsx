@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import { FigureWithCaption } from '@/components/case-studies/FigureWithCaption';
+import { RankGridCaption } from '@/components/case-studies/RankGridCaption';
 import { cn } from '@/lib/utils';
 import type { CaseStudyImage } from '@/data/fredsUpholsteryCaseStudy';
 
@@ -22,6 +23,7 @@ export function KeywordGridAccordion({
 
   return (
     <div className="mt-8 max-w-4xl">
+      {rankCaption ? <RankGridCaption>{rankCaption}</RankGridCaption> : null}
       {items.map((item, index) => {
         const isOpen = open === index;
         const panelId = `${baseId}-panel-${index}`;
@@ -73,8 +75,6 @@ export function KeywordGridAccordion({
                     width={item.image.width}
                     height={item.image.height}
                     caption={item.image.caption}
-                    showRankCaption
-                    rankCaption={rankCaption}
                     sizes="(min-width: 1024px) 720px, 100vw"
                   />
                 </div>
