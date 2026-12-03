@@ -99,6 +99,7 @@ const FONT_LINKS: Record<DemoSlug, string> = {
     'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap',
   // External embed: fonts load inside the iframe host, not this shell.
   'qf-and-supplies': '',
+  'gizzmovest': '',
 
   'dimauros-independent-honda-acura-repair':
     'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=IBM+Plex+Mono:wght@400;600&display=swap',
@@ -312,6 +313,9 @@ export default async function DemoSlugPage({ params }: PageProps) {
       page = <RoundinThirdPage demo={demo} />;
       break;
     case 'qf-and-supplies':
+      page = <ExternalDemoPage demo={demo} />;
+      break;
+    case 'gizzmovest':
       page = <ExternalDemoPage demo={demo} />;
       break;
     default: {
