@@ -121,10 +121,7 @@ export default async function CaseStudyPage({ params }: Props) {
           />
           <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
             <div>
-              <SectionEyebrow align="left">
-                {study.industry} · {study.location}
-              </SectionEyebrow>
-              <Heading as="h1" size="lg" className="mt-4">
+              <Heading as="h1" size="lg">
                 {study.client}
               </Heading>
               <p className="mt-5 max-w-xl text-lg text-stone">{study.summary}</p>

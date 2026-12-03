@@ -48,8 +48,7 @@ export default function WorkPage() {
             ]}
             className="pt-4"
           />
-          <Eyebrow className="mt-8">Our work</Eyebrow>
-          <Heading as="h1" className="mt-4" accent="the work.">
+          <Heading as="h1" className="mt-8" accent="the work.">
             Real businesses. Real sites. The work, on the page.
           </Heading>
           <p className="mt-6 max-w-2xl text-lg text-stone">

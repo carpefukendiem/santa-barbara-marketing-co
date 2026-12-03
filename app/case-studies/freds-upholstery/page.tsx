@@ -26,7 +26,6 @@ import '@/components/case-studies/case-study.css';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading } from '@/components/ui/Heading';
 import { Prose } from '@/components/ui/Prose';
 import { Section } from '@/components/ui/Section';
@@ -180,8 +179,7 @@ export default function FredsUpholsteryCaseStudyPage() {
               className="pt-4"
             />
             <div className="mt-8 max-w-4xl">
-              <Eyebrow dark>{study.hero.eyebrow}</Eyebrow>
-              <Heading as="h1" size="lg" className="mt-4 !text-cream">
+              <Heading as="h1" size="lg" className="!text-cream">
                 <span id="freds-hero-heading">{study.hero.headline}</span>
               </Heading>
               <p className="mt-5 max-w-3xl text-body-sm leading-[1.55] text-cream/90">
