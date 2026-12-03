@@ -163,8 +163,7 @@ export default function FredsUpholsteryCaseStudyPage() {
             priority
             quality={75}
             sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: '28% 78%' }}
+            className="object-cover object-[center_22%] lg:object-[center_40%]"
           />
           <div
             className="absolute inset-0 bg-[rgba(11,31,51,0.7)]"

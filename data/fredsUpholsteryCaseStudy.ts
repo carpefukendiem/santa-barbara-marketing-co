@@ -267,10 +267,10 @@ export const fredsCaseStudy = {
         'Santa Barbara boat upholstery graphic, checked Dec 1, 2026. 14 Santa Barbara points: 12 ranked #1, all 14 in the top 3. Goleta is not in this graphic.',
     } satisfies CaseStudyImage,
     photo: {
-      src: `${PHOTOS}/marine-striped-seats.webp`,
-      width: 1024,
-      height: 768,
-      alt: 'Striped blue and teal seats in a wooden boat, the photo on the marine reupholstery page at fredsupholstery.com.',
+      src: `${PHOTOS}/furniture-teal-sectional.webp`,
+      width: 1600,
+      height: 1065,
+      alt: 'A teal sectional sofa in a living room, the furniture photo on fredsupholstery.com.',
     },
   },
   work: {
