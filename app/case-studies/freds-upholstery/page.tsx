@@ -5,6 +5,7 @@ import { ArtDirectedFigure } from '@/components/case-studies/ArtDirectedFigure';
 import { BrowserMock } from '@/components/case-studies/BrowserMock';
 import { CalloutHonest } from '@/components/case-studies/CalloutHonest';
 import { CaseStudyCta } from '@/components/case-studies/CaseStudyCta';
+import { CaseStudyHero } from '@/components/case-studies/CaseStudyHero';
 import { CaseStudyTimeline } from '@/components/case-studies/CaseStudyTimeline';
 import { DisclosureNote } from '@/components/case-studies/DisclosureNote';
 import { FeatureCards } from '@/components/case-studies/FeatureCards';
@@ -19,12 +20,8 @@ import { ReadList } from '@/components/case-studies/ReadList';
 import { RelatedLinks } from '@/components/case-studies/RelatedLinks';
 import { ScreenshotGallery } from '@/components/case-studies/ScreenshotGallery';
 import { SearchClicksChart } from '@/components/case-studies/SearchClicksChart';
-import { StatBand } from '@/components/case-studies/StatBand';
 import { StatsTable } from '@/components/case-studies/StatsTable';
 import { WorkPhotoGrid } from '@/components/case-studies/WorkPhotoGrid';
-import '@/components/case-studies/case-study.css';
-import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
-import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Heading } from '@/components/ui/Heading';
 import { Prose } from '@/components/ui/Prose';
@@ -146,74 +143,28 @@ export default function FredsUpholsteryCaseStudyPage() {
   const featureItems = [...study.features.items];
 
   return (
-    <div className="case-study">
+    <>
       <PreviewRibbon show={!study.published} />
       <JsonLd data={schemas} />
 
       <article>
-        <section
-          className="hero-overlay hero-pad relative overflow-hidden bg-navy pb-12"
-          aria-labelledby="freds-hero-heading"
-        >
-          <Image
-            src={study.hero.photo.src}
-            alt={study.hero.photo.alt}
-            fill
-            priority
-            quality={75}
-            sizes="100vw"
-            className="object-cover object-[center_22%] lg:object-[center_40%]"
-          />
-          <div
-            className="absolute inset-0 bg-[rgba(11,31,51,0.7)]"
-            aria-hidden="true"
-          />
-          <Container className="relative">
-            <Breadcrumbs
-              items={[
-                { label: 'Home', href: '/' },
-                { label: 'Work', href: '/work' },
-                { label: "Fred's Upholstery case study" },
-              ]}
-              light
-              className="pt-4"
-            />
-            <div className="mt-8 max-w-4xl">
-              <Heading as="h1" size="lg" className="!text-cream">
-                <span id="freds-hero-heading">{study.hero.headline}</span>
-              </Heading>
-              <p className="mt-5 max-w-3xl text-body-sm leading-[1.55] text-cream/90">
-                {study.hero.leadDisclosure}
-              </p>
-              <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-cream">
-                {study.hero.subhead}
-              </p>
-              <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-cream/85">
-                {study.hero.metaLine}
-              </p>
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-                <Button
-                  href={study.hero.primaryCta.href}
-                  data-cta={study.hero.primaryCta.dataCta}
-                >
-                  {study.hero.primaryCta.label}
-                </Button>
-                <Button
-                  href={study.hero.secondaryCta.href}
-                  variant="ghost"
-                  tone="dark"
-                  data-cta={study.hero.secondaryCta.dataCta}
-                  className="underline-offset-4 hover:underline"
-                >
-                  {study.hero.secondaryCta.label}
-                </Button>
-              </div>
-            </div>
-            <div className="mt-10 border border-cream/20">
-              <StatBand items={study.factStrip} />
-            </div>
-          </Container>
-        </section>
+        <CaseStudyHero
+          image={study.hero.photo}
+          imageClassName="object-[center_22%] lg:object-[center_40%]"
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Work', href: '/work' },
+            { label: "Fred's Upholstery case study" },
+          ]}
+          headline={study.hero.headline}
+          headingId="freds-hero-heading"
+          lead={study.hero.leadDisclosure}
+          support={study.hero.subhead}
+          meta={study.hero.metaLine}
+          primaryCta={study.hero.primaryCta}
+          secondaryCta={study.hero.secondaryCta}
+          stats={study.factStrip}
+        />
 
         <section className="bg-cream" aria-labelledby="freds-rank-grid-heading">
           <Container className="py-12 md:py-16">
@@ -372,8 +323,6 @@ export default function FredsUpholsteryCaseStudyPage() {
                 width={study.results.fullGrid.summaryImage.width}
                 height={study.results.fullGrid.summaryImage.height}
                 caption={study.results.fullGrid.summaryImage.caption}
-                showRankCaption
-                rankCaption={study.results.fullGrid.caption}
                 sizes="(min-width: 1024px) 560px, 100vw"
                 mat
               />
@@ -486,6 +435,6 @@ export default function FredsUpholsteryCaseStudyPage() {
           </Container>
         </Section>
       </article>
-    </div>
+    </>
   );
 }

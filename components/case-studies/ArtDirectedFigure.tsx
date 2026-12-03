@@ -62,9 +62,14 @@ export function ArtDirectedFigure({
       <p className="mt-3 text-body-sm leading-[1.55] text-stone md:hidden">
         Swipe sideways to read the grid. Tap the map for the full image.
       </p>
-      <figcaption className="mt-3 max-w-3xl text-body-sm leading-[1.55] text-stone">
-        {caption}
-      </figcaption>
+      {caption.trim() ? (
+        <details className="mt-4 max-w-3xl">
+          <summary className="flex min-h-11 cursor-pointer items-center font-mono text-sm uppercase tracking-[0.08em] text-stone">
+            About this graphic
+          </summary>
+          <p className="mt-2 text-base leading-relaxed text-stone">{caption}</p>
+        </details>
+      ) : null}
       {rankCaption ? <RankGridCaption>{rankCaption}</RankGridCaption> : null}
       <dialog
         ref={dialogRef}

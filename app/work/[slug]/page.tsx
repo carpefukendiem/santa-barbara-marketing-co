@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { CaseStudyHero } from '@/components/case-studies/CaseStudyHero';
 import { Chip } from '@/components/ui/Chip';
 import { Container } from '@/components/ui/Container';
 import { Heading } from '@/components/ui/Heading';
@@ -105,67 +105,53 @@ export default async function CaseStudyPage({ params }: Props) {
           },
         ]}
       />
-      <Section
-        lightFirst
-        padded={false}
-        className="hero-overlay hero-pad hero-pad-work bg-cream pb-16"
+      <CaseStudyHero
+        className="hero-pad-work"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Work', href: '/work' },
+          { label: study.client },
+        ]}
+        headline={study.client}
+        headingId={`${study.slug}-title`}
+        lead={study.summary}
+        visual={
+          desktop ? (
+            <BrowserMock
+              src={desktop.src}
+              alt={desktop.alt}
+              width={desktop.width}
+              height={desktop.height}
+              url={desktop.url}
+              caption={desktop.caption}
+              sizes="(min-width: 1024px) 640px, 100vw"
+            />
+          ) : undefined
+        }
       >
-        <Container>
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/' },
-              { label: 'Work', href: '/work' },
-              { label: study.client },
-            ]}
-            className="pt-4"
-          />
-          <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-            <div>
-              <Heading as="h1" size="lg">
-                {study.client}
-              </Heading>
-              <p className="mt-5 max-w-xl text-lg text-stone">{study.summary}</p>
-              {study.liveUrl ? (
-                <p className="mt-5">
-                  <a
-                    href={study.liveUrl}
-                    target="_blank"
-                    rel="noopener"
-                    className="text-sm font-medium text-ink underline underline-offset-4 hover:text-tile"
-                  >
-                    Visit the live site
-                  </a>
-                </p>
-              ) : null}
-              {showFredsProof ? (
-                <p className="mt-4">
-                  <Link
-                    href={FREDS_CASE_STUDY_PATH}
-                    className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
-                  >
-                    Read the full case study
-                  </Link>
-                </p>
-              ) : null}
-            </div>
-            {desktop ? (
-              <BrowserMock
-                src={desktop.src}
-                alt={desktop.alt}
-                width={desktop.width}
-                height={desktop.height}
-                url={desktop.url}
-                caption={desktop.caption}
-                sizes="(min-width: 1024px) 640px, 100vw"
-              />
-            ) : (
-              <div className="flex min-h-64 items-end bg-navy p-8">
-                <p className="font-display text-4xl leading-none text-cream">{study.client}</p>
-              </div>
-            )}
-          </div>
-        </Container>
-      </Section>
+        {study.liveUrl ? (
+          <p className="mt-5">
+            <a
+              href={study.liveUrl}
+              target="_blank"
+              rel="noopener"
+              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-tile"
+            >
+              Visit the live site
+            </a>
+          </p>
+        ) : null}
+        {showFredsProof ? (
+          <p className="mt-4">
+            <Link
+              href={FREDS_CASE_STUDY_PATH}
+              className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
+            >
+              Read the full case study
+            </Link>
+          </p>
+        ) : null}
+      </CaseStudyHero>
 
       <Section className="bg-cream" aria-labelledby="what-we-did">
         <Container>
@@ -223,11 +209,9 @@ export default async function CaseStudyPage({ params }: Props) {
               These figures come from the Fred&apos;s case study. The date and
               the source sit on each number.
             </p>
-          </Container>
-          <div className="mt-8">
-            <StatBand items={fredsCaseStudy.factStrip} />
-          </div>
-          <Container>
+            <div className="mt-8">
+              <StatBand items={fredsCaseStudy.factStrip} />
+            </div>
             <SearchClicksChart />
             <p className="mt-8 max-w-2xl text-stone">
               {fredsCaseStudy.quote.pullQuote}
