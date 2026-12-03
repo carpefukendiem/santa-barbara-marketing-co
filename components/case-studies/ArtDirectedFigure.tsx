@@ -14,12 +14,14 @@ export function ArtDirectedFigure({
   captionDesktop,
   captionMobile,
   rankCaption,
+  onDark = false,
 }: {
   desktop: Shot;
   mobile: Shot;
   captionDesktop: string;
   captionMobile: string;
   rankCaption?: string;
+  onDark?: boolean;
 }) {
   const desktopImage = getImageProps({
     alt: desktop.alt,
@@ -40,7 +42,13 @@ export function ArtDirectedFigure({
 
   return (
     <figure>
-      <div className="border border-navy/15 bg-navy p-2 shadow-[0_18px_40px_rgba(11,31,51,0.14)] sm:p-3">
+      <div
+        className={
+          onDark
+            ? 'border border-cream/35 bg-navy p-2 shadow-[0_18px_40px_rgba(0,0,0,0.35)] sm:p-3'
+            : 'border border-navy/15 bg-navy p-2 shadow-[0_18px_40px_rgba(11,31,51,0.14)] sm:p-3'
+        }
+      >
         <picture>
           <source
             media="(min-width: 768px)"
@@ -54,11 +62,21 @@ export function ArtDirectedFigure({
           />
         </picture>
       </div>
-      <figcaption className="mt-3 max-w-3xl text-body-sm leading-[1.55] text-stone">
+      <figcaption
+        className={
+          onDark
+            ? 'mt-3 max-w-3xl text-body-sm leading-[1.55] text-cream/85'
+            : 'mt-3 max-w-3xl text-body-sm leading-[1.55] text-stone'
+        }
+      >
         <span className="block md:hidden">{captionMobile}</span>
         <span className="hidden md:block">{captionDesktop}</span>
       </figcaption>
-      {rankCaption ? <RankGridCaption>{rankCaption}</RankGridCaption> : null}
+      {rankCaption ? (
+        <RankGridCaption className={onDark ? 'text-cream/75' : undefined}>
+          {rankCaption}
+        </RankGridCaption>
+      ) : null}
     </figure>
   );
 }

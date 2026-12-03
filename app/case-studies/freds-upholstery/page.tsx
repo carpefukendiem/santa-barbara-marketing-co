@@ -21,13 +21,14 @@ import { ScreenshotGallery } from '@/components/case-studies/ScreenshotGallery';
 import { SearchClicksChart } from '@/components/case-studies/SearchClicksChart';
 import { StatBand } from '@/components/case-studies/StatBand';
 import { StatsTable } from '@/components/case-studies/StatsTable';
+import { WorkPhotoGrid } from '@/components/case-studies/WorkPhotoGrid';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading } from '@/components/ui/Heading';
 import { Prose } from '@/components/ui/Prose';
 import { Section } from '@/components/ui/Section';
-import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   fredsCaseStudy,
@@ -150,26 +151,38 @@ export default function FredsUpholsteryCaseStudyPage() {
       <JsonLd data={schemas} />
 
       <article>
-        <Section
-          lightFirst
-          className="hero-overlay hero-pad bg-cream pb-12"
+        <section
+          className="hero-overlay hero-pad relative overflow-hidden bg-navy pb-12"
           aria-labelledby="freds-hero-heading"
         >
-          <Container>
+          <Image
+            src={study.hero.photo.src}
+            alt={study.hero.photo.alt}
+            fill
+            priority
+            quality={75}
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: '28% 78%' }}
+          />
+          <div
+            className="absolute inset-0 bg-[rgba(11,31,51,0.7)]"
+            aria-hidden="true"
+          />
+          <Container className="relative">
             <Breadcrumbs
               items={[
                 { label: 'Home', href: '/' },
                 { label: 'Work', href: '/work' },
                 { label: "Fred's Upholstery case study" },
               ]}
+              light
               className="pt-4"
             />
             <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
               <div className="lg:col-start-1 lg:row-start-1">
-                <SectionEyebrow align="left">
-                  {study.hero.eyebrow}
-                </SectionEyebrow>
-                <Heading as="h1" size="lg" className="mt-4">
+                <Eyebrow dark>{study.hero.eyebrow}</Eyebrow>
+                <Heading as="h1" size="lg" className="mt-4 !text-cream">
                   <span id="freds-hero-heading">{study.hero.headline}</span>
                 </Heading>
               </div>
@@ -180,16 +193,17 @@ export default function FredsUpholsteryCaseStudyPage() {
                   captionDesktop={study.hero.image.caption}
                   captionMobile={study.hero.mobileImage.caption}
                   rankCaption={study.results.fullGrid.caption}
+                  onDark
                 />
               </div>
               <div className="lg:col-start-1 lg:row-start-2">
-                <p className="max-w-3xl text-body-sm leading-[1.55] text-ink">
+                <p className="max-w-3xl text-body-sm leading-[1.55] text-cream/90">
                   {study.hero.leadDisclosure}
                 </p>
-                <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-ink">
+                <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-cream">
                   {study.hero.subhead}
                 </p>
-                <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-stone">
+                <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-cream/70">
                   {study.hero.metaLine}
                 </p>
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
@@ -202,6 +216,7 @@ export default function FredsUpholsteryCaseStudyPage() {
                   <Button
                     href={study.hero.secondaryCta.href}
                     variant="ghost"
+                    tone="dark"
                     data-cta={study.hero.secondaryCta.dataCta}
                     className="underline-offset-4 hover:underline"
                   >
@@ -210,11 +225,11 @@ export default function FredsUpholsteryCaseStudyPage() {
                 </div>
               </div>
             </div>
-            <div className="mt-10">
+            <div className="mt-10 border border-cream/20">
               <StatBand items={study.factStrip} />
             </div>
           </Container>
-        </Section>
+        </section>
 
         <Section
           className="bg-cream pt-0"
@@ -263,6 +278,18 @@ export default function FredsUpholsteryCaseStudyPage() {
                 caption={study.visuals.homeMobile.caption}
               />
             </div>
+          </Container>
+        </Section>
+
+        <Section className="bg-cream" aria-labelledby="freds-work-heading">
+          <Container>
+            <Heading as="h2" size="lg">
+              <span id="freds-work-heading">{study.work.heading}</span>
+            </Heading>
+            <p className="mt-4 max-w-3xl text-lg leading-[1.6] text-ink">
+              {study.work.intro}
+            </p>
+            <WorkPhotoGrid groups={study.work.groups} />
           </Container>
         </Section>
 

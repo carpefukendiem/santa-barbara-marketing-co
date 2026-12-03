@@ -193,6 +193,7 @@ export const fredsMonthlySearch: FredsMonthlySearchPoint[] = Object.entries(
 
 const IMAGE_BASE = '/images/case-studies/freds-upholstery';
 const SITE = `${IMAGE_BASE}/site`;
+const PHOTOS = `${IMAGE_BASE}/photos`;
 
 export const fredsCaseStudy = {
   published: fredsCaseStudyPublished,
@@ -265,6 +266,87 @@ export const fredsCaseStudy = {
       caption:
         'Santa Barbara boat upholstery graphic, checked Dec 1, 2026. 14 Santa Barbara points: 12 ranked #1, all 14 in the top 3. Goleta is not in this graphic.',
     } satisfies CaseStudyImage,
+    photo: {
+      src: `${PHOTOS}/marine-striped-seats.webp`,
+      width: 1024,
+      height: 768,
+      alt: 'Striped blue and teal seats in a wooden boat, the photo on the marine reupholstery page at fredsupholstery.com.',
+    },
+  },
+  work: {
+    heading: 'The work',
+    intro:
+      'Photos from fredsupholstery.com. Each caption names the page the photo came from.',
+    groups: [
+      {
+        label: 'Furniture',
+        photos: [
+          {
+            src: `${PHOTOS}/furniture-lounge-chair.webp`,
+            width: 700,
+            height: 1052,
+            alt: 'A gray lounge chair and matching ottoman on a workshop floor.',
+            caption:
+              'Lounge chair and ottoman in a workshop, from the furniture reupholstery page.',
+          },
+          {
+            src: `${PHOTOS}/furniture-tufted-chair.webp`,
+            width: 810,
+            height: 1080,
+            alt: 'A tufted caramel leather chair with carved dog heads on the armrests, sitting on a work table.',
+            caption:
+              'Tufted leather chair with carved dog-head arms, from the furniture reupholstery page.',
+          },
+          {
+            src: `${PHOTOS}/furniture-teal-sectional.webp`,
+            width: 1600,
+            height: 1065,
+            alt: 'A teal sectional sofa in a living room, with a wood coffee table in front.',
+            caption: 'Teal sectional in a living room, from the about page.',
+          },
+        ],
+      },
+      {
+        label: 'Marine',
+        photos: [
+          {
+            src: `${PHOTOS}/marine-striped-seats.webp`,
+            width: 1024,
+            height: 768,
+            alt: 'Striped blue and teal seats in a wooden boat, with the helm to the right.',
+            caption: 'Striped seats in a boat, from the marine reupholstery page.',
+          },
+          {
+            src: `${PHOTOS}/marine-white-cockpit.webp`,
+            width: 1024,
+            height: 768,
+            alt: 'White cushions around the cockpit of a boat parked on pavement.',
+            caption: 'White cushions in a boat cockpit, from the marine reupholstery page.',
+          },
+        ],
+      },
+      {
+        label: 'Commercial',
+        photos: [
+          {
+            src: `${PHOTOS}/commercial-curved-booths.webp`,
+            width: 940,
+            height: 627,
+            alt: 'Curved brown booths along a brick wall in a restaurant.',
+            caption:
+              'Curved booths in a restaurant, from the commercial upholstery page.',
+          },
+          {
+            src: `${PHOTOS}/commercial-restaurant-booths.webp`,
+            width: 700,
+            height: 430,
+            alt: 'Dark booths and orange chairs in a restaurant with pendant lights.',
+            caption:
+              'Booth seating in a restaurant, from the commercial upholstery page.',
+          },
+        ],
+      },
+    ],
   },
   factStrip: [
     {
