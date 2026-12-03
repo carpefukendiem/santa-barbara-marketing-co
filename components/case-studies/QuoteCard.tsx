@@ -10,7 +10,7 @@ export function QuoteCard({
   smallPrint: string;
 }) {
   return (
-    <blockquote className="max-w-3xl border border-rule bg-cream-2 px-6 py-8 sm:px-8">
+    <blockquote className="max-w-3xl border border-rule bg-cream-2 px-6 py-8 sm:px-8 max-lg:px-5 max-lg:py-6">
       <p className="font-display text-display-md leading-[1.25] text-ink">
         “{pullQuote}”
       </p>

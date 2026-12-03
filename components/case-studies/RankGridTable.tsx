@@ -34,7 +34,43 @@ export function RankGridTable({
 }) {
   return (
     <div className="min-w-0">
-      <div className="overflow-x-auto">
+      <ul className="grid gap-3 lg:hidden">
+        {areas.map((area) => (
+          <li
+            key={area.area}
+            className="border border-rule bg-cream-2 px-4 py-4"
+          >
+            <p className="text-base font-semibold leading-snug text-ink">
+              {area.area}
+            </p>
+            <ul className="mt-2">
+              {keywords.map((keyword) => {
+                const point = area.keywords[keyword];
+                return (
+                  <li
+                    key={`${area.area}-${keyword}`}
+                    className="flex items-center justify-between gap-3 border-t border-rule py-3"
+                  >
+                    <span className="min-w-0 text-base leading-snug text-ink">
+                      {keyword}
+                      {point.north !== point.mid ? (
+                        <span className="mt-1 block text-base text-stone">
+                          north search: #{point.north}
+                        </span>
+                      ) : null}
+                    </span>
+                    <RankChip
+                      rank={point.mid}
+                      className="case-study-rank-chip shrink-0"
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full min-w-[40rem] border-collapse text-left">
           <caption className="sr-only">
             Google Maps mid-area ranks by area and keyword

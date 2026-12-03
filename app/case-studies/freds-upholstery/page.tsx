@@ -14,6 +14,7 @@ import { RankGridTable } from '@/components/case-studies/RankGridTable';
 import { ReadList } from '@/components/case-studies/ReadList';
 import { RelatedLinks } from '@/components/case-studies/RelatedLinks';
 import { StatsTable } from '@/components/case-studies/StatsTable';
+import '@/components/case-studies/case-study.css';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -138,7 +139,7 @@ export default function FredsUpholsteryCaseStudyPage() {
   const featureItems = [...study.features.items];
 
   return (
-    <>
+    <div className="case-study">
       <PreviewRibbon show={!study.published} />
       <JsonLd data={schemas} />
 
@@ -211,7 +212,7 @@ export default function FredsUpholsteryCaseStudyPage() {
         </Section>
 
         <Section
-          className="bg-cream pt-0"
+          className="case-study-follow bg-cream pt-0"
           aria-labelledby="freds-business-heading"
         >
           <Container>
@@ -273,7 +274,7 @@ export default function FredsUpholsteryCaseStudyPage() {
               {study.features.intro}
             </p>
             <FeatureList items={featureItems} />
-            <p className="mt-8 text-body-sm text-stone">
+            <p className="case-study-related-inline mt-8 text-body-sm text-stone">
               Related:{' '}
               {study.features.relatedLinks.map((link, index) => (
                 <span key={link.href}>
@@ -406,6 +407,6 @@ export default function FredsUpholsteryCaseStudyPage() {
           </Container>
         </Section>
       </article>
-    </>
+    </div>
   );
 }
