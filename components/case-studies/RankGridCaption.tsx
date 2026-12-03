@@ -1,10 +1,23 @@
-export function RankGridCaption({ children }: { children: string }) {
+import { cn } from '@/lib/utils';
+
+export function RankGridCaption({
+  children,
+  className,
+}: {
+  children: string;
+  className?: string;
+}) {
   if (!children.trim()) {
     throw new Error('RankGridCaption requires non-empty caption text.');
   }
 
   return (
-    <p className="mt-3 max-w-3xl text-body-sm leading-[1.55] text-stone">
+    <p
+      className={cn(
+        'mt-3 max-w-3xl text-body-sm leading-[1.55]',
+        className ?? 'text-stone',
+      )}
+    >
       {children}
     </p>
   );

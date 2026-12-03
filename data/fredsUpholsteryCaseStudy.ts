@@ -143,7 +143,57 @@ const fullMonthClicks = Object.entries(searchConsole.monthly_clicks_impressions)
 const fullMonthClickMin = Math.min(...fullMonthClicks);
 const fullMonthClickMax = Math.max(...fullMonthClicks);
 
+const MONTH_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
+
+export type FredsMonthlySearchPoint = {
+  key: string;
+  label: string;
+  clicks: number;
+  impressions: number;
+  partial: boolean;
+};
+
+/** Monthly Search Console rows, in file order. Numbers are not rewritten. */
+export const fredsMonthlySearch: FredsMonthlySearchPoint[] = Object.entries(
+  searchConsole.monthly_clicks_impressions,
+).map(([key, value]) => {
+  const partial = key.includes('only');
+  const match = /^(\d{4})-(\d{2})/.exec(key);
+  const year = match?.[1];
+  const monthToken = match?.[2];
+  const monthName = monthToken
+    ? MONTH_NAMES[Number(monthToken) - 1]
+    : undefined;
+  const clicks = value[0];
+  const impressions = value[1];
+  if (!year || !monthName || clicks === undefined || impressions === undefined) {
+    throw new Error(`Unexpected Search Console month row: ${key}`);
+  }
+  return {
+    key,
+    label: partial ? 'Oct 21-31, 2025' : `${monthName} ${year}`,
+    clicks,
+    impressions,
+    partial,
+  };
+});
+
 const IMAGE_BASE = '/images/case-studies/freds-upholstery';
+const SITE = `${IMAGE_BASE}/site`;
+const PHOTOS = `${IMAGE_BASE}/photos`;
 
 export const fredsCaseStudy = {
   published: fredsCaseStudyPublished,
@@ -208,6 +258,95 @@ export const fredsCaseStudy = {
       caption:
         "Google Maps rank grid for Fred's Upholstery on \"boat upholstery,\" checked Dec 1, 2026. Green is 1 to 3. Gold is 4 to 10. Red is 11 or lower. 12 of 14 Santa Barbara points ranked #1; Goleta's 7 points are separate and weaker.",
     } satisfies CaseStudyImage,
+    mobileImage: {
+      src: `${IMAGE_BASE}/grid-boat-upholstery-1080x1350.png`,
+      width: 1080,
+      height: 1350,
+      alt: "Santa Barbara boat upholstery rank graphic for Fred's Upholstery, checked Dec 1, 2026. 12 of 14 points ranked #1 and 14 of 14 are in the top 3.",
+      caption:
+        'Santa Barbara boat upholstery graphic, checked Dec 1, 2026. 14 Santa Barbara points: 12 ranked #1, all 14 in the top 3. Goleta is not in this graphic.',
+    } satisfies CaseStudyImage,
+    photo: {
+      src: `${PHOTOS}/marine-striped-seats.webp`,
+      width: 1024,
+      height: 768,
+      alt: 'Striped blue and teal seats in a wooden boat, the photo on the marine reupholstery page at fredsupholstery.com.',
+    },
+  },
+  work: {
+    heading: 'The work',
+    intro:
+      'Photos from fredsupholstery.com. Each caption names the page the photo came from.',
+    groups: [
+      {
+        label: 'Furniture',
+        photos: [
+          {
+            src: `${PHOTOS}/furniture-lounge-chair.webp`,
+            width: 700,
+            height: 1052,
+            alt: 'A gray lounge chair and matching ottoman on a workshop floor.',
+            caption:
+              'Lounge chair and ottoman in a workshop, from the furniture reupholstery page.',
+          },
+          {
+            src: `${PHOTOS}/furniture-tufted-chair.webp`,
+            width: 810,
+            height: 1080,
+            alt: 'A tufted caramel leather chair with carved dog heads on the armrests, sitting on a work table.',
+            caption:
+              'Tufted leather chair with carved dog-head arms, from the furniture reupholstery page.',
+          },
+          {
+            src: `${PHOTOS}/furniture-teal-sectional.webp`,
+            width: 1600,
+            height: 1065,
+            alt: 'A teal sectional sofa in a living room, with a wood coffee table in front.',
+            caption: 'Teal sectional in a living room, from the about page.',
+          },
+        ],
+      },
+      {
+        label: 'Marine',
+        photos: [
+          {
+            src: `${PHOTOS}/marine-striped-seats.webp`,
+            width: 1024,
+            height: 768,
+            alt: 'Striped blue and teal seats in a wooden boat, with the helm to the right.',
+            caption: 'Striped seats in a boat, from the marine reupholstery page.',
+          },
+          {
+            src: `${PHOTOS}/marine-white-cockpit.webp`,
+            width: 1024,
+            height: 768,
+            alt: 'White cushions around the cockpit of a boat parked on pavement.',
+            caption: 'White cushions in a boat cockpit, from the marine reupholstery page.',
+          },
+        ],
+      },
+      {
+        label: 'Commercial',
+        photos: [
+          {
+            src: `${PHOTOS}/commercial-curved-booths.webp`,
+            width: 940,
+            height: 627,
+            alt: 'Curved brown booths along a brick wall in a restaurant.',
+            caption:
+              'Curved booths in a restaurant, from the commercial upholstery page.',
+          },
+          {
+            src: `${PHOTOS}/commercial-restaurant-booths.webp`,
+            width: 700,
+            height: 430,
+            alt: 'Dark booths and orange chairs in a restaurant with pendant lights.',
+            caption:
+              'Booth seating in a restaurant, from the commercial upholstery page.',
+          },
+        ],
+      },
+    ],
   },
   factStrip: [
     {
@@ -479,6 +618,127 @@ export const fredsCaseStudy = {
     planLine: `The Local Lead Plan is $${pricingPlan.monthlyAmount} a month: website, local SEO, review requests and follow-up for Santa Barbara businesses. Optional add-ons are separate.`,
     disclaimer:
       'Results are for one business and will differ for yours. Rankings change often. We do not guarantee rankings, calls or revenue.',
+  },
+  visuals: {
+    logo: {
+      src: `${SITE}/logo.webp`,
+      width: 647,
+      height: 55,
+      alt: "Fred's Upholstery wordmark, Est. 1986.",
+      caption: 'Wordmark from fredsupholstery.com.',
+    } satisfies CaseStudyImage,
+    homeDesktop: {
+      src: `${SITE}/desktop-home.webp`,
+      width: 2880,
+      height: 1800,
+      alt: "Fred's Upholstery homepage on a desktop screen. The headline reads Your Upholstery Resource over a gray sofa, with a Get a Free Quote button.",
+      caption: 'Homepage of fredsupholstery.com, above the fold.',
+      url: 'fredsupholstery.com',
+    },
+    homeMobile: {
+      src: `${SITE}/mobile-home.webp`,
+      width: 780,
+      height: 1688,
+      alt: "Fred's Upholstery homepage on a phone. A menu button, the headline Your Upholstery Resource, and a Call Now button sit over a gray sofa.",
+      caption: 'Homepage of fredsupholstery.com on a phone.',
+      url: 'fredsupholstery.com',
+    },
+    footer: {
+      src: `${SITE}/footer-ranking-sb.webp`,
+      width: 2880,
+      height: 386,
+      alt: 'Footer of fredsupholstery.com. The credit line reads Copyright 2025. Made with ❤️ by Ranking SB.',
+      caption:
+        'Footer on fredsupholstery.com. The credit line reads: Copyright 2025. Made with ❤️ by Ranking SB.',
+    } satisfies CaseStudyImage,
+    gallery: [
+      {
+        src: `${SITE}/desktop-furniture.webp`,
+        width: 2880,
+        height: 1800,
+        alt: 'Furniture page on fredsupholstery.com. The headline reads Furniture Upholstery Is What We Do above a light blue chaise.',
+        caption:
+          'Furniture page, fredsupholstery.com/fine-furniture-reupholstery-santa-barbara.',
+        url: 'fredsupholstery.com/fine-furniture-reupholstery-santa-barbara',
+        frame: 'browser',
+      },
+      {
+        src: `${SITE}/desktop-marine.webp`,
+        width: 2880,
+        height: 1800,
+        alt: 'Marine page on fredsupholstery.com. A boat cabin photo carries the headline Boat Upholstery.',
+        caption:
+          'Marine page, fredsupholstery.com/marine-reupholstery-santa-barbara.',
+        url: 'fredsupholstery.com/marine-reupholstery-santa-barbara',
+        frame: 'browser',
+      },
+      {
+        src: `${SITE}/desktop-commercial.webp`,
+        width: 2880,
+        height: 1800,
+        alt: 'Commercial page on fredsupholstery.com. Restaurant seating carries the headline Commercial Upholstery.',
+        caption:
+          'Commercial page, fredsupholstery.com/commercial-upholstery-santa-barbara.',
+        url: 'fredsupholstery.com/commercial-upholstery-santa-barbara',
+        frame: 'browser',
+      },
+      {
+        src: `${SITE}/desktop-outdoor.webp`,
+        width: 2880,
+        height: 1800,
+        alt: 'Outdoor page on fredsupholstery.com. A patio sectional carries the headline Outdoor Cushions & Furniture.',
+        caption: 'Outdoor page, fredsupholstery.com/outdoor-furniture-upholstery.',
+        url: 'fredsupholstery.com/outdoor-furniture-upholstery',
+        frame: 'browser',
+      },
+      {
+        src: `${SITE}/desktop-quote-form.webp`,
+        width: 2880,
+        height: 1800,
+        alt: "Free quote form on the Fred's Upholstery homepage, asking for name, phone, email, and photos of the project.",
+        caption: 'Free quote form opened from the homepage.',
+        url: 'fredsupholstery.com',
+        frame: 'browser',
+      },
+      {
+        src: `${SITE}/mobile-furniture.webp`,
+        width: 780,
+        height: 1688,
+        alt: 'Furniture page on a phone. The headline reads Furniture Upholstery Is What We Do above a light blue chaise.',
+        caption: 'Furniture page on a phone.',
+        url: 'fredsupholstery.com/fine-furniture-reupholstery-santa-barbara',
+        frame: 'phone',
+      },
+    ],
+  },
+  timeline: {
+    heading: 'Timeline',
+    intro: 'Three dates are on this page. The site rebuild is not dated.',
+    dated: [
+      {
+        date: 'October 2022',
+        title: 'Google review',
+        detail:
+          'On the system since at least this month. Their Google review is the date on record.',
+      },
+      {
+        date: 'October 21, 2025',
+        title: 'Search Console window starts',
+        detail:
+          'The whole stretch Search Console has for fredsupholstery.com starts here and runs through Nov 30, 2026.',
+      },
+      {
+        date: 'December 1, 2026',
+        title: 'Maps rank check',
+        detail:
+          '12 of 14 Santa Barbara points ranked #1 for boat upholstery. 14 of 14 in the top 3.',
+      },
+    ],
+    undated: {
+      label: 'Undated',
+      title: 'Site rebuild',
+      detail: 'No date is attached to the rebuild on this page.',
+    },
   },
   relatedLinks: [
     {
