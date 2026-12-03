@@ -1,18 +1,25 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArtDirectedFigure } from '@/components/case-studies/ArtDirectedFigure';
+import { BrowserMock } from '@/components/case-studies/BrowserMock';
 import { CalloutHonest } from '@/components/case-studies/CalloutHonest';
 import { CaseStudyCta } from '@/components/case-studies/CaseStudyCta';
+import { CaseStudyTimeline } from '@/components/case-studies/CaseStudyTimeline';
 import { DisclosureNote } from '@/components/case-studies/DisclosureNote';
-import { FactStrip } from '@/components/case-studies/FactStrip';
-import { FeatureList } from '@/components/case-studies/FeatureList';
+import { FeatureCards } from '@/components/case-studies/FeatureCards';
 import { FigureWithCaption } from '@/components/case-studies/FigureWithCaption';
 import { FullGridStatsTable } from '@/components/case-studies/FullGridStatsTable';
 import { KeywordGridAccordion } from '@/components/case-studies/KeywordGridAccordion';
+import { PhoneMock } from '@/components/case-studies/PhoneMock';
 import { PreviewRibbon } from '@/components/case-studies/PreviewRibbon';
 import { QuoteCard } from '@/components/case-studies/QuoteCard';
 import { RankGridTable } from '@/components/case-studies/RankGridTable';
 import { ReadList } from '@/components/case-studies/ReadList';
 import { RelatedLinks } from '@/components/case-studies/RelatedLinks';
+import { ScreenshotGallery } from '@/components/case-studies/ScreenshotGallery';
+import { SearchClicksChart } from '@/components/case-studies/SearchClicksChart';
+import { StatBand } from '@/components/case-studies/StatBand';
 import { StatsTable } from '@/components/case-studies/StatsTable';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
@@ -157,55 +164,54 @@ export default function FredsUpholsteryCaseStudyPage() {
               ]}
               className="pt-4"
             />
-            <SectionEyebrow align="left" className="mt-8">
-              {study.hero.eyebrow}
-            </SectionEyebrow>
-            <Heading
-              as="h1"
-              size="lg"
-              className="mt-4 max-w-4xl"
-            >
-              <span id="freds-hero-heading">{study.hero.headline}</span>
-            </Heading>
-            <p className="mt-4 max-w-3xl text-body-sm leading-[1.55] text-ink">
-              {study.hero.leadDisclosure}
-            </p>
-            <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-ink">
-              {study.hero.subhead}
-            </p>
-            <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-stone">
-              {study.hero.metaLine}
-            </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-              <Button
-                href={study.hero.primaryCta.href}
-                data-cta={study.hero.primaryCta.dataCta}
-              >
-                {study.hero.primaryCta.label}
-              </Button>
-              <Button
-                href={study.hero.secondaryCta.href}
-                variant="ghost"
-                data-cta={study.hero.secondaryCta.dataCta}
-                className="underline-offset-4 hover:underline"
-              >
-                {study.hero.secondaryCta.label}
-              </Button>
+            <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+              <div className="lg:col-start-1 lg:row-start-1">
+                <SectionEyebrow align="left">
+                  {study.hero.eyebrow}
+                </SectionEyebrow>
+                <Heading as="h1" size="lg" className="mt-4">
+                  <span id="freds-hero-heading">{study.hero.headline}</span>
+                </Heading>
+              </div>
+              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                <ArtDirectedFigure
+                  desktop={study.hero.image}
+                  mobile={study.hero.mobileImage}
+                  captionDesktop={study.hero.image.caption}
+                  captionMobile={study.hero.mobileImage.caption}
+                  rankCaption={study.results.fullGrid.caption}
+                />
+              </div>
+              <div className="lg:col-start-1 lg:row-start-2">
+                <p className="max-w-3xl text-body-sm leading-[1.55] text-ink">
+                  {study.hero.leadDisclosure}
+                </p>
+                <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-ink">
+                  {study.hero.subhead}
+                </p>
+                <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-stone">
+                  {study.hero.metaLine}
+                </p>
+                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+                  <Button
+                    href={study.hero.primaryCta.href}
+                    data-cta={study.hero.primaryCta.dataCta}
+                  >
+                    {study.hero.primaryCta.label}
+                  </Button>
+                  <Button
+                    href={study.hero.secondaryCta.href}
+                    variant="ghost"
+                    data-cta={study.hero.secondaryCta.dataCta}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {study.hero.secondaryCta.label}
+                  </Button>
+                </div>
+              </div>
             </div>
-
-            <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
-              <FigureWithCaption
-                src={study.hero.image.src}
-                alt={study.hero.image.alt}
-                width={study.hero.image.width}
-                height={study.hero.image.height}
-                caption={study.hero.image.caption}
-                priority
-                sizes="(min-width: 1024px) 720px, 100vw"
-                showRankCaption
-                rankCaption={study.results.fullGrid.caption}
-              />
-              <FactStrip items={study.factStrip} />
+            <div className="mt-10">
+              <StatBand items={study.factStrip} />
             </div>
           </Container>
         </Section>
@@ -219,7 +225,17 @@ export default function FredsUpholsteryCaseStudyPage() {
             <Heading as="h2" size="lg" className="mt-14">
               <span id="freds-business-heading">{study.business.heading}</span>
             </Heading>
-            <Prose className="mt-6">
+            <div className="mt-8 flex items-center justify-center bg-navy px-8 py-12 sm:px-12">
+              <Image
+                src={study.visuals.logo.src}
+                alt={study.visuals.logo.alt}
+                width={study.visuals.logo.width}
+                height={study.visuals.logo.height}
+                sizes="(min-width: 768px) 420px, 80vw"
+                className="h-auto w-full max-w-[420px]"
+              />
+            </div>
+            <Prose className="mt-8">
               <p>{study.business.paragraphs[0]}</p>
               <p>
                 Their phone number is (805) 500-4873. Their site is{' '}
@@ -229,6 +245,24 @@ export default function FredsUpholsteryCaseStudyPage() {
                 .
               </p>
             </Prose>
+            <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-10">
+              <BrowserMock
+                src={study.visuals.homeDesktop.src}
+                alt={study.visuals.homeDesktop.alt}
+                width={study.visuals.homeDesktop.width}
+                height={study.visuals.homeDesktop.height}
+                url={study.visuals.homeDesktop.url}
+                caption={study.visuals.homeDesktop.caption}
+                sizes="(min-width: 1024px) 820px, 100vw"
+              />
+              <PhoneMock
+                src={study.visuals.homeMobile.src}
+                alt={study.visuals.homeMobile.alt}
+                width={study.visuals.homeMobile.width}
+                height={study.visuals.homeMobile.height}
+                caption={study.visuals.homeMobile.caption}
+              />
+            </div>
           </Container>
         </Section>
 
@@ -245,14 +279,15 @@ export default function FredsUpholsteryCaseStudyPage() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </Prose>
-            <div className="mt-8 max-w-4xl">
+            <div className="mt-8">
               <FigureWithCaption
                 src={study.problem.image.src}
                 alt={study.problem.image.alt}
                 width={study.problem.image.width}
                 height={study.problem.image.height}
                 caption={study.problem.image.caption}
-                sizes="(min-width: 1024px) 800px, 100vw"
+                sizes="(min-width: 1024px) 1100px, 100vw"
+                mat
               />
             </div>
             <Prose className="mt-8">
@@ -272,7 +307,22 @@ export default function FredsUpholsteryCaseStudyPage() {
             <p className="mt-4 max-w-2xl text-lg text-stone">
               {study.features.intro}
             </p>
-            <FeatureList items={featureItems} />
+            <FeatureCards items={featureItems} />
+            <div className="mt-10">
+              <FigureWithCaption
+                src={study.visuals.footer.src}
+                alt={study.visuals.footer.alt}
+                width={study.visuals.footer.width}
+                height={study.visuals.footer.height}
+                caption={study.visuals.footer.caption}
+                sizes="(min-width: 1024px) 1100px, 100vw"
+                mat
+              />
+            </div>
+            <Heading as="h3" size="sm" className="mt-16">
+              Service pages and the quote form
+            </Heading>
+            <ScreenshotGallery items={study.visuals.gallery} />
             <p className="mt-8 text-body-sm text-stone">
               Related:{' '}
               {study.features.relatedLinks.map((link, index) => (
@@ -312,6 +362,7 @@ export default function FredsUpholsteryCaseStudyPage() {
                 showRankCaption
                 rankCaption={study.results.fullGrid.caption}
                 sizes="(min-width: 1024px) 560px, 100vw"
+                mat
               />
               <FullGridStatsTable
                 rows={study.results.fullGrid.keywords}
@@ -357,6 +408,7 @@ export default function FredsUpholsteryCaseStudyPage() {
             <p className="mt-4 max-w-3xl text-lg leading-[1.6] text-ink">
               {study.results.search.intro}
             </p>
+            <SearchClicksChart />
             <div className="mt-8">
               <StatsTable
                 headlines={study.results.search.headlines}
@@ -365,6 +417,21 @@ export default function FredsUpholsteryCaseStudyPage() {
               />
             </div>
             <CalloutHonest>{study.results.search.honestNote}</CalloutHonest>
+          </Container>
+        </Section>
+
+        <Section className="bg-cream" aria-labelledby="freds-timeline-heading">
+          <Container>
+            <Heading as="h2" size="lg">
+              <span id="freds-timeline-heading">{study.timeline.heading}</span>
+            </Heading>
+            <p className="mt-4 max-w-3xl text-lg leading-[1.6] text-ink">
+              {study.timeline.intro}
+            </p>
+            <CaseStudyTimeline
+              dated={study.timeline.dated}
+              undated={study.timeline.undated}
+            />
           </Container>
         </Section>
 
