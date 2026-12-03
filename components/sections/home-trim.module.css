@@ -41,10 +41,10 @@
   font-family: var(--font-mono);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 10.5px;
+  font-size: 14px;
   color: var(--tile-ink);
   margin: 0 0 12px;
+  letter-spacing: 0.1em;
 }
 
 .secNavy .kicker,
@@ -54,8 +54,8 @@
 
 @media (min-width: 1100px) {
   .kicker {
-    font-size: 13px;
-    letter-spacing: 0.2em;
+    font-size: 15px;
+    letter-spacing: 0.12em;
   }
 }
 
@@ -83,8 +83,8 @@
 }
 
 .lede {
-  font-size: 15.5px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--ink-2);
   margin: 14px 0 0;
   max-width: 38em;
@@ -165,8 +165,8 @@
   font-family: var(--font-mono);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-size: 14px;
 }
 
 .lab {
@@ -187,7 +187,7 @@
 }
 
 .incCardNavy .sub {
-  color: rgba(247, 241, 230, 0.55);
+  color: rgba(247, 241, 230, 0.86);
 }
 
 .incSubh {
@@ -266,7 +266,7 @@
 .incName {
   display: block;
   font-weight: 750;
-  font-size: 15px;
+  font-size: 17px;
   color: var(--navy);
   letter-spacing: -0.005em;
   line-height: 1.25;
@@ -274,8 +274,8 @@
 
 .incOut {
   display: block;
-  font-size: 14px;
-  line-height: 1.42;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--ink-2);
   margin-top: 3px;
   font-weight: 450;
@@ -291,11 +291,11 @@
 
 @media (min-width: 1100px) {
   .incName {
-    font-size: 16.5px;
+    font-size: 18px;
   }
 
   .incOut {
-    font-size: 15px;
+    font-size: 17px;
   }
 }
 
@@ -307,7 +307,7 @@
   width: 100%;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--tile-ink);
   padding: 16px 0 20px;
   display: flex;
@@ -411,7 +411,7 @@
   justify-content: center;
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ochre);
   background: var(--navy);
   position: relative;
@@ -421,7 +421,7 @@
 
 .stepTitle {
   font-weight: 750;
-  font-size: 16.5px;
+  font-size: 17.5px;
   color: #fff;
   letter-spacing: -0.005em;
   line-height: 1.25;
@@ -429,8 +429,8 @@
 }
 
 .stepBody {
-  font-size: 14.5px;
-  line-height: 1.45;
+  font-size: 16.5px;
+  line-height: 1.55;
   color: rgba(247, 241, 230, 0.8);
   font-weight: 450;
   margin: 0;
@@ -442,8 +442,8 @@
   font-family: var(--font-mono);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 10px;
+  letter-spacing: 0.08em;
+  font-size: 14px;
   border: 1px solid rgba(247, 241, 230, 0.4);
   color: rgba(247, 241, 230, 0.75);
   border-radius: 999px;
@@ -483,8 +483,8 @@
   }
 
   .stepBody {
-    font-size: 15.5px;
-    line-height: 1.5;
+    font-size: 17.5px;
+    line-height: 1.55;
   }
 }
 
@@ -503,7 +503,7 @@
   border-radius: 999px;
   padding: 8px 14px;
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--navy);
 }
 
@@ -517,8 +517,8 @@
 
 .localNote {
   margin-top: 18px;
-  font-size: 15.5px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--ink-2);
   max-width: 38em;
 }
@@ -557,8 +557,8 @@
 
 .notIncluded {
   margin: 16px 0 0;
-  font-size: 13.5px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--ink-2);
   text-align: center;
 }
@@ -600,8 +600,8 @@
 
 .faqItem p {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--ink-2);
   max-width: 42em;
 }
@@ -650,7 +650,7 @@
   background: var(--tile);
   color: #fff;
   font-weight: 700;
-  font-size: 15.5px;
+  font-size: 17px;
   border-radius: 999px;
   padding: 15px 20px;
   text-decoration: none;
