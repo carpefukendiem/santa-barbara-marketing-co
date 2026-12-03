@@ -179,55 +179,54 @@ export default function FredsUpholsteryCaseStudyPage() {
               light
               className="pt-4"
             />
-            <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
-              <div className="lg:col-start-1 lg:row-start-1">
-                <Eyebrow dark>{study.hero.eyebrow}</Eyebrow>
-                <Heading as="h1" size="lg" className="mt-4 !text-cream">
-                  <span id="freds-hero-heading">{study.hero.headline}</span>
-                </Heading>
-              </div>
-              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-                <ArtDirectedFigure
-                  desktop={study.hero.image}
-                  mobile={study.hero.mobileImage}
-                  captionDesktop={study.hero.image.caption}
-                  captionMobile={study.hero.mobileImage.caption}
-                  rankCaption={study.results.fullGrid.caption}
-                  onDark
-                />
-              </div>
-              <div className="lg:col-start-1 lg:row-start-2">
-                <p className="max-w-3xl text-body-sm leading-[1.55] text-cream/90">
-                  {study.hero.leadDisclosure}
-                </p>
-                <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-cream">
-                  {study.hero.subhead}
-                </p>
-                <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-cream/70">
-                  {study.hero.metaLine}
-                </p>
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-                  <Button
-                    href={study.hero.primaryCta.href}
-                    data-cta={study.hero.primaryCta.dataCta}
-                  >
-                    {study.hero.primaryCta.label}
-                  </Button>
-                  <Button
-                    href={study.hero.secondaryCta.href}
-                    variant="ghost"
-                    tone="dark"
-                    data-cta={study.hero.secondaryCta.dataCta}
-                    className="underline-offset-4 hover:underline"
-                  >
-                    {study.hero.secondaryCta.label}
-                  </Button>
-                </div>
+            <div className="mt-8 max-w-4xl">
+              <Eyebrow dark>{study.hero.eyebrow}</Eyebrow>
+              <Heading as="h1" size="lg" className="mt-4 !text-cream">
+                <span id="freds-hero-heading">{study.hero.headline}</span>
+              </Heading>
+              <p className="mt-5 max-w-3xl text-body-sm leading-[1.55] text-cream/90">
+                {study.hero.leadDisclosure}
+              </p>
+              <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-cream">
+                {study.hero.subhead}
+              </p>
+              <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-cream/85">
+                {study.hero.metaLine}
+              </p>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+                <Button
+                  href={study.hero.primaryCta.href}
+                  data-cta={study.hero.primaryCta.dataCta}
+                >
+                  {study.hero.primaryCta.label}
+                </Button>
+                <Button
+                  href={study.hero.secondaryCta.href}
+                  variant="ghost"
+                  tone="dark"
+                  data-cta={study.hero.secondaryCta.dataCta}
+                  className="underline-offset-4 hover:underline"
+                >
+                  {study.hero.secondaryCta.label}
+                </Button>
               </div>
             </div>
             <div className="mt-10 border border-cream/20">
               <StatBand items={study.factStrip} />
             </div>
+          </Container>
+        </section>
+
+        <section className="bg-cream" aria-labelledby="freds-rank-grid-heading">
+          <Container className="py-12 md:py-16">
+            <h2 id="freds-rank-grid-heading" className="sr-only">
+              Local rank grid
+            </h2>
+            <ArtDirectedFigure
+              image={study.hero.image}
+              caption={study.hero.image.caption}
+              rankCaption={study.results.fullGrid.caption}
+            />
           </Container>
         </section>
 
