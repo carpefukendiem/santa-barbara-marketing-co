@@ -38,6 +38,26 @@ const nextConfig: NextConfig = {
         destination: '/demos',
         permanent: false,
       },
+      {
+        source: '/work/tastes-and-tunes',
+        destination: '/work',
+        statusCode: 301,
+      },
+      {
+        source: '/work/tastes-and-tunes/',
+        destination: '/work',
+        statusCode: 301,
+      },
+      {
+        source: '/work/santa-barbara-pest-control',
+        destination: '/work/donahue-inspection',
+        statusCode: 301,
+      },
+      {
+        source: '/work/santa-barbara-pest-control/',
+        destination: '/work/donahue-inspection',
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

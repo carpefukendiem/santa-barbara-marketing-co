@@ -267,10 +267,10 @@ export const fredsCaseStudy = {
         'Santa Barbara boat upholstery graphic, checked Dec 1, 2026. 14 Santa Barbara points: 12 ranked #1, all 14 in the top 3. Goleta is not in this graphic.',
     } satisfies CaseStudyImage,
     photo: {
-      src: `${PHOTOS}/marine-striped-seats.webp`,
-      width: 1024,
-      height: 768,
-      alt: 'Striped blue and teal seats in a wooden boat, the photo on the marine reupholstery page at fredsupholstery.com.',
+      src: `${PHOTOS}/furniture-teal-sectional.webp`,
+      width: 1600,
+      height: 1065,
+      alt: 'A teal sectional sofa in a living room, the furniture photo on fredsupholstery.com.',
     },
   },
   work: {
@@ -398,7 +398,7 @@ export const fredsCaseStudy = {
     items: [
       {
         lead: 'A site with a page for every job.',
-        body: 'Fred\'s site has its own page for each service: furniture, marine, commercial, outdoor, plus a gallery and a contact page. Each page speaks to one search, like boat cushions or furniture repair, so Google and customers know where to look. The footer reads "Made with ❤️ by Ranking SB," our name before SBMC.',
+        body: 'Fred\'s site has its own page for each service: furniture, marine, commercial, outdoor, plus a gallery and a contact page. Each page speaks to one search, like boat cushions or furniture repair, so Google and customers know where to look.',
       },
       {
         lead: 'A quote form that feeds our system.',
@@ -595,11 +595,11 @@ export const fredsCaseStudy = {
     pullQuote:
       'Its been so helpful organizing and tracking the flow of business. Any time I have any questions about the system, they provide quick assistance.',
     fullReview:
-      'We could not be happier with using his system provided by [Santa Barbara Marketing Co., formerly Ranking SB]. Its been so helpful organizing and tracking the flow of business. Any time I have any questions about the system, they provide quick assistance.',
+      'We could not be happier with using his system provided by [Santa Barbara Marketing Co]. Its been so helpful organizing and tracking the flow of business. Any time I have any questions about the system, they provide quick assistance.',
     attribution:
       "Fred's Upholstery, Google review of Santa Barbara Marketing Co., October 2022, 5 stars.",
     smallPrint:
-      'Posted under our former name, Ranking SB. Only the company name is edited, in brackets. Everything else is word for word, spelling included.',
+      'Only the company name is edited, in brackets. Everything else is word for word, spelling included.',
     reviewDatePublished: '2022-10-31',
   },
   cta: {
@@ -643,14 +643,6 @@ export const fredsCaseStudy = {
       caption: 'Homepage of fredsupholstery.com on a phone.',
       url: 'fredsupholstery.com',
     },
-    footer: {
-      src: `${SITE}/footer-ranking-sb.webp`,
-      width: 2880,
-      height: 386,
-      alt: 'Footer of fredsupholstery.com. The credit line reads Copyright 2025. Made with ❤️ by Ranking SB.',
-      caption:
-        'Footer on fredsupholstery.com. The credit line reads: Copyright 2025. Made with ❤️ by Ranking SB.',
-    } satisfies CaseStudyImage,
     gallery: [
       {
         src: `${SITE}/desktop-furniture.webp`,

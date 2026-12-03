@@ -285,7 +285,6 @@ export function PricingPage({
             <p className={`${styles.crumb} ${styles.mono}`}>
               <Link href="/">Home</Link> / <b>Pricing</b>
             </p>
-            <p className={`${styles.eyebrow} ${styles.mono}`}>Pricing · The Local Lead Plan</p>
             <h1 className={styles.h1}>
               One plan to turn local searches into booked jobs. <span className={styles.h1Price}>$297/mo.</span>
             </h1>

@@ -1443,7 +1443,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `It is written for commercial investigation: you are comparing options, not looking for a motivational poster. Compare this with <a href="/resources/agency-vs-freelancer-vs-in-house">agency vs freelancer vs in-house</a>, our <a href="/about">about</a> page, and <a href="/pricing">pricing</a>. Santa Barbara Marketing Co. was founded in 2026 by Ruben Ruiz, who has marketed local businesses since 2007 (formerly Ranking SB). We are not the only good option in the 805. We are the option that would rather lose a sale than invent proof.`,
+        html: `It is written for commercial investigation: you are comparing options, not looking for a motivational poster. Compare this with <a href="/resources/agency-vs-freelancer-vs-in-house">agency vs freelancer vs in-house</a>, our <a href="/about">about</a> page, and <a href="/pricing">pricing</a>. Santa Barbara Marketing Co. was founded in 2026 by Ruben Ruiz, who has marketed local businesses since 2007. We are not the only good option in the 805. We are the option that would rather lose a sale than invent proof.`,
       },
       {
         type: 'h2',

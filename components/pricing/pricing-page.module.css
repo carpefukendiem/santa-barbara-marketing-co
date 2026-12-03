@@ -127,7 +127,7 @@
 }
 
 .h1 {
-  margin-top: 18px;
+  margin-top: 28px;
   color: var(--cream);
   font-family: var(--font-display);
   font-size: 60px;
@@ -1055,7 +1055,6 @@
   }
 
   .blob,
-  .crumb,
   .h1Price,
   .long,
   .chips,
@@ -1085,7 +1084,7 @@
   }
 
   .h1 {
-    margin-top: 9px;
+    margin-top: 16px;
     font-size: 30px;
     letter-spacing: inherit;
     line-height: 1.1;

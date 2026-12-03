@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading } from '@/components/ui/Heading';
 import { Reveal } from '@/components/ui/Reveal';
 import { SealWatermark } from '@/components/ui/SealWatermark';
@@ -18,6 +17,7 @@ type Cta = { href: string; label: string };
 
 type PageHeroProps = {
   variant: 'photo' | 'split' | 'simple';
+  /** Kept so existing pages still typecheck. The hero no longer shows this under the breadcrumb. */
   eyebrow?: string;
   title: string;
   accent?: string;
@@ -38,38 +38,29 @@ type PageHeroProps = {
 };
 
 function HeroCopy({
-  eyebrow,
   title,
   lastWord,
   subhead,
   breadcrumbs,
   resolvedCta,
   secondaryCta,
-  showEyebrow,
   tightMobile,
 }: {
-  eyebrow?: string;
   title: string;
   lastWord?: string;
   subhead?: string;
   breadcrumbs: Crumb[];
   resolvedCta: Cta | null;
   secondaryCta?: Cta;
-  showEyebrow: boolean;
   tightMobile: boolean;
 }) {
   return (
     <>
       <Breadcrumbs items={breadcrumbs} light className="pt-4" />
-      {showEyebrow ? (
-        <Eyebrow dark className={cn(tightMobile ? 'mt-3 sm:mt-6' : 'mt-6')}>
-          {eyebrow}
-        </Eyebrow>
-      ) : null}
       <Heading
         as="h1"
         className={cn(
-          tightMobile ? 'mt-2 sm:mt-4 !text-cream' : 'mt-4 !text-cream',
+          tightMobile ? 'mt-5 sm:mt-8 !text-cream' : 'mt-6 sm:mt-8 !text-cream',
           /* Accent words use ochre on dark heroes (tile fails on bright photo areas). */
           'drop-shadow-[0_1px_12px_rgba(11,31,51,0.45)] [&_em]:!text-ochre',
         )}
@@ -105,7 +96,6 @@ function HeroCopy({
 
 export function PageHero({
   variant,
-  eyebrow,
   title,
   accent,
   subhead,
@@ -123,19 +113,14 @@ export function PageHero({
   const resolvedCta = primaryCta === undefined ? siteCta : primaryCta;
   const showPhoto = Boolean(image) && (variant === 'photo' || variant === 'split');
   const lastWord = accent ?? title.trim().split(/\s+/).pop();
-  const lastCrumb = breadcrumbs[breadcrumbs.length - 1]?.label?.trim().toLowerCase();
-  const showEyebrow =
-    Boolean(eyebrow) && eyebrow!.trim().toLowerCase() !== (lastCrumb || '');
 
   const copyProps = {
-    eyebrow,
     title,
     lastWord,
     subhead,
     breadcrumbs,
     resolvedCta,
     secondaryCta,
-    showEyebrow,
     tightMobile,
   };
 

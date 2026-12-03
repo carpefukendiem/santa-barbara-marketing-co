@@ -25,7 +25,7 @@ import type { LucideIcon } from 'lucide-react';
 export const metadata = buildMetadata({
   title: 'About Us',
   description:
-    'Santa Barbara Marketing Co was founded in 2026 by Ruben Ruiz. Formerly Ranking SB. Local by residence, proof over promises, one system. Book a 20-Minute Call.',
+    'Santa Barbara Marketing Co was founded in 2026 by Ruben Ruiz. Local by residence, proof over promises, one system. Book a 20-Minute Call.',
   path: '/about',
 });
 
@@ -56,7 +56,7 @@ export default function AboutPage() {
             path: '/about',
             name: 'About Us',
             description:
-              'Santa Barbara Marketing Co was founded in 2026 by Ruben Ruiz. Formerly Ranking SB.',
+              'Santa Barbara Marketing Co was founded in 2026 by Ruben Ruiz.',
             type: 'AboutPage',
           }),
           breadcrumbSchema([
@@ -71,18 +71,18 @@ export default function AboutPage() {
         eyebrow="About the agency"
         title="A Santa Barbara agency that shows its work"
         accent="Santa Barbara"
-        subhead={`Founded in ${site.founded}. Formerly Ranking SB. Local by residence. Proof over promises. One system for getting found, getting chosen, and getting followed up with.`}
+        subhead={`Founded in ${site.founded}. Local by residence. Proof over promises. One system for getting found, getting chosen, and getting followed up with.`}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'About' },
         ]}
       />
       <AnswerFirst
-        answer="Santa Barbara Marketing Co is a marketing agency based in Santa Barbara, founded in 2026 by Ruben Ruiz, who has marketed local businesses since 2007. Formerly Ranking SB. We serve all of Santa Barbara County. The Local Lead Plan is $297/mo."
+        answer="Santa Barbara Marketing Co is a marketing agency based in Santa Barbara, founded in 2026 by Ruben Ruiz, who has marketed local businesses since 2007. We serve all of Santa Barbara County. The Local Lead Plan is $297/mo."
         facts={[
           { label: 'Founded', value: site.founded },
           { label: 'Founder', value: 'Ruben Ruiz' },
-          { label: 'Formerly', value: 'Ranking SB' },
+          { label: 'Marketing since', value: '2007' },
           { label: 'Plan', value: '$297/mo or $2,970/yr' },
         ]}
       />
@@ -132,7 +132,7 @@ export default function AboutPage() {
               businesses across Santa Barbara County. We were founded in{' '}
               {site.founded} by{' '}
               <Link href="/about/ruben-ruiz">{site.founder.name}</Link>, who
-              has marketed local businesses since 2007. Formerly Ranking SB. We
+              has marketed local businesses since 2007. We
               live in the 805.
               That is the origin story. There is no invented decade on a wall,
               and there is no claim that we have been serving this county for a

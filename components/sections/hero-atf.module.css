@@ -85,9 +85,9 @@
   margin: 0;
   color: var(--cream);
   font-family: var(--font-mono);
-  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.875rem);
+  font-size: clamp(0.875rem, 0.84rem + 0.2vw, 0.9375rem);
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   line-height: 1.45;
   text-transform: uppercase;
 }
@@ -115,7 +115,7 @@
   max-width: 590px;
   margin: 9px 0 0;
   color: var(--cream);
-  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.3125rem);
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.6;
@@ -138,10 +138,10 @@
   margin: 7px 0 0;
   color: var(--ochre);
   font-family: var(--font-mono);
-  font-size: clamp(0.6563rem, 0.6098rem + 0.1905vw, 0.7813rem);
+  font-size: clamp(0.875rem, 0.84rem + 0.12vw, 0.9375rem);
   font-weight: 500;
-  letter-spacing: 0.12em;
-  line-height: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -162,9 +162,9 @@
   margin: 0 0 2px;
   padding: 4px 4px 6px;
   border-bottom: 1px solid var(--ochre-35);
-  color: var(--cream-55);
+  color: var(--cream-86);
   font-family: var(--font-mono);
-  font-size: clamp(0.5938rem, 0.5589rem + 0.1429vw, 0.6875rem);
+  font-size: 0.875rem;
   font-style: normal;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -176,7 +176,7 @@
   margin: 0;
   color: var(--ochre);
   font-family: inherit;
-  font-size: clamp(0.6563rem, 0.6214rem + 0.1429vw, 0.75rem);
+  font-size: 0.875rem;
   font-style: normal;
   font-weight: 500;
   letter-spacing: inherit;
@@ -242,22 +242,22 @@
 .rowText {
   min-width: 0;
   margin: 0;
-  font-size: clamp(0.8438rem, 0.8321rem + 0.0476vw, 0.875rem);
-  line-height: 1.35;
+  font-size: clamp(1rem, 0.97rem + 0.08vw, 1.0625rem);
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
 .itemName {
   color: var(--white);
-  font-size: clamp(0.9063rem, 0.883rem + 0.0952vw, 0.9688rem);
+  font-size: clamp(1rem, 0.97rem + 0.1vw, 1.0625rem);
   font-weight: 750;
   letter-spacing: -0.005em;
   line-height: 1.2;
 }
 
 .itemDesc {
-  color: var(--cream-78);
-  font-size: clamp(0.8438rem, 0.8321rem + 0.0476vw, 0.875rem);
+  color: var(--cream-86);
+  font-size: clamp(1rem, 0.97rem + 0.08vw, 1.0625rem);
   font-weight: 450;
 }
 
@@ -290,11 +290,11 @@
 
 .monoLabel {
   margin: 0 0 6px;
-  color: var(--cream-60);
+  color: var(--cream-86);
   font-family: var(--font-mono);
-  font-size: clamp(0.6563rem, 0.6098rem + 0.1905vw, 0.7813rem);
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   line-height: normal;
   text-transform: uppercase;
 }
@@ -327,7 +327,7 @@
   border-radius: 50%;
   color: var(--ochre);
   font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 0.7036rem + 0.1905vw, 0.875rem);
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
 }
@@ -336,9 +336,9 @@
   min-width: 0;
   margin: 0;
   color: var(--cream-82);
-  font-size: clamp(0.875rem, 0.8286rem + 0.1905vw, 1rem);
+  font-size: clamp(1rem, 0.96rem + 0.12vw, 1.0625rem);
   font-weight: 400;
-  line-height: 1.42;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
@@ -355,7 +355,7 @@
   border-radius: 999px;
   color: var(--cream-75);
   font-family: var(--font-mono);
-  font-size: clamp(0.5938rem, 0.5705rem + 0.0952vw, 0.6563rem);
+  font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   line-height: normal;
@@ -396,9 +396,9 @@
   margin: 0;
   color: var(--tile-ink);
   font-family: var(--font-mono);
-  font-size: clamp(0.6563rem, 0.6098rem + 0.1905vw, 0.7813rem);
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   line-height: normal;
   text-transform: uppercase;
 }
@@ -431,7 +431,7 @@
 .priceRight p {
   margin: 0;
   color: var(--navy);
-  font-size: clamp(0.7813rem, 0.7rem + 0.3333vw, 1rem);
+  font-size: clamp(0.9375rem, 0.88rem + 0.2vw, 1.0625rem);
   font-weight: 600;
   line-height: normal;
   text-wrap: balance;
@@ -444,7 +444,7 @@
   border-radius: 999px;
   background: var(--ochre-22);
   color: var(--save-ink);
-  font-size: clamp(0.6875rem, 0.6411rem + 0.1905vw, 0.8125rem);
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: normal;
   white-space: nowrap;
@@ -492,7 +492,7 @@
   width: 100%;
   margin-top: 0;
   margin-bottom: -16px;
-  font-size: clamp(0.8438rem, 0.7973rem + 0.1905vw, 0.9688rem);
+  font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
 }
 
 .trust {
@@ -502,7 +502,7 @@
   gap: 4px;
   margin: 10px 0 0;
   color: var(--stone);
-  font-size: clamp(0.6875rem, 0.6527rem + 0.1429vw, 0.7813rem);
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: normal;
   text-align: center;
@@ -537,7 +537,7 @@
   border-radius: 5px;
   background: var(--white);
   color: var(--navy);
-  font-size: clamp(0.625rem, 0.5902rem + 0.1429vw, 0.7188rem);
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: normal;
 }
@@ -560,9 +560,9 @@
 
 .addonsLabel {
   width: 100%;
-  color: var(--cream-60);
+  color: var(--cream-86);
   font-family: var(--font-mono);
-  font-size: clamp(0.625rem, 0.5902rem + 0.1429vw, 0.7188rem);
+  font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   line-height: normal;
@@ -570,8 +570,8 @@
 }
 
 .addonsText {
-  color: var(--cream-72);
-  font-size: clamp(0.7813rem, 0.758rem + 0.0952vw, 0.8438rem);
+  color: var(--cream-86);
+  font-size: 0.9375rem;
   font-weight: 500;
   line-height: normal;
 }
@@ -581,7 +581,7 @@
   border: 1px solid var(--cream-35);
   border-radius: 999px;
   color: var(--cream);
-  font-size: clamp(0.75rem, 0.7268rem + 0.0952vw, 0.8125rem);
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: normal;
   cursor: default;
@@ -665,7 +665,7 @@
   .heroCta {
     gap: 4px;
     padding-inline: 8px;
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
@@ -798,7 +798,7 @@
     border: 1px solid var(--cream-22);
     border-radius: 999px;
     color: var(--cream-90);
-    font-size: 14.5px;
+    font-size: 16px;
     font-weight: 600;
     line-height: normal;
   }
@@ -848,7 +848,7 @@
   }
 
   .monoLabel {
-    letter-spacing: 0.18em;
+    letter-spacing: 0.08em;
   }
 
   .step {
@@ -876,9 +876,9 @@
     background: linear-gradient(90deg, var(--tile), var(--tile-2));
     color: var(--white);
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.08em;
     line-height: normal;
     text-transform: uppercase;
   }
@@ -893,13 +893,13 @@
 
   .sub {
     margin-top: 8px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
   }
 
   .groupHead {
     margin-bottom: 3px;
     padding: 4px 2px 6px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
   }
 
   .rows {
@@ -991,11 +991,11 @@
     max-width: 1440px;
     margin: 0 auto;
     padding: 20px clamp(24px, 5.56vw, 80px);
-    color: var(--cream-62);
+    color: var(--cream-86);
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.08em;
     line-height: normal;
     text-align: center;
     text-transform: uppercase;

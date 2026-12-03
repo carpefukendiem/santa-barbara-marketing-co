@@ -11,7 +11,7 @@ export function CaseStudyFeature({ items }: { items: CaseStudy[] }) {
         <p className="text-eyebrow text-center text-ocean">Featured work</p>
         <h2 className="mt-4 text-center text-h2 text-navy">{featured.client}</h2>
         <p className="measure-lede mx-auto mt-4 text-center text-lg text-stone">
-          {featured.challenge}
+          {featured.summary}
         </p>
         <div className="mt-8 text-center">
           <Button href={`/work/${featured.slug}`}>See the work</Button>

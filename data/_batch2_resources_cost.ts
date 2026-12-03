@@ -929,7 +929,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `Santa Barbara Marketing Co. was founded in 2026 by Ruben Ruiz, who has marketed local businesses since 2007 (formerly Ranking SB). We will not invent a decade of plaques we do not have. We will not hide scope inside buzzwords. We will show you the gaps on a 20-minute call before we talk packages. That order is the point.`,
+        html: `Santa Barbara Marketing Co. was founded in 2026 by Ruben Ruiz, who has marketed local businesses since 2007. We will not invent a decade of plaques we do not have. We will not hide scope inside buzzwords. We will show you the gaps on a 20-minute call before we talk packages. That order is the point.`,
       },
       {
         type: 'h2',

@@ -6,9 +6,9 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { WorkGrid } from '@/components/work/WorkGrid';
+import { WorkScopeGrid } from '@/components/work/WorkScopeGrid';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { caseStudies, hasCaseStudies } from '@/data/caseStudies';
-import { testimonials } from '@/data/testimonials';
+import { caseStudies, hasCaseStudies, shotsFor } from '@/data/caseStudies';
 import { primaryCta } from '@/data/navigation';
 import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
@@ -16,30 +16,16 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: 'Our Work | SBMC',
   description:
-    'Websites, local SEO, Google Ads, and automation built for real Santa Barbara, Goleta, Montecito, and Santa Ynez Valley businesses. Results published only when verified.',
+    'Websites, local SEO, and a full CRM for Santa Barbara, Goleta, Montecito, and Santa Ynez Valley businesses. Screenshots from the live sites. Numbers only when verified.',
   path: '/work',
   absoluteTitle: true,
 });
 
-const standards = [
-  {
-    index: '01',
-    title: 'Verified',
-    body: 'A ranking is a keyword, a position, and a date. A lead count comes from the phone log or the CRM, with a window.',
-  },
-  {
-    index: '02',
-    title: 'Permissioned',
-    body: 'Real business names appear only with written permission. Otherwise the study is anonymized, not invented.',
-  },
-  {
-    index: '03',
-    title: 'Complete',
-    body: 'If a result has a caveat, the caveat is in the study.',
-  },
-];
-
 export default function WorkPage() {
+  const shots = Object.fromEntries(
+    caseStudies.map((study) => [study.slug, shotsFor(study.slug) ?? {}]),
+  );
+
   return (
     <>
       <JsonLd
@@ -52,7 +38,7 @@ export default function WorkPage() {
         bg="cream"
         padded={false}
         lightFirst
-        className="hero-overlay hero-pad hero-pad-work pb-20"
+        className="hero-overlay hero-pad hero-pad-work pb-16"
       >
         <Reveal>
           <Breadcrumbs
@@ -62,16 +48,13 @@ export default function WorkPage() {
             ]}
             className="pt-4"
           />
-          <Eyebrow className="mt-8">Our work</Eyebrow>
-          <Heading as="h1" className="mt-4" accent="prove them.">
-            Real businesses. Real work. Numbers only when we can prove them.
+          <Heading as="h1" className="mt-8" accent="the work.">
+            Real businesses. Real sites. The work, on the page.
           </Heading>
           <p className="mt-6 max-w-2xl text-lg text-stone">
-            Santa Barbara Marketing Co. is the new name for work that has been going on in
-            this town for years, much of it under our previous name, Ranking SB. Below is
-            what we have built for local businesses. Where we publish a result, it names
-            the source and the date. Where we do not have that yet, we show the work and
-            leave the number out.
+            Websites and local search for businesses in Santa Barbara County.
+            Each card is a client. The picture is their live site. A number
+            shows up only when we already have it on file.
           </p>
           <div className="mt-8">
             <Button href={primaryCta.href}>{primaryCta.label}</Button>
@@ -79,45 +62,24 @@ export default function WorkPage() {
         </Reveal>
       </Section>
 
-      <Section bg="cream">
-        {hasCaseStudies ? <WorkGrid studies={caseStudies} /> : null}
-      </Section>
-
-      <Section bg="navy">
+      <Section bg="cream" className="!pt-0">
         <Reveal>
-          <Heading as="h2" className="!text-cream">
-            How we decide what to publish
+          <Eyebrow>On every project</Eyebrow>
+          <Heading as="h2" className="mt-4">
+            What we did
           </Heading>
-          <ol className="mt-12 grid gap-10 lg:grid-cols-3">
-            {standards.map((item) => (
-              <li key={item.index}>
-                <p className="font-mono text-sm text-ochre">{item.index}</p>
-                <p className="mt-3 font-display text-3xl text-cream">{item.title}</p>
-                <p className="mt-4 text-cream/75">{item.body}</p>
-              </li>
-            ))}
-          </ol>
+          <p className="mt-4 max-w-2xl text-stone">
+            The same build, start to finish, for every client on this page.
+          </p>
+          <div className="mt-8">
+            <WorkScopeGrid />
+          </div>
         </Reveal>
       </Section>
 
-      {testimonials.length > 0 ? (
-        <Section bg="cream">
-          <Reveal>
-            <ul className="grid gap-10 lg:grid-cols-2">
-              {testimonials.map((item) => (
-                <li key={`${item.name}-${item.role}`}>
-                  <blockquote>
-                    <p className="font-display text-2xl text-ink">{item.quote}</p>
-                    <footer className="mt-4 text-sm text-stone">
-                      {item.name}, {item.role}
-                    </footer>
-                  </blockquote>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Section>
-      ) : null}
+      <Section bg="cream" className="!pt-0">
+        {hasCaseStudies ? <WorkGrid studies={caseStudies} shots={shots} /> : null}
+      </Section>
 
       <CtaBand
         heading="See how we would measure yours."

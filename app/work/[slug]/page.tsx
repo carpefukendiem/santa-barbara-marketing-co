@@ -1,27 +1,30 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { CaseStudyHero } from '@/components/case-studies/CaseStudyHero';
 import { Chip } from '@/components/ui/Chip';
 import { Container } from '@/components/ui/Container';
 import { Heading } from '@/components/ui/Heading';
-import { Prose } from '@/components/ui/Prose';
 import { Section } from '@/components/ui/Section';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
-import { Stat } from '@/components/ui/Stat';
 import { CtaBand } from '@/components/sections/CtaBand';
+import { BrowserMock } from '@/components/case-studies/BrowserMock';
+import { PhoneMock } from '@/components/case-studies/PhoneMock';
+import { SearchClicksChart } from '@/components/case-studies/SearchClicksChart';
+import { StatBand } from '@/components/case-studies/StatBand';
+import { WorkScopeGrid } from '@/components/work/WorkScopeGrid';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   caseStudies,
   getCaseStudy,
   serviceSlugFromName,
-  visibleMetrics,
+  shotsFor,
 } from '@/data/caseStudies';
 import {
   FREDS_CASE_STUDY_PATH,
+  fredsCaseStudy,
   fredsCaseStudyPublished,
 } from '@/data/fredsUpholsteryCaseStudy';
-import { testimonials } from '@/data/testimonials';
-import { articleSchema, breadcrumbSchema, personId } from '@/lib/schema';
+import { breadcrumbSchema, personId } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/utils';
 
@@ -41,13 +44,10 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study || study.isPlaceholder) return {};
-  const description = (study.outcome ?? study.challenge).slice(0, 158);
+  const description = `${study.client} in ${study.location}. ${study.summary}`.slice(0, 158);
   return buildMetadata({
     title: `${study.client} | Work`,
-    description:
-      description.length >= 140
-        ? description
-        : `${study.client} in ${study.location}. ${study.challenge}`.slice(0, 158),
+    description,
     path: `/work/${study.slug}`,
   });
 }
@@ -57,6 +57,11 @@ export default async function CaseStudyPage({ params }: Props) {
   const study = getCaseStudy(slug);
   if (!study || study.isPlaceholder) notFound();
 
+  const shots = shotsFor(study.slug);
+  const desktop = shots?.desktop;
+  const mobile = shots?.mobile;
+  const image = desktop?.src ?? mobile?.src;
+
   const relatedServices = study.servicesUsed
     .map((name) => {
       const serviceSlug = serviceSlugFromName(name);
@@ -64,10 +69,7 @@ export default async function CaseStudyPage({ params }: Props) {
     })
     .filter((item): item is { name: string; slug: string } => item !== null);
 
-  const metrics = visibleMetrics(study.metrics);
-  const testimonial = study.testimonial
-    ? testimonials.find((item) => item.quote === study.testimonial)
-    : undefined;
+  const showFredsProof = fredsCaseStudyPublished && study.slug === 'freds-upholstery';
 
   return (
     <>
@@ -78,143 +80,149 @@ export default async function CaseStudyPage({ params }: Props) {
             { name: 'Work', path: '/work' },
             { name: study.client, path: `/work/${study.slug}` },
           ]),
-          articleSchema({
-            headline: study.client,
-            description: study.challenge,
-            url: absoluteUrl(`/work/${study.slug}`),
-            datePublished: '2026-01-01',
-            dateModified: '2026-11-22',
-          }),
           {
             '@context': 'https://schema.org',
             '@type': 'CreativeWork',
-            name: study.client,
-            about: study.challenge,
+            name: `${study.client} website and local search`,
+            about: study.summary,
             author: { '@id': personId() },
             url: absoluteUrl(`/work/${study.slug}`),
+            ...(image ? { image: absoluteUrl(image) } : {}),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'LocalBusiness',
+            name: study.client,
+            description: study.summary,
+            url: study.liveUrl ?? absoluteUrl(`/work/${study.slug}`),
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: study.city,
+              addressRegion: 'CA',
+              addressCountry: 'US',
+            },
+            ...(image ? { image: absoluteUrl(image) } : {}),
           },
         ]}
       />
-      <Section
-        lightFirst
-        className="hero-overlay hero-pad hero-pad-work bg-cream pb-12"
+      <CaseStudyHero
+        className="hero-pad-work"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Work', href: '/work' },
+          { label: study.client },
+        ]}
+        headline={study.client}
+        headingId={`${study.slug}-title`}
+        lead={study.summary}
+        visual={
+          desktop ? (
+            <BrowserMock
+              src={desktop.src}
+              alt={desktop.alt}
+              width={desktop.width}
+              height={desktop.height}
+              url={desktop.url}
+              caption={desktop.caption}
+              sizes="(min-width: 1024px) 640px, 100vw"
+            />
+          ) : undefined
+        }
       >
-        <Container>
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/' },
-              { label: 'Work', href: '/work' },
-              { label: study.client },
-            ]}
-            className="pt-4"
-          />
-          <p className="mt-8">
-            <Link href="/work" className="text-sm text-ink hover:text-tile">
-              Back to all work
+        {study.liveUrl ? (
+          <p className="mt-5">
+            <a
+              href={study.liveUrl}
+              target="_blank"
+              rel="noopener"
+              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-tile"
+            >
+              Visit the live site
+            </a>
+          </p>
+        ) : null}
+        {showFredsProof ? (
+          <p className="mt-4">
+            <Link
+              href={FREDS_CASE_STUDY_PATH}
+              className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
+            >
+              Read the full case study
             </Link>
           </p>
-          <SectionEyebrow align="left" className="mt-8">
-            {study.industry} · {study.location}
-            {study.timeline ? ` · ${study.timeline}` : ''}
-          </SectionEyebrow>
-          <Heading as="h1" size="lg" className="mt-4">
-            {study.client}
-          </Heading>
-          {study.formerBrandNote ? (
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-tile">
-              Completed as Ranking SB
-            </p>
-          ) : null}
-          {study.liveUrl && study.status !== 'anonymized' ? (
-            <p className="mt-4">
-              <a
-                href={study.liveUrl}
-                target="_blank"
-                rel="noopener"
-                className="text-sm text-ink hover:text-tile"
-              >
-                Visit site ↗
-              </a>
-            </p>
-          ) : null}
-          {fredsCaseStudyPublished && study.slug === 'freds-upholstery' ? (
-            <p className="mt-4">
-              <Link
-                href={FREDS_CASE_STUDY_PATH}
-                className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
-              >
-                Read the full case study
-              </Link>
-            </p>
-          ) : null}
-        </Container>
-      </Section>
+        ) : null}
+      </CaseStudyHero>
 
-      <Section className="bg-cream">
+      <Section className="bg-cream" aria-labelledby="what-we-did">
         <Container>
-          <Prose>
-            <h2>Challenge</h2>
-            <p>{study.challenge}</p>
-            <h2>Approach</h2>
-            <p>{study.approach}</p>
-            <h2>What we built</h2>
-            <ul>
-              {study.whatWeBuilt.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            {study.outcome ? (
-              <>
-                <h2>Outcome</h2>
-                <p>{study.outcome}</p>
-              </>
-            ) : null}
-          </Prose>
+          <SectionEyebrow align="left">Scope</SectionEyebrow>
+          <Heading as="h2" className="mt-4">
+            <span id="what-we-did">What we did</span>
+          </Heading>
+          <div className="mt-8">
+            <WorkScopeGrid />
+          </div>
         </Container>
       </Section>
 
-      {metrics.length > 0 ? (
-        <Section className="bg-cream">
+      {desktop || mobile ? (
+        <Section className="bg-cream !pt-0" aria-labelledby="site-gallery">
           <Container>
-            <SectionEyebrow>Verified figures</SectionEyebrow>
-            <Heading className="mt-4 text-center">Metrics</Heading>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {metrics.map((metric) => (
-                <div key={metric.label}>
-                  <Stat value={metric.value ?? ''} label={metric.label} />
-                  {metric.note ? (
-                    <p className="mt-2 text-body-sm text-stone">{metric.note}</p>
-                  ) : null}
-                </div>
-              ))}
+            <SectionEyebrow align="left">The site</SectionEyebrow>
+            <Heading as="h2" className="mt-4">
+              <span id="site-gallery">Desktop and phone</span>
+            </Heading>
+            <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)]">
+              {desktop ? (
+                <BrowserMock
+                  src={desktop.src}
+                  alt={desktop.alt}
+                  width={desktop.width}
+                  height={desktop.height}
+                  url={desktop.url}
+                  caption={desktop.caption}
+                  sizes="(min-width: 1024px) 720px, 100vw"
+                />
+              ) : null}
+              {mobile ? (
+                <PhoneMock
+                  src={mobile.src}
+                  alt={mobile.alt}
+                  width={mobile.width}
+                  height={mobile.height}
+                  caption={mobile.caption}
+                />
+              ) : null}
             </div>
           </Container>
         </Section>
       ) : null}
 
-      {study.beforeAfter ? (
-        <Section className="bg-cream">
+      {showFredsProof ? (
+        <Section className="bg-cream !pt-0" aria-labelledby="freds-proof">
           <Container>
-            <p className="text-stone">{study.beforeAfter}</p>
-          </Container>
-        </Section>
-      ) : null}
-
-      {testimonial ? (
-        <Section className="bg-cream">
-          <Container>
-            <blockquote className="mx-auto max-w-[60ch] text-center">
-              <p className="text-display-md text-ink">“{testimonial.quote}”</p>
-              <footer className="mt-6 text-body-sm text-stone">
-                {testimonial.name}, {testimonial.role}
-              </footer>
-            </blockquote>
+            <SectionEyebrow align="left">Verified figures</SectionEyebrow>
+            <Heading as="h2" className="mt-4">
+              <span id="freds-proof">What we can show</span>
+            </Heading>
+            <p className="mt-4 max-w-2xl text-stone">
+              These figures come from the Fred&apos;s case study. The date and
+              the source sit on each number.
+            </p>
+            <div className="mt-8">
+              <StatBand items={fredsCaseStudy.factStrip} />
+            </div>
+            <SearchClicksChart />
+            <p className="mt-8 max-w-2xl text-stone">
+              {fredsCaseStudy.quote.pullQuote}
+            </p>
+            <p className="mt-3 text-sm text-stone">{fredsCaseStudy.quote.attribution}</p>
           </Container>
         </Section>
       ) : null}
 
       {relatedServices.length > 0 ? (
-        <Section className="bg-cream">
+        <Section className="bg-cream !pt-0">
           <Container>
             <SectionEyebrow align="left">Related services</SectionEyebrow>
             <ul className="mt-6 flex flex-wrap gap-3">
