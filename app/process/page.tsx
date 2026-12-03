@@ -127,8 +127,8 @@ export default function ProcessPage() {
             </p>
             <p>
               Santa Barbara Marketing Co was founded in {site.founded} by{' '}
-              {site.founder.name}, who has marketed local businesses since 2007.
-              Formerly Ranking SB. We serve all of Santa Barbara County. The
+              {site.founder.name},               who has marketed local businesses since 2007.
+              We serve all of Santa Barbara County. The
               Local Lead Plan is $297/mo or $2,970/yr and bundles the marketing
               website, Local SEO, review requests, and follow-up on a full CRM.
               English and Spanish are how we work. Cancel anytime with 30-day

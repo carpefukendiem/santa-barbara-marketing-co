@@ -22,7 +22,7 @@ export const site = {
   /** NAP display name (same spelling as GBP). */
   napName: 'Santa Barbara Marketing Co',
   shortName: 'SBMC',
-  alternateNames: ['SBMC', 'Ranking SB'] as const,
+  alternateNames: ['SBMC'] as const,
   url: SITE_URL,
   tagline: 'Local Businesses. Lasting Growth.',
   description:

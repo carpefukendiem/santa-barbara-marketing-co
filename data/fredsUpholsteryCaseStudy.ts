@@ -398,7 +398,7 @@ export const fredsCaseStudy = {
     items: [
       {
         lead: 'A site with a page for every job.',
-        body: 'Fred\'s site has its own page for each service: furniture, marine, commercial, outdoor, plus a gallery and a contact page. Each page speaks to one search, like boat cushions or furniture repair, so Google and customers know where to look. The footer reads "Made with ❤️ by Ranking SB," our name before SBMC.',
+        body: 'Fred\'s site has its own page for each service: furniture, marine, commercial, outdoor, plus a gallery and a contact page. Each page speaks to one search, like boat cushions or furniture repair, so Google and customers know where to look.',
       },
       {
         lead: 'A quote form that feeds our system.',
@@ -595,11 +595,11 @@ export const fredsCaseStudy = {
     pullQuote:
       'Its been so helpful organizing and tracking the flow of business. Any time I have any questions about the system, they provide quick assistance.',
     fullReview:
-      'We could not be happier with using his system provided by [Santa Barbara Marketing Co., formerly Ranking SB]. Its been so helpful organizing and tracking the flow of business. Any time I have any questions about the system, they provide quick assistance.',
+      'We could not be happier with using his system provided by [Santa Barbara Marketing Co]. Its been so helpful organizing and tracking the flow of business. Any time I have any questions about the system, they provide quick assistance.',
     attribution:
       "Fred's Upholstery, Google review of Santa Barbara Marketing Co., October 2022, 5 stars.",
     smallPrint:
-      'Posted under our former name, Ranking SB. Only the company name is edited, in brackets. Everything else is word for word, spelling included.',
+      'Only the company name is edited, in brackets. Everything else is word for word, spelling included.',
     reviewDatePublished: '2022-10-31',
   },
   cta: {
@@ -643,14 +643,6 @@ export const fredsCaseStudy = {
       caption: 'Homepage of fredsupholstery.com on a phone.',
       url: 'fredsupholstery.com',
     },
-    footer: {
-      src: `${SITE}/footer-ranking-sb.webp`,
-      width: 2880,
-      height: 386,
-      alt: 'Footer of fredsupholstery.com. The credit line reads Copyright 2025. Made with ❤️ by Ranking SB.',
-      caption:
-        'Footer on fredsupholstery.com. The credit line reads: Copyright 2025. Made with ❤️ by Ranking SB.',
-    } satisfies CaseStudyImage,
     gallery: [
       {
         src: `${SITE}/desktop-furniture.webp`,

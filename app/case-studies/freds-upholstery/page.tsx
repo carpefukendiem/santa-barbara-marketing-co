@@ -336,17 +336,6 @@ export default function FredsUpholsteryCaseStudyPage() {
               {study.features.intro}
             </p>
             <FeatureCards items={featureItems} />
-            <div className="mt-10">
-              <FigureWithCaption
-                src={study.visuals.footer.src}
-                alt={study.visuals.footer.alt}
-                width={study.visuals.footer.width}
-                height={study.visuals.footer.height}
-                caption={study.visuals.footer.caption}
-                sizes="(min-width: 1024px) 1100px, 100vw"
-                mat
-              />
-            </div>
             <Heading as="h3" size="sm" className="mt-16">
               Service pages and the quote form
             </Heading>

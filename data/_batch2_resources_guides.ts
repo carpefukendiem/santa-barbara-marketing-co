@@ -186,7 +186,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     },
     {
       type: 'p',
-      html: `Ask for Search queries, wasted spend, geo, and booked jobs for ads. Ask for Map Pack visibility samples, profile actions, and landing pages shipped for SEO. Reject reports that only show impressions rising. Reject ranking guarantees. Santa Barbara Marketing Co. will show you what we can measure and what we cannot. Founded in 2026 by Ruben Ruiz (marketing local businesses since 2007, formerly Ranking SB), we still prefer an awkward honest call over a polished fiction.`,
+      html: `Ask for Search queries, wasted spend, geo, and booked jobs for ads. Ask for Map Pack visibility samples, profile actions, and landing pages shipped for SEO. Reject reports that only show impressions rising. Reject ranking guarantees. Santa Barbara Marketing Co. will show you what we can measure and what we cannot. Founded in 2026 by Ruben Ruiz (marketing local businesses since 2007), we still prefer an awkward honest call over a polished fiction.`,
     },
     {
       type: 'p',

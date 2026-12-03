@@ -24,7 +24,7 @@ import { formatPhone } from '@/lib/utils';
 export const metadata = buildMetadata({
   title: 'Ruben Ruiz, Founder',
   description:
-    'Ruben Ruiz founded Santa Barbara Marketing Co in 2026 and has marketed local businesses since 2007. Formerly Ranking SB. Local by residence, proof over promises, one system.',
+    'Ruben Ruiz founded Santa Barbara Marketing Co in 2026 and has marketed local businesses since 2007. Local by residence, proof over promises, one system.',
   path: '/about/ruben-ruiz',
 });
 
@@ -32,7 +32,7 @@ const faqs = [
   {
     question: 'Who is Ruben Ruiz?',
     answer:
-      'Ruben Ruiz is the founder of Santa Barbara Marketing Co. He founded the agency in 2026 and has marketed local businesses since 2007. The company was formerly Ranking SB.',
+      'Ruben Ruiz is the founder of Santa Barbara Marketing Co. He founded the agency in 2026 and has marketed local businesses since 2007.',
   },
   {
     question: 'What does Santa Barbara Marketing Co do?',
@@ -64,7 +64,7 @@ export default function RubenRuizPage() {
             path: '/about/ruben-ruiz',
             name: 'Ruben Ruiz, Founder',
             description:
-              'Ruben Ruiz founded Santa Barbara Marketing Co in 2026 and has marketed local businesses since 2007. Formerly Ranking SB.',
+              'Ruben Ruiz founded Santa Barbara Marketing Co in 2026 and has marketed local businesses since 2007.',
             type: 'AboutPage',
           }),
           breadcrumbSchema([
@@ -80,7 +80,7 @@ export default function RubenRuizPage() {
         variant="simple"
         eyebrow="Founder"
         title="Ruben Ruiz"
-        subhead={`Founder of ${site.name}. Marketing local businesses since 2007. Agency founded in ${site.founded}. Formerly Ranking SB.`}
+        subhead={`Founder of ${site.name}. Marketing local businesses since 2007. Agency founded in ${site.founded}.`}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'About', href: '/about' },
@@ -88,12 +88,12 @@ export default function RubenRuizPage() {
         ]}
       />
       <AnswerFirst
-        answer={`Ruben Ruiz founded Santa Barbara Marketing Co in ${site.founded} after marketing local businesses since 2007. The agency was formerly Ranking SB. It serves Santa Barbara County with a Local Lead Plan at $297/mo or $2,970/yr, English and Spanish support, and a proof-over-promises standard.`}
+        answer={`Ruben Ruiz founded Santa Barbara Marketing Co in ${site.founded} after marketing local businesses since 2007. It serves Santa Barbara County with a Local Lead Plan at $297/mo or $2,970/yr, English and Spanish support, and a proof-over-promises standard.`}
         facts={[
           { label: 'Role', value: site.founder.jobTitle },
           { label: 'Marketing since', value: '2007' },
           { label: 'Agency founded', value: site.founded },
-          { label: 'Formerly', value: 'Ranking SB' },
+          { label: 'Based in', value: 'Santa Barbara' },
         ]}
       />
 
@@ -105,8 +105,7 @@ export default function RubenRuizPage() {
               agency opened in {site.founded}. The marketing work behind it did
               not. Ruben has marketed local businesses since 2007. That span is
               the part of the story that can be checked. The company name on the
-              door is newer. Formerly Ranking SB. The rename is public on this
-              site and in schema. There is no invented decade under the current
+              door is newer. There is no invented decade under the current
               brand, and there is no claim that Santa Barbara Marketing Co has
               been operating under this name for a generation.
             </p>
@@ -213,8 +212,8 @@ export default function RubenRuizPage() {
               employers, degrees, awards, or client counts. Those details are
               not published here because they are not part of the verifiable
               record this site uses. The facts that are public are the founding
-              year, the 2007 start of local marketing work, the Ranking SB
-              history, the county service area, the plan price, the contact
+              year, the 2007 start of local marketing work, the county
+              service area, the plan price, the contact
               channels, the language support, and the three pillars.
             </p>
             <p>
