@@ -22,6 +22,7 @@ import { SearchClicksChart } from '@/components/case-studies/SearchClicksChart';
 import { StatBand } from '@/components/case-studies/StatBand';
 import { StatsTable } from '@/components/case-studies/StatsTable';
 import { WorkPhotoGrid } from '@/components/case-studies/WorkPhotoGrid';
+import '@/components/case-studies/case-study.css';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -146,7 +147,7 @@ export default function FredsUpholsteryCaseStudyPage() {
   const featureItems = [...study.features.items];
 
   return (
-    <>
+    <div className="case-study">
       <PreviewRibbon show={!study.published} />
       <JsonLd data={schemas} />
 
@@ -232,7 +233,7 @@ export default function FredsUpholsteryCaseStudyPage() {
         </section>
 
         <Section
-          className="bg-cream pt-0"
+          className="case-study-follow bg-cream pt-0"
           aria-labelledby="freds-business-heading"
         >
           <Container>
@@ -350,7 +351,7 @@ export default function FredsUpholsteryCaseStudyPage() {
               Service pages and the quote form
             </Heading>
             <ScreenshotGallery items={study.visuals.gallery} />
-            <p className="mt-8 text-body-sm text-stone">
+            <p className="case-study-related-inline mt-8 text-body-sm text-stone">
               Related:{' '}
               {study.features.relatedLinks.map((link, index) => (
                 <span key={link.href}>
@@ -500,6 +501,6 @@ export default function FredsUpholsteryCaseStudyPage() {
           </Container>
         </Section>
       </article>
-    </>
+    </div>
   );
 }

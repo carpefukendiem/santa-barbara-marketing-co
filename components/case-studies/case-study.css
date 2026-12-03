@@ -1,0 +1,172 @@
+/* Case study pages, below the desktop layout. 1024px and up keep the component classes. */
+
+@media (max-width: 1023px) {
+  .case-study {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .case-study :where(p, li, dd, dt, figcaption, h1, h2, h3, h4, a, span) {
+    overflow-wrap: break-word;
+  }
+
+  .case-study a[href^='http'] {
+    overflow-wrap: anywhere;
+  }
+
+  .case-study h1,
+  .case-study h2,
+  .case-study h3 {
+    text-wrap: balance;
+  }
+
+  .case-study h1.text-h2 {
+    font-size: clamp(2.25rem, 9.6vw, 2.75rem);
+    line-height: 1.08;
+  }
+
+  .case-study h2.text-h2 {
+    font-size: clamp(1.75rem, 6.6vw, 2.125rem);
+    line-height: 1.16;
+  }
+
+  .case-study .text-h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .case-study .text-display-md {
+    font-size: 1.75rem;
+    line-height: 1.22;
+  }
+
+  .case-study .text-eyebrow,
+  .case-study .text-\[11px\],
+  .case-study .text-\[12px\],
+  .case-study .text-\[13px\] {
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .case-study .site-container > div {
+    padding-inline: 0;
+  }
+
+  .case-study article > section.hero-pad {
+    --hero-gap: 8px;
+    padding-bottom: 2.75rem;
+  }
+
+  .case-study .hero-pad .mt-8 {
+    margin-top: 0.75rem;
+  }
+
+  .case-study .hero-pad .mt-5 {
+    margin-top: 0.65rem;
+  }
+
+  .case-study .hero-pad .mt-4 {
+    margin-top: 0.5rem;
+  }
+
+  .case-study .hero-pad .mt-3 {
+    margin-top: 0.45rem;
+  }
+
+  .case-study .hero-pad .text-\[12px\] {
+    line-height: 1.35;
+  }
+
+  .case-study .hero-pad .flex-col {
+    gap: 0.5rem;
+  }
+
+  .case-study article > section:not(.hero-pad) {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .case-study article > section.case-study-follow:not(.hero-pad) {
+    padding-top: 0;
+  }
+
+  .case-study article > section:not(.hero-pad):last-child {
+    padding-bottom: 8rem;
+  }
+
+  .case-study figure,
+  .case-study figure > div,
+  .case-study figure img {
+    max-width: 100%;
+  }
+
+  .case-study a.rounded-full {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .case-study nav[aria-label='Breadcrumb'] {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+
+  .case-study nav[aria-label='Breadcrumb'] a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0.2rem;
+  }
+
+  .case-study .max-w-prose a,
+  .case-study .case-study-related-inline a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.15rem;
+  }
+
+  .case-study h4 > button {
+    min-height: 48px;
+    padding-block: 0.35rem;
+  }
+
+  .case-study h4 > button > span:first-child {
+    min-width: 0;
+  }
+
+  .case-study h4 > button > span:last-child {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .case-study .case-study-metrics {
+    gap: 0;
+    border-top: 0;
+    padding-top: 0.25rem;
+  }
+
+  .case-study .case-study-metrics > div {
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .case-study .case-study-rank-chip {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  .case-study blockquote,
+  .case-study .case-study-panel {
+    padding: 1.25rem 1.15rem;
+  }
+}
