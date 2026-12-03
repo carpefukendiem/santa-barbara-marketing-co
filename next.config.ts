@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { STATIC_PROSPECT_DEMO_SLUGS } from './lib/static-prospect-demos';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -19,6 +20,22 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1536, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     qualities: [75, 78],
+  },
+  async rewrites() {
+    // beforeFiles runs before app/demos/[slug], so these previews are not 404s.
+    const prospectRewrites = STATIC_PROSPECT_DEMO_SLUGS.flatMap((slug) => [
+      {
+        source: `/demos/${slug}`,
+        destination: `/demos-static/${slug}/index.html`,
+      },
+      {
+        source: `/demos/${slug}/`,
+        destination: `/demos-static/${slug}/index.html`,
+      },
+    ]);
+    return {
+      beforeFiles: prospectRewrites,
+    };
   },
   async redirects() {
     return [
@@ -94,6 +111,15 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/demos/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/demos-static/:path*',
         headers: [
           {
             key: 'X-Robots-Tag',

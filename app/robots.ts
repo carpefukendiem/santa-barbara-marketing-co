@@ -5,6 +5,8 @@ const disallow = [
   '/api/',
   '/demos',
   '/demos/',
+  '/demos-static',
+  '/demos-static/',
   '/hp',
   '/hp/',
   '/admin',
