@@ -11,6 +11,7 @@ import { printServices } from '@/data/printServices';
 import { services } from '@/data/services';
 import { site } from '@/data/site';
 import { pageLastModified } from '@/lib/pageLastmod';
+import { isSearchExcludedUrl } from '@/lib/search-exclusions';
 
 function entry(
   path: string,
@@ -90,5 +91,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...workEntries,
     ...resourceEntries,
     ...caseStudyEntries,
-  ];
+  ].filter((item) => !isSearchExcludedUrl(item.url));
 }

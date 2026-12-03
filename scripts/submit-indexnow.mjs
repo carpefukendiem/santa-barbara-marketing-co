@@ -21,8 +21,27 @@ const defaults = [
   `https://${HOST}/llms.txt`,
 ]
 
+function isSearchExcluded(url) {
+  try {
+    const path = new URL(url).pathname
+    return (
+      path === '/demos' ||
+      path.startsWith('/demos/') ||
+      path === '/demos-static' ||
+      path.startsWith('/demos-static/')
+    )
+  } catch {
+    return false
+  }
+}
+
 const urls = process.argv.slice(2)
-const urlList = urls.length > 0 ? urls : defaults
+const urlList = (urls.length > 0 ? urls : defaults).filter((url) => !isSearchExcluded(url))
+
+if (urlList.length === 0) {
+  console.log('IndexNow skipped: no indexable URLs')
+  process.exit(0)
+}
 
 const payload = {
   host: HOST,
