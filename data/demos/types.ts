@@ -57,7 +57,8 @@ export type DemoSlug =
   | 'bobs-canvas-shop'
   | 'milpas-taqueria'
   | 'today-nails'
-  | 'qf-and-supplies';
+  | 'qf-and-supplies'
+  | 'gizzmovest';
 
 export type DemoHourRow = {
   day: 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';

@@ -69,6 +69,7 @@ import { bobsCanvasShopDemo } from './bobs-canvas-shop';
 import { milpasTaqueriaDemo } from './milpas-taqueria';
 import { todayNailsDemo } from './today-nails';
 import { qfAndSuppliesDemo } from './qf-and-supplies';
+import { gizzMoVestDemo } from './gizzmovest';
 import type { DemoData, DemoSlug } from './types';
 
 export type { DemoChromeLocale, DemoData, DemoHourRow, DemoReview, DemoSlug } from './types';
@@ -133,6 +134,7 @@ const demos = {
   [milpasTaqueriaDemo.slug]: milpasTaqueriaDemo,
   [todayNailsDemo.slug]: todayNailsDemo,
   [qfAndSuppliesDemo.slug]: qfAndSuppliesDemo,
+  [gizzMoVestDemo.slug]: gizzMoVestDemo,
 } as const satisfies Record<string, DemoData>;
 
 export function getDemo(slug: string): DemoData | undefined {
