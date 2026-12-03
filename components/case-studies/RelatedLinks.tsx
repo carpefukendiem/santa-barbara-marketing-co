@@ -18,7 +18,7 @@ export function RelatedLinks({
           <li key={item.href}>
             <Link
               href={item.href}
-              className="text-lg font-medium text-tile underline underline-offset-4 hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ochre)]"
+              className="text-lg font-medium text-tile underline underline-offset-4 hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ochre)] max-lg:inline-flex max-lg:min-h-11 max-lg:w-full max-lg:items-center"
             >
               {item.label}
             </Link>

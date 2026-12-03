@@ -19,7 +19,7 @@ export function CaseStudyCta({
   return (
     <section
       aria-labelledby="freds-cta-heading"
-      className="border border-rule bg-cream-2 px-6 py-10 sm:px-8"
+      className="case-study-panel border border-rule bg-cream-2 px-6 py-10 sm:px-8"
     >
       <Heading as="h2" size="lg" className="scroll-mt-24">
         <span id="freds-cta-heading">{heading}</span>
