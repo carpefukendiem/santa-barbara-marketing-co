@@ -56,6 +56,16 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: '/demos/sb-aesthetics-medical-spa',
+        destination: '/demos',
+        permanent: false,
+      },
+      {
+        source: '/demos/sb-aesthetics-medical-spa/',
+        destination: '/demos',
+        permanent: false,
+      },
+      {
         source: '/work/tastes-and-tunes',
         destination: '/work',
         statusCode: 301,
