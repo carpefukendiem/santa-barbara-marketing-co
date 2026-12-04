@@ -4,6 +4,11 @@ export const STATIC_PROSPECT_DEMO_SLUGS = [
   'all-star-fitness',
   'creative-countertops',
   'johnnys-plumbing-and-drain',
+  'sophies-french-maids',
+  'puu-muay-thai-santa-barbara',
+  'natural-concept-tree-care',
+  'national-auto-body-paint',
+  'fortuna-fitness',
 ] as const
 
 export type StaticProspectDemoSlug = (typeof STATIC_PROSPECT_DEMO_SLUGS)[number]
