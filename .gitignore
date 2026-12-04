@@ -52,3 +52,8 @@ website-mockup.png
 *.pem
 AGENTS.md
 CLAUDE.md
+
+# cloudflare / opennext
+.open-next/
+.wrangler/
+.dev.vars*
