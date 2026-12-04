@@ -65,6 +65,13 @@ const nextConfig: NextConfig = {
         destination: '/demos',
         permanent: false,
       },
+      // OG image is a static file (app/opengraph-image.png) so @vercel/og
+      // stays out of the Cloudflare Worker bundle. Keep the old path working.
+      {
+        source: '/opengraph-image',
+        destination: '/opengraph-image.png',
+        permanent: false,
+      },
       {
         source: '/work/tastes-and-tunes',
         destination: '/work',
