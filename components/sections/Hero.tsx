@@ -251,7 +251,7 @@ function PriceBlock({
   );
 }
 
-export function Hero({ copy = getHomepageCopy('a') }: { copy?: HomepageCopy }) {
+export function Hero({ copy = getHomepageCopy('b') }: { copy?: HomepageCopy }) {
   const hero = copy.hero;
 
   return (
@@ -285,8 +285,14 @@ export function Hero({ copy = getHomepageCopy('a') }: { copy?: HomepageCopy }) {
             ) : null}
           </h1>
           <p className={styles.support}>
-            <span className={styles.onlyNarrowInline}>{hero.supportNarrow}</span>
-            <span className={styles.onlyDeskInline}>{hero.supportDesk}</span>
+            {hero.supportNarrow === hero.supportDesk ? (
+              hero.supportNarrow
+            ) : (
+              <>
+                <span className={styles.onlyNarrowInline}>{hero.supportNarrow}</span>
+                <span className={styles.onlyDeskInline}>{hero.supportDesk}</span>
+              </>
+            )}
           </p>
           {hero.priceLine ? (
             <p className={styles.support} data-hero-part="price-line">

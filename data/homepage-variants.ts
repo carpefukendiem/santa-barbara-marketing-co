@@ -101,7 +101,7 @@ const variantA: HomepageCopy = {
     ],
     trustCombined:
       'Secure checkout by Stripe · Cancel anytime with 30-day written notice',
-    recapLabel: 'What’s included, set up for you',
+    recapLabel: 'Everything that turns a Google search into a booked job, set up for you.',
     recap: [
       'Website + full CRM',
       'Email & text follow-up',
@@ -117,7 +117,7 @@ const variantA: HomepageCopy = {
     includedSubDesk: 'All in The Local Lead Plan · set up for you · one monthly price',
     crmTitle: 'Your full CRM',
     crmAside: 'What the system does',
-    crmPlus: 'Plus the other built-in tools.',
+    crmPlus: '',
     doneTitle: 'Done for you',
     doneAside: 'Also included',
     crmItems: [
@@ -128,7 +128,7 @@ const variantA: HomepageCopy = {
       },
       {
         name: 'Pipelines',
-        description: 'See every lead and where they stand',
+        description: 'Know which leads are about to book and which ones need a nudge.',
       },
       {
         name: 'Booking and calendars',
@@ -136,7 +136,7 @@ const variantA: HomepageCopy = {
       },
       {
         name: 'Email marketing',
-        description: 'Plus automated email follow-ups',
+        description: 'Past customers hear from you again, so they call you instead of a competitor.',
       },
       {
         name: 'Texting and missed-call text-back',
@@ -148,7 +148,7 @@ const variantA: HomepageCopy = {
       },
       {
         name: 'Forms',
-        description: 'Capture leads on the site',
+        description: 'Anyone ready to buy can reach you from your site, day or night.',
       },
       {
         name: 'Automations',
@@ -174,11 +174,7 @@ const variantA: HomepageCopy = {
       },
       {
         name: 'First review request or offer blast',
-        description: 'Sent to your customer list',
-      },
-      {
-        name: 'Monthly reporting',
-        description: 'We walk you through what’s working',
+        description: 'Your first review request or offer goes out to your customer list, so past customers come back.',
       },
       {
         name: 'Local SEO',
@@ -225,9 +221,9 @@ const variantA: HomepageCopy = {
         'Full CRM',
         'Contacts, conversations, and customer history in one place, set up under your name.',
       ],
-      ['Pipelines', 'See every lead and where they stand.'],
+      ['Pipelines', 'Know which leads are about to book and which ones need a nudge.'],
       ['Booking and calendars', 'Customers can schedule with you.'],
-      ['Email marketing', 'Plus automated email follow-ups.'],
+      ['Email marketing', 'Past customers hear from you again, so they call you instead of a competitor.'],
       [
         'Texting and missed-call text-back',
         'If you miss a call, they get a text.',
@@ -235,13 +231,13 @@ const variantA: HomepageCopy = {
     ],
     crmExtra: [
       ['Website chat', 'Visitors can message you from the site.'],
-      ['Forms', 'Capture leads on the site.'],
+      ['Forms', 'Anyone ready to buy can reach you from your site, day or night.'],
       ['Automations', 'Follow-up that runs without you chasing it.'],
       ['Review requests', 'Ask happy customers for reviews.'],
       ['Reporting', 'See activity from your own account.'],
       ['Mobile app', 'We set it up and train you.'],
     ],
-    crmPlus: 'Plus the other built-in tools.',
+    crmPlus: '',
     doneLab: 'Done for you',
     doneSub: 'Also included',
     doneSubh: 'Built and run by us, so your hours stay on paying work.',
@@ -252,9 +248,8 @@ const variantA: HomepageCopy = {
       ],
       [
         'First review request or offer blast',
-        'Sent to your customer list.',
+        'Your first review request or offer goes out to your customer list, so past customers come back.',
       ],
-      ['Monthly reporting', 'We walk you through what’s working.'],
       ['Local SEO', 'Show up locally.'],
     ],
     howKicker: 'How it starts',
@@ -283,7 +278,7 @@ const variantA: HomepageCopy = {
     localKicker: 'Santa Barbara and nearby',
     localTitle: 'We come to you.',
     localNote:
-      'In-person setup and training in Santa Barbara, Goleta, Carpinteria, and Montecito.',
+      'A local team sets it up with you in person in Santa Barbara, Goleta, Carpinteria and Montecito, so you’re never stuck figuring out software.',
     priceKicker: 'The Local Lead Plan',
     priceTitle: 'One monthly price.',
     closeKicker: 'The Local Lead Plan',
@@ -296,10 +291,9 @@ const variantA: HomepageCopy = {
 };
 
 /**
- * Variant B maps new copy into existing slots only.
- * Skipped (no matching slot): dedicated risk-reversal section;
- * value-stack lines without a name match stay on control wording
- * (Pipelines, Email marketing, Forms, First review request or offer blast).
+ * Variant B is the only homepage. Variant A is unused data kept so the
+ * variant id union, admin results, and event routes still type-check.
+ * No dedicated risk-reversal section.
  */
 const variantB: HomepageCopy = {
   hero: {
@@ -321,7 +315,7 @@ const variantB: HomepageCopy = {
     ],
     trustCombined:
       'Cancel anytime with 30-day written notice. Secure checkout by Stripe.',
-    recapLabel: 'What’s included, set up for you',
+    recapLabel: 'Everything that turns a Google search into a booked job, set up for you.',
     recap: [
       'Website + full CRM',
       'Email & text follow-up',
@@ -337,7 +331,7 @@ const variantB: HomepageCopy = {
     includedSubDesk: 'All in The Local Lead Plan · set up for you · one monthly price',
     crmTitle: 'Your full CRM',
     crmAside: 'What the system does',
-    crmPlus: 'Plus the other built-in tools.',
+    crmPlus: '',
     doneTitle: 'Done for you',
     doneAside: 'Also included',
     crmItems: [
@@ -348,7 +342,7 @@ const variantB: HomepageCopy = {
       },
       {
         name: 'Pipelines',
-        description: 'See every lead and where they stand',
+        description: 'Know which leads are about to book and which ones need a nudge.',
       },
       {
         name: 'Booking and calendars',
@@ -357,7 +351,7 @@ const variantB: HomepageCopy = {
       },
       {
         name: 'Email marketing',
-        description: 'Plus automated email follow-ups',
+        description: 'Past customers hear from you again, so they call you instead of a competitor.',
       },
       {
         name: 'Texting and missed-call text-back',
@@ -370,7 +364,7 @@ const variantB: HomepageCopy = {
       },
       {
         name: 'Forms',
-        description: 'Capture leads on the site',
+        description: 'Anyone ready to buy can reach you from your site, day or night.',
       },
       {
         name: 'Automations',
@@ -401,12 +395,7 @@ const variantB: HomepageCopy = {
       },
       {
         name: 'First review request or offer blast',
-        description: 'Sent to your customer list',
-      },
-      {
-        name: 'Monthly reporting',
-        description:
-          'We walk you through what\'s working each month, in plain English.',
+        description: 'Your first review request or offer goes out to your customer list, so past customers come back.',
       },
       {
         name: 'Local SEO',
@@ -455,12 +444,12 @@ const variantB: HomepageCopy = {
         'Full CRM',
         'Every contact, conversation and job in one place. You own it.',
       ],
-      ['Pipelines', 'See every lead and where they stand.'],
+      ['Pipelines', 'Know which leads are about to book and which ones need a nudge.'],
       [
         'Booking and calendars',
         'Customers can book a time with you without the phone tag.',
       ],
-      ['Email marketing', 'Plus automated email follow-ups.'],
+      ['Email marketing', 'Past customers hear from you again, so they call you instead of a competitor.'],
       [
         'Texting and missed-call text-back',
         'Miss a call on the job and they get a text right away, before they call your competitor.',
@@ -468,7 +457,7 @@ const variantB: HomepageCopy = {
     ],
     crmExtra: [
       ['Website chat', 'Visitors can message you right from your site.'],
-      ['Forms', 'Capture leads on the site.'],
+      ['Forms', 'Anyone ready to buy can reach you from your site, day or night.'],
       [
         'Automations',
         'Every form, call and message gets a follow-up, so no lead sits in an inbox and goes cold.',
@@ -486,7 +475,7 @@ const variantB: HomepageCopy = {
         'We set it up on your phone and show you how to run it.',
       ],
     ],
-    crmPlus: 'Plus the other built-in tools.',
+    crmPlus: '',
     doneLab: 'Done for you',
     doneSub: 'Also included',
     doneSubh: 'Built and run by us, so your hours stay on paying work.',
@@ -497,11 +486,7 @@ const variantB: HomepageCopy = {
       ],
       [
         'First review request or offer blast',
-        'Sent to your customer list.',
-      ],
-      [
-        'Monthly reporting',
-        'We walk you through what\'s working each month, in plain English.',
+        'Your first review request or offer goes out to your customer list, so past customers come back.',
       ],
       [
         'Local SEO',
@@ -534,13 +519,13 @@ const variantB: HomepageCopy = {
     localKicker: 'Santa Barbara and nearby',
     localTitle: 'We come to you.',
     localNote:
-      'In-person setup and training in Santa Barbara, Goleta, Carpinteria, and Montecito.',
+      'A local team sets it up with you in person in Santa Barbara, Goleta, Carpinteria and Montecito, so you’re never stuck figuring out software.',
     priceKicker: 'The Local Lead Plan',
     priceTitle: 'One monthly price.',
     closeKicker: 'The Local Lead Plan',
     closeTitle: 'Stop letting good leads go cold.',
     closeLede:
-      'Website, full CRM, follow-up, reporting and training from a local team that comes to meet you. Live in 30 days.',
+      'Every call answered, every lead followed up, from a local team that comes to meet you. Your site is live in 30 days.',
     closePrimaryCta: 'Start the Plan',
     closeSecondaryCta: 'Book a 20-Minute Call',
     // No dedicated risk-reversal section on the live homepage.

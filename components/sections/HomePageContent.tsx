@@ -37,7 +37,7 @@ export function HomePageContent({ variant }: { variant: HomepageVariantId }) {
           { label: 'Contact', value: '(805) 307-7600 · info@sbmc.io' },
         ]}
       />
-      <HomeTrim copy={copy} />
+      <HomeTrim trim={copy.trim} secondaryCta={copy.hero.priceSecondaryCta} />
     </>
   );
 }

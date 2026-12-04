@@ -4,7 +4,6 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import pricingStyles from '@/components/pricing/pricing-page.module.css';
 import type { HomepageCopy } from '@/data/homepage-variants';
-import { getHomepageCopy } from '@/data/homepage-variants';
 import styles from './home-trim.module.css';
 
 const faqs = [
@@ -165,9 +164,14 @@ function HomePriceCard({ secondaryCta }: { secondaryCta: string }) {
   );
 }
 
-export function HomeTrim({ copy = getHomepageCopy('a') }: { copy?: HomepageCopy }) {
+export function HomeTrim({
+  trim,
+  secondaryCta,
+}: {
+  trim: HomepageCopy['trim'];
+  secondaryCta: string;
+}) {
   const [expanded, setExpanded] = useState(false);
-  const trim = copy.trim;
 
   return (
     <div className={`${styles.root}${expanded ? ` ${styles.expanded}` : ''}`}>
@@ -211,14 +215,16 @@ export function HomeTrim({ copy = getHomepageCopy('a') }: { copy?: HomepageCopy 
                     </span>
                   </li>
                 ))}
-                <li className={styles.crmExtra}>
-                  <span className={`${styles.incDot} ${styles.incDotPlus}`} aria-hidden="true">
-                    +
-                  </span>
-                  <span>
-                    <span className={styles.incName}>{trim.crmPlus}</span>
-                  </span>
-                </li>
+                {trim.crmPlus ? (
+                  <li className={styles.crmExtra}>
+                    <span className={`${styles.incDot} ${styles.incDotPlus}`} aria-hidden="true">
+                      +
+                    </span>
+                    <span>
+                      <span className={styles.incName}>{trim.crmPlus}</span>
+                    </span>
+                  </li>
+                ) : null}
               </ul>
               <button
                 type="button"
@@ -312,7 +318,7 @@ export function HomeTrim({ copy = getHomepageCopy('a') }: { copy?: HomepageCopy 
               {trim.priceTitle}
             </h2>
           </div>
-          <HomePriceCard secondaryCta={copy.hero.priceSecondaryCta} />
+          <HomePriceCard secondaryCta={secondaryCta} />
         </div>
       </section>
 

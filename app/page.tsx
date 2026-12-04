@@ -10,7 +10,7 @@ export const metadata = buildMetadata({
   absoluteTitle: true,
 });
 
-/** Fallback control render if proxy rewrite is bypassed. Live traffic is rewritten to /hp/a|b. */
+/** Fallback if the proxy rewrite is bypassed. Live traffic is rewritten to /hp/b. */
 export default function HomePage() {
-  return <HomePageContent variant="a" />;
+  return <HomePageContent variant="b" />;
 }
