@@ -9,6 +9,12 @@ export const STATIC_PROSPECT_DEMO_SLUGS = [
   'natural-concept-tree-care',
   'national-auto-body-paint',
   'fortuna-fitness',
+  'tondi-gelato',
+  'sushi-go-go',
+  'midway-appliance-parts',
+  'the-tully',
+  'test-pilot',
+  'disfruta-catering',
 ] as const
 
 export type StaticProspectDemoSlug = (typeof STATIC_PROSPECT_DEMO_SLUGS)[number]
