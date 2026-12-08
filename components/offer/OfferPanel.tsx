@@ -5,8 +5,6 @@ import { Button } from '@/components/ui/Button';
 import { pricingPlan } from '@/data/pricing';
 import { primaryCta } from '@/data/navigation';
 import { cn, formatUsd } from '@/lib/utils';
-import { trackEvent } from '@/lib/analytics';
-
 export function OfferPanel({ className }: { className?: string }) {
   return (
     <aside
@@ -40,7 +38,6 @@ export function OfferPanel({ className }: { className?: string }) {
       </ul>
       <div className="mt-4 flex flex-col items-stretch gap-3 sm:mt-5">
         <Button
-          onClick={() => trackEvent('home_enroll_click', { location: 'home_hero' })}
           href="/get-started#pricing-card-checkout"
           className="justify-center"
         >

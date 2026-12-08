@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import { recordMarketingEvent } from '@/lib/analytics/beacon'
+import { readClientAttribution } from '@/lib/attribution'
 import { telHref } from '@/lib/utils'
 
 const FALLBACK_PHONE = '(805) 307-7600'
@@ -65,6 +67,7 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
           business_name: businessName,
           demo_url: demoUrl,
           company_website: String(data.get('company_website') ?? ''),
+          ...readClientAttribution(),
         }),
       })
 
@@ -74,6 +77,7 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
         return
       }
 
+      recordMarketingEvent('form_submit', { form_name: 'demo_claim' })
       setFormState('success')
     } catch {
       setFormState('error')
@@ -92,10 +96,12 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
   const submitting = formState === 'submitting'
 
   return (
-    <form className="space-y-4" onSubmit={onSubmit} noValidate>
+    <form data-form="demo_claim" className="space-y-4" onSubmit={onSubmit} noValidate>
       <label className="block">
         <span className="mb-1 block text-sm font-medium text-ink">Name</span>
         <input
+          data-form-step="details"
+          data-form-step-index="1"
           name="name"
           type="text"
           autoComplete="name"
@@ -107,6 +113,8 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
       <label className="block">
         <span className="mb-1 block text-sm font-medium text-ink">Phone</span>
         <input
+          data-form-step="phone"
+          data-form-step-index="2"
           name="phone"
           type="tel"
           autoComplete="tel"
@@ -118,6 +126,8 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
       <label className="block">
         <span className="mb-1 block text-sm font-medium text-ink">Best time to reach you</span>
         <select
+          data-form-step="time"
+          data-form-step-index="3"
           name="best_time"
           disabled={submitting}
           defaultValue=""
@@ -133,6 +143,8 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
       <label className="block">
         <span className="mb-1 block text-sm font-medium text-ink">Note (optional)</span>
         <textarea
+          data-form-step="note"
+          data-form-step-index="4"
           name="note"
           rows={3}
           disabled={submitting}

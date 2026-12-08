@@ -3,8 +3,9 @@ import { ga4MeasurementId } from '@/lib/ga4';
 import { gtmContainerId } from '@/lib/gtm';
 
 /**
- * GTM + optional GA4. Loaded with lazyOnload so the container never blocks
- * first paint / LCP. dataLayer stubs early so any pre-load pushes queue safely.
+ * GTM + optional direct GA4. Loaded with lazyOnload so the container never blocks
+ * first paint. Consent Mode defaults run earlier from the document head.
+ * Leave NEXT_PUBLIC_GA4_MEASUREMENT_ID empty when GA4 is configured inside GTM.
  */
 export function AnalyticsScripts() {
   const gtmId = gtmContainerId();

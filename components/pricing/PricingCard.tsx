@@ -69,7 +69,6 @@ export function PricingCard({
     setBusy(true);
     setError(null);
     try {
-      trackEvent('checkout_click', { interval });
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -284,10 +283,12 @@ export function PricingCard({
                   ? `. ${formatUsd(pricingPlan.annualAmount)} for the year, plus the first month of each add-on.`
                   : '.'}
               </p>
-              <div className="grid grid-cols-1 gap-3">
+              <div className="grid grid-cols-1 gap-3" data-form="checkout">
                 <label className="block min-w-0 text-xs text-cream/70">
                   Name
                   <input
+                    data-form-step="contact"
+                    data-form-step-index="1"
                     type="text"
                     name="name"
                     autoComplete="name"
@@ -301,6 +302,8 @@ export function PricingCard({
                 <label className="block min-w-0 text-xs text-cream/70">
                   Email
                   <input
+                    data-form-step="contact"
+                    data-form-step-index="1"
                     type="email"
                     name="email"
                     autoComplete="email"
@@ -314,6 +317,8 @@ export function PricingCard({
                 <label className="block min-w-0 text-xs text-cream/70">
                   Phone (optional)
                   <input
+                    data-form-step="phone"
+                    data-form-step-index="2"
                     type="tel"
                     name="phone"
                     autoComplete="tel"
