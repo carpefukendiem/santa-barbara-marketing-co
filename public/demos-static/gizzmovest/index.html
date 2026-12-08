@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GizzMoVest | Rugged molded cases, covers and holsters, made in the USA</title>
+<meta name="description" content="GizzMoVest designs and manufactures advanced molded protective cases, covers and holsters in Goleta, California. Made in the USA.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/demos/gizzmovest/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/demos/gizzmovest/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/demos/gizzmovest/img/apple-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0C0E; --char:#121418; --graphite:#1A1D22; --graphite-2:#262A31;
+  --bone:#EEEBE4; --paper:#F7F5F0; --white:#fff;
+  --steel:#A9B0BA; --steel-2:#7C848F; --muted:#4A515B;
+  --red:#E10012; --red-dark:#B8000F; --red-lite:#FF5C66;
+  --rule-d:rgba(255,255,255,.12); --rule-d2:rgba(255,255,255,.22); --rule:rgba(11,12,14,.14);
+  --f-head:"Archivo",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  /* 8px grid */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;--s10:80px;--s12:96px;--s16:128px;--s20:160px;
+  --gut:clamp(16px,4.45vw,64px);
+  --sec:clamp(80px,10vw,160px);
+  --fs-mega:clamp(3.5rem,1rem + 8.4vw,9.25rem);
+  --fs-h2:clamp(2.25rem,1rem + 4.2vw,5.5rem);
+  --fs-h3:clamp(2.5rem,1rem + 4.6vw,6rem);
+  --fs-lead:clamp(1.0625rem,.98rem + .35vw,1.3125rem);
+  --fs-body:clamp(1rem,.97rem + .15vw,1.0625rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);font-size:var(--fs-body);line-height:1.6;color:var(--ink);background:var(--ink);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--f-head);font-weight:900;letter-spacing:-.025em;line-height:.92}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--red-lite);outline-offset:3px;border-radius:2px}
+.light :focus-visible{outline-color:var(--red-dark)}
+.skip{position:absolute;left:16px;top:-64px;background:#fff;color:var(--ink);padding:12px 16px;z-index:200;font-weight:600}
+.skip:focus{top:16px}
+/* micro type */
+.micro{font-family:var(--f-mono);font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
+.light .micro{color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-mono);font-weight:500;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-lite)}
+.tag::before{content:"";width:24px;height:2px;background:currentColor}
+.light .tag{color:var(--red-dark)}
+.ext{font-stretch:125%}
+.outline{color:transparent;-webkit-text-stroke:1.5px currentColor}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:56px;padding:0 32px;font-family:var(--f-head);font-stretch:115%;font-weight:800;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;border-radius:0;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn svg{width:20px;height:20px;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#fff;color:var(--ink)}
+.btn-ghost{border-color:var(--rule-d2);color:#fff}.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--red)}
+.btn-white{background:#fff;color:var(--ink)}.btn-white:hover{background:var(--ink);color:#fff}
+
+/* ========== HEADER ========== */
+.head{position:absolute;inset:0 0 auto;z-index:60}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:var(--s3)}
+.logo-tab{display:inline-flex;align-items:center;background:#fff;padding:12px 20px;line-height:0;box-shadow:0 16px 40px -16px rgba(0,0,0,.6)}
+.logo-tab img{height:48px;width:auto}
+@media(max-width:599px){.logo-tab{padding:10px 14px}.logo-tab img{height:34px}.head-act .cart{display:none}}
+.nav{display:none}
+.nav ul{display:flex;gap:0}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:#fff;text-decoration:none;font-family:var(--f-head);font-stretch:112%;font-weight:700;font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;position:relative}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.head-act{display:flex;align-items:center;gap:8px}
+.head-tel{display:none;align-items:center;gap:12px;min-height:48px;padding:0 20px;border:1.5px solid var(--rule-d2);color:#fff;text-decoration:none;font-family:var(--f-head);font-stretch:112%;font-weight:800;font-size:.875rem;letter-spacing:.06em;white-space:nowrap;background:rgba(11,12,14,.4);backdrop-filter:blur(8px)}
+.head-tel:hover{border-color:#fff}
+.head-tel svg{width:16px;height:16px;color:var(--red-lite)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid var(--rule-d2);background:rgba(11,12,14,.4);backdrop-filter:blur(8px);color:#fff;cursor:pointer;text-decoration:none}
+.ibtn:hover{border-color:#fff}
+.ibtn svg{width:22px;height:22px}
+.ibtn.call{background:var(--red);border-color:var(--red)}
+.mnav{display:none;position:fixed;inset:0;z-index:70;background:var(--ink);padding:var(--s3) var(--gut) var(--s6);overflow:auto}
+.mnav.open{display:block}
+.mnav-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s5)}
+.mnav ul a{display:flex;align-items:baseline;gap:16px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--rule-d);color:#fff;text-decoration:none;font-family:var(--f-head);font-stretch:125%;font-weight:900;font-size:1.75rem;letter-spacing:-.01em;text-transform:uppercase}
+.mnav ul a span{font-family:var(--f-mono);font-size:.75rem;font-weight:500;color:var(--red-lite);letter-spacing:.1em}
+.mnav .btn{margin-top:var(--s4);width:100%}
+@media(min-width:1200px){.nav{display:block}.head-tel{display:inline-flex}.menu,.ibtn.call{display:none}}
+
+/* ========== HERO ========== */
+.hero{position:relative;color:#fff;background:var(--ink);overflow:hidden;isolation:isolate;min-height:max(100svh,760px);display:flex;flex-direction:column}
+.hero-img{position:absolute;z-index:-3;inset:0 0 0 auto;width:100%;height:62%}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%);filter:contrast(1.08) saturate(.9)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.45),rgba(11,12,14,.1) 30%,transparent 60%)}
+.hero-rim{position:absolute;z-index:-2;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 70% 30%,rgba(225,0,18,.28),transparent 70%)}
+.hero-tex{position:absolute;z-index:-1;inset:0;pointer-events:none;background:url("/demos/gizzmovest/img/topo.jpg") center/cover no-repeat;background-image:image-set(url("/demos/gizzmovest/img/topo.webp") type("image/webp"), url("/demos/gizzmovest/img/topo.jpg") type("image/jpeg"));opacity:.08}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hero-in{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(46vh);padding-bottom:var(--s5)}
+.hero-kick{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:var(--s3)}
+.hero h1{font-size:var(--fs-mega);font-stretch:125%;line-height:.84;letter-spacing:-.035em;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 .r{color:var(--red)}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px #fff}
+.hero-row{display:grid;gap:var(--s4);margin-top:var(--s4)}
+.hero-lead{font-size:var(--fs-lead);color:#D5DAE0;max-width:32em}
+.hero-lead b{color:#fff;font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px}
+.seal{position:absolute;right:var(--gut);top:clamp(240px,62vw,300px);width:clamp(112px,16vw,232px);aspect-ratio:1}
+.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.seal img{position:absolute;inset:17%;width:66%;height:66%;object-fit:contain;filter:drop-shadow(0 16px 32px rgba(0,0,0,.6))}
+.hero-specs{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule-d2);margin-top:var(--s5)}
+.hero-specs li{display:flex;align-items:center;gap:16px;min-height:64px;padding:16px 0;border-bottom:1px solid var(--rule-d)}
+.hero-specs .n{font-family:var(--f-mono);font-size:.75rem;color:var(--red-lite);letter-spacing:.1em}
+.hero-specs b{font-family:var(--f-head);font-stretch:112%;font-weight:700;font-size:.9375rem;letter-spacing:.06em;text-transform:uppercase}
+@media(min-width:900px){
+  .hero{min-height:max(100svh,960px)}
+  .hero-img{inset:0 0 0 auto;width:62%;height:100%}
+  .hero-img img{object-position:40% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(0deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(0deg,transparent 0,#000 22%);mask-composite:intersect}
+  .hero-img::after{background:linear-gradient(90deg,rgba(11,12,14,.5),transparent 40%),linear-gradient(180deg,rgba(11,12,14,.55),transparent 22%)}
+  .hero-rim{background:radial-gradient(38% 46% at 66% 46%,rgba(225,0,18,.34),transparent 70%),radial-gradient(20% 60% at 41% 50%,rgba(255,92,102,.12),transparent 70%)}
+  .hero-in{padding-top:180px;justify-content:center}
+  .hero-row{grid-template-columns:minmax(0,520px) auto;align-items:end;justify-content:space-between;margin-top:var(--s5)}
+  .hero-specs{grid-template-columns:repeat(3,1fr) auto;border-bottom:0}
+  .hero-specs li{border-bottom:0;border-right:1px solid var(--rule-d);padding:24px 24px 24px 0;margin-right:24px}
+  .hero-specs li:last-child{border-right:0;margin-right:0;padding-right:0}
+  .seal{top:auto;bottom:300px;right:calc(var(--gut) + 8px)}
+}
+@media(max-width:899px){.hero-specs .scroll{display:none}}
+
+/* ========== FITS STRIP ========== */
+.fits{background:var(--char);color:#fff;border-block:1px solid var(--rule-d)}
+.fits-in{display:grid;gap:var(--s2);padding-block:var(--s5);align-items:center}
+.fits ul{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.fits li{font-family:var(--f-head);font-stretch:125%;font-weight:900;font-size:clamp(1.75rem,1rem + 2vw,2.75rem);line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85);display:flex;align-items:center;gap:24px}
+.fits li:not(:last-child)::after{content:"/";color:var(--red);-webkit-text-stroke:0;font-weight:500}
+.fits li:first-child{color:#fff;-webkit-text-stroke:0}
+@media(min-width:900px){.fits-in{grid-template-columns:160px minmax(0,1fr)}.fits ul{flex-wrap:nowrap;justify-content:space-between}}
+
+/* ========== SECTION HEAD ========== */
+.shead{display:grid;gap:var(--s3);margin-bottom:clamp(48px,6vw,96px)}
+.idx{font-family:var(--f-head);font-stretch:125%;font-weight:900;font-size:clamp(4.5rem,2rem + 8vw,11rem);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--red)}
+.shead h2{font-size:var(--fs-h2);font-stretch:118%}
+.shead p{font-size:var(--fs-lead);color:var(--steel);max-width:36em}
+.light .shead p{color:var(--muted)}
+@media(min-width:1000px){.shead{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--s8);align-items:end}.shead .idx{grid-row:1/4}}
+
+/* ========== SPLIT BUILD / BUY ========== */
+.split{display:grid;color:#fff}
+.half{position:relative;overflow:hidden;isolation:isolate;padding:clamp(64px,8vw,128px) var(--gut);display:flex;flex-direction:column;min-height:640px;text-decoration:none}
+.half .wm{position:absolute;z-index:-1;right:-0.06em;bottom:-0.16em;font-family:var(--f-head);font-stretch:125%;font-weight:900;font-size:clamp(9rem,4rem + 18vw,20rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);text-transform:uppercase;pointer-events:none}
+.build{background:var(--graphite)}
+.build::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 32px,
+  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 32px,
+  linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/160px 160px,
+  linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px) 0 0/160px 160px}
+.buy{background:var(--red)}
+.buy::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 60% at 70% 40%,rgba(255,255,255,.22),transparent 70%)}
+.half-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.half .micro{color:rgba(255,255,255,.8)}
+.half-img{margin:var(--s5) auto var(--s4);width:min(440px,86%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.half-img img{width:100%;filter:drop-shadow(0 40px 48px rgba(0,0,0,.55))}
+.build .half-img img{filter:drop-shadow(0 32px 40px rgba(0,0,0,.6)) drop-shadow(0 0 32px rgba(70,160,255,.18))}
+.half:hover .half-img{transform:translateY(-8px) scale(1.03)}
+.half h3{font-size:var(--fs-h3);font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;margin-top:auto}
+.half p{margin-top:var(--s3);max-width:34em;color:rgba(255,255,255,.86)}
+.buy p{color:#fff}
+.half .go{margin-top:var(--s4);display:inline-flex;align-items:center;gap:16px;min-height:48px;font-family:var(--f-head);font-stretch:115%;font-weight:800;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid #fff;align-self:flex-start}
+.half .go svg{width:20px;height:20px;transition:transform .25s}
+.half:hover .go svg{transform:translateX(6px)}
+.split-label{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:var(--ink);color:#fff;display:none;place-items:center;text-align:center;font-family:var(--f-head);font-stretch:125%;font-weight:900;font-size:1rem;line-height:1.05;text-transform:uppercase;box-shadow:0 0 0 8px rgba(11,12,14,.25)}
+.split-wrap{position:relative}
+@media(min-width:1000px){.split{grid-template-columns:1fr 1fr}.half{min-height:880px}.split-label{display:grid}}
+
+/* ========== PRODUCTS ========== */
+.products{background:var(--ink);color:#fff;padding-block:var(--sec);position:relative;overflow:hidden}
+.bento{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.pc{position:relative;display:flex;flex-direction:column;min-height:280px;padding:var(--s3);text-decoration:none;overflow:hidden;isolation:isolate;background:var(--char);border:1px solid var(--rule-d);transition:border-color .35s,transform .35s}
+.pc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 50% at 50% 46%,rgba(255,255,255,.16),rgba(255,255,255,.03) 55%,transparent 75%);transition:opacity .35s,transform .5s}
+.pc::after{content:"";position:absolute;left:12%;right:12%;bottom:22%;height:24px;z-index:-1;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.7),transparent 70%);filter:blur(4px)}
+.pc:hover{border-color:var(--red);transform:translateY(-4px)}
+.pc:hover::before{background:radial-gradient(55% 50% at 50% 46%,rgba(225,0,18,.38),rgba(225,0,18,.06) 55%,transparent 75%)}
+.pc-top{display:flex;justify-content:space-between;gap:8px}
+.pc-img{flex:1;display:grid;place-items:center;padding:var(--s2) 0}
+.pc-img img{max-height:220px;width:auto;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 24px 24px rgba(0,0,0,.5))}
+.pc:hover .pc-img img{transform:scale(1.06) rotate(-2deg)}
+.pc .fade{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.pc-name{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:var(--s2);border-top:1px solid var(--rule-d);font-family:var(--f-head);font-stretch:118%;font-weight:900;font-size:clamp(1rem,.8rem + .8vw,1.625rem);letter-spacing:-.01em;text-transform:uppercase;min-height:48px}
+@media(max-width:600px){.pc{padding:16px}.pc-name svg{width:18px;height:18px}}
+.pc-name svg{width:24px;height:24px;flex:none;color:var(--red-lite);transition:transform .25s}
+.pc:hover .pc-name svg{transform:translateX(6px)}
+.pc.feat{grid-column:1/-1;min-height:520px;padding:var(--s4)}
+.pc.feat::before{background:radial-gradient(50% 55% at 58% 48%,rgba(225,0,18,.34),rgba(225,0,18,.05) 60%,transparent 78%)}
+.pc.feat .pc-img img{max-height:440px}
+.pc.feat h3{font-size:clamp(2rem,1rem + 3.4vw,4.5rem);font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;max-width:7em}
+.pc.feat p{color:var(--steel);max-width:22em;margin-top:var(--s2)}
+.feat-copy{position:relative;z-index:1}
+.pc.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:var(--s3);min-height:200px}
+.pc.wide .pc-img{order:2;padding:0}
+.pc.wide .pc-img img{max-height:180px}
+.pc.wide .wide-copy{display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.pc.wide .pc-name{border:0;padding:0}
+.ss-plate{background:var(--bone);padding:16px 24px;border-radius:2px}
+.ss-plate img{max-height:120px;filter:none}
+.prod-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--rule-d)}
+@media(min-width:760px){.bento{grid-template-columns:repeat(4,1fr)}.pc.wide{grid-column:span 2}}
+@media(min-width:1100px){
+  .bento{grid-template-columns:repeat(4,1fr);grid-template-rows:360px 360px 240px;gap:24px}
+  .pc.feat{grid-column:1/3;grid-row:1/3;min-height:0;padding:var(--s5)}
+  .pc.feat .pc-img{position:absolute;inset:10% 4% 34% 30%;padding:0}
+  .pc.feat .pc-img img{max-height:100%;max-width:92%}
+  .pc.feat .feat-copy{margin-top:auto}
+  .pc-img img{max-height:230px}
+  .pc.wide{grid-column:span 2;min-height:0}
+}
+
+/* ========== ABOUT ========== */
+.about{background:var(--char);color:#fff;padding-block:var(--sec);position:relative;overflow:hidden;isolation:isolate}
+.about .wm{position:absolute;z-index:-1;left:50%;top:clamp(40px,6vw,96px);transform:translateX(-50%);white-space:nowrap;font-family:var(--f-head);font-stretch:125%;font-weight:900;font-size:clamp(5rem,2rem + 14vw,17rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);text-transform:uppercase;pointer-events:none}
+.mosaic{display:grid;gap:16px;grid-template-columns:1fr 1fr;position:relative}
+.mosaic figure{position:relative;overflow:hidden;background:var(--graphite)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:16px;bottom:16px;background:rgba(11,12,14,.75);backdrop-filter:blur(6px);padding:8px 12px}
+.m1{grid-column:1/-1;aspect-ratio:16/10}
+.m2,.m3{aspect-ratio:1/1}
+.quote{grid-column:1/-1;background:var(--red);color:#fff;padding:var(--s4);position:relative}
+.quote blockquote{margin:0;font-family:var(--f-head);font-stretch:112%;font-weight:800;font-size:clamp(1.375rem,1rem + 1.6vw,2.5rem);line-height:1.12;letter-spacing:-.02em}
+.quote blockquote::before{content:"\201C";display:block;font-size:4em;line-height:.6;height:.4em;font-stretch:125%;color:rgba(255,255,255,.5)}
+.quote cite{display:block;margin-top:var(--s3);font-style:normal}
+.quote .micro{color:rgba(255,255,255,.85)}
+.about-body{display:grid;gap:var(--s6);margin-top:clamp(48px,6vw,96px)}
+.about-body h2{font-size:var(--fs-h2);font-stretch:118%}
+.about-body h2 em{font-style:normal;color:var(--red)}
+.about-copy p{color:var(--steel)}
+.about-copy p+p{margin-top:var(--s2)}
+.specs{border-top:1px solid var(--rule-d2)}
+.specs li{display:grid;grid-template-columns:48px 1fr;align-items:center;min-height:72px;border-bottom:1px solid var(--rule-d);font-family:var(--f-head);font-stretch:112%;font-weight:800;font-size:clamp(1rem,.9rem + .4vw,1.25rem);letter-spacing:.02em;text-transform:uppercase}
+.specs li span{font-family:var(--f-mono);font-weight:500;font-size:.75rem;color:var(--red-lite);letter-spacing:.1em}
+.users{margin-top:var(--s3);color:var(--steel)}
+.users b{color:#fff;font-weight:600}
+@media(min-width:1000px){
+  .mosaic{grid-template-columns:repeat(12,1fr);grid-template-rows:280px 280px 200px;gap:24px;margin-left:calc(var(--gut) * -1)}
+  .m1{grid-column:1/9;grid-row:1/4;aspect-ratio:auto}
+  .m2{grid-column:9/13;grid-row:1/2;aspect-ratio:auto}
+  .m3{grid-column:9/13;grid-row:2/3;aspect-ratio:auto}
+  .quote{grid-column:6/13;grid-row:3/5;align-self:start;margin-top:-24px;padding:var(--s5) var(--s6);box-shadow:0 40px 80px -24px rgba(0,0,0,.7)}
+  .about-body{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--s10);margin-top:var(--s16);align-items:end}
+}
+
+/* ========== CUSTOMIZE ========== */
+.custom{background:var(--paper);color:var(--ink);padding-block:var(--sec) 0;position:relative}
+.custom .idx{-webkit-text-stroke-color:var(--red-dark)}
+.steps{display:grid;border-top:2px solid var(--ink)}
+.step{position:relative;padding:var(--s4) 0 var(--s5);border-bottom:1px solid var(--rule);display:grid;gap:var(--s2)}
+.step .num{font-family:var(--f-head);font-stretch:125%;font-weight:900;font-size:clamp(4rem,2rem + 5vw,7.5rem);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.step h3{font-size:clamp(1.5rem,1.1rem + 1.4vw,2.5rem);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.step p{color:var(--muted);max-width:30em}
+.step:first-child::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:64px;background:var(--red)}
+.ind{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-top:var(--s6)}
+.ind .micro{margin-right:16px}
+.ind li{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--ink);font-family:var(--f-head);font-stretch:112%;font-weight:700;font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase}
+.gal{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:clamp(48px,6vw,96px)}
+.gal figure{background:#fff;overflow:hidden;border:1px solid var(--rule)}
+.gal img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.g1{grid-column:1/-1}
+.cust-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);padding-block:var(--s6) var(--s10)}
+@media(min-width:1000px){.cust-cta{padding-bottom:240px}}
+.cust-cta p{font-family:var(--f-head);font-stretch:118%;font-weight:800;font-size:clamp(1.25rem,1rem + 1vw,2rem);letter-spacing:-.01em;max-width:22em;line-height:1.15}
+@media(min-width:900px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{padding:var(--s5) var(--s5) var(--s6) 0;border-bottom:0;border-right:1px solid var(--rule);margin-right:var(--s5)}
+  .step:last-child{border-right:0;margin-right:0}
+  .gal{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+  .g1{grid-column:1/3;grid-row:1/3}
+}
+
+/* ========== CONTACT ========== */
+.contact{position:relative;color:#fff;background:var(--ink);isolation:isolate;padding-bottom:var(--sec)}
+.contact::before{content:"";position:absolute;inset:0;z-index:-2;background:image-set(url("/demos/gizzmovest/img/contact-bg.webp") type("image/webp"), url("/demos/gizzmovest/img/contact-bg.jpg") type("image/jpeg")) center 70%/cover;filter:grayscale(1) contrast(1.1);opacity:.32}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink) 0,rgba(11,12,14,.6) 30%,rgba(11,12,14,.85) 100%)}
+.contact-grid{display:grid;gap:var(--s6)}
+.contact-copy{padding-top:var(--s10)}
+.contact h2{font-size:clamp(2.5rem,1rem + 5.6vw,6.25rem);font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;line-height:.86;margin-top:var(--s3)}
+.contact h2 span{display:block}.contact h2 .o{color:transparent;-webkit-text-stroke:2px #fff;font-stretch:100%}
+@media(min-width:1000px){.contact h2 span{white-space:nowrap}}
+.big-tel{display:inline-flex;align-items:center;min-height:56px;margin-top:var(--s5);font-family:var(--f-head);font-stretch:118%;font-weight:900;font-size:clamp(2rem,1.2rem + 3vw,4rem);letter-spacing:-.02em;text-decoration:none;line-height:1;border-bottom:3px solid var(--red);padding-bottom:8px}
+.big-tel:hover{color:var(--red-lite)}
+.cinfo{display:grid;margin-top:var(--s6);border-top:1px solid var(--rule-d2)}
+.cinfo>div{display:grid;grid-template-columns:clamp(64px,12vw,120px) 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--rule-d)}
+.cinfo dd{font-size:1.0625rem}
+.cinfo a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}
+.form{background:#fff;color:var(--ink);padding:clamp(24px,4vw,56px);display:grid;gap:var(--s3);position:relative;box-shadow:0 48px 96px -32px rgba(0,0,0,.8);margin-top:calc(clamp(96px,12vw,176px) * -1)}
+.form::before{content:"";position:absolute;left:0;top:0;width:96px;height:6px;background:var(--red)}
+.form h3{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.75rem);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.field{display:grid;gap:8px}
+.field label{font-family:var(--f-mono);font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.field input,.field textarea{width:100%;min-height:56px;padding:12px 0;font:inherit;font-size:1.0625rem;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:0;border-bottom:3px solid var(--red);background:var(--paper)}
+.req{color:var(--red-dark)}
+.f2{display:grid;gap:var(--s3)}
+.factions{display:grid;grid-template-columns:1fr;gap:16px;margin-top:var(--s1)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}.btn-line:hover{background:var(--ink);color:#fff}
+@media(min-width:700px){.f2{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.contact-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:var(--s10);align-items:start}.contact-copy{padding-top:var(--s16)}}
+@media(max-width:999px){.form{margin-top:0}}
+
+/* ========== FOOTER ========== */
+.foot{background:var(--ink);color:var(--steel);border-top:1px solid var(--rule-d);overflow:hidden;position:relative}
+.foot-grid{display:grid;gap:var(--s5);padding-block:var(--s10) var(--s6)}
+.foot-logo{display:inline-block;background:#fff;padding:16px 24px;line-height:0}
+.foot-logo img{width:min(360px,100%);height:auto}
+.foot address{font-style:normal;margin-top:var(--s3);line-height:1.8}
+.foot address a{color:#fff;text-underline-offset:4px}
+.foot h3{font-family:var(--f-mono);font-weight:500;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-lite);margin-bottom:var(--s2);line-height:1.4}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:.9375rem}
+.foot-links a:hover{color:var(--red-lite);text-decoration:underline}
+.foot-wm{font-family:var(--f-head);font-stretch:125%;font-weight:900;font-size:clamp(3rem,.5rem + 12.4vw,13rem);line-height:.78;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.12);text-transform:uppercase;white-space:nowrap;text-align:center;margin-bottom:-.08em;user-select:none}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:var(--s3);border-top:1px solid var(--rule-d)}
+@media(min-width:900px){.foot-grid{grid-template-columns:5fr 3fr 3fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"GizzMoVest LLC","telephone":"+18056173616","address":{"@type":"PostalAddress","streetAddress":"6483 Calle Real, Suite E","addressLocality":"Goleta","addressRegion":"CA","postalCode":"93117","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo-tab" href="#top" aria-label="GizzMoVest home"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/logo-full.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/logo-full.webp"><img src="/demos/gizzmovest/img/logo-full.jpg" width="284" height="48" alt="GizzMoVest"></picture></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#top" aria-current="page">Home</a></li>
+        <li><a href="/demos/gizzmovest/about">About Us</a></li>
+        <li><a href="/demos/gizzmovest/products">Products</a></li>
+        <li><a href="/demos/gizzmovest/custom-cases">Customize</a></li>
+        <li><a href="/demos/gizzmovest/prototyping">Prototyping</a></li>
+        <li><a href="/demos/gizzmovest/faq">FAQ</a></li>
+        <li><a href="/demos/gizzmovest/news">News</a></li>
+        <li><a href="/demos/gizzmovest/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="head-act">
+      <a class="head-tel" href="tel:+18056173616"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(805) 617-3616</a>
+      <a class="ibtn cart" href="/demos/gizzmovest/products" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg></a>
+      <a class="ibtn call" href="tel:+18056173616" aria-label="Call (805) 617-3616"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+      <button class="ibtn menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 7h18M3 12h18M9 17h12"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mnav-top">
+    <a class="logo-tab" href="#top" aria-label="GizzMoVest home"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/logo-full.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/logo-full.webp"><img src="/demos/gizzmovest/img/logo-full.jpg" width="237" height="40" alt="GizzMoVest" style="height:40px"></picture></a>
+    <button class="ibtn mclose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <ul>
+    <li><a href="#top"><span>01</span>Home</a></li>
+    <li><a href="/demos/gizzmovest/about"><span>02</span>About Us</a></li>
+    <li><a href="/demos/gizzmovest/products"><span>03</span>Products</a></li>
+    <li><a href="/demos/gizzmovest/custom-cases"><span>04</span>Customize</a></li>
+    <li><a href="/demos/gizzmovest/prototyping"><span>04</span>Prototyping</a></li>
+    <li><a href="/demos/gizzmovest/faq"><span>05</span>FAQ</a></li>
+    <li><a href="/demos/gizzmovest/news"><span>06</span>News</a></li>
+    <li><a href="/demos/gizzmovest/contact"><span>07</span>Contact</a></li>
+    <li><a href="/demos/gizzmovest/products"><span>08</span>Cart</a></li>
+  </ul>
+  <a class="btn btn-red" href="tel:+18056173616">Call (805) 617-3616</a>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/hero-rugged.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/hero-rugged.webp"><img src="/demos/gizzmovest/img/hero-rugged.jpg" width="790" height="1080" alt="A black textured GizzMoVest case on a DeLorme handheld, hanging from a rope lanyard against mountains and a lake" fetchpriority="high"></picture></div>
+  <div class="hero-rim" aria-hidden="true"></div>
+  <div class="hero-tex" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-kick"><span class="tag">Made in the USA</span><span class="micro">Goleta, California</span><span class="micro">Cases / Covers / Holsters</span></div>
+    <h1 id="hero-h"><span>Rugged.</span><span class="r">Tactile.</span><span class="o">Tested.</span></h1>
+    <div class="hero-row">
+      <p class="hero-lead"><b>We design and manufacture advanced molded protective cases, covers and holsters.</b> All our products are made in the USA with high quality American tactile composites fitted for your needs.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#products">Shop cases <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#custom">Build a custom case</a>
+      </div>
+    </div>
+    <ul class="hero-specs" aria-label="Every case">
+      <li><span class="n">01</span><b>Tactile grip, wet or dry</b></li>
+      <li><span class="n">02</span><b>Recessed screen protection</b></li>
+      <li class="scroll"><span class="micro">Scroll</span></li>
+    </ul>
+  </div>
+  <div class="seal" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><circle cx="100" cy="100" r="98" fill="none" stroke="rgba(255,255,255,.22)"/><circle cx="100" cy="100" r="74" fill="none" stroke="rgba(255,255,255,.12)"/><text font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#fff"><textPath href="#ring" textLength="536" lengthAdjust="spacing">DESIGNED AND MADE IN HOUSE &#183; GOLETA, CALIFORNIA &#183; U.S.A. &#183;</textPath></text></svg>
+    <picture><source type="image/avif" srcset="/demos/gizzmovest/img/made-in-usa.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/made-in-usa.webp"><img src="/demos/gizzmovest/img/made-in-usa.png" width="298" height="298" alt=""></picture>
+  </div>
+</section>
+
+<!-- FITS STRIP -->
+<section class="fits" aria-label="Devices we fit">
+  <div class="wrap fits-in">
+    <p class="micro">Precision molded fit for</p>
+    <ul>
+      <li>Garmin</li><li>DeLorme</li><li>FLIR</li><li>Leupold</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 01 START HERE: SPLIT -->
+<section class="split-wrap" id="start" aria-labelledby="start-h">
+  <h2 id="start-h" class="sr">Start here: build it or buy it</h2>
+  <div class="split">
+    <a class="half build" href="#custom">
+      <span class="wm" aria-hidden="true">Build</span>
+      <div class="half-top"><span class="tag">01 / Start here</span><span class="micro">Custom</span></div>
+      <div class="half-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cut-build.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cut-build.webp"><img src="/demos/gizzmovest/img/cut-build.png" width="304" height="243" loading="lazy" alt="A 3D drawing of a custom molded GizzMoVest case, open, in blue and grey"></picture></div>
+      <h3>Build it.</h3>
+      <p>We provide solutions to your device protection needs. Work with our designers to mix and match our selection of materials, colors, and styles to design the perfect custom molded case to specifically fit your product. All design, prototyping, and production is done under one roof in the beautiful U.S.A.</p>
+      <span class="go">Design a custom case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="half buy" href="#products">
+      <span class="wm" aria-hidden="true">Buy</span>
+      <div class="half-top"><span class="tag" style="color:#fff">01 / Start here</span><span class="micro">Retail</span></div>
+      <div class="half-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cut-buy.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cut-buy.webp"><img src="/demos/gizzmovest/img/cut-buy.png" width="385" height="231" loading="lazy" alt="Three handheld GPS units in GizzMoVest cases, in black, white and olive with orange lanyards"></picture></div>
+      <h3>Buy it.</h3>
+      <p>Find the right case that perfectly fits to your Garmin, DeLorme, or FLIR device. With a tactile grip when wet or dusty and by deeply recessing screens they help protect your valuable handheld when it counts; while in your hand and in the field.</p>
+      <span class="go">Shop cases <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+  <div class="split-label" aria-hidden="true">Start<br>here</div>
+</section>
+
+<!-- 02 PRODUCTS -->
+<section class="products" id="products" aria-labelledby="prod-h">
+  <div class="wrap">
+    <div class="shead">
+      <span class="idx" aria-hidden="true">02</span>
+      <span class="tag">Products</span>
+      <h2 id="prod-h">Cases and accessories.</h2>
+      <p>Find the right field case that perfectly fits your model of Garmin, DeLorme, or FLIR. Light and durable, these cases provide tactile grip when wet or dusty, to protect your valuable handheld device from the elements.</p>
+    </div>
+    <div class="bento">
+      <a class="pc feat" href="/demos/gizzmovest/products">
+        <div class="pc-top"><span class="tag">Tactile composites</span><span class="micro">Made in the USA</span></div>
+        <div class="pc-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cut-flashlight.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cut-flashlight.webp"><img src="/demos/gizzmovest/img/cut-flashlight.png" width="597" height="535" loading="lazy" alt="A flashlight wrapped in a black textured GizzMoVest grip with orange bands and a camo cord lanyard"></picture></div>
+        <div class="feat-copy">
+          <h3>Tailored to each handheld.</h3>
+          <p>Our solutions are molded from tactile composites, tailored to each handheld and its environment.</p>
+        </div>
+      </a>
+      <a class="pc" href="/demos/gizzmovest/garmin-gps-cases">
+        <div class="pc-top"><span class="micro">Cat. 01</span></div>
+        <div class="pc-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cut-garmin.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cut-garmin.webp"><img src="/demos/gizzmovest/img/cut-garmin.png" width="273" height="369" loading="lazy" alt="Brown textured case on a Garmin handheld with an orange lanyard and black clip"></picture></div>
+        <span class="pc-name">Garmin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pc" href="/demos/gizzmovest/inreach-se-explorer-case">
+        <div class="pc-top"><span class="micro">Cat. 02</span></div>
+        <div class="pc-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cut-delorme.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cut-delorme.webp"><img src="/demos/gizzmovest/img/cut-delorme.png" class="fade" width="350" height="369" loading="lazy" alt="Orange textured case on a DeLorme inReach handheld with a black clip"></picture></div>
+        <span class="pc-name">DeLorme <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pc" href="/demos/gizzmovest/custom-cases">
+        <div class="pc-top"><span class="micro">Cat. 03</span></div>
+        <div class="pc-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cut-flir.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cut-flir.webp"><img src="/demos/gizzmovest/img/cut-flir.png" class="fade" width="315" height="352" loading="lazy" alt="A hand holding a phone showing a thermal image inside a dark textured protective case"></picture></div>
+        <span class="pc-name">FLIR <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pc" href="/demos/gizzmovest/custom-cases">
+        <div class="pc-top"><span class="micro">Cat. 04</span></div>
+        <div class="pc-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cut-leupold.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cut-leupold.webp"><img src="/demos/gizzmovest/img/cut-leupold.png" width="350" height="260" loading="lazy" alt="A brown textured protective sleeve with an orange lanyard and black clip"></picture></div>
+        <span class="pc-name">Leupold <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pc wide" href="/demos/gizzmovest/custom-cases">
+        <div class="wide-copy"><span class="micro">Cat. 05</span><span class="pc-name">Carry Case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></span></div>
+        <div class="pc-img"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cut-carry.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cut-carry.webp"><img src="/demos/gizzmovest/img/cut-carry.png" width="297" height="297" loading="lazy" alt="A black molded carry case with yellow trim and a top handle"></picture></div>
+      </a>
+      <a class="pc wide" href="/demos/gizzmovest/side-sleeper-knee-pillow">
+        <div class="wide-copy"><span class="micro">Cat. 06</span><span class="pc-name">Side Sleepers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></span></div>
+        <div class="pc-img"><div class="ss-plate"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/cat-side-sleepers.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/cat-side-sleepers.webp"><img src="/demos/gizzmovest/img/cat-side-sleepers.jpg" width="600" height="255" loading="lazy" alt="Side Sleepers logo"></picture></div></div>
+      </a>
+    </div>
+    <div class="prod-foot">
+      <span class="micro">Light and durable. Made in the USA.</span>
+      <a class="btn btn-white" href="/demos/gizzmovest/products">View all products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ABOUT -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <span class="wm" aria-hidden="true">Goleta, CA</span>
+  <div class="wrap">
+    <div class="mosaic">
+      <figure class="m1"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/made-office-800.avif 800w, /demos/gizzmovest/img/made-office.avif 1600w" sizes="(max-width: 800px) 100vw, 80vw"><source type="image/webp" srcset="/demos/gizzmovest/img/made-office-800.webp 800w, /demos/gizzmovest/img/made-office.webp 1600w" sizes="(max-width: 800px) 100vw, 80vw"><img src="/demos/gizzmovest/img/made-office.jpg" width="1600" height="900" loading="lazy" alt="The GizzMoVest design office with a red desk, a laptop and case models, and the GizzMoVest name on the wall"></picture><figcaption class="micro">Design office</figcaption></figure>
+      <figure class="m2"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/made-cnc.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/made-cnc.webp"><img src="/demos/gizzmovest/img/made-cnc.jpg" width="1000" height="562" loading="lazy" alt="A team member working at a CNC machine in the GizzMoVest shop"></picture><figcaption class="micro">CNC machining</figcaption></figure>
+      <figure class="m3"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/made-sewing.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/made-sewing.webp"><img src="/demos/gizzmovest/img/made-sewing.jpg" width="1000" height="562" loading="lazy" alt="A stack of black molded cases beside an industrial sewing machine"></picture><figcaption class="micro">Sewing station</figcaption></figure>
+      <div class="quote">
+        <blockquote>All our products are designed and manufactured in house, in the USA, by a dedicated and highly skilled team.</blockquote>
+        <cite class="micro">GizzMoVest, Goleta, California</cite>
+      </div>
+    </div>
+    <div class="about-body">
+      <div class="about-copy">
+        <span class="tag">03 / About Us</span>
+        <h2 id="about-h" style="margin:24px 0 40px">Simply the best. That's <em>GizzMoVest</em>!</h2>
+        <p>At GizzMoVest we design and manufacture protective cases, covers and holsters for in-field protection. Located in Goleta, California (north of Santa Barbara), all our products are designed and manufactured in house, in the USA.</p>
+        <p>Our retail products for Garmin, DeLorme and FLIR are rugged cases that have a unique tactile grip whether wet or dry. Each shape is unique to the device and each composite material is unique to its application.</p>
+        <p class="users">Popular with <b>hunters, hikers, geocachers, forestry, military and law enforcement.</b></p>
+      </div>
+      <ul class="specs" aria-label="Every GizzMoVest case">
+        <li><span>01</span>Tactile grip, wet or dry</li>
+        <li><span>02</span>Recessed screen protection</li>
+        <li><span>03</span>Made in house, in the USA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CUSTOMIZE -->
+<section class="custom light" id="custom" aria-labelledby="custom-h">
+  <div class="wrap">
+    <div class="shead">
+      <span class="idx" aria-hidden="true">04</span>
+      <span class="tag">Customize</span>
+      <h2 id="custom-h">Custom cases, holsters and insert solutions.</h2>
+      <p>Custom design your case with one of our design engineers and we'll provide a solution for all your device protection needs.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="num" aria-hidden="true">01</span><h3>Design</h3><p>Work with our designers to mix and match our selection of materials, colors, and styles to design the perfect custom molded case to specifically fit your product.</p></li>
+      <li class="step"><span class="num" aria-hidden="true">02</span><h3>Prototyping</h3><p>Our unique process allows endless possibilities in texture, color and pattern using the same set of molds.</p></li>
+      <li class="step"><span class="num" aria-hidden="true">03</span><h3>Production</h3><p>All design, prototyping, and production is done right here at our facilities in Goleta, California, U.S.A.</p></li>
+    </ol>
+    <ul class="ind" aria-label="Industries">
+      <li class="micro" style="border:0;padding:0">Custom solutions for</li>
+      <li>Outdoor</li><li>Military</li><li>Medical</li><li>Automotive</li><li>And other industries</li>
+    </ul>
+    <div class="gal">
+      <figure class="g1"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/custom-drone.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/custom-drone.webp"><img src="/demos/gizzmovest/img/custom-drone.jpg" width="680" height="680" loading="lazy" alt="A drone above its black molded hard case with a fitted interior"></picture></figure>
+      <figure><picture><source type="image/avif" srcset="/demos/gizzmovest/img/custom-orange.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/custom-orange.webp"><img src="/demos/gizzmovest/img/custom-orange.jpg" width="680" height="680" loading="lazy" alt="An open rust orange hard case with a molded lid"></picture></figure>
+      <figure><picture><source type="image/avif" srcset="/demos/gizzmovest/img/custom-holster.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/custom-holster.webp"><img src="/demos/gizzmovest/img/custom-holster.jpg" width="680" height="680" loading="lazy" alt="A person wearing a black molded holster on a belt"></picture></figure>
+      <figure><picture><source type="image/avif" srcset="/demos/gizzmovest/img/custom-longcase.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/custom-longcase.webp"><img src="/demos/gizzmovest/img/custom-longcase.jpg" width="680" height="680" loading="lazy" alt="A long black hard case with red trim, open to show a molded interior"></picture></figure>
+      <figure><picture><source type="image/avif" srcset="/demos/gizzmovest/img/custom-paw.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/custom-paw.webp"><img src="/demos/gizzmovest/img/custom-paw.jpg" width="680" height="680" loading="lazy" alt="A round orange molded zipper case with a paw-like texture"></picture></figure>
+    </div>
+    <div class="cust-cta">
+      <p>We provide custom case solutions to our corporate customers.</p>
+      <a class="btn btn-ink" href="/demos/gizzmovest/start-a-project">Start a custom case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <span class="tag">05 / Contact</span>
+      <h2 id="contact-h"><span>Send us</span> <span class="o">a message.</span></h2>
+      <p style="margin-top:32px;color:var(--steel);font-size:var(--fs-lead);max-width:30em">Contact us today and let us help you increase the protection and longevity of your product, wherever you take it.</p>
+      <a class="big-tel" href="tel:+18056173616">(805) 617-3616</a>
+      <dl class="cinfo">
+        <div><dt class="micro">Visit</dt><dd>GizzMoVest LLC, 6483 Calle Real, Suite E, Goleta, CA 93117<br><a href="https://www.google.com/maps/search/?api=1&amp;query=6483+Calle+Real+Suite+E+Goleta+CA+93117">Get directions</a></dd></div>
+        <div><dt class="micro">Hours</dt><dd>Monday to Friday, 9:00 AM to 5:00 PM</dd></div>
+      </dl>
+    </div>
+    <form class="form" action="#" method="post" onsubmit="return false">
+      <h3>Your message</h3>
+      <div class="field"><label for="f-name">Full name <span class="req">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="f2">
+        <div class="field"><label for="f-phone">Phone <span class="req">(required)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea></div>
+      <div class="factions"><button class="btn btn-red" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></button><button class="btn btn-line" type="reset">Reset form</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href="#top" aria-label="GizzMoVest home"><picture><source type="image/avif" srcset="/demos/gizzmovest/img/logo-full.avif"><source type="image/webp" srcset="/demos/gizzmovest/img/logo-full.webp"><img src="/demos/gizzmovest/img/logo-full.jpg" width="822" height="139" loading="lazy" alt="GizzMoVest"></picture></a>
+        <address>GizzMoVest LLC<br>6483 Calle Real, Suite E, Goleta, CA 93117<br><a href="tel:+18056173616">(805) 617-3616</a></address>
+      </div>
+      <nav aria-label="Footer pages"><h3>Pages</h3><ul class="foot-links">
+        <li><a href="#top">Home</a></li><li><a href="/demos/gizzmovest/about">About Us</a></li><li><a href="/demos/gizzmovest/products">Products</a></li><li><a href="/demos/gizzmovest/custom-cases">Customize</a></li><li><a href="/demos/gizzmovest/prototyping">Prototyping</a></li><li><a href="/demos/gizzmovest/faq">FAQ</a></li><li><a href="/demos/gizzmovest/news">News</a></li><li><a href="/demos/gizzmovest/contact">Contact</a></li></ul></nav>
+      <nav aria-label="Policies"><h3>Policies</h3><ul class="foot-links">
+        <li><a href="/demos/gizzmovest/terms">Terms of Use</a></li><li><a href="/demos/gizzmovest/privacy">Privacy Policy</a></li><li><a href="/demos/gizzmovest/store-policy">Store Policy</a></li><li><a href="/demos/gizzmovest/do-not-sell">Do Not Sell</a></li><li><a href="/demos/gizzmovest/accessibility">Accessibility</a></li></ul></nav>
+    </div>
+    <div class="legal"><span class="micro">Copyright &copy; GizzMoVest LLC</span><span class="micro">Designed and made in Goleta, California, U.S.A.</span></div>
+  </div>
+  <div class="foot-wm" aria-hidden="true">GizzMoVest</div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu'),n=document.getElementById('mnav'),c=n.querySelector('.mclose');
+  var lastFocus=null;
+  function focusables(){
+    return Array.prototype.slice.call(n.querySelectorAll('a,button,input,select,textarea,[tabindex]:not([tabindex="-1"])'));
+  }
+  function set(o){
+    n.classList.toggle('open',o);
+    b.setAttribute('aria-expanded',o?'true':'false');
+    document.body.style.overflow=o?'hidden':'';
+    if(o){
+      lastFocus=document.activeElement;
+      (c||focusables()[0]||n).focus();
+    }else if(lastFocus&&typeof lastFocus.focus==='function'){
+      lastFocus.focus();
+    }else{
+      b.focus();
+    }
+  }
+  b.addEventListener('click',function(){set(true)});
+  c.addEventListener('click',function(){set(false)});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){
+    if(!n.classList.contains('open'))return;
+    if(e.key==='Escape'){set(false);return;}
+    if(e.key!=='Tab')return;
+    var f=focusables();
+    if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+})();
+</script>
+</body>
+</html>

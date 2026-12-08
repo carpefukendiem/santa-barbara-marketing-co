@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { GIZZMOVEST_PAGE_STEMS } from './lib/gizzmovest-demo';
 import { STATIC_PROSPECT_DEMO_SLUGS } from './lib/static-prospect-demos';
 
 const nextConfig: NextConfig = {
@@ -33,8 +34,33 @@ const nextConfig: NextConfig = {
         destination: `/demos-static/${slug}/index.html`,
       },
     ]);
+    // Extensionless pages before the asset catch-all. First match wins.
+    const gizzmovestRewrites = [
+      {
+        source: '/demos/gizzmovest',
+        destination: '/demos-static/gizzmovest/index.html',
+      },
+      {
+        source: '/demos/gizzmovest/',
+        destination: '/demos-static/gizzmovest/index.html',
+      },
+      ...GIZZMOVEST_PAGE_STEMS.flatMap((page) => [
+        {
+          source: `/demos/gizzmovest/${page}`,
+          destination: `/demos-static/gizzmovest/${page}.html`,
+        },
+        {
+          source: `/demos/gizzmovest/${page}/`,
+          destination: `/demos-static/gizzmovest/${page}.html`,
+        },
+      ]),
+      {
+        source: '/demos/gizzmovest/:path*',
+        destination: '/demos-static/gizzmovest/:path*',
+      },
+    ];
     return {
-      beforeFiles: prospectRewrites,
+      beforeFiles: [...prospectRewrites, ...gizzmovestRewrites],
     };
   },
   async redirects() {
