@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
 type StickyEnrollBarProps = {
@@ -56,7 +55,6 @@ export function StickyEnrollBar({ targetId, ctaHref }: StickyEnrollBarProps) {
               const el = document.getElementById(targetId);
               if (el) {
                 el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                trackEvent('enroll_bar_click', { source: 'get-started' });
               } else {
                 window.location.hash = `#${targetId}`;
               }

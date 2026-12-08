@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { track } from '@/lib/analytics';
 import { useBookCall } from '@/components/booking/BookCallModal';
 import { useDark } from '@/components/ui/DarkContext';
 
@@ -68,17 +67,10 @@ export function Button({
 
   const handleClick = (event: React.MouseEvent) => {
     if (href === '/book-a-call') {
-      track('book_a_call_click', { location: ariaLabel ?? 'cta' });
       if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
         event.preventDefault();
         openModal();
       }
-    }
-    if (href?.startsWith('tel:')) {
-      track('phone_click');
-    }
-    if (href?.startsWith('mailto:')) {
-      track('email_click');
     }
     onClick?.();
   };
@@ -92,7 +84,7 @@ export function Button({
           href={href}
           className={classes}
           aria-label={ariaLabel}
-          data-cta={dataCta}
+          data-cta={dataCta ?? 'cta'}
           onClick={handleClick}
         >
           {content}
@@ -104,7 +96,7 @@ export function Button({
           href={href}
           className={classes}
           aria-label={ariaLabel}
-          data-cta={dataCta}
+          data-cta={dataCta ?? 'cta'}
           onClick={handleClick}
           onMouseEnter={href === '/book-a-call' ? warm : undefined}
           onFocus={href === '/book-a-call' ? warm : undefined}
@@ -122,7 +114,7 @@ export function Button({
       onClick={onClick}
       aria-label={ariaLabel}
       aria-busy={ariaBusy}
-      data-cta={dataCta}
+      data-cta={dataCta ?? 'cta'}
     >
       {content}
     </button>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter_Tight, JetBrains_Mono, Source_Serif_4 } from 'next/font/google';
 import { SiteChrome } from '@/components/layout/SiteChrome';
 import { ClarityScript } from '@/components/seo/ClarityScript';
+import { CONSENT_DEFAULT_SCRIPT } from '@/lib/analytics/consent';
 import { SITE_URL } from '@/lib/siteUrl';
 import { booking } from '@/lib/booking';
 import './globals.css';
@@ -70,6 +71,7 @@ export default function RootLayout({
     >
       <head>
         <link rel="dns-prefetch" href={booking.origin} />
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
       </head>
       <body className="font-sans antialiased">
         <ClarityScript />

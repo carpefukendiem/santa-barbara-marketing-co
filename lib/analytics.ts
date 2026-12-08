@@ -1,6 +1,7 @@
 'use client';
 
 import { track as vercelTrack } from '@vercel/analytics';
+import { clarityEvent } from '@/lib/clarity';
 import { ga4MeasurementId } from '@/lib/ga4';
 
 type EventProps = Record<string, unknown> | undefined;
@@ -18,29 +19,54 @@ function analyticsProps(
   return safe;
 }
 
-export function trackEvent(eventName: string, props?: EventProps): void {
+declare global {
+  interface Window {
+    dataLayer?: Array<Record<string, unknown>>;
+    gtag?: (...args: unknown[]) => void;
+    hj?: (...args: unknown[]) => void;
+  }
+}
+
+/** dataLayer for GTM. Direct gtag only when a GA4 measurement id is configured. */
+export function mirrorToDataLayer(eventName: string, props?: EventProps): void {
+  if (typeof window === 'undefined') return;
+  const payload = props ?? {};
+  window.dataLayer = window.dataLayer ?? [];
+  window.dataLayer.push({ event: eventName, ...payload });
+  if (!ga4MeasurementId()) return;
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, payload);
+  }
+}
+
+/** dataLayer, optional GA4, Vercel Analytics, Clarity, and Hotjar when present. */
+export function pushAnalytics(eventName: string, props?: EventProps): void {
   try {
-    // Prefer GA/gtag if present
-    const w = window as unknown as {
-      gtag?: (...args: unknown[]) => void;
-      dataLayer?: Array<Record<string, unknown>>;
-    };
-    if (typeof w.gtag === 'function') {
-      w.gtag('event', eventName, props ?? {});
-      return;
-    }
-    if (Array.isArray(w.dataLayer)) {
-      w.dataLayer.push({ event: eventName, ...(props ?? {}) });
-      return;
-    }
+    mirrorToDataLayer(eventName, props);
   } catch {
-    // ignore and fall back to @vercel/analytics
+    // ignore tag failures
   }
   try {
     vercelTrack(eventName, analyticsProps(props));
   } catch {
-    // no-op when analytics is unavailable
+    // ignore analytics failures
   }
+  try {
+    clarityEvent(eventName);
+  } catch {
+    // ignore
+  }
+  try {
+    if (typeof window !== 'undefined' && typeof window.hj === 'function') {
+      window.hj('event', eventName);
+    }
+  } catch {
+    // ignore
+  }
+}
+
+export function trackEvent(eventName: string, props?: EventProps): void {
+  pushAnalytics(eventName, props);
 }
 
 export type AnalyticsEvent =
@@ -50,25 +76,10 @@ export type AnalyticsEvent =
   | 'phone_click'
   | 'email_click';
 
-declare global {
-  interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
 export function track(event: AnalyticsEvent, payload: Record<string, unknown> = {}) {
-  if (typeof window === 'undefined') return;
-  window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push({ event, ...payload });
+  pushAnalytics(event, payload);
 }
-
-type Gtag = (...args: unknown[]) => void;
 
 export function trackGa4(eventName: string, params: Record<string, unknown> = {}): void {
-  if (!ga4MeasurementId()) return;
-  if (typeof window === 'undefined') return;
-  const w = window as Window & { gtag?: Gtag };
-  if (typeof w.gtag !== 'function') return;
-  w.gtag('event', eventName, params);
+  mirrorToDataLayer(eventName, params);
 }

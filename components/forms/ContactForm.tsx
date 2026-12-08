@@ -9,6 +9,7 @@ import { FormField, Honeypot, inputClass } from '@/components/forms/FormField';
 import { FormStatus } from '@/components/forms/FormStatus';
 import { contactSchema, type ContactInput } from '@/lib/schemas';
 import { track, trackGa4 } from '@/lib/analytics';
+import { recordMarketingEvent } from '@/lib/analytics/beacon';
 import { readClientAttribution } from '@/lib/attribution';
 
 const INTEREST_OPTIONS: Array<{ value: ContactInput['interest']; label: string }> = [
@@ -57,6 +58,7 @@ export function ContactForm() {
       }
       setStatus('success');
       track('lead_submit', { page: pathname, interest: values.interest });
+      recordMarketingEvent('form_submit', { form_name: 'contact' });
       trackGa4('generate_lead', {
         form_name: pathname === '/book-a-call' ? 'book_a_call' : 'contact',
       });
@@ -74,6 +76,7 @@ export function ContactForm() {
 
   return (
     <form
+      data-form="contact"
       onSubmit={form.handleSubmit(onSubmit)}
       noValidate
       className="relative space-y-5"
@@ -87,20 +90,20 @@ export function ContactForm() {
       <Honeypot inputProps={form.register('company_website')} />
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id="name" label="Name" required error={form.formState.errors.name?.message}>
-          <input id="name" className={inputClass} autoComplete="name" {...form.register('name')} aria-invalid={Boolean(form.formState.errors.name)} />
+          <input id="name" data-form-step="details" data-form-step-index="1" className={inputClass} autoComplete="name" {...form.register('name')} aria-invalid={Boolean(form.formState.errors.name)} />
         </FormField>
         <FormField id="email" label="Email" required error={form.formState.errors.email?.message}>
-          <input id="email" type="email" className={inputClass} autoComplete="email" {...form.register('email')} aria-invalid={Boolean(form.formState.errors.email)} />
+          <input id="email" data-form-step="details" data-form-step-index="1" type="email" className={inputClass} autoComplete="email" {...form.register('email')} aria-invalid={Boolean(form.formState.errors.email)} />
         </FormField>
         <FormField id="businessName" label="Business name" required error={form.formState.errors.businessName?.message}>
-          <input id="businessName" className={inputClass} {...form.register('businessName')} />
+          <input id="businessName" data-form-step="details" data-form-step-index="1" className={inputClass} {...form.register('businessName')} />
         </FormField>
         <FormField id="phone" label="Phone" error={form.formState.errors.phone?.message}>
-          <input id="phone" type="tel" className={inputClass} autoComplete="tel" {...form.register('phone')} />
+          <input id="phone" data-form-step="details" data-form-step-index="1" type="tel" className={inputClass} autoComplete="tel" {...form.register('phone')} />
         </FormField>
       </div>
       <FormField id="interest" label="What do you need?" error={form.formState.errors.interest?.message}>
-        <select id="interest" className={inputClass} {...form.register('interest')}>
+        <select id="interest" data-form-step="need" data-form-step-index="2" className={inputClass} {...form.register('interest')}>
           {INTEREST_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -109,7 +112,7 @@ export function ContactForm() {
         </select>
       </FormField>
       <FormField id="message" label="Message" required error={form.formState.errors.message?.message}>
-        <textarea id="message" rows={5} className={inputClass} {...form.register('message')} />
+        <textarea id="message" data-form-step="message" data-form-step-index="3" rows={5} className={inputClass} {...form.register('message')} />
       </FormField>
       <Button type="submit" disabled={submitting} aria-busy={submitting}>
         {submitting ? 'Sending…' : 'Send message'}

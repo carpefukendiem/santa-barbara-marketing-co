@@ -1,6 +1,7 @@
 'use client';
 
 import { track as vercelTrack } from '@vercel/analytics';
+import { mirrorToDataLayer } from '@/lib/analytics';
 import {
   AB_EVENTS,
   HP_VARIANT_COOKIE,
@@ -51,6 +52,8 @@ export function trackAbEvent(
   } catch {
     // ignore analytics failures
   }
+
+  mirrorToDataLayer(event, { ab_variant: variant, page_path: path });
 
   try {
     const body = JSON.stringify({
