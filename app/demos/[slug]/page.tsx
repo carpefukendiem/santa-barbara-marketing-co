@@ -316,8 +316,10 @@ export default async function DemoSlugPage({ params }: PageProps) {
       page = <ExternalDemoPage demo={demo} />;
       break;
     case 'gizzmovest':
-      page = <ExternalDemoPage demo={demo} />;
-      break;
+      // Static files at /demos/gizzmovest (see next.config.ts and
+      // cloudflare-worker.ts). Already a client, so no preview claim bar.
+      // This case stays so the slug switch stays exhaustive.
+      notFound();
     default: {
       const _exhaustive: never = demo.slug;
       void _exhaustive;

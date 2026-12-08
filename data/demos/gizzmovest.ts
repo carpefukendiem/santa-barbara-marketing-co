@@ -3,9 +3,11 @@ import type { DemoData } from './types';
 const slug = 'gizzmovest' as const;
 
 /**
- * External redesign (hosted on Vercel). Thumbnails live at
+ * Self-hosted site at /demos/gizzmovest (public/demos-static/gizzmovest).
+ * Mirrored from the gizzmovest-site worker, the same homepage as the
+ * redesign that used to load from Vercel. Already a client, so the
+ * preview claim bar is not shown. Thumbnails live at
  * public/demos/gizzmovest/thumb-{desktop,mobile}.webp (1440x900 / 390x844).
- * Facts from the redesign preview; no invented claims.
  */
 export const gizzMoVestDemo: DemoData = {
   slug,
@@ -19,7 +21,6 @@ export const gizzMoVestDemo: DemoData = {
   category: 'Molded cases',
   city: 'Goleta, CA',
   statusNote: 'Concept. Client logo is low resolution.',
-  externalUrl: 'https://gizzmovest-redesign.vercel.app',
   address: '6483 Calle Real, Suite E, Goleta, CA 93117',
   phone: '(805) 617-3616',
   googleMapsUrl:
