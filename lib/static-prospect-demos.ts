@@ -14,6 +14,7 @@ export const STATIC_PROSPECT_DEMO_SLUGS = [
   'midway-appliance-parts',
   'the-tully',
   'test-pilot',
+  'disfruta-catering',
 ] as const
 
 export type StaticProspectDemoSlug = (typeof STATIC_PROSPECT_DEMO_SLUGS)[number]
