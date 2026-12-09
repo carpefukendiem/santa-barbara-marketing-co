@@ -23,6 +23,13 @@ describe('gizzmovest asset paths', () => {
     ])
   })
 
+  it('maps the owner questions page like the other demo pages', () => {
+    assert.deepEqual(gizzmovestAssetCandidates('/demos/gizzmovest/owner-questions'), [
+      '/demos-static/gizzmovest/owner-questions.html',
+      '/demos-static/gizzmovest/owner-questions/index.html',
+    ])
+  })
+
   it('keeps asset file names', () => {
     assert.deepEqual(gizzmovestAssetCandidates('/demos/gizzmovest/img/logo-full.webp'), [
       '/demos-static/gizzmovest/img/logo-full.webp',

@@ -33,6 +33,7 @@ export const GIZZMOVEST_PAGE_STEMS = [
   'medical-carry-cases',
   'music-gear-cases',
   'news',
+  'owner-questions',
   'privacy',
   'products',
   'prototype-gallery',
