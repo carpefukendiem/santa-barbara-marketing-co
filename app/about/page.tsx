@@ -10,6 +10,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { photos } from '@/data/images';
 import { primaryCta } from '@/data/navigation';
@@ -86,6 +87,7 @@ export default function AboutPage() {
           { label: 'Plan', value: '$297/mo or $2,970/yr' },
         ]}
       />
+      <IntentNotes path="/about" />
 
       <section className="bg-white px-6 pb-8">
         <Reveal>

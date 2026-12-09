@@ -750,7 +750,7 @@ export const fredsCaseStudy = {
       label: 'How long does SEO take?',
       href: '/resources/how-long-does-seo-take',
     },
-    { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+    { label: 'Santa Barbara SEO', href: '/services/seo' },
     { label: 'More work', href: '/work' },
     { label: 'About Ruben Ruiz', href: '/about/ruben-ruiz' },
   ],

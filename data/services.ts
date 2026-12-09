@@ -60,10 +60,11 @@ export const services: Service[] = [
     iconBg: 'var(--sbmc-aqua)',
     cardBlurb:
       'Get found in Google Search and Maps when locals are ready to buy.',
-    metaTitle: 'Local SEO & Google Maps in Santa Barbara County',
+    metaTitle: 'Santa Barbara Local SEO',
     metaDescription:
-      'Local SEO and Google Maps ranking for Santa Barbara County. Honest work on your listing and pages. Book a 20-Minute Call.',
-    h1: 'Local SEO and Google Maps ranking for Santa Barbara County',
+      'Santa Barbara local SEO for the Map Pack and the results under it. We align the listing, the pages, and reviews for this county. Book a 20-Minute Call.',
+    h1: 'Santa Barbara local SEO for Google Maps and local search',
+    dateModified: '2026-12-09',
     eyebrow: 'Get Found',
     heroLede:
       'When someone on State Street, in Old Town Goleta, or sitting in a hotel off Cabrillo types a service into Google, the Map Pack usually decides who gets the call. Local SEO is the work of earning a place in that map and in the local results under it. Google weighs three things: how close you are to the searcher, how prominent your business looks, and how clearly your listing and website match the query. We work those three levers for owners who want calls from people already trying to hire someone. We will not promise a number-one ranking. We will tell you which geography is realistic for your pin, and we will measure the calls and direction requests that follow.',
@@ -201,10 +202,11 @@ export const services: Service[] = [
     iconBg: 'var(--sbmc-aqua)',
     cardBlurb:
       'Technical health, site architecture, and content pages worth ranking.',
-    metaTitle: 'Technical & Content SEO for Local Sites',
+    metaTitle: 'Santa Barbara SEO Company',
     metaDescription:
-      'Technical SEO, site architecture, and content for local business sites. Clear pages Google and AI tools can quote. Book a 20-Minute Call.',
-    h1: 'Technical and content SEO for local business websites',
+      'Santa Barbara SEO for technical health, site structure, and pages that should rank. An SEO company for county businesses. Book a 20-Minute Call.',
+    h1: 'Santa Barbara SEO for pages under the Map Pack',
+    dateModified: '2026-12-09',
     eyebrow: 'Organic Search',
     heroLede:
       'The Map Pack is three slots. Organic results underneath it, plus the way Google and other assistants summarize your pages, are how a lot of 805 businesses still get found for considered searches: a surgeon, a remodel, a lawyer, a school, a stay that is not tonight. SEO here means making your website the clearest, fastest, best-organized answer for those queries, then keeping it that way. That is content, internal linking, technical health, and a realistic view of AI search visibility. It is not a blog mill, and it is not a promise that ChatGPT will recommend you by Friday. We treat AI Overviews and similar surfaces as part of search, with the same honesty we use for rankings: we can improve the source material. We cannot control the model.',
@@ -317,8 +319,8 @@ export const services: Service[] = [
     relatedServices: ['local-seo', 'web-design', 'analytics'],
     relatedLocations: relatedLocationSlugs,
     relatedResources: [
+      'seo-vs-google-ads',
       'local-seo-santa-barbara',
-      'ai-search-visibility-local-business',
       'how-long-does-seo-take',
     ],
     relatedIndustries: ['professional-services', 'medical-wellness'],
@@ -398,10 +400,11 @@ export const services: Service[] = [
     iconBg: 'var(--sbmc-sage)',
     cardBlurb:
       'Modern, fast, and built to convert visitors into customers.',
-    metaTitle: 'Website Design in Santa Barbara County',
+    metaTitle: 'Web Design Santa Barbara',
     metaDescription:
-      'Fast, accessible websites for Santa Barbara businesses. Built for phones, Core Web Vitals, and a short tourist decision window. Book a 20-Minute Call.',
-    h1: 'Websites built for phones, speed, and a short decision window',
+      'Web design in Santa Barbara for fast, accessible sites people open on a phone. Built for visitors and residents who decide quickly. Book a call.',
+    h1: 'Web design in Santa Barbara for phones and short decisions',
+    dateModified: '2026-12-09',
     eyebrow: 'Convert & Grow',
     heroLede:
       'Most of the people who will hire you this month are on a phone, often on cellular, often impatient. A visitor searching from a hotel near Stearns Wharf does not have a desktop and a leisurely hour. A homeowner in Carpinteria comparing two plumbers will tap the first site that loads and shows a number they can hit with a thumb. We design and build marketing websites for that reality: static-rendered where it helps, measured against Core Web Vitals, and aimed at WCAG AA the same way this agency site is. Pretty mockups that fail on a 390-pixel screen are not done. A site that looks expensive and hides the call button is not done either.',

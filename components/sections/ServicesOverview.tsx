@@ -8,6 +8,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory } from '@/data/faqs';
 import { NumberedList } from '@/components/ui/NumberedList';
@@ -86,6 +87,7 @@ export function ServicesOverview() {
       <AnswerFirst
         answer={`Santa Barbara Marketing Co offers Local SEO, websites, Google Ads, Google Business Profile work, and CRM follow-up for Santa Barbara County businesses. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr.`}
       />
+      <IntentNotes path="/services" />
 
       <Section bg="white">
         <Reveal>

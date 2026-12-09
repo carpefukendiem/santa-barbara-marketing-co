@@ -27,6 +27,7 @@ import {
   serviceSchema,
   webPageSchema,
 } from '@/lib/schema';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { buildMetadata } from '@/lib/seo';
 import { accentWord, absoluteUrl } from '@/lib/utils';
 
@@ -208,6 +209,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
       <AnswerFirst
         answer={`Santa Barbara Marketing Co helps ${location.city} businesses with websites, local SEO, Google Business Profile work, and follow-up. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr. We serve all of Santa Barbara County.`}
       />
+      <IntentNotes path={`/${location.slug}`} />
 
       <Section bg="white">
         <Reveal>

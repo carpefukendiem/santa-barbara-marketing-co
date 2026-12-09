@@ -2,6 +2,7 @@ import { ClarityHomepageVariant } from '@/components/analytics/ClarityHomepageVa
 import { Hero } from '@/components/sections/Hero';
 import { HomeTrim } from '@/components/sections/HomeTrim';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqPageSchema, webPageSchema } from '@/lib/schema';
 import { homepageFaqs } from '@/data/faqs';
@@ -20,7 +21,7 @@ export function HomePageContent({ variant }: { variant: HomepageVariantId }) {
         data={[
           webPageSchema({
             path: '/',
-            name: 'SBMC | Digital Marketing Agency Santa Barbara',
+            name: 'Santa Barbara Marketing Co. | Websites, search, and follow-up',
             description:
               'Marketing agency based in Santa Barbara, serving all of Santa Barbara County. The Local Lead Plan is $297/mo.',
           }),
@@ -37,6 +38,7 @@ export function HomePageContent({ variant }: { variant: HomepageVariantId }) {
           { label: 'Contact', value: '(805) 307-7600 · info@sbmc.io' },
         ]}
       />
+      <IntentNotes path="/" />
       <HomeTrim copy={copy} />
     </>
   );

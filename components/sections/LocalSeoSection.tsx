@@ -62,13 +62,13 @@ export function LocalSeoSection() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 font-mono text-sm uppercase tracking-[0.16em]">
-          <Link href="/resources/local-seo-santa-barbara" className="underline underline-offset-4">
-            Local SEO in Santa Barbara
+        <p className="mt-8 text-lg text-ink">
+          <Link href="/services/local-seo" className="font-medium text-ocean underline underline-offset-4">
+            Santa Barbara local SEO
           </Link>
           {' · '}
-          <Link href="/services/local-seo" className="underline underline-offset-4">
-            Local SEO services
+          <Link href="/resources/local-seo-santa-barbara" className="font-medium text-ocean underline underline-offset-4">
+            How Maps ranks in this county
           </Link>
         </p>
         <div className="mt-6">
