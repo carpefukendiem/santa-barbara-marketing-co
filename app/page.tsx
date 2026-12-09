@@ -1,13 +1,7 @@
-import { buildMetadata } from '@/lib/seo';
 import { HomePageContent } from '@/components/sections/HomePageContent';
+import { homepageMetadata } from '@/lib/homepageMeta';
 
-export const metadata = buildMetadata({
-  title: 'Santa Barbara Marketing Co. | Websites, search, and follow-up',
-  description:
-    'Local SEO, websites, and Google Ads for Santa Barbara, Goleta, Montecito, and Carpinteria. Honest reporting. Book a 20-minute call.',
-  path: '/',
-  absoluteTitle: true,
-});
+export const metadata = homepageMetadata;
 
 /** Fallback control render if proxy rewrite is bypassed. Live traffic is rewritten to /hp/a|b. */
 export default function HomePage() {

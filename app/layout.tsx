@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter_Tight, JetBrains_Mono, Source_Serif_4 } from 'next/font/google';
 import { SiteChrome } from '@/components/layout/SiteChrome';
 import { ClarityScript } from '@/components/seo/ClarityScript';
+import { HOMEPAGE_TITLE } from '@/lib/homepageMeta';
 import { SITE_URL } from '@/lib/siteUrl';
 import { booking } from '@/lib/booking';
 import './globals.css';
@@ -46,7 +47,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Santa Barbara Marketing Co. | Websites, search, and follow-up',
+    default: HOMEPAGE_TITLE,
     template: '%s | SBMC',
   },
   description:

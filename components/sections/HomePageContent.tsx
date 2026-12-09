@@ -4,6 +4,7 @@ import { HomeTrim } from '@/components/sections/HomeTrim';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { HOMEPAGE_TITLE } from '@/lib/homepageMeta';
 import { faqPageSchema, webPageSchema } from '@/lib/schema';
 import { homepageFaqs } from '@/data/faqs';
 import {
@@ -21,7 +22,7 @@ export function HomePageContent({ variant }: { variant: HomepageVariantId }) {
         data={[
           webPageSchema({
             path: '/',
-            name: 'Santa Barbara Marketing Co. | Websites, search, and follow-up',
+            name: HOMEPAGE_TITLE,
             description:
               'Marketing agency based in Santa Barbara, serving all of Santa Barbara County. The Local Lead Plan is $297/mo.',
           }),
