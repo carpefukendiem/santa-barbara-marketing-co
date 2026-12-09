@@ -63,6 +63,7 @@ export const site = {
     { type: 'Place' as const, name: 'Ballard, CA' },
     { type: 'Place' as const, name: 'Los Alamos, CA' },
     { type: 'Place' as const, name: 'New Cuyama, CA' },
+    { type: 'City' as const, name: 'San Luis Obispo, CA' },
   ],
   /**
    * Public social profiles for Organization sameAs and optional footer links.

@@ -1,6 +1,8 @@
 import type { FaqItem } from './faqs';
+import type { MarketSketchVariant } from './sketches';
 import { howToGetMoreGoogleReviews } from './_batch1_resource';
 import { batch2Resources } from './_batch2_resources';
+import { smallBusinessWebsiteGuide } from './_batch3_resource';
 
 export type ResourceStatus = 'published' | 'planned';
 export type ResourceCategory = 'seo' | 'ads' | 'websites' | 'ai' | 'strategy';
@@ -27,7 +29,8 @@ export type ResourceBlock =
   | { type: 'h3'; text: string }
   | { type: 'ul'; items: string[] }
   | { type: 'blockquote'; text: string }
-  | { type: 'takeaways'; items: string[] };
+  | { type: 'takeaways'; items: string[] }
+  | { type: 'figure'; variant: MarketSketchVariant; caption: string };
 
 export type Resource = {
   slug: string;
@@ -567,9 +570,9 @@ export const resources: Resource[] = [
     relatedServices: ['web-design', 'conversion-optimization', 'seo'],
     relatedLocations: ['santa-barbara-digital-marketing'],
     relatedArticles: [
+      'small-business-website-guide',
       'how-much-does-seo-cost-santa-barbara',
       'local-seo-santa-barbara',
-      'google-ads-for-local-business',
     ],
     body: [
       {
@@ -1017,6 +1020,7 @@ export const resources: Resource[] = [
   },
   howToGetMoreGoogleReviews,
   ...batch2Resources,
+  smallBusinessWebsiteGuide,
 ];
 
 export function getResource(slug: string): Resource | undefined {

@@ -1,6 +1,7 @@
 import type { FaqItem } from './faqs';
 import { batch1Industries } from './_batch1_industries';
 import { batch2Industries } from './_batch2_industries';
+import { batch3Industries } from './_batch3_industries';
 
 export type Industry = {
   slug: string;
@@ -20,6 +21,8 @@ export type Industry = {
   dateModified?: string;
   /** Parent industry slug when this page is a child vertical. */
   parent?: string;
+  /** Real /work slugs with screenshots already in the repo. */
+  workSlugs?: string[];
 };
 
 export const industries: Industry[] = [
@@ -397,6 +400,7 @@ export const industries: Industry[] = [
   },
   ...batch1Industries,
   ...batch2Industries,
+  ...batch3Industries,
 ];
 
 export function getIndustry(slug: string): Industry | undefined {

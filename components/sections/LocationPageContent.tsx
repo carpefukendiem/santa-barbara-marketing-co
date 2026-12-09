@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MapPin } from 'lucide-react';
+import { MarketSketch } from '@/components/graphics/MarketSketch';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
+import { PlanLinks } from '@/components/seo/PlanLinks';
+import { ClientProof } from '@/components/work/ClientProof';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { Card } from '@/components/ui/Card';
@@ -45,6 +48,7 @@ const serviceTypeLabel: Record<Location['pageType'], string> = {
   'web-design': 'Web Design',
   'google-ads': 'Google Ads',
   'social-media': 'Social Media Marketing',
+  advertising: 'Advertising',
 };
 
 const taglines: Record<string, string> = {
@@ -207,7 +211,10 @@ export function LocationPageContent({ slug }: { slug: string }) {
       {isSantaBarbara ? <SantaBarbaraSubnav currentSlug={location.slug} /> : null}
 
       <AnswerFirst
-        answer={`Santa Barbara Marketing Co helps ${location.city} businesses with websites, local SEO, Google Business Profile work, and follow-up. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr. We serve all of Santa Barbara County.`}
+        answer={
+          location.answerFirst ??
+          `Santa Barbara Marketing Co helps ${location.city} businesses with websites, local SEO, Google Business Profile work, and follow-up. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr. We serve all of Santa Barbara County.`
+        }
       />
       <IntentNotes path={`/${location.slug}`} />
 
@@ -244,6 +251,14 @@ export function LocationPageContent({ slug }: { slug: string }) {
               </Card>
             ) : null}
           </div>
+          {location.sketch ? (
+            <div className="mt-12">
+              <MarketSketch
+                variant={location.sketch}
+                caption={`How ${location.city} breaks apart for this offer. The office is still 10 E Yanonali St, Santa Barbara.`}
+              />
+            </div>
+          ) : null}
         </Reveal>
       </Section>
 
@@ -328,6 +343,22 @@ export function LocationPageContent({ slug }: { slug: string }) {
                 ))}
               </ul>
             ) : null}
+            <PlanLinks topic={location.h1} />
+          </Reveal>
+        </Section>
+      ) : null}
+
+      {location.workSlugs && location.workSlugs.length > 0 ? (
+        <Section bg="cream">
+          <Reveal>
+            <Eyebrow>Client work</Eyebrow>
+            <Heading className="mt-4">Sites we have already shipped</Heading>
+            <p className="mt-4 max-w-prose text-lg leading-relaxed text-stone">
+              Real projects only. No invented rankings, review counts, or revenue figures.
+            </p>
+            <div className="mt-10">
+              <ClientProof slugs={location.workSlugs} />
+            </div>
           </Reveal>
         </Section>
       ) : null}

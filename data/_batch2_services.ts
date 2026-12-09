@@ -19,18 +19,18 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     navGroup: 'convert',
     icon: 'websites',
     iconBg: 'var(--sbmc-sage)',
-    dateModified: '2026-11-24',
+    dateModified: '2026-12-09',
     cardBlurb:
-      'Online stores built for phones, checkout, and Santa Barbara County buyers.',
-    metaTitle: 'Ecommerce Websites in Santa Barbara County',
+      'Santa Barbara ecommerce web design. Phone checkout, pickup, and shipping you will actually honor.',
+    metaTitle: 'Santa Barbara Ecommerce Web Design',
     metaDescription:
-      'Shopify and online store builds for Santa Barbara County. Phone-first checkout, product pages that sell, and honest scope. Book a 20-Minute Call.',
-    h1: 'Ecommerce websites for Santa Barbara County brands that need sales, not a pretty catalog',
+      'Santa Barbara ecommerce web design for stores that have to sell on a phone. Product pages, checkout, and pickup rules. Book a 20-Minute Call.',
+    h1: 'Santa Barbara ecommerce web design for stores that sell on a phone',
     eyebrow: 'Convert & Grow',
     heroLede:
-      'An online store for a Santa Barbara County shop has to do more than show products on a desktop mockup. A visitor on State Street cellular, a hotel guest near Cabrillo, or a North County buyer comparing shipping and pickup needs a fast catalog, clear prices, and a checkout that does not stall. We design and build ecommerce websites around that reality: product pages that answer the real questions, cart and payment flows that work on a phone, and a storefront that ties into the ads and email you already plan to run. Shopify is a common platform for this work. We will not claim a partner badge we do not hold. If a marketing site with a simple booking link would hire faster than a full store, we will say so before you buy inventory software you will not use.',
+      'Santa Barbara ecommerce web design is the store build: catalog, checkout, and whether the buyer ships or picks up. An online store for a local shop has to do more than show products on a desktop mockup. A visitor on State Street cellular, a hotel guest near Cabrillo, or a North County buyer comparing shipping and pickup needs a fast catalog, clear prices, and a checkout that does not stall. We design and build ecommerce websites around that reality: product pages that answer the real questions, cart and payment flows that work on a phone, and a storefront that ties into the ads and email you already plan to run. Shopify is a common platform for this work. We will not claim a partner badge we do not hold. If a marketing site with a simple booking link would hire faster than a full store, we will say so before you buy inventory software you will not use.',
     problemFraming:
-      'The common failure on the South Coast is a brochure site with a Shop button that opens a third-party cart nobody maintains. Products sit with stock photos, missing sizes, and a shipping policy written for a warehouse in another state. Fiesta and summer weekends spike traffic for food, wine, and gift brands, then the cart throws a tax or shipping error and the sale dies. The owner blames ads. The leak was checkout.\n\nLocal ecommerce also fights a different buyer mix than a national DTC brand. Some people want ship-to-door across California. Others want pickup on Linden Avenue, Coast Village Road, or Old Town Goleta after they browse on the phone. A tasting-room-adjacent label may need age gates and allocation rules. A retail shop near the Funk Zone may need gift cards and local delivery windows that change in summer. If the store cannot say which products ship, which are pickup only, and which are sold out, paid traffic becomes an expensive bounce report.\n\nWe also see owners sold a theme, a dozen apps, and a homepage video that wrecks load time on cellular. The store looks busy and sells nothing. Ecommerce here means a product information architecture you can keep updating, Core Web Vitals that survive a photo-heavy catalog, and a path from Meta ads or email into a product page that already answers shipping, materials, and returns. The Local Lead Plan is built for lead-gen marketing sites. A real store is a scoped project with its own inventory, payments, and fulfillment decisions. We will write that scope before we pick colors.',
+      'The ecommerce industry page is about how an online seller gets found. This page is the store itself. The common failure on the South Coast is a brochure site with a Shop button that opens a third-party cart nobody maintains. Products sit with stock photos, missing sizes, and a shipping policy written for a warehouse in another state. Fiesta and summer weekends spike traffic for food, wine, and gift brands, then the cart throws a tax or shipping error and the sale dies. The owner blames ads. The leak was checkout.\n\nLocal ecommerce also fights a different buyer mix than a national DTC brand. Some people want ship-to-door across California. Others want pickup on Linden Avenue, Coast Village Road, or Old Town Goleta after they browse on the phone. A tasting-room-adjacent label may need age gates and allocation rules. A retail shop near the Funk Zone may need gift cards and local delivery windows that change in summer. If the store cannot say which products ship, which are pickup only, and which are sold out, paid traffic becomes an expensive bounce report.\n\nWe also see owners sold a theme, a dozen apps, and a homepage video that wrecks load time on cellular. The store looks busy and sells nothing. Ecommerce here means a product information architecture you can keep updating, Core Web Vitals that survive a photo-heavy catalog, and a path from Meta ads or email into a product page that already answers shipping, materials, and returns. The Local Lead Plan is built for lead-gen marketing sites. A real store is a scoped project with its own inventory, payments, and fulfillment decisions. We will write that scope before we pick colors.',
     whatsIncluded: [
       {
         title: 'Store sitemap and product architecture',
@@ -146,7 +146,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
           'Product list with prices and variants, photos you own, shipping and pickup rules you will honor, payment account access, and any current domain or store login. If photography or policy decisions are missing, the build waits. Call (805) 307-7600 or email info@sbmc.io to book a 20-Minute Call.',
       },
     ],
-    relatedServices: ['web-design', 'meta-ads', 'email-sms-marketing'],
+    relatedServices: ['web-design', 'website-maintenance', 'meta-ads'],
     relatedLocations: relatedLocationSlugs,
     relatedResources: [
       'shopify-website-cost',
@@ -752,16 +752,16 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     navGroup: 'convert',
     icon: 'websites',
     iconBg: 'var(--sbmc-sage)',
-    dateModified: '2026-11-24',
+    dateModified: '2026-12-09',
     cardBlurb:
-      'Hosting, updates, and care framed as the Local Lead Plan, not a mystery retainer.',
-    metaTitle: 'Website Maintenance in Santa Barbara County',
+      'Santa Barbara web hosting and care on the Local Lead Plan, not a mystery retainer.',
+    metaTitle: 'Santa Barbara Web Hosting',
     metaDescription:
-      'Website care for Santa Barbara County. Hosting, updates, and Local Lead Plan support at $297/mo or $2,970/yr. Book a 20-Minute Call.',
-    h1: 'Website maintenance for Santa Barbara County businesses that want a care plan, not a plugin graveyard',
+      'Santa Barbara web hosting and website care on the Local Lead Plan at $297/mo or $2,970/yr. SSL, edits, and forms that still post. Book a call.',
+    h1: 'Santa Barbara web hosting and maintenance for sites that have to keep working',
     eyebrow: 'Convert & Grow',
     heroLede:
-      'A marketing site only stays useful if someone updates content, watches uptime, keeps forms posting, and fixes the small breaks that appear after a phone OS update or a third-party script change. Website maintenance at Santa Barbara Marketing Co is not a junk drawer of WordPress plugins. For most clients the care plan is the Local Lead Plan: $297/mo or $2,970/yr, which includes hosting with the marketing site plus Local SEO, review requests, and follow-up systems. If you only need a light update retainer on a site we did not build, we will say what we can support and what should be a redesign instead.',
+      'Santa Barbara web hosting, for the sites we support, is part of the care plan rather than a separate mystery bill. A marketing site only stays useful if someone updates content, watches uptime, keeps forms posting, and fixes the small breaks that appear after a phone OS update or a third-party script change. That care is not a junk drawer of WordPress plugins. For most clients it is the Local Lead Plan: $297/mo or $2,970/yr, which includes hosting with the marketing site plus local SEO, review requests, and follow-up systems. If you only need a light update retainer on a site we did not build, we will say what we can support and what should be a redesign instead.',
     problemFraming:
       'South Coast businesses often buy a site, celebrate launch, then ignore it until a form fails during Fiesta weekend or SSL warns Chrome users on Coast Village Road. Another vendor sells a cheap hosting plan with no content help. Updates stack up. The homepage still promotes a summer menu from two years ago. Competitors with quieter sites and working click-to-call take the job.\n\nPlugin-heavy builders make this worse. Each add-on is another thing that can break on mobile. Owners pay monthly for "maintenance" that is really a backup checkbox nobody tests. When something fails, the ticket sits while a plumber in Goleta keeps paying for ads that hit a dead form. Care should mean a human watches the conversion path, not only a green server light.\n\nOur framing is deliberate. The Local Lead Plan is the care plan for the websites we build and the SEO and follow-up layered on them. Hosting lives there. Content edits and SEO tasks live there. Missed-call and CRM foundations live there. A standalone maintenance upsell that duplicates those fees is how agencies double-bill. If your site is a crumbling page builder we cannot responsibly host, we will recommend website redesign before a care contract. Founded in 2026, we would rather refuse a fragile stack than bill you monthly to babysit a failure waiting to happen. Call (805) 307-7600 or email info@sbmc.io for a straight read on which bucket you are in.\n\nOwners also confuse hosting with strategy. A $10 host with no one watching forms is not cheaper once a weekend of ads hits a dead endpoint. The Local Lead Plan exists so hosting, Local SEO, review requests, and follow-up sit in one monthly relationship at $297/mo or $2,970/yr. That is the care plan we want you to evaluate, not a side retainer that quietly doubles fees. If you only need DNS and SSL on a static brochure you edit yourself, say so on the call and we will tell you when that is enough.',
     whatsIncluded: [

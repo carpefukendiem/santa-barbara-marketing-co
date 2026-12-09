@@ -6,7 +6,10 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
+import { MarketSketch } from '@/components/graphics/MarketSketch';
 import { CtaBand } from '@/components/sections/CtaBand';
+import { PlanLinks } from '@/components/seo/PlanLinks';
+import type { MarketSketchVariant } from '@/data/sketches';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -28,6 +31,15 @@ import {
 } from '@/lib/schema';
 import { accentWord, absoluteUrl } from '@/lib/utils';
 import Link from 'next/link';
+
+const serviceSketch: Partial<Record<string, MarketSketchVariant>> = {
+  'google-ads': 'ads',
+  'google-business-profile': 'maps',
+  'website-maintenance': 'hosting',
+  'ecommerce-websites': 'store',
+  'web-design': 'website',
+  'meta-ads': 'ads',
+};
 
 function paragraphs(text: string): string[] {
   return text
@@ -194,6 +206,15 @@ export function ServicePageContent({ service }: { service: Service }) {
                 </>
               ) : null}
             </Prose>
+            {serviceSketch[service.slug] ? (
+              <div className="mt-10">
+                <MarketSketch
+                  variant={serviceSketch[service.slug] as MarketSketchVariant}
+                  caption={`${service.shortName} in plain pieces. Pricing and the office phone are on this page, not in the drawing.`}
+                />
+              </div>
+            ) : null}
+            <PlanLinks topic={service.shortName} />
             </div>
             <aside className="lg:col-span-4 lg:col-start-9">
               <div className="lg:sticky lg:top-28">

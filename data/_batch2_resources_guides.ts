@@ -1231,7 +1231,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     },
     {
       type: 'p',
-      html: `This guide explains how to approach Spanish-language marketing for small businesses on the Central Coast. We will not invent language-share percentages. If you need city-level figures, look up American Community Survey tables from the U.S. Census Bureau for your place and year, then decide what your staffing can support. For execution help, see <a href="/services/spanish-language-marketing">Spanish-language marketing</a>. Local context: <a href="/santa-maria-digital-marketing">Santa Maria</a> and <a href="/oxnard-digital-marketing">Oxnard</a>. <a href="/book-a-call">Book a 20-minute call</a> when you want a priority order for your path.`,
+      html: `This guide explains how to approach Spanish-language marketing for small businesses on the Central Coast. We will not invent language-share percentages. If you need city-level figures, look up American Community Survey tables from the U.S. Census Bureau for your place and year, then decide what your staffing can support. For execution help, see <a href="/services/spanish-language-marketing">Spanish-language marketing</a>. Local context: <a href="/santa-maria-digital-marketing">Santa Maria</a> and <a href="/lompoc-digital-marketing">Lompoc</a>, with Oxnard just south in Ventura County. <a href="/book-a-call">Book a 20-minute call</a> when you want a priority order for your path.`,
     },
     {
       type: 'h2',
