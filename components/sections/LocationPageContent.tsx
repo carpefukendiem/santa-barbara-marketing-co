@@ -56,6 +56,9 @@ const taglines: Record<string, string> = {
   'goleta-digital-marketing': 'Businesses Build Community.',
   'montecito-digital-marketing': 'Local Roots. Lasting Impact.',
   'carpinteria-digital-marketing': 'Small Town. Big Opportunity.',
+  'santa-maria-digital-marketing': 'North county, its own search.',
+  'lompoc-digital-marketing': 'Old Town, H Street, Vandenberg.',
+  'santa-ynez-valley-digital-marketing': 'Solvang, Buellton, Los Olivos.',
 };
 
 function paragraphs(text: string): string[] {
@@ -329,7 +332,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                   key={area.slug}
                   href={`/${area.slug}`}
                   city={area.city}
-                  tagline={taglines[area.slug] ?? area.heroLede}
+                  tagline={taglines[area.slug] ?? area.city}
                   image={area.heroImage}
                 />
               ))}
@@ -343,7 +346,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                 ))}
               </ul>
             ) : null}
-            <PlanLinks topic={location.h1} />
+            <PlanLinks topic={location.city} />
           </Reveal>
         </Section>
       ) : null}

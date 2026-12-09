@@ -20,11 +20,12 @@ export function LocationCard({
 }: LocationCardProps) {
   return (
     <Link href={href} className={cn('group block', className)}>
-      <div className="relative aspect-[3/4] overflow-hidden">
+      <div className="relative aspect-[3/4] overflow-hidden bg-sand">
         <Image
           src={image.src}
           alt={image.alt}
           fill
+          loading="eager"
           sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 25vw"
           quality={78}
           className="object-cover grayscale transition duration-500 group-hover:grayscale-0"
@@ -32,7 +33,7 @@ export function LocationCard({
         />
       </div>
       <p className="mt-5 font-display text-4xl font-light">{city}</p>
-      <p className="mt-2 font-mono text-[13px] uppercase tracking-[0.12em] text-stone">
+      <p className="mt-2 font-mono text-sm uppercase tracking-[0.12em] text-stone">
         {tagline}
       </p>
       <span className="mt-4 block h-px bg-current opacity-20" aria-hidden="true" />

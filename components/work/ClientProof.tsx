@@ -22,6 +22,7 @@ export function ClientProof({ slugs }: { slugs: string[] }) {
               alt={shot.alt}
               width={shot.width}
               height={shot.height}
+              loading="eager"
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="h-auto w-full object-cover object-top"
             />
