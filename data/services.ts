@@ -183,8 +183,16 @@ export const services: Service[] = [
       },
     ],
     relatedServices: ['google-business-profile', 'seo', 'google-ads'],
-    relatedLocations: relatedLocationSlugs,
+    relatedLocations: [
+      'lompoc-seo',
+      'san-luis-obispo-seo',
+      'santa-barbara-digital-marketing',
+      'goleta-digital-marketing',
+      'santa-maria-digital-marketing',
+      'santa-ynez-valley-digital-marketing',
+    ],
     relatedResources: [
+      'how-to-choose-an-seo-company-santa-barbara',
       'local-seo-santa-barbara',
       'how-much-does-seo-cost-santa-barbara',
       'how-to-rank-in-google-maps',
@@ -317,8 +325,16 @@ export const services: Service[] = [
       },
     ],
     relatedServices: ['local-seo', 'web-design', 'analytics'],
-    relatedLocations: relatedLocationSlugs,
+    relatedLocations: [
+      'lompoc-seo',
+      'san-luis-obispo-seo',
+      'santa-barbara-digital-marketing',
+      'goleta-digital-marketing',
+      'santa-maria-digital-marketing',
+      'lompoc-digital-marketing',
+    ],
     relatedResources: [
+      'how-to-choose-an-seo-company-santa-barbara',
       'seo-vs-google-ads',
       'local-seo-santa-barbara',
       'how-long-does-seo-take',
@@ -344,6 +360,7 @@ export const services: Service[] = [
     problemFraming: [
       ppcManagement.moneyExplanation.management,
       ppcManagement.moneyExplanation.adSpend,
+      ppcManagement.moneyExplanation.socialAds,
       ppcManagement.seoVsAds,
       ppcManagement.planClientNote,
       ppcManagement.standaloneNote,
@@ -380,12 +397,21 @@ export const services: Service[] = [
     ],
     faqs: [...ppcManagement.faqs] as FaqItem[],
     relatedServices: [...ppcManagement.relatedServiceSlugs],
-    relatedLocations: relatedLocationSlugs,
+    relatedLocations: [
+      'central-coast-marketing',
+      'santa-barbara-advertising-agency',
+      'santa-barbara-google-ads',
+      'goleta-google-ads',
+      'santa-barbara-digital-marketing',
+      'goleta-digital-marketing',
+      'lompoc-digital-marketing',
+    ],
     relatedResources: [...ppcManagement.relatedResourceSlugs],
     relatedIndustries: [...ppcManagement.relatedIndustrySlugs],
     pricingNote: [
       ppcManagement.moneyExplanation.management,
       ppcManagement.moneyExplanation.adSpend,
+      ppcManagement.moneyExplanation.socialAds,
       ppcManagement.planClientNote,
       ppcManagement.standaloneNote,
       ppcManagement.cancelNotice,
@@ -528,10 +554,18 @@ export const services: Service[] = [
       'website-maintenance',
       'website-redesign',
     ],
-    relatedLocations: relatedLocationSlugs,
+    relatedLocations: [
+      'santa-ynez-valley-web-design',
+      'goleta-web-design',
+      'santa-barbara-digital-marketing',
+      'goleta-digital-marketing',
+      'montecito-web-design',
+      'santa-maria-web-design',
+    ],
     relatedResources: [
+      'how-to-choose-a-web-designer-santa-barbara',
+      'small-business-website-guide',
       'web-design-cost-santa-barbara',
-      'google-ads-for-local-business',
       'wix-squarespace-vs-custom-website',
     ],
     relatedIndustries: [
@@ -551,13 +585,14 @@ export const services: Service[] = [
     iconBg: 'var(--sbmc-aqua)',
     cardBlurb:
       'Make the listing people tap in Maps accurate, complete, and worth trusting.',
-    metaTitle: 'Google Business Profile in Santa Barbara County',
+    metaTitle: 'Google Maps Optimization',
     metaDescription:
-      'Fix the Google listing Santa Barbara customers actually tap. Categories, photos, reviews, hours, and service areas, done honestly. Book a 20-Minute Call.',
-    h1: 'Google Business Profile work for the listing customers actually tap',
+      'Google Maps optimization and Google Business Profile work for Santa Barbara County. Categories, photos, reviews, and hours. Book a 20-Minute Call.',
+    h1: 'Google Maps optimization for the Business Profile people actually tap',
+    dateModified: '2026-12-09',
     eyebrow: 'Your Google Listing',
     heroLede:
-      'For a lot of 805 searches, the website is the second click. The first is the Google Business Profile in Maps: hours, photos, the call button, the question someone asked last Tuesday. If that listing is wrong, thin, or frozen in 2021, Local SEO has nothing solid to stand on. This service is the listing itself, treated as an operating system rather than a one-time setup. Categories, services, photos, posts, Q&A, hours, and the storefront-versus-service-area choice all get made on purpose. It is narrower than a full Local SEO engagement and more concrete than “we will get you in Maps.” If the pin, the reviews, and the site still need a broader plan, we will say so.',
+      'Google Maps optimization is the listing work: the Business Profile people tap before they ever open the website. For a lot of searches in this county, the website is the second click. The first is hours, photos, the call button, and the question someone asked last Tuesday. If that listing is wrong, thin, or frozen in 2021, local SEO has nothing solid to stand on. This service is the profile itself. Categories, services, photos, posts, Q&A, hours, and the storefront-versus-service-area choice all get made on purpose. It is narrower than a full local SEO engagement. If the pin, the reviews, and the site still need a broader plan, we will say so.',
     problemFraming:
       'Open Maps on State Street and tap a few restaurants. The ones that get chosen look like businesses someone is still running: current photos, hours that match the door, a description that names what they serve, replies to reviews that sound like a person. Then tap a contractor who serves Goleta and Carpinteria from a van. Half of those listings are a default category, three blurry truck photos, and a description copied from the homepage in 2016. Google has to guess. Searchers guess too. They guess the listing that looks alive.\n\nThe quiet failures are worse than empty fields. A storefront marked as a service-area business so the address is hidden, even though there is a counter on Hollister. A Montecito-facing salon with Santa Barbara hours that ignore a Coast Village Road closure. A dual-listed old address on Milpas that still ranks in a ghost town of citations. Q&A filled by strangers with prices you do not honor. Posts that stopped the summer after someone hired a social intern.\n\nThis work is also where owners get sold miracles. Packaged “GBP SEO” that promises the Map Pack without touching proximity is Local SEO with the hard parts stripped out. We will optimize the listing thoroughly and still tell you when the pin cannot win downtown, when review velocity is the real gap, and when the website is losing the click after the tap. The profile is necessary. It is not the whole system.',
     whatsIncluded: [

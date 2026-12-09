@@ -166,7 +166,12 @@ export const locationLinks: NavLink[] = [
   { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
   { label: 'Santa Maria Web Design', href: '/santa-maria-web-design' },
   { label: 'Lompoc', href: '/lompoc-digital-marketing' },
+  { label: 'Lompoc SEO', href: '/lompoc-seo' },
   { label: 'Santa Ynez Valley', href: '/santa-ynez-valley-digital-marketing' },
+  { label: 'Santa Ynez Valley web design', href: '/santa-ynez-valley-web-design' },
+  { label: 'San Luis Obispo SEO', href: '/san-luis-obispo-seo' },
+  { label: 'Santa Barbara advertising', href: '/santa-barbara-advertising-agency' },
+  { label: 'Central Coast marketing', href: '/central-coast-marketing' },
 ];
 
 export const industryLinks: NavLink[] = [
@@ -191,6 +196,14 @@ export const industryLinks: NavLink[] = [
   { label: 'Real Estate', href: '/industries/real-estate' },
   { label: 'Ecommerce', href: '/industries/ecommerce' },
   { label: 'Martial Arts', href: '/industries/martial-arts' },
+  { label: 'Auto repair', href: '/industries/auto-repair' },
+  { label: 'Collision repair', href: '/industries/collision-repair' },
+  { label: 'Window tint', href: '/industries/window-tint' },
+  { label: 'Home inspection', href: '/industries/home-inspection' },
+  { label: 'Moving and delivery', href: '/industries/moving-and-delivery' },
+  { label: 'Demolition', href: '/industries/demolition' },
+  { label: 'Upholstery', href: '/industries/upholstery' },
+  { label: 'Executive services', href: '/industries/executive-services' },
 ];
 
 export const resourceLinks: NavLink[] = [
@@ -227,12 +240,40 @@ export const resourceLinks: NavLink[] = [
     href: '/resources/web-design-cost-santa-barbara',
   },
   {
+    label: 'Small business website guide',
+    href: '/resources/small-business-website-guide',
+  },
+  {
     label: 'Google Ads for local business',
     href: '/resources/google-ads-for-local-business',
   },
   {
     label: 'AI search visibility',
     href: '/resources/ai-search-visibility-local-business',
+  },
+  {
+    label: 'Marketing costs for 2027',
+    href: '/resources/santa-barbara-small-business-marketing-costs-2027',
+  },
+  {
+    label: 'How to choose an SEO company',
+    href: '/resources/how-to-choose-an-seo-company-santa-barbara',
+  },
+  {
+    label: 'How to choose a web designer',
+    href: '/resources/how-to-choose-a-web-designer-santa-barbara',
+  },
+  {
+    label: 'Santa Ynez winery websites',
+    href: '/resources/winery-website-guide-santa-ynez',
+  },
+  {
+    label: 'Funk Zone marketing guide',
+    href: '/resources/funk-zone-business-marketing-guide',
+  },
+  {
+    label: 'Santa Barbara marketing calendar',
+    href: '/resources/santa-barbara-marketing-calendar',
   },
 ];
 

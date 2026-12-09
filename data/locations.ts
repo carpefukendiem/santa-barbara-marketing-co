@@ -1,15 +1,19 @@
 import type { FaqItem } from './faqs';
 import { photos } from './images';
 import type { SiteImage } from './images';
+import type { MarketSketchVariant } from './sketches';
 import { batch1Locations } from './_batch1_locations';
 import { batch2Locations } from './_batch2_locations';
+import { batch3Locations } from './_batch3_locations';
+import { batch4Locations } from './_batch4_locations';
 
 export type LocationPageType =
   | 'overview'
   | 'seo'
   | 'web-design'
   | 'google-ads'
-  | 'social-media';
+  | 'social-media'
+  | 'advertising';
 
 export type Location = {
   slug: string;
@@ -31,6 +35,12 @@ export type Location = {
   nearbyLinks: Array<{ label: string; href: string }>;
   relatedResources: string[];
   dateModified?: string;
+  /** Short answer under the hero. Falls back to the shared county sentence. */
+  answerFirst?: string;
+  /** Original diagram for markets that need a graphic beyond the photo. */
+  sketch?: MarketSketchVariant;
+  /** Real /work slugs. Screenshots only, no invented metrics. */
+  workSlugs?: string[];
 };
 
 export const locations: Location[] = [
@@ -188,12 +198,18 @@ export const locations: Location[] = [
       },
     ],
     nearbyLinks: [
+      { label: 'Central Coast marketing', href: '/central-coast-marketing' },
+      {
+        label: 'Small business marketing costs for 2027',
+        href: '/resources/santa-barbara-small-business-marketing-costs-2027',
+      },
       { label: 'Goleta digital marketing', href: '/goleta-digital-marketing' },
       { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
       { label: 'Carpinteria digital marketing', href: '/carpinteria-digital-marketing' },
       { label: 'Santa Maria digital marketing', href: '/santa-maria-digital-marketing' },
       { label: 'Lompoc digital marketing', href: '/lompoc-digital-marketing' },
       { label: 'Santa Ynez Valley digital marketing', href: '/santa-ynez-valley-digital-marketing' },
+      { label: 'Santa Barbara advertising agency', href: '/santa-barbara-advertising-agency' },
       { label: 'Santa Barbara SEO', href: '/services/seo' },
       { label: 'Downtown Map Pack', href: '/santa-barbara-seo' },
       { label: 'Web design in Santa Barbara', href: '/services/web-design' },
@@ -676,6 +692,7 @@ export const locations: Location[] = [
     nearbyLinks: [
       { label: 'Digital marketing in Santa Barbara', href: '/santa-barbara-digital-marketing' },
       { label: 'Google Ads management ($150/mo)', href: '/services/google-ads' },
+      { label: 'Paid advertising in Santa Barbara', href: '/santa-barbara-advertising-agency' },
       { label: 'Goleta Google Ads', href: '/goleta-google-ads' },
       { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
       { label: 'Carpinteria digital marketing', href: '/carpinteria-digital-marketing' },
@@ -1104,6 +1121,8 @@ export const locations: Location[] = [
   },
   ...batch1Locations,
   ...batch2Locations,
+  ...batch3Locations,
+  ...batch4Locations,
 ];
 
 export function getLocation(slug: string): Location | undefined {

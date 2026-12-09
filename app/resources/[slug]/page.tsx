@@ -52,6 +52,7 @@ function resourceText(resource: Resource): string {
         return block.text;
       }
       if (block.type === 'ul' || block.type === 'takeaways') return block.items.join(' ');
+      if (block.type === 'figure') return block.caption;
       return '';
     })
     .join(' ');

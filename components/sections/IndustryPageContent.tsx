@@ -12,6 +12,8 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { PrintApparelRow } from '@/components/sections/PrintApparelRow';
+import { PlanLinks } from '@/components/seo/PlanLinks';
+import { ClientProof } from '@/components/work/ClientProof';
 import { getResource, resourceCategoryLabels } from '@/data/resources';
 import { getChildIndustries, getIndustry, type Industry } from '@/data/industries';
 import { getLocation } from '@/data/locations';
@@ -173,6 +175,26 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
           </Reveal>
         </Section>
       ) : null}
+
+      {industry.workSlugs && industry.workSlugs.length > 0 ? (
+        <Section bg="cream">
+          <Reveal>
+            <Eyebrow>Client work</Eyebrow>
+            <Heading className="mt-4">Work in this industry</Heading>
+            <p className="mt-4 max-w-prose text-lg leading-relaxed text-stone">
+              Screenshots from live client sites. We do not add rankings or quotes that are not already published.
+            </p>
+            <div className="mt-10">
+              <ClientProof slugs={industry.workSlugs} />
+            </div>
+            <PlanLinks topic={industry.navLabel} />
+          </Reveal>
+        </Section>
+      ) : (
+        <Section bg="cream" py="py-12">
+          <PlanLinks topic={industry.navLabel} />
+        </Section>
+      )}
 
       <Section bg="white">
         <Reveal>

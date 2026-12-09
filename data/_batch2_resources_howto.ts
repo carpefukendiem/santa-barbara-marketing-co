@@ -732,7 +732,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
     ],
     relatedArticles: [
       'google-business-profile-optimization',
-      'service-area-business-google-maps',
+      'how-to-get-more-google-reviews',
       'how-to-rank-in-google-maps',
     ],
     body: [
@@ -742,7 +742,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `This guide is for Santa Barbara County owners who just saw a suspension, disabled, or verification failure notice. It covers common causes, what evidence to gather, how to appeal without drama, and which "hacks" create second suspensions. We handle this inside <a href="/services/google-business-profile">Google Business Profile</a> work. For everyday optimization after you are reinstated, use the <a href="/resources/google-business-profile-optimization">profile checklist</a>. For service-area rules, see <a href="/resources/service-area-business-google-maps">service-area business Google Maps</a>.`,
+        html: `This guide is for Santa Barbara County owners who just saw a suspension, disabled, or verification failure notice. It covers common causes, what evidence to gather, how to appeal without drama, and which "hacks" create second suspensions. We handle this inside <a href="/services/google-business-profile">Google Business Profile</a> work. For everyday optimization after you are reinstated, use the <a href="/resources/google-business-profile-optimization">profile checklist</a>. For service-area ranking, see <a href="/resources/how-to-rank-in-google-maps">how to rank in Google Maps</a>.`,
       },
       {
         type: 'h2',
@@ -1432,7 +1432,8 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
       'santa-maria-digital-marketing',
     ],
     relatedArticles: [
-      'agency-vs-freelancer-vs-in-house',
+      'how-to-choose-an-seo-company-santa-barbara',
+      'marketing-agency-cost-santa-barbara',
       'how-much-does-seo-cost-santa-barbara',
       'how-long-does-seo-take',
     ],
@@ -1443,7 +1444,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `It is written for commercial investigation: you are comparing options, not looking for a motivational poster. Compare this with <a href="/resources/agency-vs-freelancer-vs-in-house">agency vs freelancer vs in-house</a>, our <a href="/about">about</a> page, and <a href="/pricing">pricing</a>. Santa Barbara Marketing Co. was founded in 2026 by Ruben Ruiz, who has marketed local businesses since 2007. We are not the only good option in the 805. We are the option that would rather lose a sale than invent proof.`,
+        html: `It is written for commercial investigation: you are comparing options, not looking for a motivational poster. Compare the questions here with our <a href="/about">about</a> page, <a href="/pricing">pricing</a>, and the <a href="/resources/marketing-agency-cost-santa-barbara">agency cost guide</a>. Santa Barbara Marketing Co. was founded in 2026 by Ruben Ruiz, who has marketed local businesses since 2007. We are not the only good option in the 805. We are the option that would rather lose a sale than invent proof.`,
       },
       {
         type: 'h2',
@@ -1532,7 +1533,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `Agencies fit when you need a stack: site, Local SEO, ads, and follow-up under one plan. Freelancers fit when you need a strong specialist and you can project-manage the rest. In-house fits when volume justifies salary and you still may need specialists for spikes. The comparison article on <a href="/resources/agency-vs-freelancer-vs-in-house">agency vs freelancer vs in-house</a> goes deeper. Do not hire an agency to avoid making decisions. They still need your photos, approvals, and service truths.`,
+        html: `Agencies fit when you need a stack: site, Local SEO, ads, and follow-up under one plan. Freelancers fit when you need a strong specialist and you can project-manage the rest. In-house fits when volume justifies salary and you still may need specialists for spikes. The <a href="/resources/marketing-agency-cost-santa-barbara">agency cost guide</a> puts fees next to what you are buying. Do not hire an agency to avoid making decisions. They still need your photos, approvals, and service truths.`,
       },
       {
         type: 'h2',

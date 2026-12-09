@@ -1,3 +1,4 @@
+import { MarketSketch } from '@/components/graphics/MarketSketch';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Prose } from '@/components/ui/Prose';
@@ -106,6 +107,16 @@ function ResourceBlockView({
           </ul>
         </aside>
       );
+    case 'figure':
+      return (
+        <div className="not-prose my-8">
+          <MarketSketch variant={block.variant} caption={block.caption} />
+        </div>
+      );
+    default: {
+      const exhaustive: never = block;
+      return exhaustive;
+    }
   }
 }
 

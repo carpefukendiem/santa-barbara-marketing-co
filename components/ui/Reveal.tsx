@@ -10,17 +10,13 @@ export function Reveal({
   children: React.ReactNode;
   className?: string;
 }) {
-  const { ref, visible } = useReveal<HTMLDivElement>();
+  const { ref, waiting } = useReveal<HTMLDivElement>();
 
   return (
     <div
       ref={ref}
-      className={cn(
-        'transition-[opacity,transform] duration-[700ms] ease-sbmc',
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
-        'motion-reduce:translate-y-0 motion-reduce:transition-opacity',
-        className,
-      )}
+      data-reveal={waiting ? 'wait' : 'shown'}
+      className={cn('reveal', className)}
     >
       {children}
     </div>

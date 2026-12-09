@@ -19,7 +19,7 @@ import { absoluteUrl } from '@/lib/utils'
 export const metadata = buildMetadata({
   title: 'Service Areas in Santa Barbara County',
   description:
-    'Santa Barbara Marketing Co serves all of Santa Barbara County: Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, and the Santa Ynez Valley.',
+    'Santa Barbara Marketing Co serves Santa Barbara County, plus San Luis Obispo SEO for businesses in the next county north. Hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, and the Santa Ynez Valley.',
   path: '/service-areas',
 })
 
@@ -77,7 +77,7 @@ export default function ServiceAreasPage() {
         ]}
       />
       <AnswerFirst
-        answer="Santa Barbara Marketing Co is based in Santa Barbara and serves businesses across Santa Barbara County. City hubs and service pages cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, and the Santa Ynez Valley. The Local Lead Plan is $297/mo."
+        answer="Santa Barbara Marketing Co is based at 10 E Yanonali St in Santa Barbara and serves businesses across Santa Barbara County. City hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, and the Santa Ynez Valley. San Luis Obispo SEO is a separate page for the next county north. The Local Lead Plan is $297/mo."
         facts={[
           { label: 'Base', value: 'Santa Barbara, CA' },
           { label: 'Coverage', value: 'Santa Barbara County' },
@@ -157,14 +157,18 @@ export default function ServiceAreasPage() {
                           location.slug === 'santa-maria-digital-marketing')
                       )
                     })
+                    const slo =
+                      place.name === 'San Luis Obispo, CA'
+                        ? '/san-luis-obispo-seo'
+                        : undefined
                     return (
                       <li
                         key={place.name}
                         className="mb-2 break-inside-avoid text-ink"
                       >
-                        {hub ? (
+                        {hub || slo ? (
                           <Link
-                            href={`/${hub.slug}`}
+                            href={slo ?? `/${hub?.slug}`}
                             className="text-navy underline-offset-4 hover:underline"
                           >
                             {place.name.replace(', CA', '')}
