@@ -58,14 +58,14 @@ export function ServicePageContent({ service }: { service: Service }) {
   const relatedResources = service.relatedResources
     .map((slug) => getResource(slug))
     .filter((item): item is Resource => item != null && item.status === 'published')
-    .slice(0, 3);
+    .slice(0, 4);
 
   const locationItems = service.relatedLocations
     .map((slug) => getLocation(slug))
     .filter((item): item is NonNullable<ReturnType<typeof getLocation>> =>
       Boolean(item),
     )
-    .slice(0, 6)
+    .slice(0, 7)
     .map((location) => {
       const relevance = location.serviceRelevance.find(
         (entry) => entry.service === service.slug,

@@ -147,6 +147,89 @@ function scene(variant: MarketSketchVariant): { label: string; body: ReactNode }
           </div>
         ),
       };
+    case 'costs':
+      return {
+        label: 'SBMC fees only. Ad budgets are paid to Google or Meta, not to us.',
+        body: (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Tile title="Local Lead Plan" note="$297/mo or $2,970/yr" />
+            <Tile title="Google Ads" note="$150/mo plus the ad budget" tone="tile" />
+            <Tile title="Social ads" note="$150/mo plus the Meta budget" tone="line" />
+            <Tile title="Social posting" note="$200/mo. No setup fee." />
+          </div>
+        ),
+      };
+    case 'coast':
+      return {
+        label: 'One agency, four geographies. The office stays in Santa Barbara.',
+        body: (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Tile title="South Coast" note="Santa Barbara, Goleta, Montecito, Carpinteria" />
+            <Tile title="Valley" note="Solvang, Buellton, Santa Ynez, Los Olivos" tone="tile" />
+            <Tile title="North County" note="Santa Maria and Lompoc" tone="line" />
+            <Tile title="San Luis Obispo" note="Next county north. No second office." />
+          </div>
+        ),
+      };
+    case 'seo-buyer':
+      return {
+        label: 'A buyer checklist for an SEO company. Not a ranked list of agencies.',
+        body: (
+          <div className="grid gap-3">
+            <Tile title="Who owns the accounts" note="You keep Search Console, the site, and the listing" />
+            <Tile title="What the report shows" note="Pages, queries, and calls. Not a vanity score." tone="line" />
+            <Tile title="What they will not promise" note="A ranking date, or a review you did not earn" tone="tile" />
+          </div>
+        ),
+      };
+    case 'web-buyer':
+      return {
+        label: 'A buyer checklist for a web designer. The service page stays the offer.',
+        body: (
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Tile title="The job" note="Calls, bookings, or a shop" />
+            <Tile title="The phone" note="Readable, tappable, fast" tone="tile" />
+            <Tile title="After launch" note="Who edits hours and forms" tone="line" />
+          </div>
+        ),
+      };
+    case 'winery':
+      return {
+        label: 'A valley winery site has to answer the visit and the club without mixing the rules.',
+        body: (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Tile title="Visit" note="Hours, reservation or walk-in, parking" />
+            <Tile title="Club" note="Join path, shipment, cancel rules" tone="tile" />
+            <Tile title="Two rooms" note="Valley pin and Funk Zone pin, if both are real" tone="line" />
+            <Tile title="Photos" note="This season's room, not a stock vineyard" />
+          </div>
+        ),
+      };
+    case 'funk':
+      return {
+        label: 'Funk Zone marketing is a walk-up decision a few blocks off State Street.',
+        body: (
+          <div className="grid gap-3">
+            <Tile title="Tonight" note="Hours, what is pouring, how to sit" />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Tile title="Visitors" note="One evening, Maps first" tone="tile" />
+              <Tile title="Locals" note="The Tuesday you still need" tone="line" />
+            </div>
+          </div>
+        ),
+      };
+    case 'calendar':
+      return {
+        label: 'The coast does not spend like August in February. Match the month you can actually serve.',
+        body: (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Tile title="Winter" note="Film festival season, then a quieter stretch" />
+            <Tile title="Late spring" note="Solstice weekend, then graduation" tone="line" />
+            <Tile title="Summer" note="Visitor peak and early-August Fiesta" tone="tile" />
+            <Tile title="Fall" note="UCSB move-in, harvest, then holidays" />
+          </div>
+        ),
+      };
     default: {
       const exhaustive: never = variant;
       return exhaustive;

@@ -5,6 +5,7 @@ import type { MarketSketchVariant } from './sketches';
 import { batch1Locations } from './_batch1_locations';
 import { batch2Locations } from './_batch2_locations';
 import { batch3Locations } from './_batch3_locations';
+import { batch4Locations } from './_batch4_locations';
 
 export type LocationPageType =
   | 'overview'
@@ -197,6 +198,11 @@ export const locations: Location[] = [
       },
     ],
     nearbyLinks: [
+      { label: 'Central Coast marketing', href: '/central-coast-marketing' },
+      {
+        label: 'Small business marketing costs for 2027',
+        href: '/resources/santa-barbara-small-business-marketing-costs-2027',
+      },
       { label: 'Goleta digital marketing', href: '/goleta-digital-marketing' },
       { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
       { label: 'Carpinteria digital marketing', href: '/carpinteria-digital-marketing' },
@@ -1116,6 +1122,7 @@ export const locations: Location[] = [
   ...batch1Locations,
   ...batch2Locations,
   ...batch3Locations,
+  ...batch4Locations,
 ];
 
 export function getLocation(slug: string): Location | undefined {

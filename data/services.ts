@@ -192,6 +192,7 @@ export const services: Service[] = [
       'santa-ynez-valley-digital-marketing',
     ],
     relatedResources: [
+      'how-to-choose-an-seo-company-santa-barbara',
       'local-seo-santa-barbara',
       'how-much-does-seo-cost-santa-barbara',
       'how-to-rank-in-google-maps',
@@ -333,6 +334,7 @@ export const services: Service[] = [
       'lompoc-digital-marketing',
     ],
     relatedResources: [
+      'how-to-choose-an-seo-company-santa-barbara',
       'seo-vs-google-ads',
       'local-seo-santa-barbara',
       'how-long-does-seo-take',
@@ -396,6 +398,7 @@ export const services: Service[] = [
     faqs: [...ppcManagement.faqs] as FaqItem[],
     relatedServices: [...ppcManagement.relatedServiceSlugs],
     relatedLocations: [
+      'central-coast-marketing',
       'santa-barbara-advertising-agency',
       'santa-barbara-google-ads',
       'goleta-google-ads',
@@ -560,6 +563,7 @@ export const services: Service[] = [
       'santa-maria-web-design',
     ],
     relatedResources: [
+      'how-to-choose-a-web-designer-santa-barbara',
       'small-business-website-guide',
       'web-design-cost-santa-barbara',
       'wix-squarespace-vs-custom-website',

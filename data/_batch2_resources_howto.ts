@@ -1432,6 +1432,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
       'santa-maria-digital-marketing',
     ],
     relatedArticles: [
+      'how-to-choose-an-seo-company-santa-barbara',
       'marketing-agency-cost-santa-barbara',
       'how-much-does-seo-cost-santa-barbara',
       'how-long-does-seo-take',

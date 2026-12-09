@@ -970,6 +970,8 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     'montecito-digital-marketing',
     ],
     relatedArticles: [
+    'funk-zone-business-marketing-guide',
+    'santa-barbara-marketing-calendar',
     'local-seo-santa-barbara',
     'marketing-a-restaurant-in-santa-barbara',
     'google-business-profile-optimization',
@@ -1745,6 +1747,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     'santa-barbara-digital-marketing',
     ],
     relatedArticles: [
+    'winery-website-guide-santa-ynez',
     'marketing-to-tourists-vs-locals-santa-barbara',
     'local-seo-santa-barbara',
     'google-business-profile-optimization',

@@ -171,6 +171,7 @@ export const locationLinks: NavLink[] = [
   { label: 'Santa Ynez Valley web design', href: '/santa-ynez-valley-web-design' },
   { label: 'San Luis Obispo SEO', href: '/san-luis-obispo-seo' },
   { label: 'Santa Barbara advertising', href: '/santa-barbara-advertising-agency' },
+  { label: 'Central Coast marketing', href: '/central-coast-marketing' },
 ];
 
 export const industryLinks: NavLink[] = [
@@ -249,6 +250,30 @@ export const resourceLinks: NavLink[] = [
   {
     label: 'AI search visibility',
     href: '/resources/ai-search-visibility-local-business',
+  },
+  {
+    label: 'Marketing costs for 2027',
+    href: '/resources/santa-barbara-small-business-marketing-costs-2027',
+  },
+  {
+    label: 'How to choose an SEO company',
+    href: '/resources/how-to-choose-an-seo-company-santa-barbara',
+  },
+  {
+    label: 'How to choose a web designer',
+    href: '/resources/how-to-choose-a-web-designer-santa-barbara',
+  },
+  {
+    label: 'Santa Ynez winery websites',
+    href: '/resources/winery-website-guide-santa-ynez',
+  },
+  {
+    label: 'Funk Zone marketing guide',
+    href: '/resources/funk-zone-business-marketing-guide',
+  },
+  {
+    label: 'Santa Barbara marketing calendar',
+    href: '/resources/santa-barbara-marketing-calendar',
   },
 ];
 

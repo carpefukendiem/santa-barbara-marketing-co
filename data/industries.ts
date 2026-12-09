@@ -244,6 +244,8 @@ export const industries: Industry[] = [
       },
     ],
     relatedResources: [
+      'funk-zone-business-marketing-guide',
+      'santa-barbara-marketing-calendar',
       'google-business-profile-optimization',
       'google-ads-for-local-business',
       'ai-search-visibility-local-business',

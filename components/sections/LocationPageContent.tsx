@@ -59,6 +59,7 @@ const taglines: Record<string, string> = {
   'santa-maria-digital-marketing': 'North county, its own search.',
   'lompoc-digital-marketing': 'Old Town, H Street, Vandenberg.',
   'santa-ynez-valley-digital-marketing': 'Solvang, Buellton, Los Olivos.',
+  'central-coast-marketing': 'South Coast to San Luis Obispo.',
 };
 
 function paragraphs(text: string): string[] {
@@ -121,6 +122,8 @@ export function LocationPageContent({ slug }: { slug: string }) {
   const introParagraphs = paragraphs(location.intro);
   const marketParagraphs = paragraphs(location.marketProfile);
   const isSantaBarbara = location.city === 'Santa Barbara';
+  const placeLabel =
+    location.slug === 'central-coast-marketing' ? 'the Central Coast' : location.city;
   const isOverview = location.pageType === 'overview';
 
   const crumbItems = [
@@ -201,7 +204,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
 
       <PageHero
         variant="photo"
-        eyebrow={`Serving ${location.city}`}
+        eyebrow={`Serving ${placeLabel}`}
         title={location.h1}
         accent={accentWord(location.h1)}
         subhead={location.heroLede}
@@ -258,7 +261,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
             <div className="mt-12">
               <MarketSketch
                 variant={location.sketch}
-                caption={`How ${location.city} breaks apart for this offer. The office is still 10 E Yanonali St, Santa Barbara.`}
+                caption={`How ${placeLabel} breaks apart for this offer. The office is still 10 E Yanonali St, Santa Barbara.`}
               />
             </div>
           ) : null}
@@ -268,9 +271,9 @@ export function LocationPageContent({ slug }: { slug: string }) {
       {location.neighborhoods.length > 0 ? (
         <Section bg="sand">
           <Reveal>
-            <Eyebrow>Neighborhoods</Eyebrow>
+            <Eyebrow>{location.slug === 'central-coast-marketing' ? 'Regions' : 'Neighborhoods'}</Eyebrow>
             <Heading className="mt-4">
-              How {location.city} actually breaks apart
+              How {placeLabel} actually breaks apart
             </Heading>
             <ul className="mt-12 grid gap-5 sm:grid-cols-2">
               {location.neighborhoods.map((neighborhood) => (
@@ -309,7 +312,11 @@ export function LocationPageContent({ slug }: { slug: string }) {
         <Section bg="sand">
           <Reveal>
             <Eyebrow>Industries</Eyebrow>
-            <Heading className="mt-4">Industries in {location.city}</Heading>
+            <Heading className="mt-4">
+              {location.slug === 'central-coast-marketing'
+                ? 'Industries across the Central Coast'
+                : `Industries in ${placeLabel}`}
+            </Heading>
             <ul className="mt-10 flex flex-wrap gap-3">
               {locationIndustries.map((industry) => (
                 <li key={industry.slug}>
@@ -377,8 +384,12 @@ export function LocationPageContent({ slug }: { slug: string }) {
       ) : null}
 
       <CtaBand
-        heading={`Let's talk about ${location.city}.`}
-        subline="A written 90-day plan for your pin, your category, and this city."
+        heading={`Let's talk about ${placeLabel}.`}
+        subline={
+          location.slug === 'central-coast-marketing'
+            ? 'A written 90-day plan for the cities you actually serve.'
+            : 'A written 90-day plan for your pin, your category, and this city.'
+        }
       />
     </>
   );

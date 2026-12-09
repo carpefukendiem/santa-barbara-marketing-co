@@ -136,6 +136,8 @@ export const batch3Locations: Location[] = [
       },
     ],
     nearbyLinks: [
+      { label: 'Winery website guide', href: '/resources/winery-website-guide-santa-ynez' },
+      { label: 'Central Coast marketing', href: '/central-coast-marketing' },
       { label: 'Santa Ynez Valley marketing', href: '/santa-ynez-valley-digital-marketing' },
       { label: 'Web design in Santa Barbara', href: '/services/web-design' },
       { label: 'Winery marketing', href: '/industries/wineries' },

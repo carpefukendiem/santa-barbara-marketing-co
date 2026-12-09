@@ -79,6 +79,7 @@ export const batch2IndustriesB: Industry[] = [
       },
     ],
     relatedResources: [
+      'santa-barbara-marketing-calendar',
       'google-business-profile-optimization',
       'marketing-a-restaurant-in-santa-barbara',
       'local-seo-santa-barbara',

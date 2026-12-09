@@ -437,7 +437,11 @@ export function PricingPage({
                 it on. Want PPC on its own? Book a 20-Minute Call.{' '}
               </>
             )}
-            <Link href={ppcManagement.href}>Google Ads details</Link>.
+            <Link href={ppcManagement.href}>Google Ads details</Link>. How the fees fit a year is on the{' '}
+            <Link href="/resources/santa-barbara-small-business-marketing-costs-2027">
+              2027 marketing costs guide
+            </Link>
+            .
           </p>
         </div>
       </section>

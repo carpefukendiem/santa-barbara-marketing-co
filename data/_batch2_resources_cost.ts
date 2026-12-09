@@ -22,6 +22,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       'goleta-digital-marketing',
     ],
     relatedArticles: [
+      'santa-barbara-small-business-marketing-costs-2027',
       'google-ads-for-local-business',
       'web-design-cost-santa-barbara',
       'how-much-does-seo-cost-santa-barbara',
@@ -218,6 +219,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       'goleta-digital-marketing',
     ],
     relatedArticles: [
+      'santa-barbara-small-business-marketing-costs-2027',
       'facebook-ads-cost-local-business',
       'marketing-agency-cost-santa-barbara',
       'google-ads-for-local-business',
@@ -422,6 +424,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       'goleta-digital-marketing',
     ],
     relatedArticles: [
+      'santa-barbara-small-business-marketing-costs-2027',
       'facebook-ads-vs-google-ads',
       'social-media-management-cost',
       'google-ads-cost-santa-barbara',
@@ -630,6 +633,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       'santa-barbara-web-design',
     ],
     relatedArticles: [
+      'santa-barbara-small-business-marketing-costs-2027',
       'web-design-cost-santa-barbara',
       'how-much-does-seo-cost-santa-barbara',
       'why-your-website-isnt-getting-leads',
@@ -823,6 +827,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
     relatedServices: ['strategy', 'local-seo', 'web-design'],
     relatedLocations: ['santa-barbara-digital-marketing'],
     relatedArticles: [
+      'santa-barbara-small-business-marketing-costs-2027',
       'how-much-does-seo-cost-santa-barbara',
       'web-design-cost-santa-barbara',
       'google-ads-cost-santa-barbara',
@@ -1022,6 +1027,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       'goleta-digital-marketing',
     ],
     relatedArticles: [
+      'santa-barbara-small-business-marketing-costs-2027',
       'speed-to-lead-follow-up-systems',
       'marketing-agency-cost-santa-barbara',
       'google-ads-for-local-business',

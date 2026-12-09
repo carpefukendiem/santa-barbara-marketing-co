@@ -676,6 +676,7 @@ export const batch1Industries: Industry[] = [
       },
     ],
     relatedResources: [
+      'winery-website-guide-santa-ynez',
       'google-business-profile-optimization',
       'ai-search-visibility-local-business',
       'local-seo-santa-barbara',
