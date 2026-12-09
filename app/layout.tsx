@@ -46,7 +46,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'SBMC | Digital Marketing Agency Santa Barbara',
+    default: 'Santa Barbara Marketing Co. | Websites, search, and follow-up',
     template: '%s | SBMC',
   },
   description:

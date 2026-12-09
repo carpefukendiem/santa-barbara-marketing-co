@@ -8,6 +8,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { ResourceBody, headingId } from '@/components/resources/ResourceBody';
 import { CtaBand } from '@/components/sections/CtaBand';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import {
@@ -114,9 +115,10 @@ export default async function ResourceArticlePage({ params }: Props) {
           { label: resource.title },
         ]}
       />
+      <IntentNotes path={`/resources/${resource.slug}`} />
       <Section bg="white" py="pb-20 lg:pb-28 pt-0">
         <Reveal>
-          <p className="mb-10 text-stone">
+          <p className="mb-10 text-lg text-stone">
             By {site.founder.name} · Published {formatDate(resource.datePublished)}
             {resource.dateModified !== resource.datePublished
               ? ` · Updated ${formatDate(resource.dateModified)}`

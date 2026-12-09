@@ -277,7 +277,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     nearbyLinks: [
       { label: 'Digital marketing in Montecito', href: '/montecito-digital-marketing' },
       { label: 'Local SEO service', href: '/services/local-seo' },
-      { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+      { label: 'Santa Barbara SEO', href: '/services/seo' },
       { label: 'Goleta SEO', href: '/goleta-seo' },
       { label: 'Montecito web design', href: '/montecito-web-design' },
       { label: 'Pricing', href: '/pricing' },
@@ -420,7 +420,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     nearbyLinks: [
       { label: 'Digital marketing in Carpinteria', href: '/carpinteria-digital-marketing' },
       { label: 'Local SEO service', href: '/services/local-seo' },
-      { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+      { label: 'Santa Barbara SEO', href: '/services/seo' },
       { label: 'Montecito SEO', href: '/montecito-seo' },
       { label: 'Goleta SEO', href: '/goleta-seo' },
       { label: 'Pricing', href: '/pricing' },
@@ -715,7 +715,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
       { label: 'Digital marketing in Santa Barbara', href: '/santa-barbara-digital-marketing' },
       { label: 'Social media service', href: '/services/social-media' },
       { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
-      { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+      { label: 'Santa Barbara SEO', href: '/services/seo' },
       { label: 'Goleta digital marketing', href: '/goleta-digital-marketing' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'Book a call', href: '/book-a-call' },

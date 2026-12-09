@@ -147,8 +147,10 @@ export const primaryNav: NavLink[] = [
 export const locationLinks: NavLink[] = [
   { label: 'All service areas', href: '/service-areas' },
   { label: 'Santa Barbara', href: '/santa-barbara-digital-marketing' },
-  { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
-  { label: 'Santa Barbara Web Design', href: '/santa-barbara-web-design' },
+  { label: 'Santa Barbara SEO', href: '/services/seo' },
+  { label: 'Downtown Map Pack', href: '/santa-barbara-seo' },
+  { label: 'Web design in Santa Barbara', href: '/services/web-design' },
+  { label: 'Waterfront phone sites', href: '/santa-barbara-web-design' },
   { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
   { label: 'Santa Barbara Social Media', href: '/santa-barbara-social-media' },
   { label: 'Goleta', href: '/goleta-digital-marketing' },
@@ -183,6 +185,7 @@ export const industryLinks: NavLink[] = [
   { label: 'Restaurants & Hospitality', href: '/industries/restaurants-hospitality' },
   { label: 'Wineries', href: '/industries/wineries' },
   { label: 'Medical & Wellness', href: '/industries/medical-wellness' },
+  { label: 'Chiropractors', href: '/industries/chiropractors' },
   { label: 'Dentists', href: '/industries/dentists' },
   { label: 'Salons', href: '/industries/salons' },
   { label: 'Real Estate', href: '/industries/real-estate' },
@@ -192,7 +195,9 @@ export const industryLinks: NavLink[] = [
 
 export const resourceLinks: NavLink[] = [
   { label: 'All resources', href: '/resources' },
-  { label: 'Local SEO in Santa Barbara', href: '/resources/local-seo-santa-barbara' },
+  { label: 'Santa Barbara local SEO', href: '/services/local-seo' },
+  { label: 'How Maps ranks here', href: '/resources/local-seo-santa-barbara' },
+  { label: 'SEO vs Google Ads', href: '/resources/seo-vs-google-ads' },
   {
     label: 'Google Business Profile checklist',
     href: '/resources/google-business-profile-optimization',
@@ -271,8 +276,8 @@ export const locationFeatures: MegaFeature[] = [
 ];
 
 export const santaBarbaraServiceLinks: NavLink[] = [
-  { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
-  { label: 'Santa Barbara Web Design', href: '/santa-barbara-web-design' },
+  { label: 'Santa Barbara SEO', href: '/services/seo' },
+  { label: 'Web design in Santa Barbara', href: '/services/web-design' },
   { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
   { label: 'Santa Barbara Social Media', href: '/santa-barbara-social-media' },
 ];

@@ -8,6 +8,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import {
@@ -109,6 +110,7 @@ export function ServicePageContent({ service }: { service: Service }) {
       <AnswerFirst
         answer={`${service.shortName} from Santa Barbara Marketing Co for businesses across Santa Barbara County. Part of The Local Lead Plan at $${pricingPlan.monthlyAmount}/mo, or scoped on its own after a 20-Minute Call.`}
       />
+      <IntentNotes path={`/services/${service.slug}`} />
 
       {fredsCaseStudyPublished && service.slug === 'local-seo' ? (
         <Section className="!py-10">

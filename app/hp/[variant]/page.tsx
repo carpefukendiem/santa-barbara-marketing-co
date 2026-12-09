@@ -12,8 +12,7 @@ export function generateStaticParams(): { variant: HomepageVariantId }[] {
 }
 
 const homeMetadata = buildMetadata({
-  title:
-    'SBMC | Digital Marketing Agency Santa Barbara',
+  title: 'Santa Barbara Marketing Co. | Websites, search, and follow-up',
   description:
     'Local SEO, websites, and Google Ads for Santa Barbara, Goleta, Montecito, and Carpinteria. Honest reporting. Book a 20-minute call.',
   path: '/',

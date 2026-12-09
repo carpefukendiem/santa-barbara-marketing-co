@@ -13,7 +13,7 @@ import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { PrintApparelRow } from '@/components/sections/PrintApparelRow';
 import { getResource, resourceCategoryLabels } from '@/data/resources';
-import { getIndustry, type Industry } from '@/data/industries';
+import { getChildIndustries, getIndustry, type Industry } from '@/data/industries';
 import { getLocation } from '@/data/locations';
 import { getService } from '@/data/services';
 import { primaryCta } from '@/data/navigation';
@@ -32,6 +32,7 @@ const locationTaglines: Record<string, string> = {
 };
 
 export function IndustryPageContent({ industry }: { industry: Industry }) {
+  const childIndustries = industry.parent ? [] : getChildIndustries(industry.slug)
   const services = industry.servicesThatMatter.flatMap((item) => {
     const service = getService(item.service);
     if (!service) return [];
@@ -148,6 +149,27 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
                 </Card>
               ))}
             </div>
+          </Reveal>
+        </Section>
+      ) : null}
+
+      {childIndustries.length > 0 ? (
+        <Section bg="cream" py="py-16 lg:py-20">
+          <Reveal>
+            <Eyebrow>Specialties</Eyebrow>
+            <Heading className="mt-4">Pages for this vertical</Heading>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {childIndustries.map((child) => (
+                <li key={child.slug}>
+                  <Link
+                    href={`/industries/${child.slug}`}
+                    className="text-lg font-medium text-ocean underline underline-offset-4 hover:text-navy"
+                  >
+                    {child.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </Section>
       ) : null}

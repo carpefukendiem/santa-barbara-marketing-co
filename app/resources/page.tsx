@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
 import { PageHero } from '@/components/ui/PageHero';
 import { ResourceFilter } from '@/components/resources/ResourceFilter';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
@@ -59,6 +60,7 @@ export default function ResourcesPage() {
           { label: 'Resources' },
         ]}
       />
+      <IntentNotes path="/resources" />
       <Section bg="white">
         <Reveal>
           <ResourceFilter items={items} />
