@@ -5,34 +5,41 @@ type NapBlockProps = {
   className?: string;
   /** Visual tone for footer (cream on navy) vs contact (ink on white). */
   tone?: 'footer' | 'contact';
+  /** Footer shows the office street. Other surfaces stay city and region only. */
+  showStreet?: boolean;
 };
 
 /**
- * Single NAP + email block. Keep formatting identical site-wide.
- * Service-area business: city/region only (no street address).
- * Hours are intentionally omitted.
+ * NAP + email. Hours are omitted.
+ * Pass showStreet in the footer. Other surfaces stay city and region,
+ * matching the hidden-address listing.
  */
-export function NapBlock({ className, tone = 'contact' }: NapBlockProps) {
+export function NapBlock({
+  className,
+  tone = 'contact',
+  showStreet = false,
+}: NapBlockProps) {
   const phone = site.phone;
   const isFooter = tone === 'footer';
-  const text = isFooter ? 'text-cream/75' : 'text-ink';
+  const text = isFooter ? 'text-cream/85' : 'text-ink';
   const link = isFooter
-    ? 'text-cream/75 hover:text-cream'
+    ? 'text-cream underline-offset-4 hover:text-white hover:underline'
     : 'text-navy hover:text-ocean';
   const nameClass = isFooter
-    ? 'font-display text-xl text-cream'
+    ? 'font-display text-2xl text-cream'
     : 'text-lg font-medium text-navy';
 
   return (
     <address
       className={cn(
         'not-italic',
-        isFooter ? 'mt-4 space-y-1 font-mono text-sm' : 'mt-1 space-y-1 text-lg',
+        isFooter ? 'mt-6 space-y-1 text-base leading-relaxed' : 'mt-1 space-y-1 text-lg',
         text,
         className,
       )}
     >
       <p className={cn(nameClass, 'break-words')}>{site.napName}</p>
+      {showStreet ? <p className="break-words">{site.officeStreet}</p> : null}
       <p className="break-words">{siteCityLine()}</p>
       {phone ? (
         <p>

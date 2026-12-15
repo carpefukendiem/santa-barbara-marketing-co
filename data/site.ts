@@ -39,6 +39,11 @@ export const site = {
     addressCountry: 'US',
   },
   /**
+   * Footer display only. JSON-LD stays a service-area address with no
+   * streetAddress, matching the hidden-address listing.
+   */
+  officeStreet: '10 E Yanonali St Ste 150',
+  /**
    * Santa Barbara County places served. Used in schema areaServed and copy.
    * Includes incorporated cities and named communities (no separate thin pages
    * for every place).
