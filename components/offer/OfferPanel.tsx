@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { pricingPlan } from '@/data/pricing';
 import { primaryCta } from '@/data/navigation';
@@ -41,7 +40,7 @@ export function OfferPanel({ className }: { className?: string }) {
       <div className="mt-4 flex flex-col items-stretch gap-3 sm:mt-5">
         <Button
           onClick={() => trackEvent('home_enroll_click', { location: 'home_hero' })}
-          href="/get-started#pricing-card-checkout"
+          href="/get-started"
           className="justify-center"
         >
           Start The Local Lead Plan, {formatUsd(pricingPlan.monthlyAmount)}/mo
