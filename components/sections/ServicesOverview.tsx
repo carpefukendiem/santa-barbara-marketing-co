@@ -12,7 +12,7 @@ import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory } from '@/data/faqs';
 import { NumberedList } from '@/components/ui/NumberedList';
-import { printServices } from '@/data/printServices';
+import { printHub, printServices } from '@/data/printServices';
 import { pricingPlan } from '@/data/pricing';
 import { getService, services, type ServiceNavGroup } from '@/data/services';
 import { primaryCta } from '@/data/navigation';
@@ -111,12 +111,18 @@ export function ServicesOverview() {
                 href: `/services/${service.slug}`,
                 group: index === 0 ? 'Digital Marketing' : undefined,
               })),
+              {
+                index: services.length + 1,
+                name: printHub.name,
+                description: printHub.subhead,
+                href: `/services/${printHub.slug}`,
+                group: 'Print & Apparel',
+              },
               ...printServices.map((service, index) => ({
-                index: services.length + index + 1,
+                index: services.length + index + 2,
                 name: service.name,
                 description: service.cardBlurb,
                 href: `/services/${service.slug}`,
-                group: index === 0 ? 'Print & Apparel' : undefined,
               })),
             ]}
           />

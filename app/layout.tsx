@@ -67,6 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${sourceSerif.variable} ${sourceSerifItalic.variable} ${inter.variable} ${jetbrains.variable}`}
     >
       <head>
