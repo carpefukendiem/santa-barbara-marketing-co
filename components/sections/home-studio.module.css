@@ -486,6 +486,94 @@
   min-width: 0;
 }
 
+.alaGrid {
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .alaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .alaGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.alaCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: 1.25rem 1.2rem 1.3rem;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 10px 24px rgb(11 31 51 / 0.05);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.alaCard:hover {
+  box-shadow: 0 16px 32px rgb(11 31 51 / 0.1);
+}
+
+.alaCard:focus-visible {
+  outline: 2px solid #8b6914;
+  outline-offset: 3px;
+}
+
+.alaDot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px rgb(11 31 51 / 0.04);
+}
+
+.alaCardPrice {
+  margin: 0.85rem 0 0 !important;
+  font-family: var(--font-mono);
+  font-size: 0.875rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b6914 !important;
+}
+
+.alaCard h3 {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.alaCard p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.alaCardLink {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--navy);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alaCard:hover {
+    transform: translateY(-3px);
+  }
+}
+
 .flagshipBar {
   margin-top: 1.15rem;
   display: grid;
@@ -607,7 +695,8 @@
   .cardCta,
   .alaCta,
   .flagshipCta,
-  .featureLink {
+  .featureLink,
+  .alaCard {
     transition: none;
     transform: none;
   }

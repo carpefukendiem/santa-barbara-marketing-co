@@ -283,6 +283,92 @@ export async function submitWebsiteLead(
   }
 }
 
+export type ALaCarteBuyerSync = {
+  name: string;
+  email: string;
+  phone?: string;
+  services: string[];
+  serviceNames: string[];
+  amountTotalCents?: number | null;
+  sessionId: string;
+  citationMaintenanceDay91: boolean;
+};
+
+export async function syncALaCarteBuyer(
+  buyer: ALaCarteBuyerSync,
+): Promise<void> {
+  const locationId = process.env.GHL_LOCATION_ID;
+  if (!process.env.GHL_PRIVATE_TOKEN || !locationId) {
+    console.info('[ghl] skipping a la carte sync: CRM env not set');
+    return;
+  }
+
+  const { firstName, lastName } = splitName(buyer.name || 'A la carte buyer');
+  const tags = [
+    'a-la-carte-buyer',
+    ...buyer.services.map((slug) => `service:${slug}`),
+    ...(buyer.citationMaintenanceDay91 ? ['citation-maintenance-day91'] : []),
+  ];
+
+  try {
+    const result = await ghlFetch<{ contact?: { id?: string }; id?: string }>(
+      '/contacts/upsert',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          locationId,
+          firstName,
+          lastName,
+          email: buyer.email,
+          ...(buyer.phone ? { phone: buyer.phone } : {}),
+          source: 'Website a la carte checkout',
+          tags,
+        }),
+      },
+    );
+    const contactId = result.contact?.id ?? result.id;
+    if (!contactId) return;
+
+    const amount =
+      typeof buyer.amountTotalCents === 'number'
+        ? `$${(buyer.amountTotalCents / 100).toFixed(2)}`
+        : 'amount unavailable';
+    const note = [
+      `A la carte purchase: ${buyer.serviceNames.join(', ') || buyer.services.join(', ')}.`,
+      `Total paid: ${amount}.`,
+      `Stripe session ${buyer.sessionId}.`,
+      buyer.citationMaintenanceDay91
+        ? 'Includes $300 3-month Local Citation Campaign build; optional $49/month ongoing maintenance starts Day 91.'
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    try {
+      const existing = await ghlFetch<{
+        notes?: Array<{ body?: string | null }>;
+      }>(`/contacts/${contactId}/notes`, { method: 'GET' });
+      const alreadyNoted = (existing.notes ?? []).some((item) =>
+        item.body?.includes(buyer.sessionId),
+      );
+      if (alreadyNoted) return;
+    } catch (error) {
+      console.error('[ghl] a la carte note lookup failed', error);
+    }
+
+    try {
+      await ghlFetch(`/contacts/${contactId}/notes`, {
+        method: 'POST',
+        body: JSON.stringify({ body: note }),
+      });
+    } catch (error) {
+      console.error('[ghl] a la carte note failed', error);
+    }
+  } catch (error) {
+    console.error('[ghl] a la carte buyer sync failed', error);
+  }
+}
+
 export async function recordCheckoutStart(input: {
   name: string;
   email: string;

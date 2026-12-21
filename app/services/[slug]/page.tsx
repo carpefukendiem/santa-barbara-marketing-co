@@ -3,10 +3,9 @@ import { notFound } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo';
 import { getService, services } from '@/data/services';
 import { getPrintService, printServices } from '@/data/printServices';
-import { ppcManagement } from '@/data/ppc-management';
+import { getALaCarteService } from '@/data/a-la-carte-services';
 import { ServicePageContent } from '@/components/sections/ServicePageContent';
 import { PrintServicePageContent } from '@/components/sections/PrintServicePageContent';
-import { PpcManagementPageContent } from '@/components/sections/PpcManagementPageContent';
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
@@ -14,7 +13,9 @@ type ServicePageProps = {
 
 export function generateStaticParams() {
   return [
-    ...services.map((service) => ({ slug: service.slug })),
+    ...services
+      .filter((service) => service.slug !== 'google-ads')
+      .map((service) => ({ slug: service.slug })),
     ...printServices.map((service) => ({ slug: service.slug })),
   ];
 }
@@ -33,12 +34,8 @@ export async function generateMetadata({
       path: `/services/${print.slug}`,
     });
   }
-  if (slug === ppcManagement.slug) {
-    return buildMetadata({
-      title: ppcManagement.metaTitle,
-      description: ppcManagement.metaDescription,
-      path: ppcManagement.href,
-    });
+  if (getALaCarteService(slug)) {
+    return { title: 'Service not found' };
   }
   const service = getService(slug);
   if (!service) {
@@ -57,8 +54,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
   if (print) {
     return <PrintServicePageContent service={print} />;
   }
-  if (slug === ppcManagement.slug) {
-    return <PpcManagementPageContent />;
+  if (getALaCarteService(slug)) {
+    notFound();
   }
   const service = getService(slug);
   if (!service) {

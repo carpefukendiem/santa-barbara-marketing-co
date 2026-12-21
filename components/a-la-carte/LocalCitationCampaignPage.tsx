@@ -1,3 +1,4 @@
+import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { CheckoutCta } from '@/components/a-la-carte/CheckoutCta';
 import {
@@ -165,6 +166,11 @@ export function LocalCitationCampaignPage() {
               <CheckoutCta href={checkoutHref} className={styles.primaryCta}>
                 Start my citation campaign
               </CheckoutCta>
+              <AddToBundleButton
+                slug={localCitationCampaign.slug}
+                tone="dark"
+                addedLabel="Added ✓"
+              />
               <p className={styles.disclosure}>{disclosure}</p>
               <p className={styles.disclosure}>{microLine}</p>
               <a href="tel:8053077600" className={styles.secondaryCta}>
@@ -330,6 +336,11 @@ export function LocalCitationCampaignPage() {
             <CheckoutCta href={checkoutHref} className={styles.lightCta}>
               Start my citation campaign
             </CheckoutCta>
+            <AddToBundleButton
+              slug={localCitationCampaign.slug}
+              tone="dark"
+              addedLabel="Added ✓"
+            />
           </div>
           <p className={styles.disclosure}>{disclosure}</p>
           <p className={styles.contact}>

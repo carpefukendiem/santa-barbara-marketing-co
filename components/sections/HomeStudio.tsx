@@ -8,6 +8,7 @@ import type { HomepageCopy } from '@/data/homepage-variants';
 import { getHomepageCopy } from '@/data/homepage-variants';
 import {
   checkoutUrlFor,
+  gridALaCarteServices,
   localCitationCampaign,
 } from '@/data/a-la-carte-services';
 import {
@@ -248,6 +249,23 @@ export function HomeStudio({
               <CitationProofReport compact />
             </div>
           </article>
+          <ul className={styles.alaGrid}>
+            {gridALaCarteServices.map((service) => (
+              <li key={service.slug}>
+                <Link className={styles.alaCard} href={service.href}>
+                  <span
+                    className={styles.alaDot}
+                    style={{ background: service.accent }}
+                    aria-hidden="true"
+                  />
+                  <p className={styles.alaCardPrice}>{service.priceLabel}</p>
+                  <h3>{service.shortName}</h3>
+                  <p>{service.cardPromise}</p>
+                  <span className={styles.alaCardLink}>See {service.shortName}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
           <aside className={styles.flagshipBar}>
             <div>
               <p className={styles.flagshipKicker}>Flagship system</p>

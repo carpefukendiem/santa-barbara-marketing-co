@@ -3,8 +3,10 @@ import { describe, it } from 'node:test';
 import {
   LOCAL_CITATION_CHECKOUT_URL,
   checkoutUrlFor,
+  googleAdsManagement,
   localCitationCampaign,
   resolveCheckoutUrl,
+  socialPosting,
 } from '@/data/a-la-carte-services';
 
 describe('a la carte checkout slot', () => {
@@ -50,6 +52,37 @@ describe('a la carte checkout slot', () => {
       delete process.env.NEXT_PUBLIC_CITATION_CHECKOUT_URL;
     } else {
       process.env.NEXT_PUBLIC_CITATION_CHECKOUT_URL = previous;
+    }
+  });
+
+  it('defaults new à la carte services to the get-started slot', () => {
+    const previousAds = process.env.NEXT_PUBLIC_GOOGLE_ADS_CHECKOUT_URL;
+    const previousPosting = process.env.NEXT_PUBLIC_SOCIAL_POSTING_CHECKOUT_URL;
+    delete process.env.NEXT_PUBLIC_GOOGLE_ADS_CHECKOUT_URL;
+    delete process.env.NEXT_PUBLIC_SOCIAL_POSTING_CHECKOUT_URL;
+    assert.equal(
+      checkoutUrlFor(googleAdsManagement),
+      '/get-started?service=google-ads',
+    );
+    assert.equal(
+      checkoutUrlFor(socialPosting),
+      '/get-started?service=social-posting',
+    );
+    process.env.NEXT_PUBLIC_GOOGLE_ADS_CHECKOUT_URL =
+      'https://pay.example.test/google-ads';
+    assert.equal(
+      checkoutUrlFor(googleAdsManagement),
+      'https://pay.example.test/google-ads',
+    );
+    if (previousAds === undefined) {
+      delete process.env.NEXT_PUBLIC_GOOGLE_ADS_CHECKOUT_URL;
+    } else {
+      process.env.NEXT_PUBLIC_GOOGLE_ADS_CHECKOUT_URL = previousAds;
+    }
+    if (previousPosting === undefined) {
+      delete process.env.NEXT_PUBLIC_SOCIAL_POSTING_CHECKOUT_URL;
+    } else {
+      process.env.NEXT_PUBLIC_SOCIAL_POSTING_CHECKOUT_URL = previousPosting;
     }
   });
 });

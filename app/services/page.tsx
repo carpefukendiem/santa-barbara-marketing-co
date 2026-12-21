@@ -8,6 +8,11 @@ export const metadata = buildMetadata({
   path: '/services',
 });
 
-export default function ServicesPage() {
-  return <ServicesOverview />;
+export default async function ServicesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ checkout?: string }>;
+}) {
+  const { checkout } = await searchParams;
+  return <ServicesOverview checkoutCanceled={checkout === 'canceled'} />;
 }

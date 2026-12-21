@@ -13,6 +13,7 @@ import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory } from '@/data/faqs';
 import { NumberedList } from '@/components/ui/NumberedList';
+import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
 import { aLaCarteServices } from '@/data/a-la-carte-services';
 import { printHub, printServices } from '@/data/printServices';
 import { pricingPlan } from '@/data/pricing';
@@ -55,11 +56,21 @@ const scenarios = [
   },
 ] as const;
 
-export function ServicesOverview() {
+export function ServicesOverview({
+  checkoutCanceled = false,
+}: {
+  checkoutCanceled?: boolean;
+}) {
   const faqs = faqsByCategory('working-together');
 
   return (
     <>
+      {checkoutCanceled ? (
+        <div className="bg-navy px-6 py-4 text-center text-base text-cream">
+          Checkout was canceled. Your bundle is still saved on this device. You
+          can reopen it from the bundle bar, or call (805) 307-7600.
+        </div>
+      ) : null}
       <JsonLd
         data={[
           webPageSchema({
@@ -157,19 +168,27 @@ export function ServicesOverview() {
           <p className="mt-4 max-w-[65ch] text-lg text-stone">
             Book a focused, done-for-you project without starting The Local
             Lead Plan. Our Santa Barbara team handles every step white-glove.
-            Each offer has its own page, price, and checkout path.
+            Each offer has its own page, price, and checkout path. You can also
+            add more than one service to a bundle and check them out together.
           </p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {aLaCarteServices.map((service) => (
               <li key={service.slug}>
                 <Card className="flex h-full flex-col p-7">
-                  <h3 className="text-h3 text-navy">{service.name}</h3>
-                  <p className="mt-3 flex-1 text-stone">{service.cardBlurb}</p>
+                  <p className="font-mono text-sm uppercase tracking-[0.12em] text-ocean">
+                    {service.priceLabel}
+                  </p>
+                  <h3 className="mt-3 text-h3 text-navy">{service.name}</h3>
+                  <p className="mt-3 flex-1 text-stone">{service.cardPromise}</p>
                   <p className="mt-4 text-base text-navy">
                     {service.billingDisclosure}
                   </p>
-                  <div className="mt-6">
+                  <div className="mt-6 flex flex-wrap gap-3">
                     <Button href={service.href}>See {service.shortName}</Button>
+                    <AddToBundleButton
+                      slug={service.slug}
+                      addedLabel="In Bundle ✓"
+                    />
                   </div>
                 </Card>
               </li>

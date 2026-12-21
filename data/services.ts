@@ -351,10 +351,12 @@ export const services: Service[] = [
     icon: 'google-ads',
     iconBg: 'var(--sbmc-peach)',
     dateModified: ppcManagement.dateModified,
-    cardBlurb: ppcManagement.cardBlurb,
-    metaTitle: ppcManagement.metaTitle,
-    metaDescription: ppcManagement.metaDescription,
-    h1: ppcManagement.h1,
+    cardBlurb:
+      'White-glove Google Ads management for $150/mo. You pay Google for ad spend and own the account.',
+    metaTitle: 'Google Ads Management for $150/mo',
+    metaDescription:
+      'White-glove Google Ads management for $150/mo plus ad spend paid directly to Google. You own the account. No setup fee and no percentage-of-spend markup.',
+    h1: 'High-intent Google Ads, managed for $150 a month.',
     eyebrow: ppcManagement.eyebrow,
     heroLede: ppcManagement.heroLede,
     problemFraming: [
