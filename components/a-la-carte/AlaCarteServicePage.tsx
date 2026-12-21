@@ -74,17 +74,21 @@ export function AlaCarteServicePage({
               </div>
             </div>
             <div className={styles.ctaStack}>
-              <ALaCartePayButton
-                serviceSlugs={[service.slug]}
-                className={styles.primaryCta}
-              >
-                Pay now
-              </ALaCartePayButton>
-              <AddToBundleButton
-                slug={service.slug}
-                tone={lightHero ? 'light' : 'dark'}
-                addedLabel="Added ✓"
-              />
+              <div className={styles.ctaRow}>
+                <ALaCartePayButton
+                  serviceSlugs={[service.slug]}
+                  className={styles.primaryCta}
+                  wrapperClassName={styles.ctaPay}
+                >
+                  Pay now
+                </ALaCartePayButton>
+                <AddToBundleButton
+                  slug={service.slug}
+                  tone={lightHero ? 'light' : 'dark'}
+                  addedLabel="Added ✓"
+                  className={styles.heroBundleCta}
+                />
+              </div>
               <p className={styles.disclosure}>{service.billingDisclosure}</p>
               <p className={styles.disclosure}>{service.postCheckoutNote}</p>
               <a href="tel:8053077600" className={styles.secondaryCta}>

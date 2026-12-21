@@ -56,21 +56,23 @@ export function BundleChrome() {
 
   return (
     <>
-      <div className={styles.bar} role="region" aria-label="Service bundle">
-        <button
-          type="button"
-          className={styles.barButton}
-          onClick={openDrawer}
-        >
-          <span className={styles.barCount}>{count}</span>
-          <span>
-            {count === 1 ? '1 service in bundle' : `${count} services in bundle`}
-          </span>
-          <span className={styles.barTotal}>
-            {formatBundleUsd(summary.dueToday)} due today
-          </span>
-        </button>
-      </div>
+      {drawerOpen ? null : (
+        <div className={styles.bar} role="region" aria-label="Service bundle">
+          <button
+            type="button"
+            className={styles.barButton}
+            onClick={openDrawer}
+          >
+            <span className={styles.barCount}>{count}</span>
+            <span>
+              {count === 1 ? '1 service in bundle' : `${count} services in bundle`}
+            </span>
+            <span className={styles.barTotal}>
+              {formatBundleUsd(summary.dueToday)} due today
+            </span>
+          </button>
+        </div>
+      )}
 
       {drawerOpen ? (
         <div className={styles.overlay}>

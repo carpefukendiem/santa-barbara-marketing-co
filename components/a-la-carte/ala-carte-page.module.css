@@ -103,7 +103,7 @@
   isolation: isolate;
   background: var(--hero-bg);
   color: var(--hero-ink);
-  padding: calc(var(--header-height) + 2.5rem) 1.5rem 4.5rem;
+  padding: calc(var(--header-height) + 1.15rem) 1.5rem 2.75rem;
 }
 
 .ambient {
@@ -267,7 +267,7 @@
 }
 
 .hero h1 {
-  margin: 1.15rem 0 0;
+  margin: 0.85rem 0 0;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(2.2rem, 5.4vw, 3.9rem);
@@ -277,7 +277,7 @@
 }
 
 .lede {
-  margin: 1.25rem 0 0;
+  margin: 0.95rem 0 0;
   max-width: 38rem;
   font-size: 1.125rem;
   line-height: 1.65;
@@ -288,7 +288,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 1.75rem;
-  margin-top: 1.75rem;
+  margin-top: 1.2rem;
 }
 
 .priceBlock p:first-child {
@@ -314,10 +314,21 @@
 }
 
 .ctaStack {
-  margin-top: 1.75rem;
+  margin-top: 1.2rem;
   display: grid;
   gap: 0.85rem;
   max-width: 36rem;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ctaPay {
+  display: inline-flex;
 }
 
 .primaryCta,
@@ -326,15 +337,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: auto;
   min-height: 3.15rem;
-  padding: 0.85rem 1.35rem;
-  border: 0;
+  padding: 0.875rem 1.75rem;
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ctaRow .primaryCta,
+.ctaRow .heroBundleCta {
+  width: auto;
+  min-height: 3.15rem;
+  padding: 0.875rem 1.75rem;
+}
+
+.primaryCta,
+.secondaryCta,
+.lightCta {
+  border: 0;
 }
 
 .primaryCta:disabled,
@@ -376,7 +400,8 @@
 
 .primaryCta:focus-visible,
 .secondaryCta:focus-visible,
-.lightCta:focus-visible {
+.lightCta:focus-visible,
+.heroBundleCta:focus-visible {
   outline: 2px solid var(--ochre);
   outline-offset: 3px;
 }
@@ -901,6 +926,17 @@
   .close {
     padding-left: 1.15rem;
     padding-right: 1.15rem;
+  }
+
+  .ctaRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ctaPay,
+  .ctaRow .primaryCta,
+  .ctaRow .heroBundleCta {
+    width: 100%;
   }
 
   .secondaryCta {

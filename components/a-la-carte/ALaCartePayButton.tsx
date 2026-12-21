@@ -8,12 +8,14 @@ type ALaCartePayButtonProps = {
   serviceSlugs: string[];
   children: ReactNode;
   className?: string;
+  wrapperClassName?: string;
 };
 
 export function ALaCartePayButton({
   serviceSlugs,
   children,
   className,
+  wrapperClassName,
 }: ALaCartePayButtonProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,7 +52,7 @@ export function ALaCartePayButton({
   }
 
   return (
-    <div>
+    <div className={wrapperClassName}>
       <button
         type="button"
         className={cn(className)}
