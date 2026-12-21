@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
+import { ALaCarteCardThumb } from '@/components/a-la-carte/ALaCarteCardThumb';
 import { CheckoutCta } from '@/components/a-la-carte/CheckoutCta';
 import { CitationProofReport } from '@/components/a-la-carte/CitationGraphics';
 import { photos } from '@/data/images';
@@ -253,15 +254,18 @@ export function HomeStudio({
             {gridALaCarteServices.map((service) => (
               <li key={service.slug}>
                 <Link className={styles.alaCard} href={service.href}>
-                  <span
-                    className={styles.alaDot}
-                    style={{ background: service.accent }}
-                    aria-hidden="true"
-                  />
-                  <p className={styles.alaCardPrice}>{service.priceLabel}</p>
-                  <h3>{service.shortName}</h3>
-                  <p>{service.cardPromise}</p>
-                  <span className={styles.alaCardLink}>See {service.shortName}</span>
+                  <ALaCarteCardThumb service={service} />
+                  <span className={styles.alaCardBody}>
+                    <span
+                      className={styles.alaDot}
+                      style={{ background: service.accent }}
+                      aria-hidden="true"
+                    />
+                    <p className={styles.alaCardPrice}>{service.priceLabel}</p>
+                    <h3>{service.shortName}</h3>
+                    <p>{service.cardPromise}</p>
+                    <span className={styles.alaCardLink}>See {service.shortName}</span>
+                  </span>
                 </Link>
               </li>
             ))}

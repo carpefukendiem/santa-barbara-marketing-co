@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import {
   LOCAL_CITATION_CHECKOUT_URL,
   checkoutUrlFor,
+  aLaCarteServices,
   googleAdsManagement,
   localCitationCampaign,
   resolveCheckoutUrl,
@@ -83,6 +84,16 @@ describe('a la carte checkout slot', () => {
       delete process.env.NEXT_PUBLIC_SOCIAL_POSTING_CHECKOUT_URL;
     } else {
       process.env.NEXT_PUBLIC_SOCIAL_POSTING_CHECKOUT_URL = previousPosting;
+    }
+  });
+
+  it('gives every a la carte service a visual path and alt text', () => {
+    assert.equal(aLaCarteServices.length, 7);
+    for (const service of aLaCarteServices) {
+      assert.match(service.visualSrc, /^\/images\/a-la-carte\/.+\.webp$/);
+      assert.ok(service.visualAlt.trim().length > 12);
+      assert.ok(service.visualTitle.trim().length > 8);
+      assert.ok(service.visualLead.trim().length > 20);
     }
   });
 });

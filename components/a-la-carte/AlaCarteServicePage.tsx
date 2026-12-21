@@ -1,6 +1,7 @@
 import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
 import { ALaCartePayButton } from '@/components/a-la-carte/ALaCartePayButton';
 import { AlaCarteHeroGraphic } from '@/components/a-la-carte/AlaCarteHeroGraphics';
+import { ALaCarteVisualShowcase } from '@/components/a-la-carte/ALaCarteVisualShowcase';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQAccordion } from '@/components/ui/Accordion';
@@ -99,6 +100,8 @@ export function AlaCarteServicePage({
           <AlaCarteHeroGraphic theme={service.theme} />
         </div>
       </section>
+
+      <ALaCarteVisualShowcase service={service} />
 
       <section className={styles.section} aria-labelledby={`${service.slug}-proof`}>
         <div className={styles.wrap}>

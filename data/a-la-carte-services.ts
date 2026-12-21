@@ -54,6 +54,10 @@ export type ALaCarteService = {
   accent: string;
   featured: boolean;
   theme: ALaCarteTheme;
+  visualSrc: string;
+  visualAlt: string;
+  visualTitle: string;
+  visualLead: string;
   ctaLabel: string;
   metaTitle: string;
   metaDescription: string;
@@ -100,6 +104,12 @@ export const localCitationCampaign: ALaCarteService = {
   accent: '#b8432b',
   featured: true,
   theme: 'citation',
+  visualSrc: '/images/a-la-carte/local-citation-visual.webp',
+  visualAlt:
+    'Gold map pin on a dark coastal relief, linked by fine lines to a ring of green markers.',
+  visualTitle: 'One master record, built by hand.',
+  visualLead:
+    'We lock the NAP, clean duplicates, and fill out each listing ourselves. Every login stays in your name.',
   ctaLabel: 'Start my citation campaign',
   metaTitle:
     'Local Citation Campaign | Done-for-You Listings for Santa Barbara Businesses',
@@ -210,6 +220,12 @@ export const googleAdsManagement: ALaCarteService = {
   accent: '#2f6fed',
   featured: false,
   theme: 'google-ads',
+  visualSrc: '/images/a-la-carte/google-ads-visual.webp',
+  visualAlt:
+    'Precision lens sending a blue beam onto a glowing green local target.',
+  visualTitle: 'Search work, aimed with care.',
+  visualLead:
+    'Our team maps local intent, writes the ads, and watches the account so spend stays on the jobs you actually want.',
   ctaLabel: 'Start Google Ads management',
   metaTitle: 'Google Ads Management for $150/mo',
   metaDescription:
@@ -297,6 +313,12 @@ export const socialAdsManagement: ALaCarteService = {
   accent: '#e07a5f',
   featured: false,
   theme: 'social-ads',
+  visualSrc: '/images/a-la-carte/social-ads-visual.webp',
+  visualAlt:
+    'Studio lights illuminating translucent ad frames in warm coral light.',
+  visualTitle: 'Creative built in the studio, then launched.',
+  visualLead:
+    'Custom graphics, local targeting, and lead routing are handled for you. Ad spend stays on your Meta account.',
   ctaLabel: 'Start social ads',
   metaTitle: 'Facebook and Instagram Ads for $200/mo',
   metaDescription:
@@ -384,6 +406,12 @@ export const localSeoTechnicalOptimization: ALaCarteService = {
   accent: '#d9a441',
   featured: false,
   theme: 'local-seo-technical',
+  visualSrc: '/images/a-la-carte/local-seo-technical-visual.webp',
+  visualAlt:
+    'Gold wireframe structure on a dark grid, circled by a soft green scan ring.',
+  visualTitle: 'A technical pass, then a report you can read.',
+  visualLead:
+    'We crawl the site, repair the structure, add local schema, and write down what changed.',
   ctaLabel: 'Book the technical SEO report',
   metaTitle: 'Local SEO Technical Optimization for $500',
   metaDescription:
@@ -469,6 +497,12 @@ export const websiteHosting: ALaCarteService = {
   accent: '#2bb3a8',
   featured: false,
   theme: 'website-hosting',
+  visualSrc: '/images/a-la-carte/website-hosting-visual.webp',
+  visualAlt:
+    'Faceted dark vault with a teal core, sending light along a ring of edge nodes.',
+  visualTitle: 'Hosting with a local team behind the vault.',
+  visualLead:
+    'Edge delivery, SSL, backups, and monitoring stay under our care, with a Santa Barbara number if you need help.',
   ctaLabel: 'Start website hosting',
   metaTitle: 'Managed Website Hosting for $40/mo',
   metaDescription:
@@ -556,6 +590,12 @@ export const technicalSetup: ALaCarteService = {
   accent: '#3ec6e0',
   featured: false,
   theme: 'technical-setup',
+  visualSrc: '/images/a-la-carte/technical-setup-visual.webp',
+  visualAlt:
+    'Glass signal blocks feeding blue and amber light into a central glowing sphere.',
+  visualTitle: 'Tracking installed in accounts you own.',
+  visualLead:
+    'GA4, Search Console, pixels, and conversion tags are set and verified before we call the work done.',
   ctaLabel: 'Start technical setup',
   metaTitle: 'Technical Setup: GA4, Pixel, and Conversion Tracking for $400',
   metaDescription:
@@ -641,6 +681,12 @@ export const socialPosting: ALaCarteService = {
   accent: '#c46b4a',
   featured: false,
   theme: 'social-posting',
+  visualSrc: '/images/a-la-carte/social-posting-visual.webp',
+  visualAlt:
+    'Sunlit stone table with blank paper cards, a clay dish, olive leaves, and a black lens.',
+  visualTitle: 'A monthly calendar that sounds like your business.',
+  visualLead:
+    'Graphics, captions, and weekly publishing are handled white-glove, so your profiles stay active and local.',
   ctaLabel: 'Start social posting',
   metaTitle: 'Social Posting Service for $300/mo',
   metaDescription:

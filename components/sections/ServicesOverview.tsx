@@ -13,6 +13,7 @@ import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory } from '@/data/faqs';
 import { NumberedList } from '@/components/ui/NumberedList';
+import { ALaCarteCardThumb } from '@/components/a-la-carte/ALaCarteCardThumb';
 import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
 import { aLaCarteServices } from '@/data/a-la-carte-services';
 import { printHub, printServices } from '@/data/printServices';
@@ -174,21 +175,24 @@ export function ServicesOverview({
           <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {aLaCarteServices.map((service) => (
               <li key={service.slug}>
-                <Card className="flex h-full flex-col p-7">
-                  <p className="font-mono text-sm uppercase tracking-[0.12em] text-ocean">
-                    {service.priceLabel}
-                  </p>
-                  <h3 className="mt-3 text-h3 text-navy">{service.name}</h3>
-                  <p className="mt-3 flex-1 text-stone">{service.cardPromise}</p>
-                  <p className="mt-4 text-base text-navy">
-                    {service.billingDisclosure}
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Button href={service.href}>See {service.shortName}</Button>
-                    <AddToBundleButton
-                      slug={service.slug}
-                      addedLabel="In Bundle ✓"
-                    />
+                <Card className="flex h-full flex-col overflow-hidden rounded-2xl !border !border-rule !p-0">
+                  <ALaCarteCardThumb service={service} />
+                  <div className="flex flex-1 flex-col p-7">
+                    <p className="font-mono text-sm uppercase tracking-[0.12em] text-ocean">
+                      {service.priceLabel}
+                    </p>
+                    <h3 className="mt-3 text-h3 text-navy">{service.name}</h3>
+                    <p className="mt-3 flex-1 text-stone">{service.cardPromise}</p>
+                    <p className="mt-4 text-base text-navy">
+                      {service.billingDisclosure}
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <Button href={service.href}>See {service.shortName}</Button>
+                      <AddToBundleButton
+                        slug={service.slug}
+                        addedLabel="In Bundle ✓"
+                      />
+                    </div>
                   </div>
                 </Card>
               </li>

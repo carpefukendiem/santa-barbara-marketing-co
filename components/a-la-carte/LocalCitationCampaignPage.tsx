@@ -1,3 +1,4 @@
+import { ALaCarteVisualShowcase } from '@/components/a-la-carte/ALaCarteVisualShowcase';
 import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { CheckoutCta } from '@/components/a-la-carte/CheckoutCta';
@@ -181,6 +182,8 @@ export function LocalCitationCampaignPage() {
           <CitationProofReport />
         </div>
       </section>
+
+      <ALaCarteVisualShowcase service={localCitationCampaign} />
 
       <section className={styles.section} aria-labelledby="pain-title">
         <div className={styles.wrap}>
