@@ -9,6 +9,6 @@ const common = [
   '  X-Frame-Options: DENY',
   '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://link.rankingsb.com")',
 ]
-const out = ['/*', ...common, '', '/demos-static/*', '  X-Robots-Tag: noindex, nofollow', ''].join('\n')
+const out = ['/*', ...common, '', '/demos-static/*', '  X-Robots-Tag: noindex, nofollow', '', '/demo-previews/*', '  ! Cache-Control', '  Cache-Control: public, max-age=86400', '  X-Robots-Tag: noindex, nofollow', ''].join('\n')
 writeFileSync('.open-next/assets/_headers', out)
 console.log('wrote .open-next/assets/_headers')
