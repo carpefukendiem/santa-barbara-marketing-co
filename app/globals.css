@@ -68,6 +68,11 @@
 }
 
 :root {
+  --bg: #f7f1e6;
+  --surface: #ffffff;
+  --ink: #111418;
+  --muted: #3e4652;
+  --accent: #b8432b;
   --font-display: var(--font-source-serif), ui-serif, Georgia, 'Times New Roman', serif;
   --font-display-italic: var(--font-source-serif-italic), var(--font-source-serif), ui-serif, Georgia,
     'Times New Roman', serif;

@@ -46,6 +46,7 @@ export const megaColumns: MegaColumn[] = [
       { label: 'Local Service Ads', href: '/services/local-service-ads' },
       { label: 'Meta Ads', href: '/services/meta-ads' },
       { label: 'Google Business Profile', href: '/services/google-business-profile' },
+      { label: 'Local Citation Campaign', href: '/services/local-citation-campaign' },
       { label: 'Review Management', href: '/services/review-management' },
       { label: 'Web Design & Development', href: '/services/web-design' },
       { label: 'E-commerce Websites', href: '/services/ecommerce-websites' },

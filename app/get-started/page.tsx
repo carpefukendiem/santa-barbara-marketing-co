@@ -16,7 +16,7 @@ import { StickyEnrollBar } from '@/components/get-started/StickyEnrollBar';
 import { primaryCta } from '@/data/navigation';
 
 type GetStartedPageProps = {
-  searchParams: Promise<{ checkout?: string }>;
+  searchParams: Promise<{ checkout?: string; service?: string }>;
 };
 
 export const metadata: Metadata = buildMetadata({
@@ -27,13 +27,23 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function GetStartedPage({ searchParams }: GetStartedPageProps) {
-  const { checkout } = await searchParams;
+  const { checkout, service } = await searchParams;
   const checkoutAddons = publicAddons();
   const ppcSelectable = isAddonConfigured('ppc_management');
 
   return (
     <>
       {checkout === 'cancelled' ? <CancelBanner href={primaryCta.href} /> : null}
+      {service === 'local-citation-campaign' ? (
+        <div className="bg-navy px-6 py-4 text-center text-base text-cream">
+          This page enrolls The Local Lead Plan. To start the Local Citation
+          Campaign, use the checkout on{' '}
+          <Link href="/services/local-citation-campaign" className="underline">
+            the campaign page
+          </Link>
+          . After payment you will complete a quick Master NAP intake form.
+        </div>
+      ) : null}
       <JsonLd
         data={breadcrumbSchema([
           { name: 'Home', path: '/' },
@@ -54,7 +64,9 @@ export default async function GetStartedPage({ searchParams }: GetStartedPagePro
         disableReveal
         align="start"
         tightMobile
-        overlay={checkout !== 'cancelled'}
+        overlay={
+          checkout !== 'cancelled' && service !== 'local-citation-campaign'
+        }
         rightSlot={
           <div className="lg:sticky lg:top-8 space-y-4">
             <PricingCard

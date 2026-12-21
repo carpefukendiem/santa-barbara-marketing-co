@@ -12,6 +12,7 @@ import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory } from '@/data/faqs';
 import { NumberedList } from '@/components/ui/NumberedList';
+import { aLaCarteServices } from '@/data/a-la-carte-services';
 import { printServices } from '@/data/printServices';
 import { pricingPlan } from '@/data/pricing';
 import { getService, services, type ServiceNavGroup } from '@/data/services';
@@ -120,6 +121,33 @@ export function ServicesOverview() {
               })),
             ]}
           />
+        </Reveal>
+      </Section>
+
+      <Section bg="white">
+        <Reveal>
+          <Eyebrow>Self-serve</Eyebrow>
+          <Heading className="mt-4">Self-Serve and À La Carte Services</Heading>
+          <p className="mt-4 max-w-[65ch] text-lg text-stone">
+            Focused projects you can start without The Local Lead Plan. Each
+            offer has its own page, price, and checkout path.
+          </p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+            {aLaCarteServices.map((service) => (
+              <li key={service.slug}>
+                <Card className="flex h-full flex-col p-7">
+                  <h3 className="text-h3 text-navy">{service.name}</h3>
+                  <p className="mt-3 flex-1 text-stone">{service.cardBlurb}</p>
+                  <p className="mt-4 text-base text-navy">
+                    {service.billingDisclosure}
+                  </p>
+                  <div className="mt-6">
+                    <Button href={service.href}>See {service.shortName}</Button>
+                  </div>
+                </Card>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </Section>
 

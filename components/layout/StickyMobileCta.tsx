@@ -4,7 +4,14 @@ import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { primaryCta } from '@/data/navigation';
 
-const HIDDEN_ON = ['/', '/book-a-call', '/contact', '/get-started', '/pricing'];
+const HIDDEN_ON = [
+  '/',
+  '/book-a-call',
+  '/contact',
+  '/get-started',
+  '/pricing',
+  '/services/local-citation-campaign',
+];
 
 export function StickyMobileCta() {
   const pathname = usePathname();

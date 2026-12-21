@@ -81,6 +81,7 @@ Unfinished prospects stay off the index by not being registered. `/demos` and `/
 | `data/demos/` | Prospect demo registry + `/demos` index |
 | `data/navigation.ts` | Header, mega menu, footer, breadcrumbs |
 | `data/services.ts` | Digital marketing service pages |
+| `data/a-la-carte-services.ts` | Self-serve / à la carte offers and checkout URL slots |
 | `data/printServices.ts` | Print & apparel service pages and hub |
 | `data/locations.ts` | City landing pages |
 | `data/industries.ts` | Industry pages |

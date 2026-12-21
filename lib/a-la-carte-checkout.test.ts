@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import {
+  LOCAL_CITATION_CHECKOUT_URL,
+  checkoutUrlFor,
+  localCitationCampaign,
+  resolveCheckoutUrl,
+} from '@/data/a-la-carte-services';
+
+describe('a la carte checkout slot', () => {
+  it('defaults to the live Local Citation Campaign payment link', () => {
+    assert.equal(
+      LOCAL_CITATION_CHECKOUT_URL,
+      'https://link.sbmc.io/payment-link/6b28d5f7a17ab0498e057eee',
+    );
+    assert.equal(
+      resolveCheckoutUrl(undefined, LOCAL_CITATION_CHECKOUT_URL),
+      LOCAL_CITATION_CHECKOUT_URL,
+    );
+    assert.equal(
+      resolveCheckoutUrl('   ', LOCAL_CITATION_CHECKOUT_URL),
+      LOCAL_CITATION_CHECKOUT_URL,
+    );
+  });
+
+  it('uses a trimmed env override when present', () => {
+    assert.equal(
+      resolveCheckoutUrl(
+        ' https://pay.example.test/citation ',
+        LOCAL_CITATION_CHECKOUT_URL,
+      ),
+      'https://pay.example.test/citation',
+    );
+  });
+
+  it('reads the citation checkout slot from env or the live default', () => {
+    const previous = process.env.NEXT_PUBLIC_CITATION_CHECKOUT_URL;
+    delete process.env.NEXT_PUBLIC_CITATION_CHECKOUT_URL;
+    assert.equal(
+      checkoutUrlFor(localCitationCampaign),
+      LOCAL_CITATION_CHECKOUT_URL,
+    );
+    process.env.NEXT_PUBLIC_CITATION_CHECKOUT_URL =
+      'https://pay.example.test/live';
+    assert.equal(
+      checkoutUrlFor(localCitationCampaign),
+      'https://pay.example.test/live',
+    );
+    if (previous === undefined) {
+      delete process.env.NEXT_PUBLIC_CITATION_CHECKOUT_URL;
+    } else {
+      process.env.NEXT_PUBLIC_CITATION_CHECKOUT_URL = previous;
+    }
+  });
+});
