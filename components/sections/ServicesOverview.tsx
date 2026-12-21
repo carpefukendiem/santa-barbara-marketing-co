@@ -126,11 +126,12 @@ export function ServicesOverview() {
 
       <Section bg="white">
         <Reveal>
-          <Eyebrow>Self-serve</Eyebrow>
-          <Heading className="mt-4">Self-Serve and À La Carte Services</Heading>
+          <Eyebrow>À la carte</Eyebrow>
+          <Heading className="mt-4">À La Carte White-Glove Services</Heading>
           <p className="mt-4 max-w-[65ch] text-lg text-stone">
-            Focused projects you can start without The Local Lead Plan. Each
-            offer has its own page, price, and checkout path.
+            Book a focused, done-for-you project without starting The Local
+            Lead Plan. Our Santa Barbara team handles every step white-glove.
+            Each offer has its own page, price, and checkout path.
           </p>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {aLaCarteServices.map((service) => (

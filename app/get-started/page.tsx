@@ -41,7 +41,8 @@ export default async function GetStartedPage({ searchParams }: GetStartedPagePro
           <Link href="/services/local-citation-campaign" className="underline">
             the campaign page
           </Link>
-          . After payment you will complete a quick Master NAP intake form.
+          . After payment you will complete a quick Master NAP intake form, then
+          our team handles the campaign white-glove.
         </div>
       ) : null}
       <JsonLd

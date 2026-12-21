@@ -1,5 +1,5 @@
 /**
- * Self-serve / à la carte services.
+ * White-glove / à la carte services.
  *
  * Add a service here first. Pages, homepage cards, nav, sitemap, and schema
  * read from this list so layouts do not need a rewrite for the next offer.
@@ -71,13 +71,13 @@ export const localCitationCampaign: ALaCarteService = {
   shortName: 'Local Citation Campaign',
   navLabel: 'Local Citation Campaign',
   cardBlurb:
-    'A 3-month citation build for $300, then $49/mo maintenance. You own the logins.',
+    'A done-for-you 3-month citation build for $300, then $49/mo maintenance. You own the logins.',
   metaTitle: 'Local Citation Campaign for Santa Barbara Businesses',
   metaDescription:
     'Lock your NAP, clean duplicates, and submit optimized listings across the Big 4 plus 25 to 40 directories. $300 for 3 months, then $49/mo. You own the logins.',
   h1: 'Lock your listings. Keep the logins.',
   heroLede:
-    'A self-serve Local Citation Campaign for Santa Barbara County businesses. We lock the master NAP, build the optimization kit, audit what already exists, and submit 100% optimized listings. Then we keep watching for drift.',
+    'A done-for-you Local Citation Campaign for Santa Barbara County businesses. Online checkout just kicks it off. After a quick Master NAP intake, our local Santa Barbara team handles every audit, optimization, directory submission, verification follow-up, and monthly check white-glove.',
   dateModified: '2026-12-21',
   checkoutEnvKey: 'NEXT_PUBLIC_CITATION_CHECKOUT_URL',
   checkoutFallback: LOCAL_CITATION_CHECKOUT_URL,
@@ -86,10 +86,10 @@ export const localCitationCampaign: ALaCarteService = {
   billingDisclosure:
     '$300 today for your 3-month Local Citation Campaign, then $49/month ongoing maintenance starting in 90 days. Cancel anytime.',
   postCheckoutNote:
-    'Right after checkout you will complete a quick Master NAP intake form to kick off your 3-month campaign.',
+    'Online checkout just kicks it off. Right after payment you complete a quick Master NAP intake form, then our team handles the 3-month campaign white-glove.',
   schemaServiceType: 'Local citation building and NAP consistency',
   schemaDescription:
-    'Three-month local citation build with master NAP lock, listing audit, and optimized directory submissions, then optional ongoing citation maintenance.',
+    'Done-for-you three-month local citation build with master NAP lock, listing audit, and optimized directory submissions, then optional ongoing citation maintenance.',
   offers: [
     {
       name: '3-month Local Citation Campaign',
@@ -116,7 +116,7 @@ export const localCitationCampaign: ALaCarteService = {
     {
       question: 'What happens right after I pay?',
       answer:
-        'Checkout opens the Local Citation Campaign payment link. After payment you complete a quick Master NAP intake form so we can lock the legal or DBA name, address, phone, hours, and website URL, then start the 3-month build.',
+        'Checkout opens the Local Citation Campaign payment link and just kicks the work off. After payment you complete a quick Master NAP intake form so we can lock the legal or DBA name, address, phone, hours, and website URL. Then our Santa Barbara team handles the audit, optimization, submissions, and follow-up white-glove.',
     },
     {
       question: 'What happens on Day 91?',
@@ -131,7 +131,7 @@ export const localCitationCampaign: ALaCarteService = {
     {
       question: 'Is this the same as The Local Lead Plan?',
       answer:
-        'No. The Local Lead Plan is the flagship monthly system: website, local SEO, Google Business Profile work, and a full CRM, at $297/mo or $2,970/yr. The Local Citation Campaign is a self-serve citation project you can buy on its own.',
+        'No. The Local Lead Plan is the flagship monthly system: website, local SEO, Google Business Profile work, and a full CRM, at $297/mo or $2,970/yr. The Local Citation Campaign is a focused, done-for-you citation project you can book on its own.',
     },
     {
       question: 'Will citations guarantee a Map Pack ranking?',

@@ -95,7 +95,7 @@ export function LocalCitationCampaignPage() {
                 { label: localCitationCampaign.name },
               ]}
             />
-            <p className={styles.kicker}>Self-serve citation build</p>
+            <p className={styles.kicker}>White-glove citation build</p>
             <h1 id="citation-title">{localCitationCampaign.h1}</h1>
             <p className={styles.lede}>{localCitationCampaign.heroLede}</p>
             <div className={styles.priceRow}>
@@ -131,8 +131,9 @@ export function LocalCitationCampaignPage() {
         <div className={styles.wrap}>
           <h2 id="included-title">What the 3-month build covers</h2>
           <p className={styles.sectionLead}>
-            One location. One master record. Directories that agree with the
-            door, the license, and the website.
+            One location. One master record. Our team handles the audit,
+            optimization kit, and directory submissions so the listings agree
+            with the door, the license, and the website.
           </p>
           <div className={styles.includeGrid}>
             {included.map((item) => (
@@ -219,8 +220,9 @@ export function LocalCitationCampaignPage() {
         <div className={styles.wrap}>
           <h2 id="close-title">Start with a locked NAP.</h2>
           <p className={styles.closeLead}>
-            Santa Barbara Marketing Co builds the citation record, hands you the
-            logins, and keeps watch after Day 91 unless you cancel.
+            Santa Barbara Marketing Co builds the citation record white-glove,
+            hands you the logins, and keeps watch after Day 91 unless you
+            cancel.
           </p>
           <div className={styles.closeActions}>
             <CheckoutCta href={checkoutHref} className={styles.lightCta}>

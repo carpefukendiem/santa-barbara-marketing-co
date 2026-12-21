@@ -181,11 +181,13 @@ export function HomeStudio({
         aria-labelledby="ala-title"
       >
         <div className={styles.wrap}>
-          <p className={styles.kicker}>Self-serve</p>
-          <h2 id="ala-title">Self-Serve and À La Carte Services</h2>
+          <p className={styles.kicker}>À la carte</p>
+          <h2 id="ala-title">À La Carte White-Glove Services</h2>
           <p className={styles.lede}>
-            Buy a focused project without starting The Local Lead Plan. New
-            self-serve offers slot into this row as they are ready.
+            Book a focused, done-for-you project directly online without
+            starting The Local Lead Plan. Our local Santa Barbara team handles
+            every step white-glove from start to finish. New à la carte offers
+            slot into this row as they are ready.
           </p>
           <div className={styles.alaGrid}>
             {aLaCarteServices.map((service) => (
@@ -205,7 +207,7 @@ export function HomeStudio({
             <article className={styles.slot}>
               <h3>The Local Lead Plan stays the flagship</h3>
               <p>
-                Self-serve projects sit beside the monthly system. If you want
+                À la carte projects sit beside the monthly system. If you want
                 the website, full CRM, and follow-up handled together, start
                 The Local Lead Plan instead.
               </p>
@@ -248,9 +250,9 @@ export function HomeStudio({
             <article>
               <h3>Can I buy citations without the full plan?</h3>
               <p>
-                Yes. The {localCitationCampaign.name} is a self-serve project:
-                $300 for the 3-month build, then $49/month maintenance starting
-                in 90 days. Cancel anytime.
+                Yes. The {localCitationCampaign.name} is a done-for-you
+                white-glove project: $300 for the 3-month build, then $49/month
+                maintenance starting in 90 days. Cancel anytime.
               </p>
             </article>
           </div>
