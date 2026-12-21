@@ -20,6 +20,7 @@ export const contactSchema = z
     message: z.string().trim().min(8, 'A short message is required.').max(4000),
     interest: interestSchema,
     pagePath: z.string().trim().max(200).optional().or(z.literal('')),
+    pageUrl: z.string().trim().max(500).optional().or(z.literal('')),
     startedAt: z.number().int().positive(),
     attribution: z.object(attributionShape).optional(),
   })

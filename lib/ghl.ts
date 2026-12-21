@@ -1,11 +1,14 @@
 import { addonTags, type AddonId } from '@/lib/addons';
 import {
-  attributionCustomFields,
+  crmSafeAttributionCustomFields,
   emptyAttribution,
+  formatAttributionNote,
   type Attribution,
 } from '@/lib/attribution';
+import { LEAD_DELIVERY_ERROR, type LeadDeliveryResult, type LeadFormType } from '@/lib/lead-delivery';
 import { getLeadProvider } from '@/lib/leads';
 import type { ContactInput } from '@/lib/schemas';
+import { SITE_URL } from '@/lib/siteUrl';
 
 const GHL_BASE = 'https://services.leadconnectorhq.com';
 const GHL_VERSION = '2021-07-28';
@@ -15,6 +18,18 @@ const INTEREST_TAGS: Record<ContactInput['interest'], string> = {
   print: 'interest-print',
   both: 'interest-both',
   unsure: 'interest-unsure',
+};
+
+export type CrmCustomField = { key: string; field_value: string };
+
+export type CrmContactInput = {
+  name: string;
+  email?: string;
+  phone?: string;
+  companyName?: string;
+  source: string;
+  tags: string[];
+  customFields?: CrmCustomField[];
 };
 
 function splitName(name: string): { firstName: string; lastName: string } {
@@ -29,10 +44,14 @@ function pageSlug(path: string): string {
   return cleaned.replace(/[^\w/-]+/g, '-').slice(0, 80);
 }
 
+export function crmConfigured(): boolean {
+  return Boolean(process.env.GHL_PRIVATE_TOKEN && process.env.GHL_LOCATION_ID);
+}
+
 function headers(): HeadersInit {
   const token = process.env.GHL_PRIVATE_TOKEN;
   if (!token) {
-    throw new Error('GHL_PRIVATE_TOKEN is not set.');
+    throw new Error('CRM token is not set.');
   }
   return {
     Authorization: `Bearer ${token}`,
@@ -63,7 +82,7 @@ async function ghlFetch<T>(path: string, init: RequestInit): Promise<T> {
     }
     const status = response.status;
     const shouldRetry = (status === 429 || (status >= 500 && status <= 599)) && attempt < 1;
-    console.error('[ghl] request failed', {
+    console.error('[crm] request failed', {
       path,
       status,
       method: (init.method || 'GET').toString(),
@@ -78,22 +97,71 @@ async function ghlFetch<T>(path: string, init: RequestInit): Promise<T> {
       willRetry: shouldRetry,
     });
     if (!shouldRetry) {
-      throw new Error(`GHL ${path} failed (${status})`);
+      throw new Error(`CRM ${path} failed (${status})`);
     }
     attempt += 1;
     await new Promise((r) => setTimeout(r, 350));
   }
 }
 
+function compactCustomFields(fields: CrmCustomField[] | undefined): CrmCustomField[] {
+  if (!fields?.length) return [];
+  return fields.filter((field) => field.key.trim() && field.field_value.trim());
+}
+
+export async function upsertCrmContact(input: CrmContactInput): Promise<string> {
+  const locationId = process.env.GHL_LOCATION_ID;
+  if (!locationId) {
+    throw new Error('CRM location is not set.');
+  }
+  const { firstName, lastName } = splitName(input.name);
+  const customFields = compactCustomFields(input.customFields);
+  const payload = {
+    locationId,
+    firstName,
+    lastName,
+    ...(input.email ? { email: input.email } : {}),
+    ...(input.phone ? { phone: input.phone } : {}),
+    ...(input.companyName ? { companyName: input.companyName } : {}),
+    source: input.source,
+    tags: input.tags,
+    ...(customFields.length ? { customFields } : {}),
+  };
+
+  try {
+    const result = await ghlFetch<{ contact?: { id?: string }; id?: string }>(
+      '/contacts/upsert',
+      { method: 'POST', body: JSON.stringify(payload) },
+    );
+    const contactId = result.contact?.id ?? result.id;
+    if (!contactId) throw new Error('CRM upsert returned no contact id.');
+    return contactId;
+  } catch (error) {
+    if (!customFields.length) throw error;
+    console.error('[crm] upsert with custom fields failed, retrying without them', error);
+    const retryPayload = { ...payload };
+    delete retryPayload.customFields;
+    const result = await ghlFetch<{ contact?: { id?: string }; id?: string }>(
+      '/contacts/upsert',
+      { method: 'POST', body: JSON.stringify(retryPayload) },
+    );
+    const contactId = result.contact?.id ?? result.id;
+    if (!contactId) throw new Error('CRM upsert returned no contact id.');
+    return contactId;
+  }
+}
+
+export async function createCrmNote(contactId: string, body: string): Promise<void> {
+  await ghlFetch(`/contacts/${contactId}/notes`, {
+    method: 'POST',
+    body: JSON.stringify({ body }),
+  });
+}
+
 export async function upsertGhlContact(
   lead: ContactInput,
   pagePath: string,
 ): Promise<string | undefined> {
-  const locationId = process.env.GHL_LOCATION_ID;
-  if (!locationId) {
-    throw new Error('GHL_LOCATION_ID is not set.');
-  }
-  const { firstName, lastName } = splitName(lead.name);
   const tags = [
     'website-lead',
     pageSlug(pagePath),
@@ -103,26 +171,20 @@ export async function upsertGhlContact(
     if (!tags.includes('interest-print')) tags.push('interest-print');
   }
 
-  const payload = {
-    locationId,
-    firstName,
-    lastName,
+  return upsertCrmContact({
+    name: lead.name,
     email: lead.email,
-    ...(lead.phone ? { phone: lead.phone } : {}),
+    phone: lead.phone || undefined,
     companyName: lead.businessName,
-    source: `Website — ${pagePath || '/'}`,
+    source: `Website ${pagePath || '/'}`,
     tags,
     customFields: [
       { key: 'message', field_value: lead.message },
-      ...attributionCustomFields(lead.attribution),
+      { key: 'lead_page_url', field_value: lead.pageUrl || `${SITE_URL}${pagePath || '/'}` },
+      { key: 'lead_form_type', field_value: 'contact' },
+      ...crmSafeAttributionCustomFields(lead.attribution),
     ],
-  };
-
-  const result = await ghlFetch<{ contact?: { id?: string }; id?: string }>(
-    '/contacts/upsert',
-    { method: 'POST', body: JSON.stringify(payload) },
-  );
-  return result.contact?.id ?? result.id;
+  });
 }
 
 export async function createGhlOpportunity(
@@ -135,7 +197,7 @@ export async function createGhlOpportunity(
   const defaultStage = process.env.GHL_PIPELINE_STAGE_ID;
   const printStage = process.env.GHL_PRINT_STAGE_ID;
   if (!locationId || !pipelineId || !defaultStage) {
-    console.info('[ghl] skipping opportunity — pipeline env not fully set');
+    console.info('[crm] skipping opportunity because pipeline env is not fully set');
     return;
   }
   const printTagged = interest === 'print' || interest === 'both';
@@ -149,7 +211,7 @@ export async function createGhlOpportunity(
       pipelineId,
       pipelineStageId,
       contactId,
-      name: `${businessName} — website`,
+      name: `${businessName} website`,
       status: 'open',
       source: 'website',
     }),
@@ -172,7 +234,7 @@ export type PaidEnrollment = {
 export async function enrollPaidClient(enrollment: PaidEnrollment): Promise<void> {
   const locationId = process.env.GHL_LOCATION_ID;
   if (!process.env.GHL_PRIVATE_TOKEN || !locationId) {
-    console.info('[ghl] skipping paid enroll — GHL env not set');
+    console.info('[crm] skipping paid enroll because CRM env is not set');
     return;
   }
 
@@ -193,9 +255,9 @@ export async function enrollPaidClient(enrollment: PaidEnrollment): Promise<void
         email: enrollment.email,
         ...(enrollment.phone ? { phone: enrollment.phone } : {}),
         companyName: enrollment.businessName,
-        source: 'Website — /get-started',
+        source: 'Website /get-started',
         tags,
-        customFields: attributionCustomFields(enrollment.attribution ?? emptyAttribution()),
+        customFields: crmSafeAttributionCustomFields(enrollment.attribution ?? emptyAttribution()),
       }),
     },
   );
@@ -207,7 +269,7 @@ export async function enrollPaidClient(enrollment: PaidEnrollment): Promise<void
     ? `Add-ons: ${enrollment.addons.join(', ')}.`
     : '';
   const noteParts = [
-    `Local Lead Plan ${intervalLabel} — ${enrollment.status}.`,
+    `Local Lead Plan ${intervalLabel}: ${enrollment.status}.`,
     addonNote,
     enrollment.stripeCustomerId ? `Stripe customer ${enrollment.stripeCustomerId}.` : '',
     enrollment.stripeSubscriptionId
@@ -216,12 +278,9 @@ export async function enrollPaidClient(enrollment: PaidEnrollment): Promise<void
   ].filter(Boolean);
 
   try {
-    await ghlFetch(`/contacts/${contactId}/notes`, {
-      method: 'POST',
-      body: JSON.stringify({ body: noteParts.join(' ') }),
-    });
+    await createCrmNote(contactId, noteParts.join(' '));
   } catch (error) {
-    console.error('[ghl] paid note failed', error);
+    console.error('[crm] paid note failed', error);
   }
 
   if (enrollment.status !== 'paid') return;
@@ -234,7 +293,7 @@ export async function enrollPaidClient(enrollment: PaidEnrollment): Promise<void
         body: JSON.stringify({}),
       });
     } catch (error) {
-      console.error('[ghl] workflow enroll failed', error);
+      console.error('[crm] workflow enroll failed', error);
     }
   }
 
@@ -249,38 +308,85 @@ export async function enrollPaidClient(enrollment: PaidEnrollment): Promise<void
           pipelineId,
           pipelineStageId: paidStage,
           contactId,
-          name: `${enrollment.businessName || firstName} — Local Lead Plan ${intervalLabel}`,
+          name: `${enrollment.businessName || firstName} Local Lead Plan ${intervalLabel}`,
           status: 'open',
           source: 'website-checkout',
         }),
       });
     } catch (error) {
-      console.error('[ghl] paid opportunity failed', error);
+      console.error('[crm] paid opportunity failed', error);
     }
+  }
+}
+
+function websiteLeadNote(
+  lead: ContactInput,
+  pagePath: string,
+  pageUrl: string,
+  formType: LeadFormType,
+): string {
+  return [
+    `Form type: ${formType}`,
+    `Page URL: ${pageUrl}`,
+    `Page path: ${pagePath || '/'}`,
+    `Name: ${lead.name}`,
+    `Email: ${lead.email}`,
+    `Phone: ${lead.phone || '(none)'}`,
+    `Business: ${lead.businessName}`,
+    `Interest: ${lead.interest}`,
+    '',
+    'Message:',
+    lead.message,
+    '',
+    'Attribution:',
+    formatAttributionNote(lead.attribution),
+  ].join('\n');
+}
+
+async function deliverViaRealFallback(lead: ContactInput): Promise<boolean> {
+  const provider = (process.env.LEAD_PROVIDER ?? '').toLowerCase();
+  if (provider !== 'webhook' || !process.env.LEAD_WEBHOOK_URL) return false;
+  try {
+    const result = await getLeadProvider().send({ type: 'contact', ...lead });
+    return result.ok;
+  } catch (error) {
+    console.error('[lead] fallback provider failed', error);
+    return false;
   }
 }
 
 export async function submitWebsiteLead(
   lead: ContactInput,
   pagePath: string,
-): Promise<void> {
-  try {
-    if (process.env.GHL_PRIVATE_TOKEN && process.env.GHL_LOCATION_ID) {
-      const contactId = await upsertGhlContact(lead, pagePath);
-      if (contactId) {
-        await createGhlOpportunity(contactId, lead.businessName, lead.interest);
+): Promise<LeadDeliveryResult> {
+  const resolvedPath = pagePath || '/';
+  const pageUrl = lead.pageUrl?.trim() || `${SITE_URL}${resolvedPath}`;
+
+  if (crmConfigured()) {
+    try {
+      const contactId = await upsertGhlContact({ ...lead, pageUrl }, resolvedPath);
+      if (!contactId) {
+        throw new Error('CRM upsert returned no contact id.');
       }
-      return;
+      await createCrmNote(contactId, websiteLeadNote(lead, resolvedPath, pageUrl, 'contact'));
+      try {
+        await createGhlOpportunity(contactId, lead.businessName, lead.interest);
+      } catch (error) {
+        console.error('[crm] opportunity failed after contact delivery', error);
+      }
+      return { ok: true };
+    } catch (error) {
+      console.error('[crm] website lead delivery failed', error);
     }
-  } catch (error) {
-    console.error('[ghl] primary submit failed, falling back', error);
+  } else {
+    console.error('[crm] website lead skipped because CRM credentials are missing');
   }
 
-  try {
-    await getLeadProvider().send({ type: 'contact', ...lead });
-  } catch (error) {
-    console.error('[lead] fallback provider failed', error);
+  if (await deliverViaRealFallback(lead)) {
+    return { ok: true };
   }
+
+  return { ok: false, error: LEAD_DELIVERY_ERROR };
 }
 
 export async function recordCheckoutStart(input: {
@@ -292,7 +398,7 @@ export async function recordCheckoutStart(input: {
 }): Promise<void> {
   const locationId = process.env.GHL_LOCATION_ID;
   if (!process.env.GHL_PRIVATE_TOKEN || !locationId) {
-    console.info('[ghl] skipping checkout-start — GHL env not set');
+    console.info('[crm] skipping checkout-start because CRM env is not set');
     return;
   }
   const { firstName, lastName } = splitName(input.name);
@@ -312,12 +418,12 @@ export async function recordCheckoutStart(input: {
         lastName,
         email: input.email,
         ...(input.phone ? { phone: input.phone } : {}),
-        source: 'Website — /get-started',
+        source: 'Website /get-started',
         tags,
-        customFields: attributionCustomFields(input.attribution ?? emptyAttribution()),
+        customFields: crmSafeAttributionCustomFields(input.attribution ?? emptyAttribution()),
       }),
     });
   } catch (error) {
-    console.error('[ghl] checkout-start upsert failed', error);
+    console.error('[crm] checkout-start upsert failed', error);
   }
 }

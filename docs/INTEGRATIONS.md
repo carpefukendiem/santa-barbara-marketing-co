@@ -4,13 +4,15 @@ All contact forms POST to `/api/lead`. The handler validates with Zod (`lib/sche
 
 Never log emails, phone numbers, or messages in production. Provider API keys stay server-side.
 
-## GoHighLevel (primary)
+## CRM (primary)
 
-Set `GHL_PRIVATE_TOKEN` and `GHL_LOCATION_ID` in Vercel for CRM sync. The Santa Barbara Marketing Co. location id is `yDnbD2jIOGjslYuMeUok`. Booking uses that location’s Discovery Call calendar (`Zzp5TRRTwptdDEdra1wZ`), served on the agency widget host `link.rankingsb.com`. Override with `NEXT_PUBLIC_GHL_CALENDAR_ID` / `NEXT_PUBLIC_GHL_BOOKING_URL` if the calendar is replaced. If the iframe fails, the page links to the public scheduling URL and the contact email. Form submissions still use `LEAD_PROVIDER` when the GHL API is unset.
+Set `GHL_PRIVATE_TOKEN` and `GHL_LOCATION_ID` for CRM sync. The active Santa Barbara Marketing Co. location id is `yrvzyq2jB2me4Z23PFxP`. Booking uses that location’s Discovery Call calendar (`uWQ1f6dLxRJidjeDn7Cx`), served on `link.sbmc.io`. Override with `NEXT_PUBLIC_GHL_CALENDAR_ID` / `NEXT_PUBLIC_GHL_BOOKING_URL` if the calendar is replaced. If the iframe fails, the page links to the public scheduling URL and the contact email.
 
-On submit, the API upserts a contact at `POST https://services.leadconnectorhq.com/contacts/upsert` (Version `2021-07-28`) and creates an opportunity on the pipeline.
+On submit, `/api/lead` upserts a contact at `POST https://services.leadconnectorhq.com/contacts/upsert` (Version `2021-07-28`), writes a full-detail contact note, and creates an opportunity on the pipeline when those env vars are set. If CRM credentials are missing or delivery fails, the API returns 502 and the visitor sees a call/text fallback. Console logging is not treated as a successful delivery. A webhook fallback is used only when `LEAD_PROVIDER=webhook` and `LEAD_WEBHOOK_URL` are set.
 
-Create a custom field named `message` in the subaccount if it does not already exist. Incoming form messages are written to that field.
+Create custom fields named `message`, `lead_page_url`, and `lead_form_type` in the subaccount if they do not already exist. Incoming form messages, page URL, form type, and attribution are also written to the contact note so a missing custom field never drops the lead. `gclid` is stored in the note and is not sent as a custom field until that field exists.
+
+Demo claim, $99 Launch Details, and GizzMoVest demo owner-questions submit through `/api/demo-lead` and `/api/demo-owner-answers`. Those routes upsert by phone or email in the same CRM location, write a full-detail note, and apply tags `demo-claim-lead`, `launch-details-submitted`, or `gizzmovest-demo-questions`. Structured fields `demo_business_name`, `demo_url`, `lead_best_time`, `launch_domain`, and `launch_tweaks` are sent when present. If a custom field is missing, the upsert retries without custom fields and the note still keeps the full submission.
 
 Tags applied:
 
@@ -23,9 +25,9 @@ Tags applied:
 
 Create a Print stage in the subaccount pipeline. Set `GHL_PRINT_STAGE_ID` so print-tagged leads (`interest-print` or `interest-both`) land on that stage. If unset, all opportunities use `GHL_PIPELINE_STAGE_ID`.
 
-If the GHL API errors, the lead is still acknowledged to the visitor (`{ ok: true }`) and sent to the fallback `LEAD_PROVIDER` (console, webhook, or resend).
+If the CRM API errors and no real webhook fallback is configured, the visitor is not shown a success state.
 
-Booking uses the GoHighLevel iframe on `/book-a-call` and in the desktop modal (`https://link.rankingsb.com/widget/booking/...` plus `form_embed.js` for height). Set calendar colors in GHL to navy `#0B1F33` and terracotta `#C4472E`.
+Booking uses the CRM calendar iframe on `/book-a-call` and in the desktop modal (`https://link.sbmc.io/widget/booking/uWQ1f6dLxRJidjeDn7Cx` plus `form_embed.js` for height). Set calendar colors in the CRM to navy `#0B1F33` and terracotta `#C4472E`.
 
 ## Stripe Checkout (The Local Lead Plan)
 
@@ -62,7 +64,7 @@ Paid contacts receive tags `website-client`, `805-system`, `805-system-monthly` 
 
 | Value | Class | Required env |
 | --- | --- | --- |
-| `console` (default) | `ConsoleProvider` | none |
+| `console` | `ConsoleProvider` | none. Not treated as delivery. |
 | `webhook` | `WebhookProvider` | `LEAD_WEBHOOK_URL` |
 | `resend` | `ResendProvider` | `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL` |
 

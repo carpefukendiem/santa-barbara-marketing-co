@@ -138,7 +138,7 @@ const nextConfig: NextConfig = {
           {
             key: 'Permissions-Policy',
             value:
-              'camera=(), microphone=(), geolocation=(), payment=(self "https://link.rankingsb.com")',
+              'camera=(), microphone=(), geolocation=(), payment=(self "https://link.sbmc.io")',
           },
         ],
       },

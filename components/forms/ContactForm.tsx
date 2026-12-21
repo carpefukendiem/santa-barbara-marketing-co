@@ -32,6 +32,7 @@ export function ContactForm() {
       message: '',
       interest: 'unsure',
       pagePath: pathname,
+      pageUrl: '',
       company_website: '',
       startedAt: 0,
     },
@@ -46,12 +47,13 @@ export function ContactForm() {
         body: JSON.stringify({
           ...values,
           pagePath: pathname,
+          pageUrl: window.location.href,
           attribution: readClientAttribution(),
         }),
       });
       const json = (await response.json()) as { ok: boolean; error?: string };
       if (!response.ok || !json.ok) {
-        setError(json.error ?? 'Could not send.');
+        setError(json.error ?? 'Could not send. Call or text (805) 307-7600.');
         setStatus('error');
         return;
       }
@@ -61,7 +63,7 @@ export function ContactForm() {
         form_name: pathname === '/book-a-call' ? 'book_a_call' : 'contact',
       });
     } catch {
-      setError('Could not send.');
+      setError('Could not send. Call or text (805) 307-7600.');
       setStatus('error');
     }
   }

@@ -20,7 +20,7 @@ const DEMO_HEADERS: Record<string, string> = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'DENY',
   'Permissions-Policy':
-    'camera=(), microphone=(), geolocation=(), payment=(self "https://link.rankingsb.com")',
+    'camera=(), microphone=(), geolocation=(), payment=(self "https://link.sbmc.io")',
   'X-Robots-Tag': 'noindex, nofollow',
 }
 

@@ -40,8 +40,8 @@ Import the GitHub repo. Canonical and Open Graph URLs use `https://www.sbmc.io` 
 | `NEXT_PUBLIC_PHONE` | No | If unset, no tel links render. `NEXT_PUBLIC_CONTACT_PHONE` is an alias. |
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | No | Loads GA4 when set. Unset loads nothing and event calls no-op. |
 | `NEXT_PUBLIC_GTM_ID` | No | Defaults to `GTM-5FK5H5BS` (installed on www.sbmc.io). Set only to swap containers. |
-| `GHL_PRIVATE_TOKEN` | For CRM sync | Private Integration token for contacts/opportunities |
-| `GHL_LOCATION_ID` | For CRM sync | GoHighLevel subaccount location ID |
+| `GHL_PRIVATE_TOKEN` | For CRM sync | Private Integration token for contacts, notes, and opportunities |
+| `GHL_LOCATION_ID` | For CRM sync | Active SBMC CRM location ID (`yrvzyq2jB2me4Z23PFxP`) |
 | `NEXT_PUBLIC_GHL_CALENDAR_ID` | No | Booking widget id; defaults to the Santa Barbara Marketing Co. Discovery Call calendar |
 | `NEXT_PUBLIC_GHL_BOOKING_URL` | No | Public scheduling URL; used as an iframe fallback |
 | `GHL_PIPELINE_ID` | No | Opportunity pipeline |
@@ -53,11 +53,11 @@ Import the GitHub repo. Canonical and Open Graph URLs use `https://www.sbmc.io` 
 | `STRIPE_PRICE_MONTHLY` / `STRIPE_PRICE_ANNUAL` | No | Pin Price ids; otherwise created on first checkout |
 | `GHL_PAID_WORKFLOW_ID` | No | Workflow started after a successful payment |
 | `GHL_PAID_STAGE_ID` | No | Pipeline stage for paid Local Lead Plan opportunities |
-| `LEAD_PROVIDER` | No | Fallback if GHL fails: `console`, `webhook`, `resend` |
+| `LEAD_PROVIDER` | No | Real fallback if CRM delivery fails: `webhook`. Console is not treated as delivery. |
 | `LEAD_WEBHOOK_URL` | If webhook | JSON POST destination |
 | `RESEND_API_KEY` / `LEAD_NOTIFY_EMAIL` | If resend | Stub until implemented |
 
-Create a custom field named `message` in the GoHighLevel subaccount if it does not exist. Booking uses the Santa Barbara Marketing Co. calendar (widget hosted on `link.rankingsb.com`). CRM sync stays optional until `GHL_PRIVATE_TOKEN` and `GHL_LOCATION_ID` are set in Vercel.
+Create custom fields named `message`, `lead_page_url`, and `lead_form_type` in the CRM subaccount if they do not exist. Booking uses the Santa Barbara Marketing Co. Discovery Call calendar on `link.sbmc.io`. Contact, demo, launch-details, and GizzMoVest owner-question forms return an error if CRM credentials are missing or delivery fails.
 
 See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) and [docs/ANALYTICS.md](docs/ANALYTICS.md).
 

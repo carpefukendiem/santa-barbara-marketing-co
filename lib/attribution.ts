@@ -98,6 +98,33 @@ export function attributionCustomFields(
   return ATTRIBUTION_FIELDS.map((key) => ({ key, field_value: full[key] }))
 }
 
+/**
+ * Custom fields that are safe to send on a CRM upsert.
+ * `gclid` stays in the contact note because the active sub-account has no matching field yet.
+ */
+export function crmSafeAttributionCustomFields(
+  attribution: Partial<Attribution> | undefined,
+): Array<{ key: Exclude<AttributionField, 'gclid'>; field_value: string }> {
+  return attributionCustomFields(attribution).filter(
+    (field): field is { key: Exclude<AttributionField, 'gclid'>; field_value: string } =>
+      field.key !== 'gclid' && field.field_value.trim().length > 0,
+  )
+}
+
+export function formatAttributionNote(attribution: Partial<Attribution> | undefined): string {
+  const full = emptyAttribution()
+  if (attribution) {
+    for (const key of ATTRIBUTION_FIELDS) {
+      const value = attribution[key]
+      if (typeof value === 'string') full[key] = value
+    }
+  }
+  const lines = ATTRIBUTION_FIELDS.filter((key) => full[key].trim()).map(
+    (key) => `${key}: ${full[key]}`,
+  )
+  return lines.length ? lines.join('\n') : '(none)'
+}
+
 export function attributionMetadata(attribution: Attribution): Record<string, string> {
   const metadata: Record<string, string> = {}
   for (const key of ATTRIBUTION_FIELDS) {
