@@ -144,9 +144,9 @@ export const batch4Resources: Resource[] = [
     status: 'published',
     relatedServices: ['seo', 'local-seo', 'google-business-profile'],
     relatedLocations: [
+      'santa-barbara-seo',
       'santa-barbara-digital-marketing',
       'goleta-seo',
-      'central-coast-marketing',
     ],
     relatedArticles: [
       'how-to-choose-a-marketing-agency',
@@ -183,7 +183,7 @@ export const batch4Resources: Resource[] = [
     body: [
       {
         type: 'p',
-        html: `People searching for the best SEO company in Santa Barbara are usually trying to avoid a bad contract, not collect a trophy. The phrase shows up when an owner has been promised page one, handed a report full of green arrows, and still is not getting calls. This is a buyer's checklist for that moment. It is not a "best of" list, and it does not rank competitors. Santa Barbara Marketing Co. is one option. The <a href="/services/seo">Santa Barbara SEO company</a> page is the offer. This page is how to judge any offer, including ours.`,
+        html: `People searching for the best SEO company in Santa Barbara are usually trying to avoid a bad contract, not collect a trophy. The phrase shows up when an owner has been promised page one, handed a report full of green arrows, and still is not getting calls. This is a buyer's checklist for that moment. It is not a "best of" list, and it does not rank competitors. Santa Barbara Marketing Co. is one option. The <a href="/santa-barbara-seo">Santa Barbara SEO</a> page is the offer. This page is how to judge any offer, including ours.`,
       },
       {
         type: 'figure',
@@ -197,7 +197,7 @@ export const batch4Resources: Resource[] = [
       },
       {
         type: 'p',
-        html: `A lot of "SEO" pitches in this city are really Google Maps pitches, and some Maps pitches ignore the site. Ask which one you are buying. <a href="/services/local-seo">Santa Barbara local SEO</a> is the listing, the categories, the reviews, and the pages that match the pin. Broader SEO is titles, internal links, speed, and the pages a researcher reads after the map. If a proposal uses one price for both and will not say which work happens in month one, you do not have a scope.`,
+        html: `A lot of "SEO" pitches in this city are really Google Maps pitches, and some Maps pitches ignore the site. Ask which one you are buying. <a href="/santa-barbara-seo">Santa Barbara SEO</a> is the listing, the categories, the reviews, and the pages that match the pin. Broader SEO is titles, internal links, speed, and the pages a researcher reads after the map. If a proposal uses one price for both and will not say which work happens in month one, you do not have a scope.`,
       },
       {
         type: 'p',
@@ -252,16 +252,16 @@ export const batch4Resources: Resource[] = [
       'How to hire among Santa Barbara web design companies: scope, phone usability, ownership, and after-launch edits. Not a second web design service page.',
     category: 'websites',
     excerpt:
-      'A checklist for owners comparing Santa Barbara web design companies. The service page stays the offer.',
+      'A checklist for owners comparing Santa Barbara web design companies. The city web design page stays the offer.',
     readTime: '10 min',
     datePublished: '2026-12-09',
     dateModified: '2026-12-09',
     status: 'published',
     relatedServices: ['web-design', 'website-redesign', 'website-maintenance'],
     relatedLocations: [
-      'santa-ynez-valley-web-design',
+      'santa-barbara-web-design',
       'goleta-web-design',
-      'santa-barbara-digital-marketing',
+      'santa-ynez-valley-web-design',
     ],
     relatedArticles: [
       'web-design-cost-santa-barbara',
@@ -298,7 +298,7 @@ export const batch4Resources: Resource[] = [
     body: [
       {
         type: 'p',
-        html: `Santa Barbara web design companies show up in search when an owner is ready to replace a site that looks fine on a laptop and fails in a parking lot. The query is a comparison. This page is the comparison method. It is not a second service page and it is not a lineup of studios. The offer, if you want it from us, is <a href="/services/web-design">web design in Santa Barbara</a>. The examples we can show are on <a href="/work">work</a>.`,
+        html: `Santa Barbara web design companies show up in search when an owner is ready to replace a site that looks fine on a laptop and fails in a parking lot. The query is a comparison. This page is the comparison method. It is not a second service page and it is not a lineup of studios. The offer, if you want it from us, is <a href="/santa-barbara-web-design">Santa Barbara web design</a>. The examples we can show are on <a href="/work">work</a>.`,
       },
       {
         type: 'figure',

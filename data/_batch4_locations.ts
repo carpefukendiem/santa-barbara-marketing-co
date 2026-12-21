@@ -118,8 +118,8 @@ export const batch4Locations: Location[] = [
       { label: 'Lompoc SEO', href: '/lompoc-seo' },
       { label: 'San Luis Obispo SEO', href: '/san-luis-obispo-seo' },
       { label: 'Google Ads management', href: '/services/google-ads' },
-      { label: 'Santa Barbara local SEO', href: '/services/local-seo' },
-      { label: 'Web design in Santa Barbara', href: '/services/web-design' },
+      { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+      { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
       { label: 'All service areas', href: '/service-areas' },
       {
         label: 'Small business marketing costs for 2027',

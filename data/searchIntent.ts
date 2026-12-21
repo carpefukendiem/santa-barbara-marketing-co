@@ -12,6 +12,14 @@ export type IntentNote = {
   links: IntentLink[]
 }
 
+const industryPillarNote: IntentNote = {
+  lead: 'This page is marketing for businesses in this industry. Citywide search and website work lives on',
+  links: [
+    { href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' },
+    { href: '/santa-barbara-web-design', anchor: 'Santa Barbara web design' },
+  ],
+}
+
 export const intentNotesByPath: Record<string, IntentNote[]> = {
   '/': [
     {
@@ -21,9 +29,11 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
           href: '/santa-barbara-digital-marketing',
           anchor: 'Santa Barbara marketing agency',
         },
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO' },
-        { href: '/services/web-design', anchor: 'web design in Santa Barbara' },
+        { href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' },
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
       ],
     },
   ],
@@ -31,9 +41,11 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
     {
       lead: 'Start with the page that matches the search:',
       links: [
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO company' },
-        { href: '/services/web-design', anchor: 'web design in Santa Barbara' },
+        { href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' },
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
         {
           href: '/santa-barbara-digital-marketing',
           anchor: 'Santa Barbara marketing agency',
@@ -43,10 +55,13 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
   ],
   '/resources': [
     {
-      lead: 'These guides support the service pages, which own the head terms:',
+      lead: 'These guides support the city pages, which own the head terms:',
       links: [
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO' },
+        { href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' },
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
         { href: '/resources/seo-vs-google-ads', anchor: 'SEO versus Google Ads' },
       ],
     },
@@ -64,14 +79,22 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
   ],
   '/services/local-seo': [
     {
-      lead: 'Site structure and pages under the Map Pack are a separate service:',
-      links: [{ href: '/services/seo', anchor: 'Santa Barbara SEO' }],
+      lead: 'Santa Barbara city SEO, including local search and Map Pack growth, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
+    },
+    {
+      lead: 'Organic site and content work, separate from this listing service, is',
+      links: [{ href: '/services/seo', anchor: 'organic SEO services' }],
     },
   ],
   '/services/seo': [
     {
-      lead: 'Map Pack and listing work, separate from this page, is',
-      links: [{ href: '/services/local-seo', anchor: 'Santa Barbara local SEO' }],
+      lead: 'Santa Barbara city SEO, including local search and Map Pack growth, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
+    },
+    {
+      lead: 'Maps listing work, separate from this organic service, is',
+      links: [{ href: '/services/local-seo', anchor: 'local SEO services' }],
     },
     {
       lead: 'If you are choosing a channel first, read',
@@ -81,6 +104,15 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
     },
   ],
   '/services/web-design': [
+    {
+      lead: 'Santa Barbara city web design for custom local business websites is',
+      links: [
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
+      ],
+    },
     {
       lead: 'A rebuild of a site you already have is',
       links: [
@@ -93,22 +125,29 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
   ],
   '/services/website-redesign': [
     {
-      lead: 'A new marketing site, rather than a rebuild, is',
+      lead: 'A new Santa Barbara marketing site, rather than a rebuild, is',
       links: [
-        { href: '/services/web-design', anchor: 'web design in Santa Barbara' },
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
       ],
     },
   ],
   '/services/google-business-profile': [
     {
+      lead: 'Santa Barbara city SEO around the listing is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
+    },
+    {
       lead: 'The wider Maps program, beyond the listing itself, is',
-      links: [{ href: '/services/local-seo', anchor: 'Santa Barbara local SEO' }],
+      links: [{ href: '/services/local-seo', anchor: 'local SEO services' }],
     },
   ],
   '/services/strategy': [
     {
-      lead: 'Search execution, separate from the 90-day plan, is',
-      links: [{ href: '/services/seo', anchor: 'Santa Barbara SEO company' }],
+      lead: 'Santa Barbara search execution, separate from the 90-day plan, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
     },
     {
       lead: 'The city overview is our',
@@ -124,8 +163,8 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
     {
       lead: 'Search programs, separate from conversion work, are',
       links: [
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO' },
+        { href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' },
+        { href: '/services/seo', anchor: 'organic SEO services' },
       ],
     },
   ],
@@ -142,19 +181,22 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
   ],
   '/santa-barbara-seo': [
     {
-      lead: 'Countywide site and content search, separate from these neighborhood packs, is',
-      links: [{ href: '/services/seo', anchor: 'Santa Barbara SEO company' }],
+      lead: 'The Maps listing service, separate from this city SEO page, is',
+      links: [{ href: '/services/local-seo', anchor: 'local SEO services' }],
     },
     {
-      lead: 'Map Pack work across the county is',
-      links: [{ href: '/services/local-seo', anchor: 'Santa Barbara local SEO' }],
+      lead: 'Organic technical and content work, as a service, is',
+      links: [{ href: '/services/seo', anchor: 'organic SEO services' }],
     },
   ],
   '/santa-barbara-web-design': [
     {
-      lead: 'Countywide website builds, separate from waterfront phone pages, are',
+      lead: 'Website design as a service offering, separate from this city page, is',
       links: [
-        { href: '/services/web-design', anchor: 'web design in Santa Barbara' },
+        {
+          href: '/services/web-design',
+          anchor: 'website design and development',
+        },
       ],
     },
   ],
@@ -171,61 +213,81 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
   ],
   '/goleta-seo': [
     {
-      lead: 'Countywide programs, separate from Goleta packs, are',
-      links: [
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO' },
-      ],
+      lead: 'Santa Barbara city SEO, separate from Goleta packs, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
     },
   ],
   '/montecito-seo': [
     {
-      lead: 'Countywide programs, separate from Montecito packs, are',
-      links: [
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO' },
-      ],
+      lead: 'Santa Barbara city SEO, separate from Montecito packs, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
     },
   ],
   '/carpinteria-seo': [
     {
-      lead: 'Countywide programs, separate from Carpinteria packs, are',
-      links: [
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO' },
-      ],
+      lead: 'Santa Barbara city SEO, separate from Carpinteria packs, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
     },
   ],
   '/santa-maria-seo': [
     {
-      lead: 'South Coast programs, separate from Santa Maria packs, are',
-      links: [
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO' },
-      ],
+      lead: 'Santa Barbara city SEO, separate from Santa Maria packs, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
+    },
+  ],
+  '/lompoc-seo': [
+    {
+      lead: 'Santa Barbara city SEO, separate from Lompoc packs, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
+    },
+  ],
+  '/san-luis-obispo-seo': [
+    {
+      lead: 'Santa Barbara city SEO, separate from San Luis Obispo packs, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
     },
   ],
   '/goleta-web-design': [
     {
-      lead: 'Countywide website builds, separate from Goleta pages, are',
+      lead: 'Santa Barbara city web design, separate from Goleta pages, is',
       links: [
-        { href: '/services/web-design', anchor: 'web design in Santa Barbara' },
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
       ],
     },
   ],
   '/montecito-web-design': [
     {
-      lead: 'Countywide website builds, separate from Montecito pages, are',
+      lead: 'Santa Barbara city web design, separate from Montecito pages, is',
       links: [
-        { href: '/services/web-design', anchor: 'web design in Santa Barbara' },
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
       ],
     },
   ],
   '/santa-maria-web-design': [
     {
-      lead: 'South Coast website builds, separate from Santa Maria pages, are',
+      lead: 'Santa Barbara city web design, separate from Santa Maria pages, is',
       links: [
-        { href: '/services/web-design', anchor: 'web design in Santa Barbara' },
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
+      ],
+    },
+  ],
+  '/santa-ynez-valley-web-design': [
+    {
+      lead: 'Santa Barbara city web design, separate from valley pages, is',
+      links: [
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
       ],
     },
   ],
@@ -264,20 +326,37 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
   ],
   '/resources/local-seo-santa-barbara': [
     {
-      lead: 'The ongoing service behind this guide is',
-      links: [{ href: '/services/local-seo', anchor: 'Santa Barbara local SEO' }],
+      lead: 'The Santa Barbara SEO agency page behind this guide is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
     },
     {
-      lead: 'Site and content search, separate from Maps, is',
-      links: [{ href: '/services/seo', anchor: 'Santa Barbara SEO company' }],
+      lead: 'Maps listing work, as a service, is',
+      links: [{ href: '/services/local-seo', anchor: 'local SEO services' }],
     },
   ],
   '/resources/how-much-does-seo-cost-santa-barbara': [
     {
       lead: 'What the work includes, separate from the cost question, is',
       links: [
-        { href: '/services/local-seo', anchor: 'Santa Barbara local SEO' },
-        { href: '/services/seo', anchor: 'Santa Barbara SEO' },
+        { href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' },
+        { href: '/services/seo', anchor: 'organic SEO services' },
+      ],
+    },
+  ],
+  '/resources/how-to-choose-an-seo-company-santa-barbara': [
+    {
+      lead: 'The Santa Barbara SEO offer, separate from this checklist, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
+    },
+  ],
+  '/resources/how-to-choose-a-web-designer-santa-barbara': [
+    {
+      lead: 'The Santa Barbara web design offer, separate from this checklist, is',
+      links: [
+        {
+          href: '/santa-barbara-web-design',
+          anchor: 'Santa Barbara web design',
+        },
       ],
     },
   ],
@@ -295,5 +374,10 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
 }
 
 export function intentNotesFor(path: string): IntentNote[] {
-  return intentNotesByPath[path] ?? []
+  const notes = intentNotesByPath[path]
+  if (notes) return notes
+  if (path.startsWith('/industries/') && path !== '/industries') {
+    return [industryPillarNote]
+  }
+  return []
 }

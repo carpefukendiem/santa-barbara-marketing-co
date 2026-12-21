@@ -139,7 +139,7 @@ export const batch3Locations: Location[] = [
       { label: 'Winery website guide', href: '/resources/winery-website-guide-santa-ynez' },
       { label: 'Central Coast marketing', href: '/central-coast-marketing' },
       { label: 'Santa Ynez Valley marketing', href: '/santa-ynez-valley-digital-marketing' },
-      { label: 'Web design in Santa Barbara', href: '/services/web-design' },
+      { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
       { label: 'Winery marketing', href: '/industries/wineries' },
       { label: 'Lompoc SEO', href: '/lompoc-seo' },
       { label: 'Santa Maria web design', href: '/santa-maria-web-design' },
@@ -157,7 +157,7 @@ export const batch3Locations: Location[] = [
       'Lompoc SEO for Old Town, H Street, and Vandenberg-area businesses. Map Pack, service pages, and a listing that matches the shop. Book a call.',
     h1: 'Lompoc SEO for Old Town, H Street, and Vandenberg',
     answerFirst:
-      'Lompoc SEO at Santa Barbara Marketing Co. is local search for businesses in Lompoc: the Google Business Profile, service pages, and the calls those pages should produce. The Local Lead Plan is $297/mo or $2,970/yr. The primary Santa Barbara SEO offer stays on the SEO service page. This page is Lompoc only.',
+      'Lompoc SEO at Santa Barbara Marketing Co. is local search for businesses in Lompoc: the Google Business Profile, service pages, and the calls those pages should produce. The Local Lead Plan is $297/mo or $2,970/yr. The primary Santa Barbara SEO offer stays on the Santa Barbara SEO page. This page is Lompoc only.',
     heroLede:
       'A Lompoc pin does not win Santa Maria, and a Santa Barbara agency page does not answer someone who typed Lompoc on purpose. Search here is H Street errands, Old Town walk-ins, and Vandenberg schedules.',
     heroImage: northCountyHero,
@@ -199,7 +199,7 @@ export const batch3Locations: Location[] = [
     serviceRelevance: [
       {
         service: 'seo',
-        why: 'The Santa Barbara SEO company page is the parent offer. Lompoc gets its own keyword set and its own pages.',
+        why: 'The Santa Barbara SEO page is the parent offer. Lompoc gets its own keyword set and its own pages.',
       },
       {
         service: 'local-seo',
@@ -256,8 +256,8 @@ export const batch3Locations: Location[] = [
     ],
     nearbyLinks: [
       { label: 'Lompoc digital marketing', href: '/lompoc-digital-marketing' },
-      { label: 'Santa Barbara SEO company', href: '/services/seo' },
-      { label: 'Santa Barbara local SEO', href: '/services/local-seo' },
+      { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+      { label: 'Local SEO services', href: '/services/local-seo' },
       { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
       { label: 'Santa Ynez Valley websites', href: '/santa-ynez-valley-web-design' },
       { label: 'Google Maps optimization', href: '/services/google-business-profile' },
@@ -306,7 +306,7 @@ export const batch3Locations: Location[] = [
       },
     ],
     searchBehavior:
-      'SLO searches use San Luis Obispo, SLO, and sometimes a neighborhood or Cal Poly as the modifier. "Near me" still depends on where the phone is. A student on campus and a homeowner in Los Osos are not looking at the same three listings. Agency queries such as "seo san luis obispo" and "san luis obispo seo" are this page. They should not land on a Santa Maria article that happens to rank because the words are similar.\n\nWe keep Santa Barbara SEO, Santa Barbara local SEO, and this SLO page on different URLs so they do not compete with each other. If your customers are in Santa Barbara, you do not belong here.',
+      'SLO searches use San Luis Obispo, SLO, and sometimes a neighborhood or Cal Poly as the modifier. "Near me" still depends on where the phone is. A student on campus and a homeowner in Los Osos are not looking at the same three listings. Agency queries such as "seo san luis obispo" and "san luis obispo seo" are this page. They should not land on a Santa Maria article that happens to rank because the words are similar.\n\nWe keep Santa Barbara SEO and this SLO page on different URLs so they do not compete with each other. If your customers are in Santa Barbara, you do not belong here.',
     dominantIndustries: [
       'restaurants-hospitality',
       'professional-services',
@@ -316,7 +316,7 @@ export const batch3Locations: Location[] = [
     serviceRelevance: [
       {
         service: 'seo',
-        why: 'Parent SEO offer. This page is the San Luis Obispo county version, not a second Santa Barbara SEO company page.',
+        why: 'Parent SEO offer. This page is the San Luis Obispo county version, not a second Santa Barbara SEO page.',
       },
       {
         service: 'local-seo',
@@ -355,7 +355,7 @@ export const batch3Locations: Location[] = [
       {
         question: 'Will this page compete with your Santa Barbara SEO page?',
         answer:
-          'It should not. Santa Barbara SEO company terms stay on the SEO service page. Downtown Santa Barbara Map Pack has its own URL. This page targets San Luis Obispo searches only.',
+          'It should not. Santa Barbara SEO terms stay on the Santa Barbara SEO page. This page targets San Luis Obispo searches only.',
         category: 'seo',
       },
       {
@@ -372,7 +372,7 @@ export const batch3Locations: Location[] = [
       },
     ],
     nearbyLinks: [
-      { label: 'Santa Barbara SEO company', href: '/services/seo' },
+      { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
       { label: 'Local SEO for Google Maps', href: '/services/local-seo' },
       { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
       { label: 'Lompoc SEO', href: '/lompoc-seo' },
@@ -424,7 +424,7 @@ export const batch3Locations: Location[] = [
       },
     ],
     searchBehavior:
-      'Advertising queries in this market use "advertising agency," "ad agency," "digital advertising," and "Google Ads" plus Santa Barbara. Those are this page and the Google Ads management page. "Marketing agency" and "Santa Barbara SEO company" belong on their own URLs. We link to them. We do not try to rank this page for those phrases.\n\nPeople who click an ad still search the business name afterward. The site and the Google Business Profile have to match the ad. Sending paid traffic to a homepage that hides the phone number is how a $150 management fee rides on top of wasted media. We fix the destination or we do not scale the spend.',
+      'Advertising queries in this market use "advertising agency," "ad agency," "digital advertising," and "Google Ads" plus Santa Barbara. Those are this page and the Google Ads management page. "Marketing agency" and "Santa Barbara SEO" belong on their own URLs. We link to them. We do not try to rank this page for those phrases.\n\nPeople who click an ad still search the business name afterward. The site and the Google Business Profile have to match the ad. Sending paid traffic to a homepage that hides the phone number is how a $150 management fee rides on top of wasted media. We fix the destination or we do not scale the spend.',
     dominantIndustries: [
       'home-services',
       'restaurants-hospitality',

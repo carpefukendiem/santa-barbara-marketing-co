@@ -68,6 +68,7 @@ export const resources: Resource[] = [
     status: 'published',
     relatedServices: ['local-seo', 'google-business-profile', 'seo'],
     relatedLocations: [
+      'santa-barbara-seo',
       'santa-barbara-digital-marketing',
       'goleta-digital-marketing',
     ],
@@ -83,7 +84,7 @@ export const resources: Resource[] = [
       },
       {
         type: 'p',
-        html: `This guide is the pillar for how we think about <a href="/services/local-seo">Santa Barbara local SEO</a> and Google Maps in Santa Barbara County, and how it relates to hiring a <a href="/services/seo">Santa Barbara SEO company</a>. It is written for owners and operators, not for people who sell ranking packages. There is no 30-day first-page promise here. There is a clear picture of Map Pack versus organic results, the three signals Google actually uses, why a Goleta address behaves differently from a downtown pin, and how tourist queries differ from resident ones. If you want a plan for your own listing and site, start with a 20-minute call. If you want to understand the market first, keep reading.`,
+        html: `This guide is the pillar for how we think about <a href="/santa-barbara-seo">Santa Barbara SEO</a> and Google Maps in Santa Barbara County. It is written for owners and operators, not for people who sell ranking packages. There is no 30-day first-page promise here. There is a clear picture of Map Pack versus organic results, the three signals Google actually uses, why a Goleta address behaves differently from a downtown pin, and how tourist queries differ from resident ones. If you want a plan for your own listing and site, start with a 20-minute call. If you want to understand the market first, keep reading.`,
       },
       {
         type: 'h2',
@@ -441,7 +442,7 @@ export const resources: Resource[] = [
       },
       {
         type: 'p',
-        html: `<a href="/services/local-seo">Santa Barbara local SEO</a> is the product most 805 service businesses need first. City-plus-service searches and “near me” queries pay the bills. Broader organic work matters when you have a real content reason to compete (procedures, educational queries, multi-location brands). If a proposal is 80% blog calendar and 20% Google Business Profile, ask why. In this market the listing and the service pages usually deserve the reverse.`,
+        html: `<a href="/santa-barbara-seo">Santa Barbara SEO</a> is the product most 805 service businesses need first. City-plus-service searches and “near me” queries pay the bills. Broader organic work matters when you have a real content reason to compete (procedures, educational queries, multi-location brands). If a proposal is 80% blog calendar and 20% Google Business Profile, ask why. In this market the listing and the service pages usually deserve the reverse.`,
       },
       {
         type: 'h2',
@@ -644,7 +645,7 @@ export const resources: Resource[] = [
       },
       {
         type: 'p',
-        html: `Page builders are quick to launch and easy to bloat. A modern custom stack is faster in the browser and harder for a random intern to break, which is a feature. WordPress can be either, depending on the plugin pile. Hosting on a $4 shared plan that dies when Googlebot visits is not savings. Ask who updates Core, who owns the repo, and what happens when a form stops posting. <a href="/services/web-design">Web design in Santa Barbara</a> that you cannot edit or that only one freelancer understands is a liability, not an asset.`,
+        html: `Page builders are quick to launch and easy to bloat. A modern custom stack is faster in the browser and harder for a random intern to break, which is a feature. WordPress can be either, depending on the plugin pile. Hosting on a $4 shared plan that dies when Googlebot visits is not savings. Ask who updates Core, who owns the repo, and what happens when a form stops posting. <a href="/santa-barbara-web-design">Santa Barbara web design</a> that you cannot edit or that only one freelancer understands is a liability, not an asset.`,
       },
       {
         type: 'h2',
@@ -985,7 +986,7 @@ export const resources: Resource[] = [
       },
       {
         type: 'p',
-        html: `The leading indicators are still the old ones. Are the service pages indexed? Does the Google Business Profile match the site? Are reviews arriving? Are calls from organic and Maps holding or rising? If those are healthy, you are feeding the same facts the answer engines use. If those are weak, paying someone to “optimize for ChatGPT” is decorating a listing Google already distrusts. <a href="/services/seo">Santa Barbara SEO</a> work that fixes the pages and the profile is the practical path. The AI layer is a byproduct when the source is clean.`,
+        html: `The leading indicators are still the old ones. Are the service pages indexed? Does the Google Business Profile match the site? Are reviews arriving? Are calls from organic and Maps holding or rising? If those are healthy, you are feeding the same facts the answer engines use. If those are weak, paying someone to “optimize for ChatGPT” is decorating a listing Google already distrusts. <a href="/santa-barbara-seo">Santa Barbara SEO</a> work that fixes the pages and the profile is the practical path. The AI layer is a byproduct when the source is clean.`,
       },
       {
         type: 'p',

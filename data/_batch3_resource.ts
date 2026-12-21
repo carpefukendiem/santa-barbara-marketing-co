@@ -47,7 +47,7 @@ export const smallBusinessWebsiteGuide: Resource = {
   body: [
     {
       type: 'p',
-      html: `Most small businesses in Santa Barbara County do not need a brand film. They need a site a customer can open on a phone, understand in a few seconds, and use to call, book, or write. That is the job of <a href="/services/web-design">web design in Santa Barbara</a>. This guide is the checklist we use before we draw a page. It is not a quote.`,
+      html: `Most small businesses in Santa Barbara County do not need a brand film. They need a site a customer can open on a phone, understand in a few seconds, and use to call, book, or write. That is the job of <a href="/santa-barbara-web-design">Santa Barbara web design</a>. This guide is the checklist we use before we draw a page. It is not a quote.`,
     },
     {
       type: 'figure',

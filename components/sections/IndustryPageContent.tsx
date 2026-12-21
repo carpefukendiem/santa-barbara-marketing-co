@@ -12,6 +12,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { PrintApparelRow } from '@/components/sections/PrintApparelRow';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { PlanLinks } from '@/components/seo/PlanLinks';
 import { ClientProof } from '@/components/work/ClientProof';
 import { getResource, resourceCategoryLabels } from '@/data/resources';
@@ -85,6 +86,8 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
         chips={chips}
         icon={Icon}
       />
+
+      <IntentNotes path={`/industries/${industry.slug}`} />
 
       <Section bg="white">
         <Reveal>
