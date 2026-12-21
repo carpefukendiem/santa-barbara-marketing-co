@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { CheckoutCta } from '@/components/a-la-carte/CheckoutCta';
 import {
@@ -8,6 +7,8 @@ import {
   OwnershipCompare,
 } from '@/components/a-la-carte/CitationGraphics';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { FAQAccordion } from '@/components/ui/Accordion';
+import { Reveal } from '@/components/ui/Reveal';
 import {
   checkoutUrlFor,
   localCitationCampaign,
@@ -47,17 +48,66 @@ const included = [
   },
 ] as const;
 
+const pains = [
+  {
+    title: 'Old address on the map.',
+    body: 'A customer follows directions to a location you left years ago.',
+  },
+  {
+    title: 'Wrong or old phone number.',
+    body: 'Calls ring somewhere else, or nowhere.',
+  },
+  {
+    title: 'Duplicate listings.',
+    body: 'Two versions of your business compete with each other and split trust.',
+  },
+] as const;
+
+const outcomes = [
+  {
+    title: 'Consistent everywhere.',
+    body: 'One master record, repeated exactly on every listing we touch.',
+  },
+  {
+    title: 'Fully filled out.',
+    body: 'Categories, three lengths of description, services, attributes, photos, and FAQs, so each listing looks complete and professional.',
+  },
+  {
+    title: 'Yours to keep.',
+    body: 'Every account is in your name, with the logins listed in your Proof Report.',
+  },
+] as const;
+
+const handmade = [
+  'We start with an audit, so we fix what exists before adding anything new.',
+  'Each listing gets the full Master Optimization Kit, not just a name and phone number.',
+  'We follow up on submissions and verifications during the 3-month build.',
+  'You get a branded SBMC Citation Proof Report showing what was submitted and every login.',
+] as const;
+
 const maintenance = [
-  'Monthly NAP drift, duplicate, and suspension checks',
-  'Seasonal hours and photo updates',
-  'Monthly citation health report',
-  'Cancel anytime',
+  {
+    title: 'Monthly drift check.',
+    body: 'We look for changed names, addresses, phones, and hours across your listings.',
+  },
+  {
+    title: 'Duplicate and suspension watch.',
+    body: 'We catch new duplicates and suspended listings early.',
+  },
+  {
+    title: 'Seasonal hours and photos.',
+    body: 'Holiday hours and fresh photos updated for you.',
+  },
+  {
+    title: 'Monthly health report.',
+    body: 'A short summary of what we checked and what we fixed. Cancel anytime.',
+  },
 ] as const;
 
 export function LocalCitationCampaignPage() {
   const checkoutHref = checkoutUrlFor(localCitationCampaign);
   const disclosure = localCitationCampaign.billingDisclosure;
-  const intakeNote = localCitationCampaign.postCheckoutNote;
+  const microLine = localCitationCampaign.postCheckoutNote;
 
   return (
     <div className={styles.page}>
@@ -95,7 +145,6 @@ export function LocalCitationCampaignPage() {
                 { label: localCitationCampaign.name },
               ]}
             />
-            <p className={styles.kicker}>White-glove citation build</p>
             <h1 id="citation-title">{localCitationCampaign.h1}</h1>
             <p className={styles.lede}>{localCitationCampaign.heroLede}</p>
             <div className={styles.priceRow}>
@@ -114,126 +163,175 @@ export function LocalCitationCampaignPage() {
             </div>
             <div className={styles.ctaStack}>
               <CheckoutCta href={checkoutHref} className={styles.primaryCta}>
-                Start the Local Citation Campaign
+                Start my citation campaign
               </CheckoutCta>
               <p className={styles.disclosure}>{disclosure}</p>
-              <p className={styles.disclosure}>{intakeNote}</p>
-              <Link href="/book-a-call" className={styles.secondaryCta}>
-                Prefer to talk first? Book a call
-              </Link>
+              <p className={styles.disclosure}>{microLine}</p>
+              <a href="tel:8053077600" className={styles.secondaryCta}>
+                Prefer to talk first? Call (805) 307-7600
+              </a>
             </div>
           </div>
           <CitationProofReport />
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="included-title">
+      <section className={styles.section} aria-labelledby="pain-title">
         <div className={styles.wrap}>
-          <h2 id="included-title">What the 3-month build covers</h2>
-          <p className={styles.sectionLead}>
-            One location. One master record. Our team handles the audit,
-            optimization kit, and directory submissions so the listings agree
-            with the door, the license, and the website.
-          </p>
-          <div className={styles.includeGrid}>
-            {included.map((item) => (
-              <article key={item.title} className={styles.includeCard}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
+          <Reveal>
+            <h2 id="pain-title">Wrong details quietly cost you calls.</h2>
+            <p className={styles.sectionLead}>
+              A customer who finds an old phone number, a past address, or two
+              listings for the same business does not stop to figure out which
+              one is right. They call the next business on the list. Search
+              engines and AI assistants have the same problem: conflicting
+              details make them less sure who you are.
+            </p>
+            <div className={styles.painGrid}>
+              {pains.map((item) => (
+                <article key={item.title} className={styles.painCard}>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
+            </div>
+            <div className={styles.outcomeGrid}>
+              {outcomes.map((item) => (
+                <article key={item.title} className={styles.outcomeCard}>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <section
         className={`${styles.section} ${styles.sectionAlt}`}
-        aria-labelledby="timeline-title"
+        aria-labelledby="handmade-title"
       >
         <div className={styles.wrap}>
-          <h2 id="timeline-title">From the build to Day 91</h2>
-          <p className={styles.sectionLead}>
-            The $300 fee covers the first 90 days. Ongoing maintenance starts
-            automatically on Day 91 at $49/month, and you can cancel anytime.
-          </p>
-          <CitationTimeline />
-          <div className={styles.ctaStack}>
-            <CheckoutCta href={checkoutHref} className={styles.primaryCta}>
-              Start the 3-month build
-            </CheckoutCta>
-            <p className={`${styles.disclosure} ${styles.disclosureOnLight}`}>
-              {disclosure}
+          <Reveal>
+            <h2 id="handmade-title">Built by people, one listing at a time.</h2>
+            <p className={styles.sectionLead}>
+              Automated listing tools push the same feed to a fixed set of big
+              sites. Our team logs in, checks what is already there, and fills
+              out each listing by hand, including the local Santa Barbara County
+              directories and the niche sites for your trade.
             </p>
-            <p className={`${styles.disclosure} ${styles.disclosureOnLight}`}>
-              {intakeNote}
-            </p>
-          </div>
+            <ul className={styles.pointList}>
+              {handmade.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <h2 id="included-title" className={styles.subhead}>
+              What the 3-month build covers
+            </h2>
+            <div className={styles.includeGrid}>
+              {included.map((item) => (
+                <article key={item.title} className={styles.includeCard}>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
+            </div>
+            <CitationTimeline />
+            <div className={styles.ctaStack}>
+              <CheckoutCta href={checkoutHref} className={styles.primaryCta}>
+                Start my citation campaign
+              </CheckoutCta>
+              <p className={`${styles.disclosure} ${styles.disclosureOnLight}`}>
+                {disclosure}
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="own-title">
+      <section
+        className={`${styles.section} ${styles.sectionNavy}`}
+        aria-labelledby="own-title"
+      >
         <div className={styles.wrap}>
-          <h2 id="own-title">You keep the logins</h2>
-          <p className={styles.sectionLead}>
-            Citation work is only useful if you can still edit the listing next
-            year. This campaign is built so the accounts stay yours.
-          </p>
-          <OwnershipCompare />
+          <Reveal>
+            <h2 id="own-title">Own your listings. Never rent them.</h2>
+            <p className={styles.sectionLead}>
+              Some listing platforms sync your details from their own system.
+              That can be convenient, but the listings depend on staying
+              subscribed. We build each listing directly, in an account created
+              in your name, so it stays yours whether or not you keep
+              maintenance.
+            </p>
+            <OwnershipCompare />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="maintain-title">
+        <div className={styles.wrap}>
+          <Reveal>
+            <h2 id="maintain-title">
+              The build locks it in. Maintenance keeps it locked.
+            </h2>
+            <p className={styles.sectionLead}>
+              You own your listings from day one, so maintenance is never rent.
+              It is a monthly check by our team so the work does not slowly come
+              undone.
+            </p>
+            <p className={styles.bodyCopy}>
+              After a build, listings can still change without you touching
+              them. A directory can pick up old details from another source. A
+              duplicate can reappear after a move, a rebrand, or a phone change.
+              Holiday and seasonal hours go stale. A listing can get suspended.
+              For $49/month starting Day 91, we watch for all of that, fix what
+              we find, update your seasonal hours and photos, and send you a
+              monthly citation health report. If you ever cancel, your listings
+              and logins stay yours.
+            </p>
+            <div className={styles.includeGrid}>
+              {maintenance.map((item) => (
+                <article key={item.title} className={styles.includeCard}>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
+            </div>
+            <blockquote className={styles.pullQuote}>
+              Paying monthly does not keep your listings alive. It keeps a
+              person watching them.
+            </blockquote>
+          </Reveal>
         </div>
       </section>
 
       <section
         className={`${styles.section} ${styles.sectionAlt}`}
-        aria-labelledby="maintain-title"
+        aria-labelledby="faq-title"
       >
-        <div className={styles.wrap}>
-          <h2 id="maintain-title">$49/month after the build</h2>
-          <p className={styles.sectionLead}>
-            Directories drift. Hours change. A duplicate can reappear after a
-            phone swap. Maintenance is the watch, not a second rebuild.
-          </p>
-          <ul className={styles.includeGrid}>
-            {maintenance.map((item) => (
-              <li key={item} className={styles.includeCard}>
-                <p>{item}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="faq-title">
         <div className={styles.wrap}>
           <h2 id="faq-title">Straight answers</h2>
-          <div className={styles.faqList}>
-            {localCitationCampaign.faqs.map((faq) => (
-              <article key={faq.question}>
-                <h3>{faq.question}</h3>
-                <p>{faq.answer}</p>
-              </article>
-            ))}
-          </div>
+          <FAQAccordion
+            className={styles.faqAccordion}
+            items={localCitationCampaign.faqs}
+          />
         </div>
       </section>
 
       <section className={styles.close} aria-labelledby="close-title">
         <div className={styles.wrap}>
-          <h2 id="close-title">Start with a locked NAP.</h2>
+          <h2 id="close-title">One master record. Every listing. All yours.</h2>
           <p className={styles.closeLead}>
-            Santa Barbara Marketing Co builds the citation record white-glove,
-            hands you the logins, and keeps watch after Day 91 unless you
-            cancel.
+            Santa Barbara Marketing Co builds your citations by hand, fills out
+            every listing, hands you the logins, and keeps watch after Day 91
+            unless you cancel.
           </p>
           <div className={styles.closeActions}>
             <CheckoutCta href={checkoutHref} className={styles.lightCta}>
-              Start the Local Citation Campaign
+              Start my citation campaign
             </CheckoutCta>
-            <Link href="/services" className={styles.ghostCta}>
-              Back to services
-            </Link>
           </div>
           <p className={styles.disclosure}>{disclosure}</p>
-          <p className={styles.disclosure}>{intakeNote}</p>
           <p className={styles.contact}>
             <a href="tel:+18053077600">(805) 307-7600</a>
             {' · '}

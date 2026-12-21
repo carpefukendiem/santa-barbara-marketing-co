@@ -72,12 +72,13 @@ export const localCitationCampaign: ALaCarteService = {
   navLabel: 'Local Citation Campaign',
   cardBlurb:
     'A done-for-you 3-month citation build for $300, then $49/mo maintenance. You own the logins.',
-  metaTitle: 'Local Citation Campaign for Santa Barbara Businesses',
+  metaTitle:
+    'Local Citation Campaign | Done-for-You Listings for Santa Barbara Businesses',
   metaDescription:
-    'Lock your NAP, clean duplicates, and submit optimized listings across the Big 4 plus 25 to 40 directories. $300 for 3 months, then $49/mo. You own the logins.',
-  h1: 'Lock your listings. Keep the logins.',
+    'White-glove citation building for Santa Barbara County. We lock your NAP, clean duplicates, and hand-build listings on the Big 4 plus 25 to 40 directories. $300 for 3 months, then $49/mo. You own the logins.',
+  h1: 'Get found with the same name, address, and phone everywhere.',
   heroLede:
-    'A done-for-you Local Citation Campaign for Santa Barbara County businesses. Online checkout just kicks it off. After a quick Master NAP intake, our local Santa Barbara team handles every audit, optimization, directory submission, verification follow-up, and monthly check white-glove.',
+    'We lock your exact business name, address, phone, and hours, clean up old and duplicate listings, and hand-build fully optimized listings on Google, Apple, Bing, Yelp, and 25 to 40 high-authority, local, and niche directories. Every login is created in your name. $300 covers the full 3-month build, then $49/month keeps it that way from Day 91. Cancel anytime and keep everything.',
   dateModified: '2026-12-21',
   checkoutEnvKey: 'NEXT_PUBLIC_CITATION_CHECKOUT_URL',
   checkoutFallback: LOCAL_CITATION_CHECKOUT_URL,
@@ -86,7 +87,7 @@ export const localCitationCampaign: ALaCarteService = {
   billingDisclosure:
     '$300 today for your 3-month Local Citation Campaign, then $49/month ongoing maintenance starting in 90 days. Cancel anytime.',
   postCheckoutNote:
-    'Online checkout just kicks it off. Right after payment you complete a quick Master NAP intake form, then our team handles the 3-month campaign white-glove.',
+    'White-glove and done for you. Pay online, fill out one short intake form, and our Santa Barbara team handles the rest.',
   schemaServiceType: 'Local citation building and NAP consistency',
   schemaDescription:
     'Done-for-you three-month local citation build with master NAP lock, listing audit, and optimized directory submissions, then optional ongoing citation maintenance.',
@@ -109,24 +110,49 @@ export const localCitationCampaign: ALaCarteService = {
   ],
   faqs: [
     {
+      question: 'What is a local citation?',
+      answer:
+        'A citation is any online listing that shows your business name, address, and phone number, such as Google Business Profile, Apple Maps, Bing, Yelp, a local chamber directory, or a trade directory. When those details match everywhere, customers and search engines can trust they have the right business.',
+    },
+    {
       question: 'What is included in the $300 build?',
       answer:
         'The first 90 days cover the master NAP lock, the Master Optimization Kit, an existing listing and duplicate audit, 100% optimized submissions across the Tier 1 Big 4 plus 25 to 40 high-authority, local, and niche directories, 100% client-owned logins, and a branded SBMC Citation Proof Report.',
     },
     {
-      question: 'What happens right after I pay?',
+      question: 'Why does the build take 3 months?',
       answer:
-        'Checkout opens the Local Citation Campaign payment link and just kicks the work off. After payment you complete a quick Master NAP intake form so we can lock the legal or DBA name, address, phone, hours, and website URL. Then our Santa Barbara team handles the audit, optimization, submissions, and follow-up white-glove.',
+        'Listings do not all go live on the same day. Some directories publish right away, and others review submissions by hand, which can take weeks. The 3-month window gives our team time to submit, follow up on verifications, check what went live, and deliver your Proof Report.',
     },
     {
-      question: 'What happens on Day 91?',
+      question: 'What if I already have listings or duplicates?',
       answer:
-        'The campaign rolls into $49/month ongoing citation maintenance. That covers monthly NAP drift, duplicate, and suspension checks, seasonal hours and photo updates, and a monthly citation health report. You can cancel anytime.',
+        'That is normal, and it is where we start. We audit your existing listings, flag duplicates and old details, and correct what we can so everything points back to your master record before new submissions go out.',
     },
     {
       question: 'Do I own the directory logins?',
       answer:
-        'Yes. Every login is created in your name. There is no rented directory lock-in. If you cancel maintenance, the listings and the accounts stay with you.',
+        'Yes. Every login is created in your name and listed in your Proof Report. If you cancel maintenance, the listings and the accounts stay with you.',
+    },
+    {
+      question: 'Why is there a monthly fee if I own my listings?',
+      answer:
+        'Because maintenance is care, not rent. From Day 91, $49/month pays for monthly checks for changed details, duplicates, and suspensions, seasonal hours and photo updates, and a monthly health report. Cancel anytime and keep everything.',
+    },
+    {
+      question: 'What if a directory asks me to verify by phone, email, or postcard?',
+      answer:
+        'Some directories require the business owner to confirm the listing. When that happens, we tell you exactly what to do, and we handle the follow-up once it is verified.',
+    },
+    {
+      question: 'What if I move or change my phone number?',
+      answer:
+        'Tell us, and during maintenance we update your master record and your listings so the old details do not keep showing up or create new duplicates.',
+    },
+    {
+      question: 'What happens right after I pay?',
+      answer:
+        'You complete a short Master NAP intake form with your legal or DBA name, address, phone, hours, and website. Then our Santa Barbara team takes it from there, white-glove.',
     },
     {
       question: 'Is this the same as The Local Lead Plan?',

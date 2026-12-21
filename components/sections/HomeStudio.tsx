@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Check } from 'lucide-react';
+import { CheckoutCta } from '@/components/a-la-carte/CheckoutCta';
+import { CitationProofReport } from '@/components/a-la-carte/CitationGraphics';
 import { photos } from '@/data/images';
 import type { HomepageCopy } from '@/data/homepage-variants';
 import { getHomepageCopy } from '@/data/homepage-variants';
 import {
-  aLaCarteServices,
+  checkoutUrlFor,
   localCitationCampaign,
 } from '@/data/a-la-carte-services';
 import {
@@ -57,6 +60,13 @@ export function HomeStudio({
     ...trim.crmPrimary.slice(0, 3),
     ...trim.doneForYou.slice(0, 3),
   ];
+  const citationCheckout = checkoutUrlFor(localCitationCampaign);
+  const citationDeliverables = [
+    'Big 4 plus 25 to 40 directories',
+    'Master NAP and duplicate cleanup',
+    '100% client-owned logins',
+    'Branded Proof Report',
+  ] as const;
 
   return (
     <div className={styles.root}>
@@ -106,7 +116,13 @@ export function HomeStudio({
             <p className={styles.trust}>{hero.trustCombined}</p>
           </div>
           <aside className={styles.planCard} aria-label="The Local Lead Plan">
+            <div className={styles.planGlow} aria-hidden="true" />
             <p className={styles.planLabel}>{hero.priceLabel}</p>
+            <div className={styles.badgeRow}>
+              <span>30-Day Launch</span>
+              <span>Website + Full CRM + Follow-Up</span>
+              <span>No Setup Fee</span>
+            </div>
             <p className={styles.planPrice}>
               {hero.priceMonthly}
               <span>{hero.priceMonthlySuffix}</span>
@@ -114,7 +130,10 @@ export function HomeStudio({
             <p className={styles.planNote}>{hero.priceAnnualLine}</p>
             <ul className={styles.planList}>
               {hero.recap.slice(0, 4).map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <Check size={16} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
             <Link
@@ -186,36 +205,63 @@ export function HomeStudio({
           <p className={styles.lede}>
             Book a focused, done-for-you project directly online without
             starting The Local Lead Plan. Our local Santa Barbara team handles
-            every step white-glove from start to finish. New à la carte offers
-            slot into this row as they are ready.
+            every step white-glove from start to finish.
           </p>
-          <div className={styles.alaGrid}>
-            {aLaCarteServices.map((service) => (
-              <article key={service.slug} className={styles.alaCard}>
-                <p className={styles.alaPrice}>
-                  ${service.initialAmount} for 3 months, then $
-                  {service.maintenanceAmount}/mo
-                </p>
-                <h3>{service.name}</h3>
-                <p>{service.cardBlurb}</p>
-                <p className={styles.alaMeta}>{service.billingDisclosure}</p>
-                <Link className={styles.alaCta} href={service.href}>
-                  See the {service.shortName}
-                </Link>
-              </article>
-            ))}
-            <article className={styles.slot}>
-              <h3>The Local Lead Plan stays the flagship</h3>
-              <p>
-                À la carte projects sit beside the monthly system. If you want
-                the website, full CRM, and follow-up handled together, start
-                The Local Lead Plan instead.
+          <article className={styles.featureCard}>
+            <div className={styles.featureCopy}>
+              <p className={styles.alaPrice}>
+                ${localCitationCampaign.initialAmount} for the 3-month build,
+                then ${localCitationCampaign.maintenanceAmount}/mo maintenance
               </p>
-              <Link className={styles.alaCta} href="/local-lead-plan">
-                See The Local Lead Plan
-              </Link>
-            </article>
-          </div>
+              <h3>{localCitationCampaign.name}</h3>
+              <p className={styles.featureLead}>
+                Lock one master record, clean old and duplicate listings, and
+                hand-build fully filled-out citations your business owns.
+              </p>
+              <ul className={styles.featureList}>
+                {citationDeliverables.map((item) => (
+                  <li key={item}>
+                    <Check size={16} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className={styles.featureActions}>
+                <Link
+                  className={styles.alaCta}
+                  href={localCitationCampaign.href}
+                >
+                  See the Local Citation Campaign
+                </Link>
+                <CheckoutCta
+                  href={citationCheckout}
+                  className={styles.featureLink}
+                >
+                  Start my citation campaign
+                </CheckoutCta>
+              </div>
+              <p className={styles.alaMeta}>
+                {localCitationCampaign.billingDisclosure}
+              </p>
+            </div>
+            <div className={styles.featureVisual}>
+              <CitationProofReport compact />
+            </div>
+          </article>
+          <aside className={styles.flagshipBar}>
+            <div>
+              <p className={styles.flagshipKicker}>Flagship system</p>
+              <h3>The Local Lead Plan stays the monthly home base.</h3>
+              <p>
+                If you want the website, full CRM, and follow-up handled
+                together, start The Local Lead Plan. À la carte projects sit
+                beside that system.
+              </p>
+            </div>
+            <Link className={styles.flagshipCta} href="/local-lead-plan">
+              See The Local Lead Plan
+            </Link>
+          </aside>
         </div>
       </section>
 

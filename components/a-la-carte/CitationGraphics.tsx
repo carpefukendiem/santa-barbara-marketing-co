@@ -9,13 +9,46 @@ const directories = [
   { name: 'Niche trade directory', tier: 'Niche', status: 'Ready' },
 ] as const;
 
-export function CitationProofReport() {
+function statusClass(status: (typeof directories)[number]['status']): string {
+  switch (status) {
+    case 'Locked':
+      return styles.pillLocked ?? '';
+    case 'Queued':
+      return styles.pillQueued ?? '';
+    case 'Ready':
+      return styles.pillReady ?? '';
+    default: {
+      const unreachable: never = status;
+      return unreachable;
+    }
+  }
+}
+
+export function CitationProofReport({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
+  const rows = compact
+    ? directories.slice(0, 4).map((row) => ({ ...row, status: 'Locked' as const }))
+    : directories;
+
   return (
-    <figure className={styles.report} aria-label="Illustrative SBMC Citation Proof Report preview">
-      <figcaption className={styles.reportCaption}>
-        Illustrative product UI. Not a client report.
-      </figcaption>
+    <figure
+      className={compact ? `${styles.report} ${styles.reportCompact}` : styles.report}
+      aria-label="Illustrative SBMC Citation Proof Report preview"
+    >
+      {compact ? null : (
+        <figcaption className={styles.reportCaption}>
+          Illustrative product UI. Not a client report.
+        </figcaption>
+      )}
       <div className={styles.reportChrome}>
+        <div className={styles.reportStudioBar} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
         <div className={styles.reportTop}>
           <p className={styles.reportBrand}>SBMC Citation Proof Report</p>
           <p className={styles.reportMeta}>Sample listing · 3-month build</p>
@@ -25,21 +58,25 @@ export function CitationProofReport() {
           <p className={styles.napName}>Sample Storefront LLC</p>
           <p>100 State Street, Santa Barbara, CA 93101</p>
           <p>(805) 555-0140 · Open until 6:00 p.m.</p>
-          <p>https://example-sample.test</p>
+          {compact ? null : <p>https://example-sample.test</p>}
         </div>
         <ul className={styles.dirList}>
-          {directories.map((row) => (
+          {rows.map((row) => (
             <li key={row.name}>
               <span>
                 <strong>{row.name}</strong>
-                <em>{row.tier}</em>
+                {compact ? null : <em>{row.tier}</em>}
               </span>
-              <span className={styles.dirStatus}>{row.status}</span>
+              <span className={`${styles.dirStatus} ${statusClass(row.status)}`}>
+                <i aria-hidden="true" />
+                {row.status}
+              </span>
             </li>
           ))}
         </ul>
         <p className={styles.reportFoot}>
-          Client-owned logins · Duplicate audit attached · No rented accounts
+          <span className={styles.ownedBadge}>Client-owned logins</span>
+          Logins transferred to business owner
         </p>
       </div>
     </figure>
@@ -83,29 +120,61 @@ export function CitationTimeline() {
   );
 }
 
+const compareRows = [
+  {
+    label: 'Who holds the logins',
+    ours: 'You. Accounts are created in your name.',
+    rented: 'The platform or vendor.',
+  },
+  {
+    label: 'If you stop paying',
+    ours: 'Listings and logins stay with you.',
+    rented:
+      "Synced details can revert or the listings can drop out of the platform's control.",
+  },
+  {
+    label: 'How listings are built',
+    ours: 'By hand, fully filled out, including local and niche directories.',
+    rented: 'Automated feed to a set list of sites.',
+  },
+  {
+    label: 'Proof',
+    ours: 'Branded Proof Report with every submission and login.',
+    rented: 'A dashboard view inside their system.',
+  },
+  {
+    label: 'Who does the work',
+    ours: 'Our Santa Barbara team, white-glove.',
+    rented: 'You manage the software, or pay to keep it running.',
+  },
+] as const;
+
 export function OwnershipCompare() {
   return (
-    <div className={styles.ownGrid}>
-      <article className={styles.ownCard}>
-        <p className={styles.reportKicker}>Client-owned</p>
-        <h3>Your logins. Your listings.</h3>
-        <ul>
-          <li>Accounts created in your name</li>
-          <li>You keep access if you cancel</li>
-          <li>No rented directory lock-in</li>
-          <li>Proof Report lists every login</li>
-        </ul>
-      </article>
-      <article className={`${styles.ownCard} ${styles.ownCardMuted}`}>
-        <p className={styles.reportKicker}>Rented listings</p>
-        <h3>The vendor holds the keys.</h3>
-        <ul>
-          <li>Logins stay on the agency side</li>
-          <li>Canceling can take the listings with it</li>
-          <li>Harder to audit what is actually live</li>
-          <li>You wait on someone else to make edits</li>
-        </ul>
-      </article>
+    <div className={styles.compareWrap}>
+      <table className={styles.compareTable}>
+        <thead>
+          <tr>
+            <th scope="col"> </th>
+            <th scope="col">SBMC Local Citation Campaign</th>
+            <th scope="col">Rented listing platforms</th>
+          </tr>
+        </thead>
+        <tbody>
+          {compareRows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              <td>
+                <span className={styles.checkMark} aria-hidden="true">
+                  ✓
+                </span>
+                {row.ours}
+              </td>
+              <td>{row.rented}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -113,29 +182,9 @@ export function OwnershipCompare() {
 export function HeroAmbient() {
   return (
     <div className={styles.ambient} aria-hidden="true">
-      <svg viewBox="0 0 800 520" className={styles.ambientSvg}>
-        <defs>
-          <linearGradient id="citationGlow" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#d9a441" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#b8432b" stopOpacity="0.08" />
-          </linearGradient>
-        </defs>
-        <circle cx="640" cy="90" r="180" fill="url(#citationGlow)" />
-        <path
-          d="M40 360c90-70 170-40 250-90s150-20 230-70 160-10 240-80"
-          fill="none"
-          stroke="#d9a441"
-          strokeOpacity="0.35"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M20 430c110-50 180-20 270-80s170-30 260-70 150-20 230-90"
-          fill="none"
-          stroke="#f7f1e6"
-          strokeOpacity="0.18"
-          strokeWidth="1.2"
-        />
-      </svg>
+      <div className={styles.mesh} />
+      <div className={styles.gridGlow} />
+      <div className={styles.grain} />
     </div>
   );
 }
