@@ -30,10 +30,10 @@ export const industries: Industry[] = [
     slug: 'home-services',
     name: 'Home Services',
     navLabel: 'Home Services',
-    metaTitle: 'Home Services Marketing in SB County',
+    metaTitle: 'Marketing for Santa Barbara Home Service Firms',
     metaDescription:
-      'Map Pack, Google Ads, and after-hours follow-up for HVAC, plumbing, electrical, roofing, and cleaning companies in Santa Barbara County, CA.',
-    h1: 'Home services marketing for HVAC, plumbing, electrical, and trades in the 805',
+      'Web design, SEO, and ads for Santa Barbara HVAC, plumbing, electrical, roofing, and cleaning companies. Built for owners hiring marketing help. Book a call.',
+    h1: 'Marketing for Santa Barbara home service companies',
     heroLede:
       'A burst pipe in San Roque, a dead AC unit in Goleta in August, a roof tarped after wind in Carpinteria: those jobs start on a phone, usually with a search that includes emergency or near me. Homeowners and property managers in Santa Barbara, Goleta, Montecito, and Carpinteria do not browse. They compare three Map Pack listings, glance at hours and recent reviews, and call. If you miss that call, the next listing gets the job. Santa Barbara Marketing Co. works with HVAC, plumbing, electrical, roofing, and cleaning companies that need to show up in those moments and actually pick up. We were founded in 2026. We will not invent contractor clients, star ratings, or a first-page promise. The work is a Google Business Profile that matches how you operate, pages that match the jobs you want, ads when organic is too slow, and a follow-up path for after-hours voicemail.',
     searchBehavior:
@@ -105,10 +105,10 @@ export const industries: Industry[] = [
     slug: 'professional-services',
     name: 'Professional Services',
     navLabel: 'Professional Services',
-    metaTitle: 'Marketing for Professional Firms in SB',
+    metaTitle: 'Marketing for Santa Barbara Professional Firms',
     metaDescription:
-      'Search, websites, and reputation work for law, accounting, advisory, and design firms in Santa Barbara and Montecito. Discreet, research-ready pages.',
-    h1: 'Marketing for law, accounting, advisory, and design firms in Santa Barbara and Montecito',
+      'Web design, SEO, and reputation work for Santa Barbara law, accounting, advisory, and design firms. Research-ready pages for practices. Book a call.',
+    h1: 'Marketing for Santa Barbara law, accounting, and advisory firms',
     heroLede:
       'A family looking for a trust attorney, a founder who needs a CPA before a sale, or a homeowner interviewing architects for a Coast Village project does not tap the first Map Pack listing and hire on the spot. They read. They compare bios, practice areas, fee posture, and whether the firm sounds like it has worked with people like them. They ask a neighbor in Montecito, then they search the name they heard. Santa Barbara Marketing Co. helps professional service firms in Santa Barbara, Goleta, Montecito, and Carpinteria get found during that research and look like a firm worth calling. We were founded in 2026. We will not invent client names, verdicts, AUM figures, or awards. Discretion matters on the east side of town and in any practice that touches wealth, family, or litigation. The work is slower than emergency trades: clear pages, honest credentials, reviews you actually earned, and ads only where intent is real.',
     searchBehavior:
@@ -179,10 +179,10 @@ export const industries: Industry[] = [
     slug: 'restaurants-hospitality',
     name: 'Restaurants & Hospitality',
     navLabel: 'Restaurants',
-    metaTitle: 'Restaurant Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Restaurants',
     metaDescription:
-      'Google Maps, hours, photos, and booking paths for restaurants and hospitality on State Street, the Funk Zone, and Linden Avenue in the 805 area.',
-    h1: 'Restaurant and hospitality marketing for Santa Barbara, the Funk Zone, and Carpinteria',
+      'Web design, Maps, and booking paths for Santa Barbara restaurants and hospitality operators. Marketing for owners, not a diner directory. Book a call.',
+    h1: 'Marketing for Santa Barbara restaurants and hospitality operators',
     heroLede:
       'A couple walking the Funk Zone on a Saturday, a family on State Street during Fiesta, a visitor checking Linden Avenue in Carpinteria for dinner after the beach: they are all on Maps. They look at hours, a photo of the room, whether you take reservations, and whether the last review mentioned a wait or a closed kitchen. Santa Barbara Marketing Co. helps restaurants, tasting rooms, hotels, and hospitality operators in Santa Barbara, Goleta, Montecito, and Carpinteria show up correctly in those moments and convert the tap into a table, a room, or a second visit. We were founded in 2026. We will not invent packed-house metrics, critic quotes, or a tourist-board award. Seasonality here is not a footnote. Summer and December do not look like January. Locals and visitors search differently. The work starts with the listing Google already has, then the site, then the ads and follow-up that make sense for a full book versus an empty Tuesday.',
     searchBehavior:
@@ -256,10 +256,10 @@ export const industries: Industry[] = [
     slug: 'medical-wellness',
     name: 'Medical & Wellness',
     navLabel: 'Medical & Wellness',
-    metaTitle: 'Medical Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Clinics',
     metaDescription:
-      'Trust-first local search, reviews, and websites for clinics, dental, physical therapy, and spas in Santa Barbara, Goleta, and nearby 805 cities.',
-    h1: 'Marketing for clinics, dental, physical therapy, and spas in Santa Barbara County',
+      'Web design, local search, and reviews for Santa Barbara clinics, dental, PT, and spa practices. Trust-first marketing for practice owners. Book a call.',
+    h1: 'Marketing for Santa Barbara clinics, dental, and wellness practices',
     heroLede:
       'Choosing a dentist, a physical therapist, a clinic, or a spa in Santa Barbara County is a trust decision. People search symptoms and insurance, then they search names. They read reviews for bedside manner, wait times, and whether the front desk explained cost. They want to know if you are near Cottage, on Upper State, in Goleta, or worth the drive from Carpinteria. They do not want a marketing page that sounds like a miracle. Santa Barbara Marketing Co. helps medical and wellness practices in Santa Barbara, Goleta, Montecito, and Carpinteria get found for the searches they can ethically win, with language that does not overpromise. We were founded in 2026. We will not invent patient stories, clinical outcomes, or board certifications you do not have. We are not a HIPAA certification body. Marketing can avoid collecting extra health details and keep forms appropriate. That is not a legal attestation that your whole practice is certified. Our job is visibility, a site people can use, and follow-up that respects how intake actually works.',
     searchBehavior:
@@ -330,10 +330,10 @@ export const industries: Industry[] = [
     slug: 'real-estate',
     name: 'Real Estate',
     navLabel: 'Real Estate',
-    metaTitle: 'Real Estate Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Real Estate Firms',
     metaDescription:
-      'Neighborhood search, sites, and ads for Santa Barbara and Montecito agents, brokerages, and property managers. Useful pages, not doorway spam.',
-    h1: 'Marketing for real estate agents, brokerages, and property managers in the 805',
+      'Web design, neighborhood search, and ads for Santa Barbara agents, brokerages, and property managers. Useful pages, not doorway spam. Book a call.',
+    h1: 'Marketing for Santa Barbara agents, brokerages, and property managers',
     heroLede:
       'A buyer comparing the Mesa to the Riviera, a seller in Montecito who wants a quiet process, a landlord in Goleta trying to fill a unit before UCSB fall: they all search, and they all judge the agent or the manager by the pages they land on. Real estate marketing in Santa Barbara County fails in two opposite ways. One is a thin site that could be anywhere. The other is a forest of neighborhood URLs that repeat the same paragraph with a different street name. That second pattern is doorway spam. Santa Barbara Marketing Co. works with agents, teams, brokerages, and property managers in Santa Barbara, Goleta, Montecito, and Carpinteria who want search pages that are actually useful: different housing stock, different price bands, different buyer questions. We were founded in 2026. We will not invent sales volume, rankings, or a roster of celebrity clients. Montecito is low volume and high consideration. You do not need an IDX feed on every page for us to talk about how people search.',
     searchBehavior:

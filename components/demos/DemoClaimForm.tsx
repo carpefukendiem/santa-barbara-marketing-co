@@ -11,9 +11,11 @@ type FormState = 'idle' | 'submitting' | 'success' | 'error'
 type DemoClaimFormProps = {
   businessSlug: string
   businessName: string
+  /** False when the page was opened without a demo slug and name. */
+  hasDemo?: boolean
 }
 
-export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps) {
+export function DemoClaimForm({ businessSlug, businessName, hasDemo = true }: DemoClaimFormProps) {
   const [formState, setFormState] = useState<FormState>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -47,8 +49,9 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
     setFormState('submitting')
     setErrorMessage('')
 
-    const demoUrl =
-      typeof window !== 'undefined'
+    const demoUrl = !hasDemo
+      ? ''
+      : typeof window !== 'undefined'
         ? `${window.location.origin}/demos/${businessSlug}`
         : `/demos/${businessSlug}`
 

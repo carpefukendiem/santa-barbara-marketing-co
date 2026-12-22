@@ -9,6 +9,11 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { pricingPlan } from '@/data/pricing';
 import { ppcManagement } from '@/data/ppc-management';
+import {
+  getALaCarteService,
+  type ALaCarteService,
+} from '@/data/a-la-carte-services';
+import { uniqueBundleSlugs } from '@/lib/a-la-carte-bundle';
 import { isAddonConfigured, publicAddons } from '@/lib/addons';
 import { formatUsd } from '@/lib/utils';
 import { CancelBanner } from '@/components/get-started/CancelBanner';
@@ -16,7 +21,7 @@ import { StickyEnrollBar } from '@/components/get-started/StickyEnrollBar';
 import { primaryCta } from '@/data/navigation';
 
 type GetStartedPageProps = {
-  searchParams: Promise<{ checkout?: string }>;
+  searchParams: Promise<{ checkout?: string; service?: string; services?: string }>;
 };
 
 export const metadata: Metadata = buildMetadata({
@@ -27,13 +32,43 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function GetStartedPage({ searchParams }: GetStartedPageProps) {
-  const { checkout } = await searchParams;
+  const { checkout, service, services } = await searchParams;
   const checkoutAddons = publicAddons();
   const ppcSelectable = isAddonConfigured('ppc_management');
+  const bundled = uniqueBundleSlugs((services ?? '').split(',').filter(Boolean))
+    .map((slug) => getALaCarteService(slug))
+    .filter((item): item is ALaCarteService => Boolean(item));
+  const aLaCarte = service ? getALaCarteService(service) : undefined;
+  const showAlaCarteBanner = Boolean(aLaCarte) || bundled.length > 0;
 
   return (
     <>
       {checkout === 'cancelled' ? <CancelBanner href={primaryCta.href} /> : null}
+      {showAlaCarteBanner ? (
+        <div className="bg-navy px-6 py-4 text-center text-base text-cream">
+          This page enrolls The Local Lead Plan.{' '}
+          {bundled.length > 0 ? (
+            <>
+              Your à la carte bundle is saved:{' '}
+              {bundled.map((item) => item.shortName).join(', ')}. Open the
+              bundle drawer on{' '}
+              <Link href="/services" className="underline">
+                Services
+              </Link>{' '}
+              or call (805) 307-7600 to finish checkout.
+            </>
+          ) : aLaCarte ? (
+            <>
+              To start {aLaCarte.name}, use the checkout on{' '}
+              <Link href={aLaCarte.href} className="underline">
+                the {aLaCarte.shortName} page
+              </Link>
+              . After you start, our Santa Barbara team handles the work
+              white-glove.
+            </>
+          ) : null}
+        </div>
+      ) : null}
       <JsonLd
         data={breadcrumbSchema([
           { name: 'Home', path: '/' },
@@ -54,7 +89,9 @@ export default async function GetStartedPage({ searchParams }: GetStartedPagePro
         disableReveal
         align="start"
         tightMobile
-        overlay={checkout !== 'cancelled'}
+        overlay={
+          checkout !== 'cancelled' && !showAlaCarteBanner
+        }
         rightSlot={
           <div className="lg:sticky lg:top-8 space-y-4">
             <PricingCard

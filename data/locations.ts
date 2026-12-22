@@ -6,6 +6,7 @@ import { batch1Locations } from './_batch1_locations';
 import { batch2Locations } from './_batch2_locations';
 import { batch3Locations } from './_batch3_locations';
 import { batch4Locations } from './_batch4_locations';
+import { batch5Locations } from './_batch5_locations';
 
 export type LocationPageType =
   | 'overview'
@@ -41,6 +42,11 @@ export type Location = {
   sketch?: MarketSketchVariant;
   /** Real /work slugs. Screenshots only, no invented metrics. */
   workSlugs?: string[];
+  comparison?: {
+    caption: string;
+    columns: [string, string, string];
+    rows: Array<[string, string, string]>;
+  };
 };
 
 export const locations: Location[] = [
@@ -210,10 +216,10 @@ export const locations: Location[] = [
       { label: 'Lompoc digital marketing', href: '/lompoc-digital-marketing' },
       { label: 'Santa Ynez Valley digital marketing', href: '/santa-ynez-valley-digital-marketing' },
       { label: 'Santa Barbara advertising agency', href: '/santa-barbara-advertising-agency' },
-      { label: 'Santa Barbara SEO', href: '/services/seo' },
-      { label: 'Downtown Map Pack', href: '/santa-barbara-seo' },
-      { label: 'Web design in Santa Barbara', href: '/services/web-design' },
-      { label: 'Waterfront phone sites', href: '/santa-barbara-web-design' },
+      { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+      { label: 'Organic SEO services', href: '/services/seo' },
+      { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
+      { label: 'Website design services', href: '/services/web-design' },
       { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
       { label: 'Santa Barbara social media', href: '/santa-barbara-social-media' },
     ],
@@ -226,16 +232,16 @@ export const locations: Location[] = [
     slug: 'santa-barbara-seo',
     city: 'Santa Barbara',
     pageType: 'seo',
-    metaTitle: 'Downtown Santa Barbara Map Pack',
+    metaTitle: 'Santa Barbara SEO Agency | Local Search & Map Pack Growth',
     metaDescription:
-      'How Maps, proximity, and neighborhood packs work for businesses based in Santa Barbara. Downtown and the Mesa are different fights. Book a call.',
-    h1: 'Map Pack and neighborhood search for Santa Barbara businesses',
-    dateModified: '2026-12-09',
+      'Santa Barbara SEO agency for local search and Map Pack growth. We align listings, pages, and reviews for businesses that sell in this city. Book a call.',
+    h1: 'Santa Barbara SEO agency for local search and Map Pack growth',
+    dateModified: '2026-12-21',
     heroLede:
-      'Ranking here is mostly a Maps problem with an organic problem underneath it. The pack is shallow, downtown phrases are crowded, and your pin\'s location decides more than a clever title tag.',
+      'Santa Barbara SEO is local search and Map Pack growth for businesses that sell in this city. Ranking here is mostly a Maps problem with an organic problem underneath it. The pack is shallow, downtown phrases are crowded, and your pin\'s location decides more than a clever title tag.',
     heroImage: photos.communitySantaBarbara,
     intro:
-      'If you sell in Santa Barbara, the listing that appears in the three-pack is often the whole game. Someone standing on State Street, sitting in a hotel on Cabrillo, or searching from a kitchen on the Mesa is looking at Maps first. The blue links under that pack still matter for research-heavy work (legal, medical, complex home projects). They are the second screen for a dinner reservation or a same-day plumber.\n\nThis page stays on ranking mechanics. Categories, reviews, proximity, and on-site relevance, in that kind of order, with the city\'s actual competition in view. Two businesses on the same street can sit in very different packs. We change the listing, the pages, and the geography story until yours is the one that appears.',
+      'This is the Santa Barbara SEO agency page for local search, organic rankings, and Map Pack growth. If you sell in Santa Barbara, the listing that appears in the three-pack is often the whole game. Someone standing on State Street, sitting in a hotel on Cabrillo, or searching from a kitchen on the Mesa is looking at Maps first. The blue links under that pack still matter for research-heavy work (legal, medical, complex home projects). They are the second screen for a dinner reservation or a same-day plumber.\n\nThis page stays on ranking mechanics for Santa Barbara searches. Categories, reviews, proximity, and on-site relevance, in that kind of order, with the city\'s actual competition in view. Two businesses on the same street can sit in very different packs. We change the listing, the pages, and the geography story until yours is the one that appears.',
     marketProfile:
       'Google Local is built from relevance, distance, and prominence. In Santa Barbara those three forces collide in a small downtown. Relevance means your categories and pages match the query. Distance means the pin is close to the searcher or to the place the searcher named. Prominence means the web and the review graph already treat you as a known business. Downtown hospitality collects visitor reviews after every stay and every meal. A contractor on Upper State may do better work and still look quieter to Maps because the review cadence is slower and the pin is farther from the tourist centroid.\n\nThe pack for a downtown restaurant term is crowded. Independent rooms, hotel restaurants, national directories, and a long tail of "best of" pages all occupy the same real estate. For home services the pack is often a mix of genuine local operators and companies that list Santa Barbara as a service area from a yard in another city. Google has gotten stricter about that, and it is still messy. We treat service-area listings as a different product from a storefront. If you do not have a place customers can visit, the pack will not treat you like a shop on State.\n\nOrganic SEO under the pack is where longer jobs get decided. A family comparing roofers, a patient reading about a procedure, a property owner checking who handles estates in this county. Those searches want pages that name the work, the city, and the constraints, with enough original writing that Google has a reason to keep the URL. Doorway pages that swap a city name dilute the site. We would rather write one honest Santa Barbara page that a person would finish than ten thin clones.\n\nReview velocity is a prominence lever owners underestimate until a competitor passes them with more recent, specific write-ups. Recency matters more than a frozen five-star average from years ago. We set up a request process that is honest and easy. We do not write reviews, buy them, or hide the unhappy ones. If the work itself is the problem, SEO will not paper over it.',
     neighborhoods: [
@@ -376,26 +382,29 @@ export const locations: Location[] = [
     ],
     nearbyLinks: [
       { label: 'Digital marketing in Santa Barbara', href: '/santa-barbara-digital-marketing' },
-      { label: 'Goleta digital marketing', href: '/goleta-digital-marketing' },
-      { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
-      { label: 'Carpinteria digital marketing', href: '/carpinteria-digital-marketing' },
+      { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
+      { label: 'Local SEO services', href: '/services/local-seo' },
+      { label: 'Organic SEO services', href: '/services/seo' },
+      { label: 'Goleta SEO', href: '/goleta-seo' },
+      { label: 'Montecito SEO', href: '/montecito-seo' },
+      { label: 'Carpinteria SEO', href: '/carpinteria-seo' },
     ],
-    relatedResources: ['google-business-profile-optimization'],
+    relatedResources: ['google-business-profile-optimization', 'local-seo-santa-barbara'],
   },
   {
     slug: 'santa-barbara-web-design',
     city: 'Santa Barbara',
     pageType: 'web-design',
-    metaTitle: 'Phone Sites for Santa Barbara Visitors',
+    metaTitle: 'Santa Barbara Web Design | Custom Local Business Websites',
     metaDescription:
-      'Pages for cellular visits near the waterfront, State Street, and the Funk Zone. Hours, photos, and a call button in the first screen. Book a call.',
-    h1: 'Websites Santa Barbara visitors open on a phone',
-    dateModified: '2026-12-09',
+      'Santa Barbara web design for custom local business websites that load on a phone and make the next call obvious. Book a 20-minute call with SBMC.',
+    h1: 'Santa Barbara web design for custom local business websites',
+    dateModified: '2026-12-21',
     heroLede:
-      'Most Santa Barbara visits to your site happen on a phone, often on cellular, often while the person is already deciding whether to walk in. The page has a short window to load, make sense, and offer a tap.',
+      'Santa Barbara web design here means custom local business websites, not a cloned theme. Most visits happen on a phone, often on cellular, often while the person is already deciding whether to walk in. The page has a short window to load, make sense, and offer a tap.',
     heroImage: photos.communitySantaBarbara,
     intro:
-      'A visitor standing on Stearns Wharf or in the Funk Zone is not browsing the way a designer browses on a fast office connection. They have a hotel check-in, a hungry group, and a signal that drops when they turn away from the buildings. If your hero image is a six-megabyte sunset and the phone number is in a footer they will never reach, they will open the next listing.\n\nWe design and build marketing sites for businesses that live with that window. The work is information architecture, photography that is compressed on purpose, type you can read outdoors, and a call or booking action that does not require a desktop. Pretty is allowed. Pretty that fails on a 390-pixel screen is not finished.',
+      'This is the Santa Barbara web design page for custom local business websites. A visitor standing on Stearns Wharf or in the Funk Zone is not browsing the way a designer browses on a fast office connection. They have a hotel check-in, a hungry group, and a signal that drops when they turn away from the buildings. If your hero image is a six-megabyte sunset and the phone number is in a footer they will never reach, they will open the next listing.\n\nWe design and build marketing sites for businesses that live with that window. The work is information architecture, photography that is compressed on purpose, type you can read outdoors, and a call or booking action that does not require a desktop. Pretty is allowed. Pretty that fails on a 390-pixel screen is not finished.',
     marketProfile:
       'Tourist decision time in this city is compressed. Someone who searched "lunch near me" on Cabrillo may be inside a restaurant a few minutes later. The site they tapped from Maps has to confirm they are in the right place (hours, address, a current photo of the room or the crew), then let them call or get directions without a scavenger hunt. Menu PDFs that are actually old scans, booking widgets that fail on iOS, and popups that cover the number are how those minutes go to a competitor.\n\nResident traffic behaves differently and still happens on a phone. A homeowner comparing two roofers at the kitchen table will scroll. They will look for license talk, service area, and a way to request a visit. They will not wait for a video background to buffer. They will leave if the contact form asks for a budget, a timeline, and a life story before they can say "call me." Santa Barbara sites often try to impress both audiences with the same cinematic homepage. The tourist bounces. The resident never finds the service list.\n\nPhotography is a local trap. This is a photogenic city. Owners want the harbor, the courthouse, the mountains. Stock-looking wide shots do not tell a visitor whether your patio is open or your exam room is real. We prefer original photos of the actual premises, compressed, with a focal point, and we keep decorative full-bleeds off the first paint. Brand can live in type, color, and a few well-chosen frames. It should not live in an unoptimized gallery that tanks Core Web Vitals.\n\nTechnical health is part of design here because Google uses page experience as a ranking input and because slow pages lose Maps traffic you already paid to earn. We build on a modern stack, not a page-builder theme with a plugin for every wish. Hosting, image pipeline, and form handling are specified up front. If a third-party chat or review widget is going to add two seconds, we will say so before it ships.',
     neighborhoods: [
@@ -532,9 +541,11 @@ export const locations: Location[] = [
     ],
     nearbyLinks: [
       { label: 'Digital marketing in Santa Barbara', href: '/santa-barbara-digital-marketing' },
-      { label: 'Goleta digital marketing', href: '/goleta-digital-marketing' },
-      { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
-      { label: 'Carpinteria digital marketing', href: '/carpinteria-digital-marketing' },
+      { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+      { label: 'Website design services', href: '/services/web-design' },
+      { label: 'Goleta web design', href: '/goleta-web-design' },
+      { label: 'Montecito web design', href: '/montecito-web-design' },
+      { label: 'Santa Maria web design', href: '/santa-maria-web-design' },
     ],
     relatedResources: ['web-design-cost-santa-barbara'],
   },
@@ -542,10 +553,10 @@ export const locations: Location[] = [
     slug: 'santa-barbara-google-ads',
     city: 'Santa Barbara',
     pageType: 'google-ads',
-    metaTitle: 'Santa Barbara Google Ads',
+    metaTitle: 'Santa Barbara Google Ads Agency',
     metaDescription:
-      'Google Ads for Santa Barbara, shaped around seasonal demand, costly clicks, and the searches that mean someone is ready to call you this week.',
-    h1: 'Santa Barbara Google Ads',
+      'Santa Barbara Google Ads and AdWords agency. Seasonal demand, costly clicks, and hire-intent search. Management $150/mo plus ad spend. Book a call.',
+    h1: 'Santa Barbara Google Ads agency for AdWords and hire-intent search',
     heroLede:
       'Clicks in Santa Barbara are easy to buy and easy to waste. Visitor curiosity, seasonal spikes, and broad match on pretty keywords will spend a budget before a single qualified call lands.',
     heroImage: photos.communitySantaBarbara,
@@ -1123,6 +1134,7 @@ export const locations: Location[] = [
   ...batch2Locations,
   ...batch3Locations,
   ...batch4Locations,
+  ...batch5Locations,
 ];
 
 export function getLocation(slug: string): Location | undefined {

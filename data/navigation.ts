@@ -46,6 +46,7 @@ export const megaColumns: MegaColumn[] = [
       { label: 'Local Service Ads', href: '/services/local-service-ads' },
       { label: 'Meta Ads', href: '/services/meta-ads' },
       { label: 'Google Business Profile', href: '/services/google-business-profile' },
+      { label: 'Local Citation Campaign', href: '/services/local-citation-campaign' },
       { label: 'Review Management', href: '/services/review-management' },
       { label: 'Web Design & Development', href: '/services/web-design' },
       { label: 'E-commerce Websites', href: '/services/ecommerce-websites' },
@@ -58,6 +59,7 @@ export const megaColumns: MegaColumn[] = [
       { label: 'Marketing Automation', href: '/services/marketing-automation' },
       { label: 'Missed Call Text-Back', href: '/services/missed-call-text-back' },
       { label: 'AI Automation', href: '/services/ai-automation' },
+      { label: 'AI Search Optimization', href: '/services/ai-search-optimization' },
       { label: 'AI Receptionist', href: '/services/ai-receptionist' },
       { label: 'Analytics & Reporting', href: '/services/analytics' },
       { label: 'Digital Marketing Strategy', href: '/services/strategy' },
@@ -147,10 +149,10 @@ export const primaryNav: NavLink[] = [
 export const locationLinks: NavLink[] = [
   { label: 'All service areas', href: '/service-areas' },
   { label: 'Santa Barbara', href: '/santa-barbara-digital-marketing' },
-  { label: 'Santa Barbara SEO', href: '/services/seo' },
-  { label: 'Downtown Map Pack', href: '/santa-barbara-seo' },
-  { label: 'Web design in Santa Barbara', href: '/services/web-design' },
-  { label: 'Waterfront phone sites', href: '/santa-barbara-web-design' },
+  { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+  { label: 'Organic SEO services', href: '/services/seo' },
+  { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
+  { label: 'Website design services', href: '/services/web-design' },
   { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
   { label: 'Santa Barbara Social Media', href: '/santa-barbara-social-media' },
   { label: 'Goleta', href: '/goleta-digital-marketing' },
@@ -162,14 +164,23 @@ export const locationLinks: NavLink[] = [
   { label: 'Montecito Web Design', href: '/montecito-web-design' },
   { label: 'Carpinteria', href: '/carpinteria-digital-marketing' },
   { label: 'Carpinteria SEO', href: '/carpinteria-seo' },
+  { label: 'Carpinteria Web Design', href: '/carpinteria-web-design' },
   { label: 'Santa Maria', href: '/santa-maria-digital-marketing' },
   { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
   { label: 'Santa Maria Web Design', href: '/santa-maria-web-design' },
   { label: 'Lompoc', href: '/lompoc-digital-marketing' },
   { label: 'Lompoc SEO', href: '/lompoc-seo' },
+  { label: 'Lompoc Web Design', href: '/lompoc-web-design' },
   { label: 'Santa Ynez Valley', href: '/santa-ynez-valley-digital-marketing' },
   { label: 'Santa Ynez Valley web design', href: '/santa-ynez-valley-web-design' },
+  { label: 'Santa Ynez Valley SEO', href: '/santa-ynez-valley-seo' },
   { label: 'San Luis Obispo SEO', href: '/san-luis-obispo-seo' },
+  { label: 'San Luis Obispo web design', href: '/san-luis-obispo-web-design' },
+  { label: 'San Luis Obispo digital marketing', href: '/san-luis-obispo-digital-marketing' },
+  { label: 'Santa Barbara ecommerce web design', href: '/santa-barbara-ecommerce-web-design' },
+  { label: 'Santa Barbara Google Maps SEO', href: '/santa-barbara-google-maps-seo' },
+  { label: 'Central Coast Google Ads', href: '/central-coast-google-ads' },
+  { label: 'Walk-In Websites', href: '/walk-in-websites' },
   { label: 'Santa Barbara advertising', href: '/santa-barbara-advertising-agency' },
   { label: 'Central Coast marketing', href: '/central-coast-marketing' },
 ];
@@ -208,7 +219,7 @@ export const industryLinks: NavLink[] = [
 
 export const resourceLinks: NavLink[] = [
   { label: 'All resources', href: '/resources' },
-  { label: 'Santa Barbara local SEO', href: '/services/local-seo' },
+  { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
   { label: 'How Maps ranks here', href: '/resources/local-seo-santa-barbara' },
   { label: 'SEO vs Google Ads', href: '/resources/seo-vs-google-ads' },
   {
@@ -317,28 +328,72 @@ export const locationFeatures: MegaFeature[] = [
 ];
 
 export const santaBarbaraServiceLinks: NavLink[] = [
-  { label: 'Santa Barbara SEO', href: '/services/seo' },
-  { label: 'Web design in Santa Barbara', href: '/services/web-design' },
+  { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+  { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
   { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
   { label: 'Santa Barbara Social Media', href: '/santa-barbara-social-media' },
 ];
+export type FooterLink = NavLink & {
+  /** Hub index. Styled as the way into the rest of the list. */
+  hub?: boolean;
+};
 
-export const companyLinks: NavLink[] = [
-  { label: 'About', href: '/about' },
-  { label: 'Ruben Ruiz', href: '/about/ruben-ruiz' },
-  { label: 'Process', href: '/process' },
-  { label: 'Work', href: '/work' },
-  { label: 'Resources', href: '/resources' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Contact', href: '/contact' },
-];
+export type FooterColumn = {
+  title: string;
+  links: FooterLink[];
+};
 
-export const getStartedLinks: NavLink[] = [
-  { label: 'Book a 20-Minute Call', href: '/book-a-call' },
-  { label: 'Local Lead Plan', href: '/local-lead-plan' },
-  { label: 'Get Started', href: '/get-started' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Contact', href: '/contact' },
+export const footerColumns: FooterColumn[] = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'Local SEO', href: '/services/local-seo' },
+      { label: 'Web design', href: '/services/web-design' },
+      { label: 'Google Ads', href: '/services/google-ads' },
+      { label: 'Google Business Profile', href: '/services/google-business-profile' },
+      { label: 'Review management', href: '/services/review-management' },
+      { label: 'Marketing automation', href: '/services/marketing-automation' },
+      { label: 'Print and apparel', href: '/services/print-and-apparel' },
+      { label: 'All services', href: '/services', hub: true },
+    ],
+  },
+  {
+    title: 'Locations',
+    links: [
+      { label: 'Santa Barbara', href: '/santa-barbara-digital-marketing' },
+      { label: 'Goleta', href: '/goleta-digital-marketing' },
+      { label: 'Montecito', href: '/montecito-digital-marketing' },
+      { label: 'Carpinteria', href: '/carpinteria-digital-marketing' },
+      { label: 'Santa Maria', href: '/santa-maria-digital-marketing' },
+      { label: 'Santa Ynez Valley', href: '/santa-ynez-valley-digital-marketing' },
+      { label: 'All service areas', href: '/service-areas', hub: true },
+    ],
+  },
+  {
+    title: 'Industries',
+    links: [
+      { label: 'Home services', href: '/industries/home-services' },
+      { label: 'Restaurants and hospitality', href: '/industries/restaurants-hospitality' },
+      { label: 'Medical and wellness', href: '/industries/medical-wellness' },
+      { label: 'Professional services', href: '/industries/professional-services' },
+      { label: 'Real estate', href: '/industries/real-estate' },
+      { label: 'All industries', href: '/industries', hub: true },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Ruben Ruiz', href: '/about/ruben-ruiz' },
+      { label: 'Process', href: '/process' },
+      { label: 'Work', href: '/work' },
+      { label: 'Pricing', href: '/pricing' },
+      { label: 'Local Lead Plan', href: '/local-lead-plan' },
+      { label: 'Resources', href: '/resources' },
+      { label: 'FAQ', href: '/faq' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
 ];
 
 export const legalLinks: NavLink[] = [
@@ -346,16 +401,6 @@ export const legalLinks: NavLink[] = [
   { label: 'Terms', href: '/terms' },
   { label: 'Accessibility', href: '/accessibility' },
 ];
-
-export const digitalServiceLinks: NavLink[] =
-  megaColumns.find((column) => column.id === 'digital')?.links ?? [];
-
-export const printServiceLinks: NavLink[] =
-  megaColumns.find((column) => column.id === 'print')?.links ?? [];
-
-export const allServiceLinks: NavLink[] = megaColumns.flatMap(
-  (column) => column.links,
-);
 
 export const primaryCta = {
   label: 'Book a 20-Minute Call',

@@ -1,15 +1,31 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { useBundleOptional } from '@/components/a-la-carte/BundleProvider';
 import { Button } from '@/components/ui/Button';
 import { primaryCta } from '@/data/navigation';
 
-const HIDDEN_ON = ['/', '/book-a-call', '/contact', '/get-started', '/pricing'];
+const HIDDEN_ON = [
+  '/',
+  '/book-a-call',
+  '/contact',
+  '/get-started',
+  '/pricing',
+  '/services/local-citation-campaign',
+  '/services/google-ads',
+  '/services/social-ads',
+  '/services/local-seo-technical-optimization',
+  '/services/website-hosting',
+  '/services/technical-setup',
+  '/services/social-posting',
+];
 
 export function StickyMobileCta() {
   const pathname = usePathname();
+  const { summary, ready } = useBundleOptional();
 
   if (HIDDEN_ON.includes(pathname) || pathname.startsWith('/hp/')) return null;
+  if (ready && summary.services.length > 0) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">

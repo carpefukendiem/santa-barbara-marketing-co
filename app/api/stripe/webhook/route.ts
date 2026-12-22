@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
 import { ensureSeparateAddonSubscription, addonIdsFromMetadata } from '@/lib/addonSubscription';
 import { attributionFromUnknown } from '@/lib/attribution';
-import { enrollPaidClient, type PaidEnrollment } from '@/lib/ghl';
+import { isALaCarteBundleMetadata } from '@/lib/a-la-carte-checkout';
+import { enrollPaidClient, syncALaCarteBuyer, type PaidEnrollment } from '@/lib/ghl';
 import { getStripe, type CheckoutInterval } from '@/lib/stripe';
 
 export const runtime = 'nodejs';
@@ -23,6 +24,86 @@ function customBusinessName(session: Stripe.Checkout.Session): string {
   const field = session.custom_fields?.find((item) => item.key === 'business_name');
   const text = field?.text?.value?.trim();
   return text || session.customer_details?.name || 'New Local Lead Plan client';
+}
+
+async function syncALaCarteFromSession(
+  session: Stripe.Checkout.Session,
+): Promise<void> {
+  if (session.payment_status === 'unpaid') return;
+  const email = session.customer_details?.email ?? session.customer_email;
+  if (!email) {
+    console.error('[stripe] a la carte session missing email');
+    return;
+  }
+  const services = (session.metadata?.services ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const serviceNames = (session.metadata?.service_names ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  await syncALaCarteBuyer({
+    name: session.customer_details?.name || email,
+    email,
+    phone: session.customer_details?.phone || undefined,
+    services,
+    serviceNames,
+    amountTotalCents: session.amount_total,
+    sessionId: session.id,
+    citationMaintenanceDay91:
+      session.metadata?.citation_maintenance_day91 === 'true',
+  });
+}
+
+async function subscriptionIsALaCarte(
+  stripe: Stripe,
+  subscriptionId: string | undefined,
+): Promise<boolean> {
+  if (!subscriptionId) return false;
+  try {
+    const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+    return isALaCarteBundleMetadata(subscription.metadata);
+  } catch (error) {
+    console.error('[stripe] a la carte subscription lookup failed', error);
+    return false;
+  }
+}
+
+async function chargeIsALaCarte(
+  stripe: Stripe,
+  charge: Stripe.Charge,
+): Promise<boolean> {
+  if (isALaCarteBundleMetadata(charge.metadata)) return true;
+
+  const paymentIntentId =
+    typeof charge.payment_intent === 'string'
+      ? charge.payment_intent
+      : charge.payment_intent?.id;
+  if (paymentIntentId) {
+    try {
+      const intent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      if (isALaCarteBundleMetadata(intent.metadata)) return true;
+    } catch (error) {
+      console.error('[stripe] a la carte payment intent lookup failed', error);
+    }
+  }
+
+  const chargeWithInvoice = charge as Stripe.Charge & {
+    invoice?: string | { id?: string } | null;
+  };
+  const invoiceId =
+    typeof chargeWithInvoice.invoice === 'string'
+      ? chargeWithInvoice.invoice
+      : chargeWithInvoice.invoice?.id;
+  if (!invoiceId) return false;
+  try {
+    const invoice = await stripe.invoices.retrieve(invoiceId);
+    return subscriptionIsALaCarte(stripe, subscriptionIdFromInvoice(invoice));
+  } catch (error) {
+    console.error('[stripe] a la carte charge invoice lookup failed', error);
+    return false;
+  }
 }
 
 async function enrollFromSession(
@@ -153,17 +234,27 @@ export async function POST(request: Request) {
       case 'checkout.session.completed':
       case 'checkout.session.async_payment_succeeded': {
         const session = event.data.object as Stripe.Checkout.Session;
+        if (isALaCarteBundleMetadata(session.metadata)) {
+          await syncALaCarteFromSession(session);
+          break;
+        }
         await enrollFromSession(stripe, session, 'paid');
         break;
       }
       case 'checkout.session.async_payment_failed': {
         const session = event.data.object as Stripe.Checkout.Session;
+        if (isALaCarteBundleMetadata(session.metadata)) {
+          break;
+        }
         await enrollFromSession(stripe, session, 'failed');
         break;
       }
       case 'invoice.paid': {
         const invoice = event.data.object as Stripe.Invoice;
         if (invoice.billing_reason !== 'subscription_cycle') break;
+        if (await subscriptionIsALaCarte(stripe, subscriptionIdFromInvoice(invoice))) {
+          break;
+        }
         const { customerId, email, name, phone } = await loadCustomerDetails(stripe, invoice);
         const interval = await invoiceInterval(stripe, invoice);
         const subscriptionId = subscriptionIdFromInvoice(invoice);
@@ -183,6 +274,9 @@ export async function POST(request: Request) {
       }
       case 'invoice.payment_failed': {
         const invoice = event.data.object as Stripe.Invoice;
+        if (await subscriptionIsALaCarte(stripe, subscriptionIdFromInvoice(invoice))) {
+          break;
+        }
         const { customerId, email, name } = await loadCustomerDetails(stripe, invoice);
         const interval = await invoiceInterval(stripe, invoice);
         if (!email) break;
@@ -198,6 +292,9 @@ export async function POST(request: Request) {
       }
       case 'customer.subscription.deleted': {
         const subscription = event.data.object as Stripe.Subscription;
+        if (isALaCarteBundleMetadata(subscription.metadata)) {
+          break;
+        }
         const customerId =
           typeof subscription.customer === 'string'
             ? subscription.customer
@@ -218,6 +315,9 @@ export async function POST(request: Request) {
       }
       case 'charge.refunded': {
         const charge = event.data.object as Stripe.Charge;
+        if (await chargeIsALaCarte(stripe, charge)) {
+          break;
+        }
         const email = charge.billing_details.email;
         if (!email) break;
         let interval: CheckoutInterval = 'month';
@@ -252,6 +352,9 @@ export async function POST(request: Request) {
           typeof object.charge === 'string' ? object.charge : object.charge?.id;
         if (!chargeId) break;
         const charge = await stripe.charges.retrieve(chargeId);
+        if (await chargeIsALaCarte(stripe, charge)) {
+          break;
+        }
         const email = charge.billing_details.email;
         if (!email) break;
         let interval: CheckoutInterval = 'month';

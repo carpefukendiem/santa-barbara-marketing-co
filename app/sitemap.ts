@@ -7,6 +7,7 @@ import {
 import { industries } from '@/data/industries';
 import { locations } from '@/data/locations';
 import { publishedResources } from '@/data/resources';
+import { aLaCarteServices } from '@/data/a-la-carte-services';
 import { printServices } from '@/data/printServices';
 import { services } from '@/data/services';
 import { site } from '@/data/site';
@@ -45,6 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/faq', 0.7, 'monthly'),
     entry('/book-a-call', 0.9, 'monthly'),
     entry('/service-areas', 0.9, 'monthly'),
+    entry('/santa-barbara-ecommerce-web-design', 0.9, 'monthly'),
+    entry('/santa-barbara-google-maps-seo', 0.9, 'monthly'),
+    entry('/central-coast-google-ads', 0.8, 'monthly'),
+    entry('/services/ai-search-optimization', 0.8, 'monthly'),
+    entry('/walk-in-websites', 0.8, 'monthly'),
     entry('/privacy-policy', 0.1, 'yearly'),
     entry('/terms', 0.1, 'yearly'),
     entry('/accessibility', 0.1, 'yearly'),
@@ -56,6 +62,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...printServices.map((service) =>
       entry(`/services/${service.slug}`, 0.8, 'monthly'),
+    ),
+    ...aLaCarteServices.map((service) =>
+      entry(service.href, 0.8, 'monthly'),
     ),
   ];
 
@@ -83,6 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ? [entry(FREDS_CASE_STUDY_PATH, 0.7, 'monthly')]
     : [];
 
+  const seen = new Set<string>();
   return [
     ...staticEntries,
     ...serviceEntries,
@@ -91,5 +101,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...workEntries,
     ...resourceEntries,
     ...caseStudyEntries,
-  ].filter((item) => !isSearchExcludedUrl(item.url));
+  ].filter((item) => {
+    if (isSearchExcludedUrl(item.url) || seen.has(item.url)) return false;
+    seen.add(item.url);
+    return true;
+  });
 }

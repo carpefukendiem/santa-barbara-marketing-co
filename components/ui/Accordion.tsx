@@ -41,7 +41,7 @@ export function FAQAccordion({
                 <span className="min-w-0 break-words">{item.question}</span>
                 <span
                   className={cn(
-                    'font-mono text-lg transition-transform duration-200',
+                    'font-mono text-lg motion-safe:transition-transform motion-safe:duration-200',
                     isOpen && 'rotate-45',
                   )}
                   aria-hidden="true"
@@ -55,7 +55,7 @@ export function FAQAccordion({
               role="region"
               aria-labelledby={buttonId}
               className={cn(
-                'grid overflow-hidden transition-[grid-template-rows] duration-300 ease-sbmc',
+                'grid overflow-hidden motion-safe:transition-[grid-template-rows] motion-safe:duration-300 ease-sbmc',
                 isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
               )}
             >

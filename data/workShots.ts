@@ -284,6 +284,42 @@ export const workShots: Record<string, WorkShots> = {
       "url": "montecitoexecutive.com"
     }
   },
+  "gizzmovest": {
+    "desktop": {
+      "src": "/images/work/gizzmovest/desktop.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": "Homepage of gizzmovest.com on a desktop browser, above the fold.",
+      "caption": "Homepage of gizzmovest.com, above the fold.",
+      "url": "gizzmovest.com"
+    },
+    "mobile": {
+      "src": "/images/work/gizzmovest/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "alt": "Homepage of gizzmovest.com on a phone, above the fold.",
+      "caption": "Homepage of gizzmovest.com on a phone.",
+      "url": "gizzmovest.com"
+    }
+  },
+  "cushion-foamz": {
+    "desktop": {
+      "src": "/images/work/cushion-foamz/desktop.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": "Homepage of cushionfoamz.com on a desktop browser, above the fold.",
+      "caption": "Homepage of cushionfoamz.com, above the fold.",
+      "url": "cushionfoamz.com"
+    },
+    "mobile": {
+      "src": "/images/work/cushion-foamz/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "alt": "Homepage of cushionfoamz.com on a phone, above the fold.",
+      "caption": "Homepage of cushionfoamz.com on a phone.",
+      "url": "cushionfoamz.com"
+    }
+  },
   "royal-latin-dance-cup": {
     "desktop": {
       "src": "/images/work/royal-latin-dance-cup/desktop.webp",

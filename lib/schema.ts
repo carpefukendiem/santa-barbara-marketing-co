@@ -1,4 +1,9 @@
 import { ADDONS } from '@/lib/addons';
+import {
+  checkoutUrlFor,
+  localCitationCampaign,
+  type ALaCarteService,
+} from '@/data/a-la-carte-services';
 import { pricingPlan } from '@/data/pricing';
 import { ppcManagement } from '@/data/ppc-management';
 import {
@@ -200,6 +205,140 @@ export function ppcManagementServiceSchema(): JsonLd {
         billingDuration: 'P1M',
       },
     },
+  };
+}
+
+export function localCitationCampaignOfferIds(): {
+  build: string;
+  maintenance: string;
+} {
+  const url = absoluteUrl(localCitationCampaign.href);
+  return {
+    build: `${url}#offer-build`,
+    maintenance: `${url}#offer-maintenance`,
+  };
+}
+
+function citationCheckoutAbsoluteUrl(): string {
+  const checkout = checkoutUrlFor(localCitationCampaign);
+  if (/^https?:\/\//i.test(checkout)) return checkout;
+  return absoluteUrl(checkout);
+}
+
+/** Local Citation Campaign Service + Offers ($300 / 3 months, then $49/mo). */
+export function localCitationCampaignServiceSchema(): JsonLd {
+  const url = absoluteUrl(localCitationCampaign.href);
+  const offerIds = localCitationCampaignOfferIds();
+  const checkoutUrl = citationCheckoutAbsoluteUrl();
+  const build = localCitationCampaign.offers[0];
+  const maintenance = localCitationCampaign.offers[1];
+  if (!build || !maintenance) {
+    throw new Error('Local Citation Campaign offers are incomplete.');
+  }
+  const buildPrice = money(build.price);
+  const maintenancePrice = money(maintenance.price);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: localCitationCampaign.name,
+    serviceType: localCitationCampaign.schemaServiceType,
+    description: localCitationCampaign.schemaDescription,
+    url,
+    provider: { '@id': businessId() },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Santa Barbara County, CA',
+    },
+    offers: [
+      {
+        '@type': 'Offer',
+        '@id': offerIds.build,
+        name: build.name,
+        description: localCitationCampaign.billingDisclosure,
+        price: buildPrice,
+        priceCurrency: 'USD',
+        url: checkoutUrl,
+        availability: 'https://schema.org/InStock',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: buildPrice,
+          priceCurrency: 'USD',
+          billingDuration: build.billingDuration,
+          unitText: build.unitText,
+        },
+      },
+      {
+        '@type': 'Offer',
+        '@id': offerIds.maintenance,
+        name: maintenance.name,
+        description:
+          'Ongoing citation maintenance starting Day 91. Cancel anytime.',
+        price: maintenancePrice,
+        priceCurrency: 'USD',
+        url: checkoutUrl,
+        availability: 'https://schema.org/InStock',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: maintenancePrice,
+          priceCurrency: 'USD',
+          unitCode: maintenance.unitCode,
+          unitText: maintenance.unitText,
+          billingDuration: maintenance.billingDuration,
+        },
+      },
+    ],
+  };
+}
+
+function checkoutAbsoluteUrl(service: ALaCarteService): string {
+  const checkout = checkoutUrlFor(service);
+  if (/^https?:\/\//i.test(checkout)) return checkout;
+  return absoluteUrl(checkout);
+}
+
+/** Generic à la carte Service + Offer JSON-LD. */
+export function aLaCarteServiceSchema(service: ALaCarteService): JsonLd {
+  const url = absoluteUrl(service.href);
+  const checkoutUrl = checkoutAbsoluteUrl(service);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: service.name,
+    serviceType: service.schemaServiceType,
+    description: service.schemaDescription,
+    url,
+    provider: { '@id': businessId() },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Santa Barbara County, CA',
+    },
+    offers: service.offers.map((offer, index) => {
+      const price = money(offer.price);
+      return {
+        '@type': 'Offer',
+        '@id': `${url}#offer-${index + 1}`,
+        name: offer.name,
+        description: service.billingDisclosure,
+        price,
+        priceCurrency: 'USD',
+        url: checkoutUrl,
+        availability: 'https://schema.org/InStock',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price,
+          priceCurrency: 'USD',
+          ...(offer.billingDuration
+            ? { billingDuration: offer.billingDuration }
+            : {}),
+          ...(offer.unitText ? { unitText: offer.unitText } : {}),
+          ...(offer.unitCode ? { unitCode: offer.unitCode } : {}),
+        },
+      };
+    }),
   };
 }
 

@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { industries } from '@/data/industries'
 import { locations } from '@/data/locations'
 import { publishedResources } from '@/data/resources'
+import { aLaCarteServices } from '@/data/a-la-carte-services'
 import { printServices } from '@/data/printServices'
 import { services } from '@/data/services'
 
@@ -45,6 +46,10 @@ export function pageLastModified(path: string): Date {
 
   if (path.startsWith('/services/')) {
     const slug = path.slice('/services/'.length)
+    const aLaCarte = aLaCarteServices.find((item) => item.slug === slug)
+    if (aLaCarte?.dateModified) {
+      return fromIsoDate(aLaCarte.dateModified)
+    }
     const service = services.find((item) => item.slug === slug)
     if (service?.dateModified) {
       return fromIsoDate(service.dateModified)
@@ -83,7 +88,9 @@ export function pageLastModified(path: string): Date {
     path.startsWith('/goleta-') ||
     path.startsWith('/montecito-') ||
     path.startsWith('/carpinteria-') ||
-    path.startsWith('/lompoc-')
+    path.startsWith('/lompoc-') ||
+    path.startsWith('/san-luis-obispo-') ||
+    path.startsWith('/central-coast-')
   ) {
     if (map['__file__:data/locations.ts']) {
       return new Date(map['__file__:data/locations.ts'])
@@ -98,6 +105,15 @@ export function pageLastModified(path: string): Date {
     if (map['__file__:data/caseStudies.ts']) {
       return new Date(map['__file__:data/caseStudies.ts'])
     }
+  }
+  if (
+    path === '/santa-barbara-ecommerce-web-design' ||
+    path === '/santa-barbara-google-maps-seo' ||
+    path === '/central-coast-google-ads' ||
+    path === '/walk-in-websites' ||
+    path === '/services/ai-search-optimization'
+  ) {
+    return fromIsoDate('2026-12-22')
   }
 
   return new Date('2026-08-29T12:00:00-07:00')

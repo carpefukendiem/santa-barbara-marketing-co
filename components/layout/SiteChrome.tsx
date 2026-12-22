@@ -1,50 +1,36 @@
-'use client';
-
-import { Suspense, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
-import { Analytics } from '@vercel/analytics/next';
+import { type ReactNode } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { FooterGate } from '@/components/layout/FooterGate';
+import { ChromeGate } from '@/components/layout/ChromeGate';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { StickyMobileCta } from '@/components/layout/StickyMobileCta';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AnalyticsScripts } from '@/components/seo/AnalyticsScripts';
-import { AttributionCapture } from '@/components/analytics/AttributionCapture';
-import { AbTracker } from '@/components/analytics/AbTracker';
 import { BookCallProvider } from '@/components/booking/BookCallModal';
+import { BundleRoot } from '@/components/a-la-carte/BundleRoot';
 import { PastClientsStrip } from '@/components/sections/PastClientsStrip';
-import { GhlChatWidget } from '@/components/seo/GhlChatWidget';
+import { DeferredChatWidget } from '@/components/seo/DeferredChatWidget';
+import { SiteTrackers } from '@/components/analytics/SiteTrackers';
 import { sitewideGraph } from '@/lib/schema';
 
 export function SiteChrome({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const isDemo = pathname === '/demos' || pathname.startsWith('/demos/');
-  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
-
-  if (isDemo || isAdmin) {
-    return <>{children}</>;
-  }
-
   return (
-    <>
+    <ChromeGate bare={children}>
       <AnalyticsScripts />
-      <Analytics />
       <BookCallProvider>
-        <JsonLd data={sitewideGraph()} />
-        <SkipLink />
-        <Header />
-        <main id="main">{children}</main>
-        <PastClientsStrip />
-        <Footer />
-        <StickyMobileCta />
-        <Suspense fallback={null}>
-          <AttributionCapture />
-        </Suspense>
-        <Suspense fallback={null}>
-          <AbTracker />
-        </Suspense>
-        <GhlChatWidget />
+        <BundleRoot>
+          <JsonLd data={sitewideGraph()} />
+          <SkipLink />
+          <Header />
+          <main id="main">{children}</main>
+          <PastClientsStrip />
+          <FooterGate full={<Footer />} minimal={<Footer minimal />} />
+          <StickyMobileCta />
+          <SiteTrackers />
+          <DeferredChatWidget />
+        </BundleRoot>
       </BookCallProvider>
-    </>
+    </ChromeGate>
   );
 }

@@ -35,6 +35,8 @@ type PageHeroProps = {
   tightMobile?: boolean;
   /** Paint under the fixed header. Turn off when a visible sibling sits above the hero. */
   overlay?: boolean;
+  /** Show a 4:3 proof board in full, with no edge crop. */
+  proof?: boolean;
 };
 
 function HeroCopy({
@@ -109,6 +111,7 @@ export function PageHero({
   align = 'end',
   tightMobile = false,
   overlay = true,
+  proof = false,
 }: PageHeroProps) {
   const resolvedCta = primaryCta === undefined ? siteCta : primaryCta;
   const showPhoto = Boolean(image) && (variant === 'photo' || variant === 'split');
@@ -123,6 +126,39 @@ export function PageHero({
     secondaryCta,
     tightMobile,
   };
+
+  if (proof && image) {
+    return (
+      <section
+        className={cn(
+          'hero-pad relative overflow-hidden bg-navy',
+          overlay && 'hero-overlay',
+        )}
+      >
+        <div className="relative z-[1] mx-auto grid max-w-[1440px] items-start gap-10 px-6 pb-12 lg:grid-cols-12 lg:gap-12 lg:px-14 lg:pb-16">
+          <Reveal className="min-w-0 lg:col-span-6">
+            <HeroCopy {...copyProps} />
+          </Reveal>
+          <div className="min-w-0 lg:col-span-6">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                priority
+                fetchPriority="high"
+                loading="eager"
+                quality={HERO_IMAGE_QUALITY}
+                sizes="(max-width: 1024px) 100vw, 46vw"
+                className="h-full w-full object-contain object-center"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -145,7 +181,7 @@ export function PageHero({
               loading="eager"
               quality={HERO_IMAGE_QUALITY}
               sizes={PAGE_HERO_IMAGE_SIZES}
-              className="object-cover"
+              className="object-cover object-center"
               style={{ objectPosition: image.focalPoint }}
             />
           </div>

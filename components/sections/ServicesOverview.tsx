@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -12,7 +13,10 @@ import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory } from '@/data/faqs';
 import { NumberedList } from '@/components/ui/NumberedList';
-import { printServices } from '@/data/printServices';
+import { ALaCarteCardThumb } from '@/components/a-la-carte/ALaCarteCardThumb';
+import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
+import { aLaCarteServices } from '@/data/a-la-carte-services';
+import { printHub, printServices } from '@/data/printServices';
 import { pricingPlan } from '@/data/pricing';
 import { getService, services, type ServiceNavGroup } from '@/data/services';
 import { primaryCta } from '@/data/navigation';
@@ -53,11 +57,21 @@ const scenarios = [
   },
 ] as const;
 
-export function ServicesOverview() {
+export function ServicesOverview({
+  checkoutCanceled = false,
+}: {
+  checkoutCanceled?: boolean;
+}) {
   const faqs = faqsByCategory('working-together');
 
   return (
     <>
+      {checkoutCanceled ? (
+        <div className="bg-navy px-6 py-4 text-center text-base text-cream">
+          Checkout was canceled. Your bundle is still saved on this device. You
+          can reopen it from the bundle bar, or call (805) 307-7600.
+        </div>
+      ) : null}
       <JsonLd
         data={[
           webPageSchema({
@@ -88,6 +102,25 @@ export function ServicesOverview() {
         answer={`Santa Barbara Marketing Co offers Local SEO, websites, Google Ads, Google Business Profile work, and CRM follow-up for Santa Barbara County businesses. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr.`}
       />
       <IntentNotes path="/services" />
+      <Section bg="cream" className="!py-8">
+        <p className="text-lg text-ink">
+          AI visibility for local business is a service:{' '}
+          <Link
+            href="/services/ai-search-optimization"
+            className="font-medium text-ocean underline underline-offset-4"
+          >
+            AI search optimization
+          </Link>
+          . Santa Barbara ecommerce builds live on{' '}
+          <Link
+            href="/santa-barbara-ecommerce-web-design"
+            className="font-medium text-ocean underline underline-offset-4"
+          >
+            Santa Barbara ecommerce web design
+          </Link>
+          .
+        </p>
+      </Section>
 
       <Section bg="white">
         <Reveal>
@@ -111,15 +144,60 @@ export function ServicesOverview() {
                 href: `/services/${service.slug}`,
                 group: index === 0 ? 'Digital Marketing' : undefined,
               })),
+              {
+                index: services.length + 1,
+                name: printHub.name,
+                description: printHub.subhead,
+                href: `/services/${printHub.slug}`,
+                group: 'Print & Apparel',
+              },
               ...printServices.map((service, index) => ({
-                index: services.length + index + 1,
+                index: services.length + index + 2,
                 name: service.name,
                 description: service.cardBlurb,
                 href: `/services/${service.slug}`,
-                group: index === 0 ? 'Print & Apparel' : undefined,
               })),
             ]}
           />
+        </Reveal>
+      </Section>
+
+      <Section bg="white">
+        <Reveal>
+          <Eyebrow>À la carte</Eyebrow>
+          <Heading className="mt-4">À La Carte White-Glove Services</Heading>
+          <p className="mt-4 max-w-[65ch] text-lg text-stone">
+            Book a focused, done-for-you project without starting The Local
+            Lead Plan. Our Santa Barbara team handles every step white-glove.
+            Each offer has its own page, price, and checkout path. You can also
+            add more than one service to a bundle and check them out together.
+          </p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {aLaCarteServices.map((service) => (
+              <li key={service.slug}>
+                <Card className="flex h-full flex-col overflow-hidden rounded-2xl !border !border-rule !p-0">
+                  <ALaCarteCardThumb service={service} />
+                  <div className="flex flex-1 flex-col p-7">
+                    <p className="font-mono text-sm uppercase tracking-[0.12em] text-ocean">
+                      {service.priceLabel}
+                    </p>
+                    <h3 className="mt-3 text-h3 text-navy">{service.name}</h3>
+                    <p className="mt-3 flex-1 text-stone">{service.cardPromise}</p>
+                    <p className="mt-4 text-base text-navy">
+                      {service.billingDisclosure}
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <Button href={service.href}>See {service.shortName}</Button>
+                      <AddToBundleButton
+                        slug={service.slug}
+                        addedLabel="In Bundle ✓"
+                      />
+                    </div>
+                  </div>
+                </Card>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </Section>
 

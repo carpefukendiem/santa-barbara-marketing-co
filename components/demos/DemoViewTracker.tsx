@@ -1,6 +1,5 @@
 'use client';
 
-import { track as vercelTrack } from '@vercel/analytics';
 import { useEffect } from 'react';
 
 type DemoViewTrackerProps = {
@@ -9,12 +8,6 @@ type DemoViewTrackerProps = {
 
 export function DemoViewTracker({ slug }: DemoViewTrackerProps) {
   useEffect(() => {
-    try {
-      vercelTrack('demo_view', { slug });
-    } catch {
-      // no-op when analytics unavailable
-    }
-
     try {
       const w = window as Window & {
         gtag?: (...args: unknown[]) => void;
