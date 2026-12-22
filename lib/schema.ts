@@ -2,6 +2,7 @@ import { ADDONS } from '@/lib/addons';
 import {
   checkoutUrlFor,
   localCitationCampaign,
+  type ALaCarteService,
 } from '@/data/a-la-carte-services';
 import { pricingPlan } from '@/data/pricing';
 import { ppcManagement } from '@/data/ppc-management';
@@ -288,6 +289,56 @@ export function localCitationCampaignServiceSchema(): JsonLd {
         },
       },
     ],
+  };
+}
+
+function checkoutAbsoluteUrl(service: ALaCarteService): string {
+  const checkout = checkoutUrlFor(service);
+  if (/^https?:\/\//i.test(checkout)) return checkout;
+  return absoluteUrl(checkout);
+}
+
+/** Generic à la carte Service + Offer JSON-LD. */
+export function aLaCarteServiceSchema(service: ALaCarteService): JsonLd {
+  const url = absoluteUrl(service.href);
+  const checkoutUrl = checkoutAbsoluteUrl(service);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: service.name,
+    serviceType: service.schemaServiceType,
+    description: service.schemaDescription,
+    url,
+    provider: { '@id': businessId() },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Santa Barbara County, CA',
+    },
+    offers: service.offers.map((offer, index) => {
+      const price = money(offer.price);
+      return {
+        '@type': 'Offer',
+        '@id': `${url}#offer-${index + 1}`,
+        name: offer.name,
+        description: service.billingDisclosure,
+        price,
+        priceCurrency: 'USD',
+        url: checkoutUrl,
+        availability: 'https://schema.org/InStock',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price,
+          priceCurrency: 'USD',
+          ...(offer.billingDuration
+            ? { billingDuration: offer.billingDuration }
+            : {}),
+          ...(offer.unitText ? { unitText: offer.unitText } : {}),
+          ...(offer.unitCode ? { unitCode: offer.unitCode } : {}),
+        },
+      };
+    }),
   };
 }
 

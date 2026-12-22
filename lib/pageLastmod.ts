@@ -46,6 +46,10 @@ export function pageLastModified(path: string): Date {
 
   if (path.startsWith('/services/')) {
     const slug = path.slice('/services/'.length)
+    const aLaCarte = aLaCarteServices.find((item) => item.slug === slug)
+    if (aLaCarte?.dateModified) {
+      return fromIsoDate(aLaCarte.dateModified)
+    }
     const service = services.find((item) => item.slug === slug)
     if (service?.dateModified) {
       return fromIsoDate(service.dateModified)
@@ -54,10 +58,6 @@ export function pageLastModified(path: string): Date {
     if (printService && 'dateModified' in printService) {
       const value = (printService as { dateModified?: string }).dateModified
       if (value) return fromIsoDate(value)
-    }
-    const aLaCarte = aLaCarteServices.find((item) => item.slug === slug)
-    if (aLaCarte?.dateModified) {
-      return fromIsoDate(aLaCarte.dateModified)
     }
   }
 

@@ -12,6 +12,8 @@ import { AnalyticsScripts } from '@/components/seo/AnalyticsScripts';
 import { AttributionCapture } from '@/components/analytics/AttributionCapture';
 import { AbTracker } from '@/components/analytics/AbTracker';
 import { BookCallProvider } from '@/components/booking/BookCallModal';
+import { BundleChrome } from '@/components/a-la-carte/BundleChrome';
+import { BundleProvider } from '@/components/a-la-carte/BundleProvider';
 import { PastClientsStrip } from '@/components/sections/PastClientsStrip';
 import { GhlChatWidget } from '@/components/seo/GhlChatWidget';
 import { sitewideGraph } from '@/lib/schema';
@@ -30,20 +32,23 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <AnalyticsScripts />
       <Analytics />
       <BookCallProvider>
-        <JsonLd data={sitewideGraph()} />
-        <SkipLink />
-        <Header />
-        <main id="main">{children}</main>
-        <PastClientsStrip />
-        <Footer />
-        <StickyMobileCta />
-        <Suspense fallback={null}>
-          <AttributionCapture />
-        </Suspense>
-        <Suspense fallback={null}>
-          <AbTracker />
-        </Suspense>
-        <GhlChatWidget />
+        <BundleProvider>
+          <JsonLd data={sitewideGraph()} />
+          <SkipLink />
+          <Header />
+          <main id="main">{children}</main>
+          <PastClientsStrip />
+          <Footer />
+          <StickyMobileCta />
+          <BundleChrome />
+          <Suspense fallback={null}>
+            <AttributionCapture />
+          </Suspense>
+          <Suspense fallback={null}>
+            <AbTracker />
+          </Suspense>
+          <GhlChatWidget />
+        </BundleProvider>
       </BookCallProvider>
     </>
   );

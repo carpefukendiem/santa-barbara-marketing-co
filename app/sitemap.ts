@@ -92,6 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ? [entry(FREDS_CASE_STUDY_PATH, 0.7, 'monthly')]
     : [];
 
+  const seen = new Set<string>();
   return [
     ...staticEntries,
     ...serviceEntries,
@@ -100,5 +101,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...workEntries,
     ...resourceEntries,
     ...caseStudyEntries,
-  ].filter((item) => !isSearchExcludedUrl(item.url));
+  ].filter((item) => {
+    if (isSearchExcludedUrl(item.url) || seen.has(item.url)) return false;
+    seen.add(item.url);
+    return true;
+  });
 }
