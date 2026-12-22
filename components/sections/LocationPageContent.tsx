@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MapPin } from 'lucide-react';
 import { MarketSketch } from '@/components/graphics/MarketSketch';
+import { ComparisonTable } from '@/components/pages/ComparisonTable';
+import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { PlanLinks } from '@/components/seo/PlanLinks';
@@ -31,8 +33,17 @@ import {
   webPageSchema,
 } from '@/lib/schema';
 import { IntentNotes } from '@/components/seo/IntentNotes';
+import { pageBusinessSchema } from '@/lib/pageNap';
 import { buildMetadata } from '@/lib/seo';
 import { accentWord, absoluteUrl } from '@/lib/utils';
+
+const NEW_CITY_SLUGS = new Set([
+  'santa-ynez-valley-seo',
+  'carpinteria-web-design',
+  'lompoc-web-design',
+  'san-luis-obispo-web-design',
+  'san-luis-obispo-digital-marketing',
+]);
 
 const santaBarbaraNav = [
   { slug: 'santa-barbara-digital-marketing', label: 'Overview' },
@@ -59,6 +70,7 @@ const taglines: Record<string, string> = {
   'santa-maria-digital-marketing': 'North county, its own search.',
   'lompoc-digital-marketing': 'Old Town, H Street, Vandenberg.',
   'santa-ynez-valley-digital-marketing': 'Solvang, Buellton, Los Olivos.',
+  'san-luis-obispo-digital-marketing': 'SLO County, its own map.',
   'central-coast-marketing': 'South Coast to San Luis Obispo.',
 };
 
@@ -84,6 +96,9 @@ export function generateLocationMetadata(slug: string): Metadata {
     title: location.metaTitle,
     description: location.metaDescription,
     path: `/${slug}`,
+    image: NEW_CITY_SLUGS.has(slug) ? location.heroImage.src : undefined,
+    imageWidth: NEW_CITY_SLUGS.has(slug) ? location.heroImage.width : undefined,
+    imageHeight: NEW_CITY_SLUGS.has(slug) ? location.heroImage.height : undefined,
   });
 }
 
@@ -132,7 +147,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
     ...(isSantaBarbara && !isOverview
       ? [{ label: 'Santa Barbara', href: '/santa-barbara-digital-marketing' }]
       : []),
-    { label: location.h1 },
+    { label: NEW_CITY_SLUGS.has(location.slug) ? location.metaTitle : location.h1 },
   ];
 
   const crumbSchema = [
@@ -146,7 +161,10 @@ export function LocationPageContent({ slug }: { slug: string }) {
           },
         ]
       : []),
-    { name: location.h1, path: `/${location.slug}` },
+    {
+      name: NEW_CITY_SLUGS.has(location.slug) ? location.metaTitle : location.h1,
+      path: `/${location.slug}`,
+    },
   ];
 
   const pageUrl = absoluteUrl(`/${location.slug}`);
@@ -199,6 +217,14 @@ export function LocationPageContent({ slug }: { slug: string }) {
           breadcrumbSchema(crumbSchema),
           pageSchema,
           faqPageSchema(location.faqs),
+          ...(NEW_CITY_SLUGS.has(location.slug)
+            ? [
+                pageBusinessSchema({
+                  url: pageUrl,
+                  description: location.metaDescription,
+                }),
+              ]
+            : []),
         ]}
       />
 
@@ -210,8 +236,17 @@ export function LocationPageContent({ slug }: { slug: string }) {
         subhead={location.heroLede}
         breadcrumbs={crumbItems}
         image={location.heroImage}
-        primaryCta={{ href: primaryCta.href, label: primaryCta.label }}
-        secondaryCta={{ href: '/services', label: 'Our Services' }}
+        proof={NEW_CITY_SLUGS.has(location.slug)}
+        primaryCta={
+          NEW_CITY_SLUGS.has(location.slug)
+            ? { href: '/get-started', label: 'Get started' }
+            : { href: primaryCta.href, label: primaryCta.label }
+        }
+        secondaryCta={
+          NEW_CITY_SLUGS.has(location.slug)
+            ? { href: '/book-a-call', label: 'Schedule a call' }
+            : { href: '/services', label: 'Our Services' }
+        }
       />
 
       {isSantaBarbara ? <SantaBarbaraSubnav currentSlug={location.slug} /> : null}
@@ -286,6 +321,22 @@ export function LocationPageContent({ slug }: { slug: string }) {
                 </li>
               ))}
             </ul>
+          </Reveal>
+        </Section>
+      ) : null}
+
+      {location.comparison ? (
+        <Section bg="white">
+          <Reveal>
+            <Eyebrow>Which page owns the search</Eyebrow>
+            <Heading className="mt-4">Keep each city offer on its own URL</Heading>
+            <div className="mt-10">
+              <ComparisonTable
+                caption={location.comparison.caption}
+                columns={location.comparison.columns}
+                rows={location.comparison.rows}
+              />
+            </div>
           </Reveal>
         </Section>
       ) : null}
@@ -379,6 +430,11 @@ export function LocationPageContent({ slug }: { slug: string }) {
             <Eyebrow>Questions</Eyebrow>
             <Heading className="mt-4">{location.city} FAQs</Heading>
             <FAQAccordion className="mt-10" items={location.faqs} />
+            {NEW_CITY_SLUGS.has(location.slug) ? (
+              <div className="mt-10">
+                <DualCta />
+              </div>
+            ) : null}
           </Reveal>
         </Section>
       ) : null}
@@ -390,6 +446,8 @@ export function LocationPageContent({ slug }: { slug: string }) {
             ? 'A written 90-day plan for the cities you actually serve.'
             : 'A written 90-day plan for your pin, your category, and this city.'
         }
+        ctaLabel={NEW_CITY_SLUGS.has(location.slug) ? 'Get started' : undefined}
+        ctaHref={NEW_CITY_SLUGS.has(location.slug) ? '/get-started' : undefined}
       />
     </>
   );

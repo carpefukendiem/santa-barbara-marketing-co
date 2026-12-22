@@ -21,11 +21,11 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     iconBg: 'var(--sbmc-sage)',
     dateModified: '2026-12-09',
     cardBlurb:
-      'Santa Barbara ecommerce web design. Phone checkout, pickup, and shipping you will actually honor.',
-    metaTitle: 'Santa Barbara Ecommerce Web Design',
+      'Ecommerce website design. Phone checkout, pickup, and shipping you will actually honor.',
+    metaTitle: 'Ecommerce Website Design and Store Builds',
     metaDescription:
-      'Santa Barbara ecommerce web design for stores that have to sell on a phone. Product pages, checkout, and pickup rules. Book a 20-Minute Call.',
-    h1: 'Santa Barbara ecommerce web design for stores that sell on a phone',
+      'Ecommerce website design for stores that have to sell on a phone. Product pages, checkout, and pickup rules. Santa Barbara ecommerce web design lives on its own page.',
+    h1: 'Ecommerce website design for stores that sell on a phone',
     eyebrow: 'Convert & Grow',
     heroLede:
       'Santa Barbara ecommerce web design is the store build: catalog, checkout, and whether the buyer ships or picks up. An online store for a local shop has to do more than show products on a desktop mockup. A visitor on State Street cellular, a hotel guest near Cabrillo, or a North County buyer comparing shipping and pickup needs a fast catalog, clear prices, and a checkout that does not stall. We design and build ecommerce websites around that reality: product pages that answer the real questions, cart and payment flows that work on a phone, and a storefront that ties into the ads and email you already plan to run. Shopify is a common platform for this work. We will not claim a partner badge we do not hold. If a marketing site with a simple booking link would hire faster than a full store, we will say so before you buy inventory software you will not use.',

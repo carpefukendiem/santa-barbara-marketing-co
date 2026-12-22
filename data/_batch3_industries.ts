@@ -9,10 +9,10 @@ export const batch3Industries: Industry[] = [
     name: 'Collision Repair Marketing',
     navLabel: 'Collision Repair',
     parent: 'auto-repair',
-    metaTitle: 'Collision Repair Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Collision Shops',
     metaDescription:
-      'Websites and local SEO for Santa Barbara collision shops. Estimates, insurance, and a listing drivers can trust. Happy\'s Collision Center. Book a call.',
-    h1: 'Collision repair marketing for Santa Barbara body shops',
+      'Web design and local SEO for Santa Barbara collision shops. Marketing for body-shop owners, with estimates and insurance paths. Book a 20-minute call.',
+    h1: 'Marketing for Santa Barbara collision repair shops',
     heroLede:
       'A driver with a crumpled bumper is not shopping for an oil change. They want an estimate, a shop that will talk to the insurer, and a phone number they can hit from the lot.',
     searchBehavior:
@@ -83,10 +83,10 @@ export const batch3Industries: Industry[] = [
     name: 'Window Tint Marketing',
     navLabel: 'Window Tint',
     parent: 'auto-repair',
-    metaTitle: 'Window Tint Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Tint Shops',
     metaDescription:
-      'Local SEO and websites for Santa Barbara window tint shops. Built from The Tint Factory on South Milpas. Appointments, film, and a clear phone path.',
-    h1: 'Window tint marketing for Santa Barbara shops',
+      'Web design and local SEO for Santa Barbara window tint shops. Marketing for shop owners, with appointments, film, and a clear phone path. Book a call.',
+    h1: 'Marketing for Santa Barbara window tint shops',
     heroLede:
       'Tint customers compare film, wait time, and whether you can book them this week. They are not reading a general auto repair essay.',
     searchBehavior:
@@ -150,10 +150,10 @@ export const batch3Industries: Industry[] = [
     slug: 'home-inspection',
     name: 'Home Inspection Marketing',
     navLabel: 'Home Inspection',
-    metaTitle: 'Home Inspection Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Home Inspectors',
     metaDescription:
-      'Websites and local SEO for Santa Barbara inspection companies. Donahue Inspection: termite, real estate reports, and pest service. License PR-8500.',
-    h1: 'Home inspection marketing for Santa Barbara County',
+      'Web design and local SEO for Santa Barbara inspection companies. Marketing for inspectors, with termite and real estate report paths. Book a 20-minute call.',
+    h1: 'Marketing for Santa Barbara home inspection companies',
     heroLede:
       'Agents and buyers search when a deal is already moving. They want the report types you actually issue, the license, and a way to book before escrow gets impatient.',
     searchBehavior:
@@ -217,9 +217,9 @@ export const batch3Industries: Industry[] = [
     slug: 'moving-and-delivery',
     name: 'Moving and Delivery Marketing',
     navLabel: 'Moving and Delivery',
-    metaTitle: 'Moving and Delivery Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Movers',
     metaDescription:
-      'Websites and local SEO for Santa Barbara delivery and install companies. Bright Delivery and Install: receiving, storage, white-glove delivery, and assembly.',
+      'Web design and local SEO for Santa Barbara moving and delivery companies. Marketing for operators, not a same-day mover directory. Book a 20-minute call.',
     h1: 'Marketing for Santa Barbara moving, delivery, and install companies',
     heroLede:
       'Someone who bought a sofa, a gallery piece, or a household move needs to know you can receive it, store it, and put it in the room. A generic mover template does not say that.',
@@ -285,10 +285,10 @@ export const batch3Industries: Industry[] = [
     name: 'Demolition Marketing',
     navLabel: 'Demolition',
     parent: 'contractors',
-    metaTitle: 'Demolition Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Demolition Firms',
     metaDescription:
-      'Websites and local SEO for Santa Barbara demolition contractors. Eagle Demolition: commercial and residential demolition, roof removal, and cleanup since 1992.',
-    h1: 'Demolition contractor marketing in Santa Barbara',
+      'Web design and local SEO for Santa Barbara demolition contractors. Marketing for operators, with tear-out, roof removal, and cleanup paths. Book a call.',
+    h1: 'Marketing for Santa Barbara demolition contractors',
     heroLede:
       'General contractor pages talk about remodels. Demolition customers want tear-out, roof removal, and who hauls the debris. Those are different searches.',
     searchBehavior:
@@ -355,10 +355,10 @@ export const batch3Industries: Industry[] = [
     slug: 'upholstery',
     name: 'Upholstery Marketing',
     navLabel: 'Upholstery',
-    metaTitle: 'Upholstery Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Upholstery Shops',
     metaDescription:
-      'Local SEO and websites for Santa Barbara upholstery shops. Fred\'s Upholstery at 132 Garden Street, including boat upholstery on Google Maps. See the case study.',
-    h1: 'Upholstery shop marketing in Santa Barbara',
+      'Web design and local SEO for Santa Barbara upholstery shops. Marketing for shop owners, with furniture, auto, and boat service pages. Book a 20-minute call.',
+    h1: 'Marketing for Santa Barbara upholstery shops',
     heroLede:
       'Furniture, auto, and boat upholstery are not one search. A shop on Garden Street needs a page for each service people actually type.',
     searchBehavior:
@@ -421,9 +421,9 @@ export const batch3Industries: Industry[] = [
     slug: 'executive-services',
     name: 'Executive Services Marketing',
     navLabel: 'Executive Services',
-    metaTitle: 'Executive Services Marketing in Montecito',
+    metaTitle: 'Marketing for Montecito Executive Service Shops',
     metaDescription:
-      'Websites and local SEO for Montecito business-service shops. Montecito Executive: notary, copies, shipping, and mailboxes at 1482 East Valley Road.',
+      'Web design and local SEO for Montecito business-service shops. Marketing for operators, with notary, shipping, and mailbox paths. Book a 20-minute call.',
     h1: 'Marketing for Montecito executive and business service shops',
     heroLede:
       'Notary, copies, shipping, and mailboxes are errands with a deadline. The site has to say what you do on East Valley Road and how to walk in.',

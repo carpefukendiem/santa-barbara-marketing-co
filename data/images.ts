@@ -66,6 +66,97 @@ export const photos = {
   },
 } as const satisfies Record<string, SiteImage>;
 
+export const heroes = {
+  ecommerceWebDesign: {
+    src: '/images/heroes/hero-ecommerce-web-design.webp',
+    alt: 'Proof board for Santa Barbara ecommerce web design showing GizzMoVest and Cushion Foamz desktop and mobile storefronts, with mobile-first checkout, fast page load, and custom product page pills.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  googleMapsSeo: {
+    src: '/images/heroes/hero-google-maps-seo.webp',
+    alt: 'Santa Barbara Google Maps SEO proof board with a Map Pack listing stack and a neighborhood rank grid across Goleta, Montecito, the Mesa, and the Channel.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  centralCoastGoogleAds: {
+    src: '/images/heroes/hero-central-coast-google-ads.webp',
+    alt: 'Central Coast Google Ads proof board showing a sponsored auto repair ad, click and call tracking, and $150/mo management plus ad spend.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  aiSearchOptimization: {
+    src: '/images/heroes/hero-ai-search-optimization.webp',
+    alt: 'AI search optimization proof board with a Google AI Overview citation, a ChatGPT local recommendation, and LocalBusiness JSON-LD.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  santaYnezValleySeo: {
+    src: '/images/heroes/hero-santa-ynez-valley-seo.webp',
+    alt: 'Santa Ynez Valley SEO proof board with a valley map of Solvang, Buellton, Santa Ynez, and Los Olivos, plus Map Pack and organic search results.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  carpinteriaWebDesign: {
+    src: '/images/heroes/hero-carpinteria-web-design.webp',
+    alt: 'Carpinteria web design proof board showing a desktop and mobile bike shop site with tap-to-call, directions, and local SEO structure.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  lompocWebDesign: {
+    src: '/images/heroes/hero-lompoc-web-design.webp',
+    alt: 'Lompoc web design proof board showing a desktop and mobile auto repair site with click-to-call, quote form, and LocalBusiness schema.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  sloWebDesign: {
+    src: '/images/heroes/hero-slo-web-design.webp',
+    alt: 'San Luis Obispo web design proof board showing a desktop and mobile salon site with booking, directions, and Core Web Vitals speed.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  sloDigitalMarketing: {
+    src: '/images/heroes/hero-slo-digital-marketing.webp',
+    alt: 'San Luis Obispo digital marketing proof board showing local SEO, Maps, and Google Ads feeding a full CRM lead pipeline.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  workGizzmovest: {
+    src: '/images/heroes/hero-work-gizzmovest.webp',
+    alt: 'GizzMoVest case study proof board showing the gizzmovest.com desktop and mobile storefront for molded cases made in Goleta.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  walkInWebsites: {
+    src: '/images/heroes/hero-walk-in-websites.webp',
+    alt: 'Walk-In Websites proof board showing a scroll-driven Santa Barbara showroom site with entrance, showroom, counter, and booking steps.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+} as const satisfies Record<string, SiteImage>;
+
 export const decor = {
   ctaWave: {
     src: '/images/decor/cta-wave-pattern.webp',

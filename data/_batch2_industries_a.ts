@@ -5,10 +5,10 @@ export const batch2IndustriesA: Industry[] = [
     slug: 'landscaping',
     name: 'Landscaping Marketing',
     navLabel: 'Landscaping',
-    metaTitle: 'Landscaping Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Landscapers',
     metaDescription:
-      'Map Pack, ads, and follow-up for landscapers in Santa Barbara, Montecito, and Goleta. Honest local marketing. $297/mo. Book a 20-minute call.',
-    h1: 'Landscaping marketing for Santa Barbara County landscape and garden companies',
+      'Web design, Map Pack, and follow-up for Santa Barbara landscapers. Marketing for landscape companies, not a homeowner gardener directory. Book a call.',
+    h1: 'Marketing for Santa Barbara landscape and garden companies',
     heroLede:
       'A Montecito estate that needs weekly grounds care, a Hope Ranch slope that needs irrigation repair after a dry stretch, a Goleta HOA that wants bids before spring: those jobs start with a search. Homeowners and property managers type landscaper near me, irrigation repair Santa Barbara, or garden maintenance Montecito, open the Map Pack, and compare three listings. If your photos look like a stock catalog, your hours look abandoned, or the phone dumps to a full mailbox while a crew is on a hillside, the next company gets the walkthrough. Santa Barbara Marketing Co. works with landscaping companies in Santa Barbara, Goleta, Montecito, and Carpinteria that need to show up for those searches and turn the inquiry into a site visit. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent crew counts, fabricated five-star averages, or a promise that you own every garden search on the Riviera. The work is a Google Business Profile that matches the jobs you actually sell, service pages that name maintenance, design-build, irrigation, and hardscape when those are real lines, ads when organic is too slow, and a follow-up path for the call you miss while you are on a mower. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -91,10 +91,10 @@ export const batch2IndustriesA: Industry[] = [
     slug: 'cleaning-services',
     name: 'Cleaning Services Marketing',
     navLabel: 'Cleaning Services',
-    metaTitle: 'Cleaning Business Marketing in SB County',
+    metaTitle: 'Marketing for Santa Barbara Cleaning Companies',
     metaDescription:
-      'Map Pack, ads, and same-day follow-up for house cleaning and janitorial companies in Santa Barbara and Goleta. $297/mo. Book a 20-minute call.',
-    h1: 'Cleaning business marketing for Santa Barbara County house cleaning and janitorial companies',
+      'Web design, Map Pack, and follow-up for Santa Barbara cleaning companies. Marketing for operators, not a same-day maid directory. Book a 20-minute call.',
+    h1: 'Marketing for Santa Barbara house cleaning and janitorial companies',
     heroLede:
       'A move-out clean near UCSB, a Friday deep clean in San Roque before guests arrive, a Carpinteria office that needs evening janitorial: those jobs start on a phone, usually with a search that includes house cleaning, move-out cleaning, or near me. Homeowners, landlords, and office managers compare three Map Pack listings, glance at hours and recent reviews, and call. If you miss that call while a team is on site, the next listing gets the booking. Santa Barbara Marketing Co. helps cleaning companies in Santa Barbara, Goleta, Montecito, and Carpinteria show up in those moments and turn the inquiry into a scheduled clean. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent booking counts, fabricated testimonials, or a guarantee that you own every move-out week in Isla Vista. We will not claim round-the-clock live answer if you do not staff it. The work is an accurate Google Business Profile, pages that match residential, move-out, and commercial work you want, ads with call tracking, and follow-up that does not wait until Tuesday. Contact info@sbmc.io or (805) 307-7600. Demand spikes around UCSB move-out and move-in weeks. Your profile hours, your ad budgets, and your booking calendar should move with that calendar instead of pretending every week looks the same.',
     searchBehavior:
@@ -177,10 +177,10 @@ export const batch2IndustriesA: Industry[] = [
     slug: 'chiropractors',
     name: 'Chiropractor Marketing',
     navLabel: 'Chiropractors',
-    metaTitle: 'Chiropractor Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Chiropractors',
     metaDescription:
-      'Trust-first local search, reviews, and booking paths for chiropractic offices in Santa Barbara and Goleta. Founded 2026. $297/mo. Book a call.',
-    h1: 'Chiropractor marketing for Santa Barbara County chiropractic practices',
+      'Web design, trust-first local search, and booking paths for Santa Barbara chiropractors. Marketing for practices, not a patient directory. Book a call.',
+    h1: 'Marketing for Santa Barbara chiropractic practices',
     heroLede:
       'Someone with back pain after a weekend on the Mesa, a UCSB athlete looking for a sports adjustment, a Goleta office worker searching chiropractor near me: those visits start with trust and a phone. People open the Map Pack, read reviews for bedside manner and wait times, and check whether the office is on Upper State, near Cottage, or worth the drive from Carpinteria. They do not want a marketing page that sounds like a miracle. Santa Barbara Marketing Co. helps chiropractic practices in Santa Barbara, Goleta, Montecito, and Carpinteria get found for the searches they can ethically win, with language that does not overpromise clinical results. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent patient stories, outcome guarantees, or board certifications you do not have. We are not a HIPAA certification body. Marketing can keep forms appropriate and avoid collecting extra health details. That is not a legal attestation that your whole practice is certified. Our job is visibility, a site people can use, and follow-up that respects how intake actually works. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -263,10 +263,10 @@ export const batch2IndustriesA: Industry[] = [
     slug: 'med-spas',
     name: 'Med Spa Marketing',
     navLabel: 'Med Spas',
-    metaTitle: 'Med Spa Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Med Spas',
     metaDescription:
-      'Ethical local search, reviews, and booking paths for med spas and aesthetics clinics in Santa Barbara and Montecito. $297/mo. Book a 20-minute call.',
-    h1: 'Med spa marketing for Santa Barbara County aesthetics and medical spa clinics',
+      'Web design, ethical local search, and booking paths for Santa Barbara med spas. Marketing for clinic owners, not a treatment menu for patients. Book a call.',
+    h1: 'Marketing for Santa Barbara med spas and aesthetics clinics',
     heroLede:
       'Someone comparing injectables on Upper State, a Montecito client researching laser options, a Goleta searcher typing med spa near me: those consultations start with trust, photos of the real suite, and language that does not invent outcomes. People read reviews for bedside manner, whether a licensed provider is named, and whether booking works on a phone. They leave when the site sounds like a miracle brochure. Santa Barbara Marketing Co. helps med spas and aesthetics clinics in Santa Barbara, Goleta, Montecito, and Carpinteria get found for searches they can ethically win. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. California advertising rules for medical and elective aesthetic services are real substance. We will not invent before-and-after results, guarantee clinical outcomes, or paste claims your medical director would not sign. We are not your counsel, and this page is not legal advice. Our job is visibility, a site that books consults honestly, and follow-up that matches how your front desk actually works. Coast Village Road and downtown State Street clients judge discretion as much as design. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -349,10 +349,10 @@ export const batch2IndustriesA: Industry[] = [
     slug: 'lawyers',
     name: 'Law Firm Marketing',
     navLabel: 'Lawyers',
-    metaTitle: 'Law Firm Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Law Firms',
     metaDescription:
-      'Research-ready pages, local search, and intake follow-up for law firms in Santa Barbara and Montecito. State Bar-aware copy. $297/mo. Book a call.',
-    h1: 'Law firm marketing for Santa Barbara County attorneys and practices',
+      'Web design, research-ready pages, and intake follow-up for Santa Barbara law firms. Marketing for attorneys, not a legal advice directory. Book a call.',
+    h1: 'Marketing for Santa Barbara attorneys and law practices',
     heroLede:
       'A family looking for a trust attorney on the east side of town, a founder who needs business counsel before a sale, a homeowner interviewing lawyers after a neighbor referral: they read before they call. They compare practice areas, bios, fee posture, and whether the firm sounds like it has worked with people like them. They search the name they heard at a dinner in Montecito, then they check the site and the reviews. Santa Barbara Marketing Co. helps law firms in Santa Barbara, Goleta, Montecito, and Carpinteria get found during that research and look like a firm worth contacting. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. California State Bar advertising rules are real substance. We will not invent verdicts, guarantee case outcomes, or claim specialties you are not certified to claim. This page is marketing guidance, not legal advice. Your counsel and ethics resources own compliance. The work is clear practice-area pages, honest credentials, reviews you actually earned, and ads only where intent is real. Discretion matters on the east side of town and in any practice that touches family, wealth, or litigation. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -435,10 +435,10 @@ export const batch2IndustriesA: Industry[] = [
     slug: 'accountants-tax-preparers',
     name: 'Accountant & Tax Preparer Marketing',
     navLabel: 'Accountants & Tax',
-    metaTitle: 'Tax Preparer Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Accountants',
     metaDescription:
-      'Seasonal search, bilingual-ready pages, and intake follow-up for CPAs and tax preparers in Santa Barbara County. $297/mo. Book a 20-minute call.',
-    h1: 'Marketing for accountants and tax preparers in Santa Barbara County',
+      'Web design, seasonal search, and intake follow-up for Santa Barbara CPAs and tax preparers. Marketing for firms, not a taxpayer directory. Book a call.',
+    h1: 'Marketing for Santa Barbara accountants and tax preparers',
     heroLede:
       'A small business owner searching CPA Santa Barbara before a sale, a household looking for a tax preparer in Goleta, a bilingual family that wants to start a return in the language they use at home: those engagements start with research and a phone. People compare credentials, whether you take new clients during tax season, and whether the office answers. They leave when the site looks abandoned in February. Santa Barbara Marketing Co. helps accountants, enrolled agents, and tax preparers in Santa Barbara, Goleta, Montecito, and Carpinteria get found for the searches that match the work they want. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent client counts, refund guarantees, or Census language percentages. A bilingual angle is welcome when you actually staff Spanish intake. We will not paste a translate widget and call the firm bilingual. The work is clear service pages, an honest Google Business Profile, seasonal ads when organic is too slow, and follow-up that keeps January and February inquiries from dying in voicemail. Peak-season capacity notes belong on the profile the week they change. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -521,10 +521,10 @@ export const batch2IndustriesA: Industry[] = [
     slug: 'property-management',
     name: 'Property Management Marketing',
     navLabel: 'Property Management',
-    metaTitle: 'Property Management Marketing in SB County',
+    metaTitle: 'Marketing for Santa Barbara Property Managers',
     metaDescription:
-      'Local search, ads, and lead follow-up for property managers in Santa Barbara and Goleta. Owner and tenant paths that differ from MLS. $297/mo.',
-    h1: 'Property management marketing for Santa Barbara County managers and landlord services',
+      'Web design, local search, and lead follow-up for Santa Barbara property managers. Marketing for management firms, not a rental listing board. Book a call.',
+    h1: 'Marketing for Santa Barbara property managers and landlord services',
     heroLede:
       'A landlord in Goleta trying to place a unit before UCSB fall, an owner in San Roque who wants a manager after a bad tenant experience, a Carpinteria investor comparing fee structures: those relationships start with search, referrals, and a site that is not a thin copy of an MLS search widget. Property management is not a duplicate of homes-for-sale marketing. Owners want process, communication, and maintenance response. Prospective tenants want applications and clear criteria. Santa Barbara Marketing Co. helps property managers in Santa Barbara, Goleta, Montecito, and Carpinteria get found for owner-acquisition and rental queries without doorway neighborhood spam. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent door counts, occupancy claims, or a roster of celebrity owners. The work is useful pages for owners and renters, an accurate Google Business Profile, ads on terms portals do not fully own, and follow-up that does not leave an owner inquiry sitting until Thursday. Isla Vista turnover and Montecito discretion are different products, and the site should not pretend they are the same. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:

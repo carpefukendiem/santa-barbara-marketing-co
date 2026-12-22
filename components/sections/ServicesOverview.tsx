@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -13,7 +14,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory } from '@/data/faqs';
 import { NumberedList } from '@/components/ui/NumberedList';
 import { aLaCarteServices } from '@/data/a-la-carte-services';
-import { printServices } from '@/data/printServices';
+import { printHub, printServices } from '@/data/printServices';
 import { pricingPlan } from '@/data/pricing';
 import { getService, services, type ServiceNavGroup } from '@/data/services';
 import { primaryCta } from '@/data/navigation';
@@ -89,6 +90,25 @@ export function ServicesOverview() {
         answer={`Santa Barbara Marketing Co offers Local SEO, websites, Google Ads, Google Business Profile work, and CRM follow-up for Santa Barbara County businesses. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr.`}
       />
       <IntentNotes path="/services" />
+      <Section bg="cream" className="!py-8">
+        <p className="text-lg text-ink">
+          AI visibility for local business is a service:{' '}
+          <Link
+            href="/services/ai-search-optimization"
+            className="font-medium text-ocean underline underline-offset-4"
+          >
+            AI search optimization
+          </Link>
+          . Santa Barbara ecommerce builds live on{' '}
+          <Link
+            href="/santa-barbara-ecommerce-web-design"
+            className="font-medium text-ocean underline underline-offset-4"
+          >
+            Santa Barbara ecommerce web design
+          </Link>
+          .
+        </p>
+      </Section>
 
       <Section bg="white">
         <Reveal>
@@ -112,12 +132,18 @@ export function ServicesOverview() {
                 href: `/services/${service.slug}`,
                 group: index === 0 ? 'Digital Marketing' : undefined,
               })),
+              {
+                index: services.length + 1,
+                name: printHub.name,
+                description: printHub.subhead,
+                href: `/services/${printHub.slug}`,
+                group: 'Print & Apparel',
+              },
               ...printServices.map((service, index) => ({
-                index: services.length + index + 1,
+                index: services.length + index + 2,
                 name: service.name,
                 description: service.cardBlurb,
                 href: `/services/${service.slug}`,
-                group: index === 0 ? 'Print & Apparel' : undefined,
               })),
             ]}
           />

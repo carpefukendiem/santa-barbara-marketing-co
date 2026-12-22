@@ -5,10 +5,10 @@ export const batch2IndustriesB: Industry[] = [
     slug: 'hotels-lodging',
     name: 'Hotel Marketing',
     navLabel: 'Hotels & Lodging',
-    metaTitle: 'Hotel Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Hotels',
     metaDescription:
-      'Direct booking, Maps, and local search for boutique hotels and inns in Santa Barbara, Montecito, and Carpinteria. $297/mo. Book a 20-minute call.',
-    h1: 'Hotel and lodging marketing for Santa Barbara County boutique hotels and inns',
+      'Web design, direct booking, and Maps work for Santa Barbara boutique hotels and inns. Marketing for operators, not a guest booking directory. Book a call.',
+    h1: 'Marketing for Santa Barbara boutique hotels and inns',
     heroLede:
       'A couple comparing boutique hotels near State Street, a visitor checking inns along Coast Village Road, a weekend traveler deciding between a Funk Zone stay and a Carpinteria beach motel: those bookings start on Maps and search before they ever hit an OTA thumbnail again. They look at photos of the real rooms, whether breakfast is included, parking notes, and whether your direct book path works on a phone. Santa Barbara Marketing Co. works with hotels, inns, and lodging operators in Santa Barbara, Montecito, Goleta, and Carpinteria that need to show up for those searches and convert more of the demand into direct stays. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent occupancy percentages, fabricated TripAdvisor ranks, or a promise that you will outbid every OTA forever. We will not claim you staff a front desk every hour of every day if you do not. The work is a Google Business Profile that matches the property, pages that answer dates and amenities without a scavenger hunt, ads when brand defense or shoulder-season offers make sense, and a follow-up path for inquiry forms that do not wait until Tuesday. Seasonality here is not a footnote. Fiesta, graduation, and summer weekends do not look like a quiet February Tuesday, and your listing, rates path, and staffing notes should move with that calendar. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -92,10 +92,10 @@ export const batch2IndustriesB: Industry[] = [
     slug: 'wedding-event-venues',
     name: 'Wedding Venue Marketing',
     navLabel: 'Wedding & Event Venues',
-    metaTitle: 'Wedding Venue Marketing in Santa Barbara',
+    metaTitle: 'Marketing for Santa Barbara Wedding Venues',
     metaDescription:
-      'Local search, Maps, and inquiry follow-up for wedding and event venues in Santa Barbara, Montecito, and the Santa Ynez Valley. $297/mo. Book a call.',
-    h1: 'Wedding and event venue marketing for Santa Barbara County destination venues',
+      'Web design, local search, and inquiry follow-up for Santa Barbara wedding venues. Marketing for venue operators, not a guest planning directory. Book a call.',
+    h1: 'Marketing for Santa Barbara wedding and event venues',
     heroLede:
       'A couple comparing ocean-view ceremony sites, a planner checking availability for a Montecito weekend, a family booking a Santa Ynez Valley celebration: those inquiries start with wedding venue Santa Barbara, event venue near me, or the property name a friend whispered after a tasting. They compare photos of the real grounds, capacity rules, whether you host only weekends, and how fast someone answers. Santa Barbara Marketing Co. helps wedding and event venues across Santa Barbara, Montecito, Carpinteria, and the Santa Ynez Valley show up for those searches and turn the tap into a qualified tour. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent booking counts, fabricated planner endorsements, or a guarantee that you own every destination-wedding query on the coast. The work is an accurate Google Business Profile, pages that answer capacity, catering rules, and next steps without a PDF maze, ads when calendar gaps justify spend, and follow-up that does not leave a Friday-night form sitting until Wednesday. Destination couples compare lodging, drive time from Solvang or downtown, and weather backup in the same sitting, so vague lifestyle copy without those answers loses the tour. Contact info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -179,10 +179,10 @@ export const batch2IndustriesB: Industry[] = [
     name: 'Auto Repair Marketing',
     workSlugs: ['mastercraft-motors'],
     navLabel: 'Auto Repair',
-    metaTitle: 'Auto Repair Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Auto Repair Shops',
     metaDescription:
-      'Map Pack, ads, and same-day follow-up for auto repair shops in Santa Barbara, Goleta, and Santa Maria. Founded 2026. $297/mo. Book a 20-minute call.',
-    h1: 'Auto repair marketing for Santa Barbara County shops and independent mechanics',
+      'Web design, Map Pack, and follow-up for Santa Barbara auto repair shops. Marketing for shop owners, not a driver repair directory. Book a 20-minute call.',
+    h1: 'Marketing for Santa Barbara auto repair shops and mechanics',
     heroLede:
       'A battery that dies on Hollister, a check-engine light before a 101 commute, a brake job a Carpinteria driver needs before a weekend trip: those jobs start with auto repair near me, mechanic Santa Barbara, or brake repair Goleta. Drivers compare three Map Pack listings, glance at hours and recent reviews, and call. If you miss that call while a tech is under a hoist, the next shop gets the tow or the drive-in. Santa Barbara Marketing Co. helps auto repair shops in Santa Barbara, Goleta, Carpinteria, and Santa Maria show up in those moments and turn the inquiry into a write-up. Mastercraft Motors, at 435 E. Haley Street, is auto body and mechanical repair. The site had been lost for about a year. We brought it back. Collision-only shops and window tint shops have their own pages, because those searches are not an oil change. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent ticket counts, fabricated five-star averages, or a guarantee that you own every emergency search along the 101. We will not claim you answer every hour of every day if you do not staff it. The work is an accurate Google Business Profile, pages that match the jobs you want, ads with call tracking, and follow-up that does not wait until Tuesday. Dealership service lanes will keep winning some brand searches. Independents still win when the listing looks staffed, the phone gets answered or texted back, and the site names the repairs you actually want. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -264,10 +264,10 @@ export const batch2IndustriesB: Industry[] = [
     slug: 'salons',
     name: 'Salon Marketing',
     navLabel: 'Salons',
-    metaTitle: 'Salon Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Salons',
     metaDescription:
-      'Maps, booking paths, and local search for hair salons in Santa Barbara, Goleta, and Montecito. Honest marketing. $297/mo. Book a 20-minute call.',
-    h1: 'Salon marketing for Santa Barbara County hair salons and beauty studios',
+      'Web design, Maps, and booking paths for Santa Barbara hair salons. Marketing for salon owners, not a same-day appointment directory. Book a 20-minute call.',
+    h1: 'Marketing for Santa Barbara hair salons and beauty studios',
     heroLede:
       'A color correction before a wedding weekend, a first-time client typing hair salon near me on State Street, a Goleta regular trying to rebook after a stylist moves chairs: those appointments start on Maps and search. Clients compare photos of real work, whether you take walk-ins, how booking works on a phone, and recent reviews that mention communication. Santa Barbara Marketing Co. helps salons in Santa Barbara, Goleta, Montecito, and Carpinteria show up for those searches and convert the tap into a booked chair. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent chair counts, fabricated before-and-after galleries, or a promise that you own every blowout search downtown. We will not claim you answer the front desk every hour of every day if you do not. The work is an accurate Google Business Profile, pages that match the services you want, a booking path that works, and follow-up for the call you miss while color processes. Bridal weekends and Fiesta weeks punish broken booking links hardest, so the calendar tool and the Maps hours have to agree before you buy more traffic. Contact info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -349,10 +349,10 @@ export const batch2IndustriesB: Industry[] = [
     slug: 'gyms-fitness',
     name: 'Gym Marketing',
     navLabel: 'Gyms & Fitness',
-    metaTitle: 'Gym Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Gyms',
     metaDescription:
-      'Websites, local SEO, and intro ads for gyms and fitness studios across Santa Barbara and Goleta. Founded 2026. $297/mo. Book a 20-minute call.',
-    h1: 'Gym and fitness marketing for Santa Barbara County gyms, studios, and trainers',
+      'Web design, local SEO, and intro ads for Santa Barbara gyms and studios. Marketing for operators, not a class schedule for members. Book a 20-minute call.',
+    h1: 'Marketing for Santa Barbara gyms, studios, and trainers',
     heroLede:
       'A beginner typing gym near me in Goleta, a parent looking for kids fitness on the west side, an adult searching personal trainer Santa Barbara or pilates Montecito: they check the schedule, the photos, whether beginners are welcome, and how to start. Map Pack and the website do that job together. Santa Barbara Marketing Co. builds search and site systems for gyms, boutique studios, and trainers in Santa Barbara, Goleta, Montecito, and Carpinteria. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent membership counts, fabricated transformation stories, or a promise that you own every gym search along Hollister. Membership marketing fails when the schedule is wrong or the intro offer on the ad does not match the desk. We align those before we scale spend. Kids programs need a calmer tone than competitive training pages, and adult beginner pages should say what a first class looks like without a wall of gym jargon. January spikes and UCSB calendar shifts still need a reply path that works when coaches are on the floor. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -434,10 +434,10 @@ export const batch2IndustriesB: Industry[] = [
     slug: 'ecommerce',
     name: 'Ecommerce Marketing',
     navLabel: 'Ecommerce',
-    metaTitle: 'Ecommerce Marketing on the Central Coast',
+    metaTitle: 'Marketing for Santa Barbara Ecommerce Stores',
     metaDescription:
-      'Store SEO, ads, and conversion fixes for Central Coast ecommerce and DTC brands in Santa Barbara County. Founded 2026. $297/mo. Book a call.',
-    h1: 'Ecommerce marketing for Santa Barbara County and Central Coast online stores',
+      'Web design, store SEO, and conversion fixes for Santa Barbara ecommerce brands. Marketing for store owners, not a shopper product catalog. Book a call.',
+    h1: 'Marketing for Santa Barbara ecommerce and online stores',
     heroLede:
       'A gift shopper on State Street cellular, a hotel guest near Cabrillo ordering a local brand to ship home, a North County buyer comparing pickup in Old Town Goleta versus shipping: those sales need a fast catalog, clear prices, and a checkout that does not stall. Santa Barbara Marketing Co. helps ecommerce and DTC operators across Santa Barbara County improve how the store gets found, how ads land, and how the cart converts without claiming a partner badge we do not hold. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr for the marketing system around the store. Deeper ecommerce website builds are scoped separately when the catalog needs real engineering. We will not invent revenue charts, fabricated ROAS trophies, or a promise that paid traffic fixes a broken checkout. Shopify is a common platform for this work. If a marketing site with a simple booking link would hire faster than a full store, we will say so. Fiesta and summer weekends amplify every checkout leak, so we fix the cart path before we celebrate traffic spikes. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:
@@ -519,10 +519,10 @@ export const batch2IndustriesB: Industry[] = [
     slug: 'pet-services',
     name: 'Pet Services Marketing',
     navLabel: 'Pet Services',
-    metaTitle: 'Pet Business Marketing in Santa Barbara County',
+    metaTitle: 'Marketing for Santa Barbara Pet Businesses',
     metaDescription:
-      'Map Pack, ads, and follow-up for groomers, boarding, and pet sitters in Santa Barbara and Goleta. Founded 2026. $297/mo. Book a 20-minute call.',
-    h1: 'Pet business marketing for Santa Barbara County groomers, boarding, and sitters',
+      'Web design, Map Pack, and follow-up for Santa Barbara pet businesses. Marketing for groomers and sitters, not a pet-owner directory. Book a 20-minute call.',
+    h1: 'Marketing for Santa Barbara groomers, boarding, and pet sitters',
     heroLede:
       'A dog that needs a groom before a Montecito weekend, a boarding search before a Funk Zone trip, a Goleta pet sitter inquiry while the owner is stuck on the 101: those jobs start with dog groomer near me, pet boarding Santa Barbara, or pet sitter Goleta. Owners compare three Map Pack listings, glance at photos and recent reviews, and call. If you miss that call while a dog is on the table or a sitter is on a walk, the next listing gets the booking. Santa Barbara Marketing Co. helps pet service businesses in Santa Barbara, Goleta, Montecito, and Carpinteria show up for those searches and turn the inquiry into a scheduled visit. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent client counts, fabricated before-and-after galleries, or a guarantee that you own every boarding search in peak travel weeks. The work is an accurate Google Business Profile, pages that match grooming, boarding, daycare, and sitting you actually offer, ads with call tracking, and follow-up that does not wait until Tuesday. Peak travel weeks punish slow callbacks hardest, so the miss-call path and the boarding calendar have to agree before you buy more traffic. Contact info@sbmc.io or (805) 307-7600.',
     searchBehavior:
