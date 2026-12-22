@@ -11,7 +11,7 @@ import { Heading } from '@/components/ui/Heading'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
-import { photos } from '@/data/images'
+import { heroes } from '@/data/images'
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
 import { pageBusinessSchema } from '@/lib/pageNap'
 import { buildMetadata } from '@/lib/seo'
@@ -24,6 +24,9 @@ export const metadata = buildMetadata({
   description:
     'GizzMoVest LLC in Goleta: custom Next.js and Cloudflare site, ecommerce and B2B inquiry flow, local SEO, schema, speed, and full CRM. Scope only, no invented metrics.',
   path,
+  image: heroes.workGizzmovest.src,
+  imageWidth: heroes.workGizzmovest.width,
+  imageHeight: heroes.workGizzmovest.height,
 })
 
 const faqs = [
@@ -109,7 +112,8 @@ export default function GizzMoVestCaseStudyPage() {
           { label: 'Work', href: '/work' },
           { label: 'GizzMoVest' },
         ]}
-        image={photos.communityGoleta}
+        image={heroes.workGizzmovest}
+        proof
         primaryCta={{ href: '/get-started', label: 'Get started' }}
         secondaryCta={{ href: '/book-a-call', label: 'Schedule a call' }}
       />

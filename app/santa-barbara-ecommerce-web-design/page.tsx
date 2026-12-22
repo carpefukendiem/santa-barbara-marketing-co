@@ -7,7 +7,7 @@ import { MoneyPage, RelatedLinks, ScopeCards } from '@/components/pages/MoneyPag
 import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
-import { photos } from '@/data/images'
+import { heroes } from '@/data/images'
 import { buildMetadata } from '@/lib/seo'
 
 const path = '/santa-barbara-ecommerce-web-design'
@@ -17,6 +17,9 @@ export const metadata = buildMetadata({
   description:
     'Santa Barbara ecommerce web design and development for Shopify and custom Next.js stores. Real client work, phone checkout, and full CRM follow-up.',
   path,
+  image: heroes.ecommerceWebDesign.src,
+  imageWidth: heroes.ecommerceWebDesign.width,
+  imageHeight: heroes.ecommerceWebDesign.height,
 })
 
 const faqs = [
@@ -60,7 +63,7 @@ export default function SantaBarbaraEcommerceWebDesignPage() {
         { label: 'Home', href: '/' },
         { label: 'Santa Barbara ecommerce web design' },
       ]}
-      image={photos.localStreet}
+      image={heroes.ecommerceWebDesign}
       answer="Santa Barbara Marketing Co designs and builds ecommerce websites for Santa Barbara stores and makers. Work includes Shopify and custom Next.js storefronts, phone checkout, speed and conversion fixes, schema, and full CRM integration. Real examples are GizzMoVest in Goleta and Cushion Foamz in Santa Barbara. We do not invent revenue or traffic figures."
       facts={[
         { label: 'Offer', value: 'Ecommerce web design' },

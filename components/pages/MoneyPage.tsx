@@ -89,6 +89,7 @@ export function MoneyPage({
         subhead={lede}
         breadcrumbs={breadcrumbs}
         image={image}
+        proof
         primaryCta={{ href: '/get-started', label: 'Get started' }}
         secondaryCta={{ href: '/book-a-call', label: 'Schedule a call' }}
       />

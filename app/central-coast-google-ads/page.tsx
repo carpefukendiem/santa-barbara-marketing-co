@@ -5,7 +5,7 @@ import { MoneyPage, RelatedLinks, ScopeCards } from '@/components/pages/MoneyPag
 import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
-import { photos } from '@/data/images'
+import { heroes } from '@/data/images'
 import { ppcManagement } from '@/data/ppc-management'
 import { buildMetadata } from '@/lib/seo'
 
@@ -16,6 +16,9 @@ export const metadata = buildMetadata({
   description:
     'Central Coast Google Ads and AdWords management from Santa Barbara. $150/mo plus ad spend. $300/mo minimum budget, $500+ for competitive trades.',
   path,
+  image: heroes.centralCoastGoogleAds.src,
+  imageWidth: heroes.centralCoastGoogleAds.width,
+  imageHeight: heroes.centralCoastGoogleAds.height,
 })
 
 const faqs = [
@@ -59,7 +62,7 @@ export default function CentralCoastGoogleAdsPage() {
         { label: 'Service Areas', href: '/service-areas' },
         { label: 'Central Coast Google Ads' },
       ]}
-      image={photos.hero}
+      image={heroes.centralCoastGoogleAds}
       answer={`Santa Barbara Marketing Co manages Google Ads for Central Coast businesses from 10 E Yanonali St Ste 150, Santa Barbara. Management is $${ppcManagement.monthlyAmount}/mo plus ad spend. The minimum ad budget is $${ppcManagement.minAdBudgetMonthly}/mo, with $500+ recommended for competitive trades. Santa Barbara AdWords searches belong on /santa-barbara-google-ads.`}
       facts={[
         { label: 'Management', value: `$${ppcManagement.monthlyAmount}/mo` },

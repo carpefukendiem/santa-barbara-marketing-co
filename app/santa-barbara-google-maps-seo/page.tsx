@@ -7,7 +7,7 @@ import { MoneyPage, RelatedLinks, ScopeCards } from '@/components/pages/MoneyPag
 import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
-import { photos } from '@/data/images'
+import { heroes } from '@/data/images'
 import { buildMetadata } from '@/lib/seo'
 
 const path = '/santa-barbara-google-maps-seo'
@@ -17,6 +17,9 @@ export const metadata = buildMetadata({
   description:
     'Santa Barbara Google Maps SEO for Map Pack ranking: Google Business Profile, citations, reviews, and local landing pages. See how rank grids work.',
   path,
+  image: heroes.googleMapsSeo.src,
+  imageWidth: heroes.googleMapsSeo.width,
+  imageHeight: heroes.googleMapsSeo.height,
 })
 
 const faqs = [
@@ -53,14 +56,14 @@ export default function SantaBarbaraGoogleMapsSeoPage() {
       path={path}
       title="Santa Barbara Google Maps SEO"
       description="Santa Barbara Google Maps SEO for Map Pack ranking."
-      h1="Santa Barbara Google Maps SEO for Map Pack ranking"
+      h1="Santa Barbara Google Maps SEO"
       accent="Maps"
       lede="People searching how to rank on Google Maps, Google Places, or the Map Pack need a commercial page that shows the work, not only a how-to article."
       breadcrumbs={[
         { label: 'Home', href: '/' },
         { label: 'Santa Barbara Google Maps SEO' },
       ]}
-      image={photos.communitySantaBarbara}
+      image={heroes.googleMapsSeo}
       answer="Santa Barbara Google Maps SEO at Santa Barbara Marketing Co is the work of ranking a local pin in the Map Pack. We handle Google Business Profile, local citations, reviews, and local landing pages, then read results on a rank grid. Citywide SEO stays on /santa-barbara-seo. The how-to guide stays on /resources/how-to-rank-in-google-maps."
       facts={[
         { label: 'Offer', value: 'Map Pack SEO' },

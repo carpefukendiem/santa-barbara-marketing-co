@@ -1,20 +1,5 @@
 import type { Location } from './locations'
-import { photos, type SiteImage } from './images'
-
-const valleyHero: SiteImage = {
-  ...photos.localStreet,
-  alt: 'White Spanish-colonial houses, palms, and the Santa Ynez Mountains.',
-}
-
-const northCountyHero: SiteImage = {
-  ...photos.communitySantaMaria,
-  alt: 'Crop rows and hills under a clear sky in northern Santa Barbara County.',
-}
-
-const coastHero: SiteImage = {
-  ...photos.hero,
-  alt: 'Santa Barbara coastline at sunset. Santa Barbara Marketing Co. is based here and also takes San Luis Obispo work.',
-}
+import { heroes } from './images'
 
 export const batch5Locations: Location[] = [
   {
@@ -30,7 +15,7 @@ export const batch5Locations: Location[] = [
     dateModified: '2026-12-22',
     heroLede:
       'A Solvang tasting room, a Buellton trade, and a Los Olivos estate do not share a Map Pack. Valley SEO has to name the town the customer typed.',
-    heroImage: valleyHero,
+    heroImage: heroes.santaYnezValleySeo,
     answerFirst:
       'Santa Ynez Valley SEO at Santa Barbara Marketing Co is local search for Solvang, Buellton, Santa Ynez, and Los Olivos: wineries, tasting rooms, hospitality, estates, and trades. The Local Lead Plan is $297/mo or $2,970/yr. Santa Barbara SEO stays on its own page. The office is 10 E Yanonali St Ste 150, Santa Barbara.',
     intro:
@@ -131,7 +116,7 @@ export const batch5Locations: Location[] = [
     dateModified: '2026-12-22',
     heroLede:
       'Carpinteria is not Santa Barbara with a cheaper rent. Linden, the campground, and Summerland each need a site that says where you are and what to do next.',
-    heroImage: photos.communityCarpinteria,
+    heroImage: heroes.carpinteriaWebDesign,
     answerFirst:
       'Carpinteria web design at Santa Barbara Marketing Co is custom websites for businesses in Carpinteria, including Linden Avenue shops, beach-season operators, and trades that also serve Summerland. A marketing site is included in the Local Lead Plan at $297/mo or $2,970/yr. Carpinteria SEO and digital marketing stay on their own pages.',
     intro:
@@ -211,7 +196,7 @@ export const batch5Locations: Location[] = [
     dateModified: '2026-12-22',
     heroLede:
       'A Lompoc site that reads like Santa Barbara wine country loses the person running errands on H Street. The page has to say Lompoc and the next step.',
-    heroImage: northCountyHero,
+    heroImage: heroes.lompocWebDesign,
     answerFirst:
       'Lompoc web design at Santa Barbara Marketing Co is custom websites for Lompoc businesses: Old Town storefronts, H Street trades, and households tied to Vandenberg. The Local Lead Plan is $297/mo or $2,970/yr. Lompoc SEO and digital marketing stay on their own pages. The office is in Santa Barbara.',
     intro:
@@ -291,7 +276,7 @@ export const batch5Locations: Location[] = [
     dateModified: '2026-12-22',
     heroLede:
       'San Luis Obispo is an hour up the 101 and a different map. Downtown Higuera, Cal Poly, and the Madonna corridor do not share a homepage with State Street.',
-    heroImage: coastHero,
+    heroImage: heroes.sloWebDesign,
     answerFirst:
       'San Luis Obispo web design at Santa Barbara Marketing Co is custom websites for businesses whose customers are in SLO County. We are based in Santa Barbara and do not pretend to have an SLO office. The Local Lead Plan is $297/mo or $2,970/yr. San Luis Obispo SEO stays on its own page.',
     intro:
@@ -370,7 +355,7 @@ export const batch5Locations: Location[] = [
     dateModified: '2026-12-22',
     heroLede:
       'SLO marketing is a county problem, not a Santa Barbara paragraph with the city swapped. Downtown, campus, and the coast towns next door search differently.',
-    heroImage: coastHero,
+    heroImage: heroes.sloDigitalMarketing,
     answerFirst:
       'San Luis Obispo digital marketing at Santa Barbara Marketing Co covers websites, local SEO, Google Business Profile work, and Google Ads for businesses in SLO County. We work from Santa Barbara. The Local Lead Plan is $297/mo or $2,970/yr. Google Ads management is $150/mo plus ad spend.',
     intro:

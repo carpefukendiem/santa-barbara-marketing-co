@@ -96,6 +96,9 @@ export function generateLocationMetadata(slug: string): Metadata {
     title: location.metaTitle,
     description: location.metaDescription,
     path: `/${slug}`,
+    image: NEW_CITY_SLUGS.has(slug) ? location.heroImage.src : undefined,
+    imageWidth: NEW_CITY_SLUGS.has(slug) ? location.heroImage.width : undefined,
+    imageHeight: NEW_CITY_SLUGS.has(slug) ? location.heroImage.height : undefined,
   });
 }
 
@@ -233,6 +236,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
         subhead={location.heroLede}
         breadcrumbs={crumbItems}
         image={location.heroImage}
+        proof={NEW_CITY_SLUGS.has(location.slug)}
         primaryCta={
           NEW_CITY_SLUGS.has(location.slug)
             ? { href: '/get-started', label: 'Get started' }

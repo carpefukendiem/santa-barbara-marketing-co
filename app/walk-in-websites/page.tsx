@@ -4,7 +4,7 @@ import { MoneyPage, RelatedLinks, ScopeCards } from '@/components/pages/MoneyPag
 import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
-import { photos } from '@/data/images'
+import { heroes } from '@/data/images'
 import { buildMetadata } from '@/lib/seo'
 
 const path = '/walk-in-websites'
@@ -14,6 +14,9 @@ export const metadata = buildMetadata({
   description:
     'Walk-In Websites: interactive scroll-driven sites for Santa Barbara salons, barbershops, gyms, restaurants, showrooms, and auto shops. Done for you.',
   path,
+  image: heroes.walkInWebsites.src,
+  imageWidth: heroes.walkInWebsites.width,
+  imageHeight: heroes.walkInWebsites.height,
 })
 
 const faqs = [
@@ -50,14 +53,14 @@ export default function WalkInWebsitesPage() {
       path={path}
       title="Walk-In Websites for Santa Barbara Businesses"
       description="Interactive scroll-driven Walk-In Websites for Santa Barbara local businesses."
-      h1="Walk-In Websites for Santa Barbara shops"
+      h1="Walk-In Websites in Santa Barbara"
       accent="Walk-In"
       lede="Salons, barbershops, gyms, restaurants, showrooms, and auto shops sell a visit. The website should feel like walking in the door."
       breadcrumbs={[
         { label: 'Home', href: '/' },
         { label: 'Walk-In Websites' },
       ]}
-      image={photos.localStreet}
+      image={heroes.walkInWebsites}
       answer="Walk-In Websites from Santa Barbara Marketing Co are interactive, scroll-driven sites for Santa Barbara local businesses: salons, barbershops, gyms, restaurants, showrooms, and auto shops. The homepage of sbmc.io is unchanged. This page is the standalone offer. Motion respects prefers-reduced-motion. Work is white-glove and done for you."
       facts={[
         { label: 'Format', value: 'Scroll-driven visit' },

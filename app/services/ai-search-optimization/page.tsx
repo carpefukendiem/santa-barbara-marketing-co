@@ -4,7 +4,7 @@ import { MoneyPage, RelatedLinks, ScopeCards } from '@/components/pages/MoneyPag
 import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
-import { photos } from '@/data/images'
+import { heroes } from '@/data/images'
 import { buildMetadata } from '@/lib/seo'
 
 const path = '/services/ai-search-optimization'
@@ -14,6 +14,9 @@ export const metadata = buildMetadata({
   description:
     'AI search optimization and answer engine work for local businesses: JSON-LD schema, entity clarity, NAP citations, and pages ChatGPT and Google AI Overviews can cite.',
   path,
+  image: heroes.aiSearchOptimization.src,
+  imageWidth: heroes.aiSearchOptimization.width,
+  imageHeight: heroes.aiSearchOptimization.height,
 })
 
 const faqs = [
@@ -58,7 +61,7 @@ export default function AiSearchOptimizationPage() {
         { label: 'Services', href: '/services' },
         { label: 'AI Search Optimization' },
       ]}
-      image={photos.hero}
+      image={heroes.aiSearchOptimization}
       answer="Santa Barbara Marketing Co offers AI search optimization for local businesses: structured JSON-LD schema, entity clarity, NAP citations, and authoritative local content so ChatGPT, Perplexity, and Google AI Overviews can cite the business. The how-to guide stays on /resources/ai-search-visibility-local-business. This page is the done-for-you service."
       facts={[
         { label: 'Also called', value: 'Answer engine optimization' },
