@@ -4,7 +4,7 @@ import sitemap from '../app/sitemap'
 import { getIndustry, industries } from '../data/industries'
 import { getLocation } from '../data/locations'
 import { getResource } from '../data/resources'
-import { intentNotesByPath } from '../data/searchIntent'
+import { extraIntentNotes, intentNotesByPath } from '../data/searchIntent'
 import { getService } from '../data/services'
 import { buildMetadata } from './seo'
 import { SITE_URL } from './siteUrl'
@@ -122,6 +122,39 @@ describe('head-term primaries', () => {
     )
   })
 
+  it('keeps ecommerce and ads head terms on the new canonical pages', () => {
+    assert.equal(
+      getService('ecommerce-websites')?.metaTitle,
+      'Ecommerce Website Design and Store Builds',
+    )
+    assert.equal(
+      /santa barbara ecommerce web design/i.test(
+        getService('ecommerce-websites')?.h1 ?? '',
+      ),
+      false,
+    )
+    assert.equal(
+      getLocation('santa-barbara-google-ads')?.metaTitle,
+      'Santa Barbara Google Ads Agency',
+    )
+    const urls = sitemap().map((entry) => entry.url)
+    for (const path of [
+      '/santa-barbara-ecommerce-web-design',
+      '/santa-barbara-google-maps-seo',
+      '/central-coast-google-ads',
+      '/services/ai-search-optimization',
+      '/santa-ynez-valley-seo',
+      '/carpinteria-web-design',
+      '/lompoc-web-design',
+      '/san-luis-obispo-web-design',
+      '/san-luis-obispo-digital-marketing',
+      '/work/gizzmovest',
+      '/walk-in-websites',
+    ]) {
+      assert.ok(urls.includes(`${SITE_URL}${path}`), path)
+    }
+  })
+
   it('points exact-phrase anchors at the primary URL only', () => {
     const expected: Record<string, string> = {
       'santa barbara local seo': '/santa-barbara-seo',
@@ -131,8 +164,13 @@ describe('head-term primaries', () => {
       'santa barbara web design': '/santa-barbara-web-design',
       'web design in santa barbara': '/santa-barbara-web-design',
       'santa barbara marketing agency': '/santa-barbara-digital-marketing',
+      'santa barbara ecommerce web design': '/santa-barbara-ecommerce-web-design',
+      'santa barbara google maps seo': '/santa-barbara-google-maps-seo',
     }
-    for (const notes of Object.values(intentNotesByPath)) {
+    for (const notes of [
+      ...Object.values(intentNotesByPath),
+      ...Object.values(extraIntentNotes),
+    ]) {
       for (const note of notes) {
         for (const link of note.links) {
           const target = expected[link.anchor.toLowerCase()]

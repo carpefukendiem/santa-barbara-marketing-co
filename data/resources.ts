@@ -892,7 +892,7 @@ export const resources: Resource[] = [
     body: [
       {
         type: 'p',
-        html: `Owners are being told they need “AI SEO” as if it were a new channel with a new vendor. For a local business in Santa Barbara County, most of that pitch is a relabel. Google’s AI Overviews, ChatGPT, Perplexity, and similar tools still need sources. They prefer clear entities, current facts, and pages that answer a question without a thousand words of filler. That is <a href="/services/seo">SEO</a>. It is not a separate product you buy as a bolt-on paragraph of generated FAQs.`,
+        html: `Owners are being told they need “AI SEO” as if it were a new channel with a new vendor. For a local business in Santa Barbara County, most of that pitch is a relabel. Google’s AI Overviews, ChatGPT, Perplexity, and similar tools still need sources. They prefer clear entities, current facts, and pages that answer a question without a thousand words of filler. That is <a href="/services/seo">SEO</a>. When you want the schema, NAP, and citation work done for you, that service is <a href="/services/ai-search-optimization">AI search optimization</a>. It is not a bolt-on paragraph of generated FAQs.`,
       },
       {
         type: 'p',

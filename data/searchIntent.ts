@@ -65,6 +65,15 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
         { href: '/resources/seo-vs-google-ads', anchor: 'SEO versus Google Ads' },
       ],
     },
+    {
+      lead: 'Advertising agency searches belong on the',
+      links: [
+        {
+          href: '/santa-barbara-advertising-agency',
+          anchor: 'Santa Barbara advertising agency',
+        },
+      ],
+    },
   ],
   '/about': [
     {
@@ -76,11 +85,29 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
         },
       ],
     },
+    {
+      lead: 'Paid media, Google Ads, and Meta, live on the',
+      links: [
+        {
+          href: '/santa-barbara-advertising-agency',
+          anchor: 'Santa Barbara advertising agency',
+        },
+      ],
+    },
   ],
   '/services/local-seo': [
     {
       lead: 'Santa Barbara city SEO, including local search and Map Pack growth, is',
       links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
+    },
+    {
+      lead: 'Commercial Google Maps ranking work for Santa Barbara is',
+      links: [
+        {
+          href: '/santa-barbara-google-maps-seo',
+          anchor: 'Santa Barbara Google Maps SEO',
+        },
+      ],
     },
     {
       lead: 'Organic site and content work, separate from this listing service, is',
@@ -110,6 +137,15 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
         {
           href: '/santa-barbara-web-design',
           anchor: 'Santa Barbara web design',
+        },
+      ],
+    },
+    {
+      lead: 'Santa Barbara ecommerce web design and development is',
+      links: [
+        {
+          href: '/santa-barbara-ecommerce-web-design',
+          anchor: 'Santa Barbara ecommerce web design',
         },
       ],
     },
@@ -158,6 +194,15 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
         },
       ],
     },
+    {
+      lead: 'Digital marketing agency searches for Santa Barbara belong on',
+      links: [
+        {
+          href: '/santa-barbara-digital-marketing',
+          anchor: 'Santa Barbara marketing agency',
+        },
+      ],
+    },
   ],
   '/services/conversion-optimization': [
     {
@@ -183,6 +228,15 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
     {
       lead: 'The Maps listing service, separate from this city SEO page, is',
       links: [{ href: '/services/local-seo', anchor: 'local SEO services' }],
+    },
+    {
+      lead: 'If the search is specifically Google Maps ranking or the Map Pack, use',
+      links: [
+        {
+          href: '/santa-barbara-google-maps-seo',
+          anchor: 'Santa Barbara Google Maps SEO',
+        },
+      ],
     },
     {
       lead: 'Organic technical and content work, as a service, is',
@@ -373,11 +427,112 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
   ],
 }
 
+export const extraIntentNotes: Record<string, IntentNote[]> = {
+  '/services/ecommerce-websites': [
+    {
+      lead: 'Santa Barbara ecommerce web design and development is',
+      links: [
+        {
+          href: '/santa-barbara-ecommerce-web-design',
+          anchor: 'Santa Barbara ecommerce web design',
+        },
+      ],
+    },
+  ],
+  '/industries/ecommerce': [
+    {
+      lead: 'The Santa Barbara store-build page for ecommerce web design is',
+      links: [
+        {
+          href: '/santa-barbara-ecommerce-web-design',
+          anchor: 'Santa Barbara ecommerce web design',
+        },
+      ],
+    },
+  ],
+  '/resources/how-to-rank-in-google-maps': [
+    {
+      lead: 'If you want this Maps work done for a Santa Barbara pin, the commercial page is',
+      links: [
+        {
+          href: '/santa-barbara-google-maps-seo',
+          anchor: 'Santa Barbara Google Maps SEO',
+        },
+      ],
+    },
+  ],
+  '/resources/ai-search-visibility-local-business': [
+    {
+      lead: 'The done-for-you AI search service is',
+      links: [
+        {
+          href: '/services/ai-search-optimization',
+          anchor: 'AI search optimization',
+        },
+      ],
+    },
+  ],
+  '/santa-barbara-google-ads': [
+    {
+      lead: 'Central Coast AdWords and Google Ads, beyond Santa Barbara, are',
+      links: [
+        {
+          href: '/central-coast-google-ads',
+          anchor: 'Central Coast Google Ads',
+        },
+      ],
+    },
+  ],
+  '/goleta-google-ads': [
+    {
+      lead: 'Santa Barbara AdWords and Google Ads agency searches belong on',
+      links: [
+        {
+          href: '/santa-barbara-google-ads',
+          anchor: 'Santa Barbara Google Ads agency',
+        },
+      ],
+    },
+  ],
+  '/central-coast-marketing': [
+    {
+      lead: 'Google AdWords Central Coast searches belong on',
+      links: [
+        {
+          href: '/central-coast-google-ads',
+          anchor: 'Central Coast Google Ads',
+        },
+      ],
+    },
+  ],
+  '/services/google-ads': [
+    {
+      lead: 'Santa Barbara AdWords agency searches belong on',
+      links: [
+        {
+          href: '/santa-barbara-google-ads',
+          anchor: 'Santa Barbara Google Ads agency',
+        },
+      ],
+    },
+    {
+      lead: 'Central Coast Google Ads searches belong on',
+      links: [
+        {
+          href: '/central-coast-google-ads',
+          anchor: 'Central Coast Google Ads',
+        },
+      ],
+    },
+  ],
+}
+
 export function intentNotesFor(path: string): IntentNote[] {
-  const notes = intentNotesByPath[path]
-  if (notes) return notes
-  if (path.startsWith('/industries/') && path !== '/industries') {
-    return [industryPillarNote]
-  }
-  return []
+  const extra = extraIntentNotes[path] ?? []
+  const notes = intentNotesByPath[path] ?? []
+  const industry =
+    path.startsWith('/industries/') && path !== '/industries'
+      ? [industryPillarNote]
+      : []
+  return [...extra, ...notes, ...industry]
 }

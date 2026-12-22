@@ -1,0 +1,155 @@
+import type { ReactNode } from 'react'
+import Link from 'next/link'
+import { AnswerFirst } from '@/components/seo/AnswerFirst'
+import { IntentNotes } from '@/components/seo/IntentNotes'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { DualCta } from '@/components/pages/DualCta'
+import { CtaBand } from '@/components/sections/CtaBand'
+import { FAQAccordion } from '@/components/ui/Accordion'
+import { Card } from '@/components/ui/Card'
+import { Heading } from '@/components/ui/Heading'
+import { PageHero } from '@/components/ui/PageHero'
+import { Reveal } from '@/components/ui/Reveal'
+import { Section } from '@/components/ui/Section'
+import type { SiteImage } from '@/data/images'
+import {
+  breadcrumbSchema,
+  faqPageSchema,
+  serviceSchema,
+  webPageSchema,
+  type JsonLd as JsonLdType,
+} from '@/lib/schema'
+import { pageBusinessSchema } from '@/lib/pageNap'
+import { absoluteUrl } from '@/lib/utils'
+
+export type MoneyCrumb = { label: string; href?: string }
+
+export type MoneyPageProps = {
+  path: string
+  title: string
+  description: string
+  h1: string
+  accent?: string
+  lede: string
+  breadcrumbs: MoneyCrumb[]
+  image: SiteImage
+  answer: string
+  facts: Array<{ label: string; value: string }>
+  serviceName: string
+  serviceType: string
+  faqs: Array<{ question: string; answer: string }>
+  extraSchema?: JsonLdType[]
+  children: ReactNode
+}
+
+export function MoneyPage({
+  path,
+  title,
+  description,
+  h1,
+  accent,
+  lede,
+  breadcrumbs,
+  image,
+  answer,
+  facts,
+  serviceName,
+  serviceType,
+  faqs,
+  extraSchema = [],
+  children,
+}: MoneyPageProps) {
+  const url = absoluteUrl(path)
+  const crumbSchema = breadcrumbs.map((crumb, index) => ({
+    name: crumb.label,
+    path: crumb.href ?? (index === breadcrumbs.length - 1 ? path : '/'),
+  }))
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          webPageSchema({ path, name: title, description }),
+          breadcrumbSchema(crumbSchema),
+          serviceSchema({
+            name: serviceName,
+            serviceType,
+            description,
+            url,
+          }),
+          pageBusinessSchema({ url, description }),
+          faqPageSchema(faqs),
+          ...extraSchema,
+        ]}
+      />
+      <PageHero
+        variant="photo"
+        title={h1}
+        accent={accent}
+        subhead={lede}
+        breadcrumbs={breadcrumbs}
+        image={image}
+        primaryCta={{ href: '/get-started', label: 'Get started' }}
+        secondaryCta={{ href: '/book-a-call', label: 'Schedule a call' }}
+      />
+      <AnswerFirst answer={answer} facts={facts} />
+      <IntentNotes path={path} />
+      {children}
+      <Section bg="sand">
+        <Reveal>
+          <Heading as="h2">Questions owners ask</Heading>
+          <FAQAccordion className="mt-10" items={faqs} />
+          <div className="mt-10">
+            <DualCta />
+          </div>
+        </Reveal>
+      </Section>
+      <CtaBand
+        heading="Ready to put this on a calendar?"
+        subline="Get started on The Local Lead Plan, or schedule a call and we will write the next 90 days."
+        ctaLabel="Get started"
+        ctaHref="/get-started"
+      />
+    </>
+  )
+}
+
+export function RelatedLinks({
+  links,
+}: {
+  links: Array<{ href: string; label: string }>
+}) {
+  return (
+    <ul className="mt-8 flex flex-wrap gap-3">
+      {links.map((link) => (
+        <li key={link.href}>
+          <Link
+            href={link.href}
+            className="inline-flex rounded-full border border-navy/15 px-4 py-2 text-base text-navy hover:bg-navy hover:text-white"
+          >
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function ScopeCards({
+  items,
+}: {
+  items: Array<{ title: string; body: string }>
+}) {
+  return (
+    <ul className="mt-10 grid gap-5 md:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.title}>
+          <Card className="h-full p-6">
+            <h3 className="font-display text-2xl text-navy">{item.title}</h3>
+            <p className="mt-3 text-lg leading-relaxed text-stone">{item.body}</p>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  )
+}

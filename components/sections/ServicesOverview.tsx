@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -88,6 +89,25 @@ export function ServicesOverview() {
         answer={`Santa Barbara Marketing Co offers Local SEO, websites, Google Ads, Google Business Profile work, and CRM follow-up for Santa Barbara County businesses. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr.`}
       />
       <IntentNotes path="/services" />
+      <Section bg="cream" className="!py-8">
+        <p className="text-lg text-ink">
+          AI visibility for local business is a service:{' '}
+          <Link
+            href="/services/ai-search-optimization"
+            className="font-medium text-ocean underline underline-offset-4"
+          >
+            AI search optimization
+          </Link>
+          . Santa Barbara ecommerce builds live on{' '}
+          <Link
+            href="/santa-barbara-ecommerce-web-design"
+            className="font-medium text-ocean underline underline-offset-4"
+          >
+            Santa Barbara ecommerce web design
+          </Link>
+          .
+        </p>
+      </Section>
 
       <Section bg="white">
         <Reveal>

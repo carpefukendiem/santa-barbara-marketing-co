@@ -6,6 +6,7 @@ import { batch1Locations } from './_batch1_locations';
 import { batch2Locations } from './_batch2_locations';
 import { batch3Locations } from './_batch3_locations';
 import { batch4Locations } from './_batch4_locations';
+import { batch5Locations } from './_batch5_locations';
 
 export type LocationPageType =
   | 'overview'
@@ -41,6 +42,11 @@ export type Location = {
   sketch?: MarketSketchVariant;
   /** Real /work slugs. Screenshots only, no invented metrics. */
   workSlugs?: string[];
+  comparison?: {
+    caption: string;
+    columns: [string, string, string];
+    rows: Array<[string, string, string]>;
+  };
 };
 
 export const locations: Location[] = [
@@ -547,10 +553,10 @@ export const locations: Location[] = [
     slug: 'santa-barbara-google-ads',
     city: 'Santa Barbara',
     pageType: 'google-ads',
-    metaTitle: 'Santa Barbara Google Ads',
+    metaTitle: 'Santa Barbara Google Ads Agency',
     metaDescription:
-      'Google Ads for Santa Barbara, shaped around seasonal demand, costly clicks, and the searches that mean someone is ready to call you this week.',
-    h1: 'Santa Barbara Google Ads',
+      'Santa Barbara Google Ads and AdWords agency. Seasonal demand, costly clicks, and hire-intent search. Management $150/mo plus ad spend. Book a call.',
+    h1: 'Santa Barbara Google Ads agency for AdWords and hire-intent search',
     heroLede:
       'Clicks in Santa Barbara are easy to buy and easy to waste. Visitor curiosity, seasonal spikes, and broad match on pretty keywords will spend a budget before a single qualified call lands.',
     heroImage: photos.communitySantaBarbara,
@@ -1128,6 +1134,7 @@ export const locations: Location[] = [
   ...batch2Locations,
   ...batch3Locations,
   ...batch4Locations,
+  ...batch5Locations,
 ];
 
 export function getLocation(slug: string): Location | undefined {

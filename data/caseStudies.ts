@@ -235,6 +235,30 @@ export const caseStudies: CaseStudy[] = [
     status: 'active',
   },
   {
+    slug: 'gizzmovest',
+    client: 'GizzMoVest',
+    industry: 'Manufacturing',
+    location: 'Goleta',
+    city: 'Goleta',
+    servicesUsed: ['Website', 'Local SEO', 'Full CRM'],
+    summary:
+      'GizzMoVest LLC in Goleta makes molded cases, covers, and holsters, and offers a custom-logo wine carrier. We built the Next.js site, ecommerce and B2B inquiry flow, SEO, schema, speed, and full CRM.',
+    liveUrl: 'https://gizzmovest.com',
+    status: 'active',
+  },
+  {
+    slug: 'cushion-foamz',
+    client: 'Cushion Foamz',
+    industry: 'Ecommerce',
+    location: 'Santa Barbara',
+    city: 'Santa Barbara',
+    servicesUsed: ['Website', 'Local SEO', 'Full CRM'],
+    summary:
+      'Custom-cut foam cushions sold online from Santa Barbara. The store prices indoor and outdoor foam by size and ships cut-to-order pieces.',
+    liveUrl: 'https://www.cushionfoamz.com/',
+    status: 'active',
+  },
+  {
     slug: 'montecito-executive',
     client: 'Montecito Executive',
     industry: 'Business Services',

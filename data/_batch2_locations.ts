@@ -419,6 +419,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     ],
     nearbyLinks: [
       { label: 'Digital marketing in Carpinteria', href: '/carpinteria-digital-marketing' },
+      { label: 'Carpinteria web design', href: '/carpinteria-web-design' },
       { label: 'Local SEO service', href: '/services/local-seo' },
       { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
       { label: 'Montecito SEO', href: '/montecito-seo' },

@@ -121,6 +121,28 @@ export default function ServiceAreasPage() {
                   </li>
                 ))}
               </ul>
+              <h3 className="mt-10 font-display text-2xl text-navy">
+                Regional and commercial pages
+              </h3>
+              <ul className="mt-4 space-y-2">
+                {(
+                  [
+                    ['/santa-barbara-ecommerce-web-design', 'Santa Barbara ecommerce web design'],
+                    ['/santa-barbara-google-maps-seo', 'Santa Barbara Google Maps SEO'],
+                    ['/central-coast-google-ads', 'Central Coast Google Ads'],
+                    ['/walk-in-websites', 'Walk-In Websites'],
+                  ] as const
+                ).map(([href, label]) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="text-navy underline-offset-4 hover:underline"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div>
               <h2 className="font-display text-3xl text-navy">
@@ -159,7 +181,7 @@ export default function ServiceAreasPage() {
                     })
                     const slo =
                       place.name === 'San Luis Obispo, CA'
-                        ? '/san-luis-obispo-seo'
+                        ? '/san-luis-obispo-digital-marketing'
                         : undefined
                     return (
                       <li
