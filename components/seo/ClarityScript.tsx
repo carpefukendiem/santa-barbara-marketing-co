@@ -1,13 +1,18 @@
-import Script from 'next/script';
-import { clarityBootstrapScript } from '@/lib/clarity';
+import { clarityStubScript } from '@/lib/clarity';
+import { DeferredThirdPartyScripts } from '@/components/seo/DeferredThirdPartyScripts';
 
-/** Site-wide Microsoft Clarity. The stub queues calls made before the tag loads. */
+/**
+ * Site-wide Microsoft Clarity. The stub queues calls made before the tag
+ * loads. The tag itself waits for first interaction or a delayed idle fallback.
+ */
 export function ClarityScript() {
   return (
-    <Script
-      id="microsoft-clarity"
-      strategy="afterInteractive"
-      dangerouslySetInnerHTML={{ __html: clarityBootstrapScript() }}
-    />
+    <>
+      <script
+        id="microsoft-clarity-stub"
+        dangerouslySetInnerHTML={{ __html: clarityStubScript() }}
+      />
+      <DeferredThirdPartyScripts loadClarity />
+    </>
   );
 }

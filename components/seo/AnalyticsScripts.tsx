@@ -1,10 +1,11 @@
-import Script from 'next/script';
 import { ga4MeasurementId } from '@/lib/ga4';
 import { gtmContainerId } from '@/lib/gtm';
+import { DeferredThirdPartyScripts } from '@/components/seo/DeferredThirdPartyScripts';
 
 /**
- * GTM + optional GA4. Loaded with lazyOnload so the container never blocks
- * first paint / LCP. dataLayer stubs early so any pre-load pushes queue safely.
+ * GTM + optional GA4. Queue stubs ship immediately so pre-load events are
+ * never dropped. The container itself waits for first interaction or a
+ * delayed idle fallback so it stays out of the initial TBT window.
  */
 export function AnalyticsScripts() {
   const gtmId = gtmContainerId();
@@ -12,18 +13,10 @@ export function AnalyticsScripts() {
 
   return (
     <>
-      <Script
+      <script
         id="gtm-datalayer"
-        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=window.gtag||gtag;`,
-        }}
-      />
-      <Script
-        id="gtm"
-        strategy="lazyOnload"
-        dangerouslySetInnerHTML={{
-          __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`,
         }}
       />
       <noscript>
@@ -35,15 +28,7 @@ export function AnalyticsScripts() {
           title="Google Tag Manager"
         />
       </noscript>
-      {ga4Id ? (
-        <Script
-          id="ga4"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `gtag('js',new Date());gtag('config','${ga4Id}');`,
-          }}
-        />
-      ) : null}
+      <DeferredThirdPartyScripts gtmId={gtmId} ga4Id={ga4Id} />
     </>
   );
 }

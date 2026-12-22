@@ -150,10 +150,28 @@ export function BundleProvider({ children }: { children: ReactNode }) {
   );
 }
 
+const UNREADY_BUNDLE: BundleContextValue = {
+  slugs: EMPTY_SLUGS,
+  summary: summarizeBundle(EMPTY_SLUGS),
+  ready: false,
+  drawerOpen: false,
+  has: () => false,
+  toggle: () => undefined,
+  remove: () => undefined,
+  clear: () => undefined,
+  openDrawer: () => undefined,
+  closeDrawer: () => undefined,
+};
+
 export function useBundle(): BundleContextValue {
   const value = useContext(BundleContext);
   if (!value) {
     throw new Error('useBundle must be used within BundleProvider');
   }
   return value;
+}
+
+/** Safe on routes that skip cart hydration until a saved bundle is found. */
+export function useBundleOptional(): BundleContextValue {
+  return useContext(BundleContext) ?? UNREADY_BUNDLE;
 }

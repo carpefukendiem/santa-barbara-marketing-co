@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import {
   CLARITY_PROJECT_ID,
   clarityBootstrapScript,
+  clarityStubScript,
   clarityVariantLabel,
 } from '@/lib/clarity';
 
@@ -10,6 +11,13 @@ describe('clarity', () => {
   it('maps rendered homepage variants to Clarity labels', () => {
     assert.equal(clarityVariantLabel('a'), 'A');
     assert.equal(clarityVariantLabel('b'), 'B');
+  });
+
+  it('stubs the queue before the tag loads', () => {
+    const stub = clarityStubScript();
+    assert.match(stub, /window\.clarity=/);
+    assert.match(stub, /window\.clarity\.q=window\.clarity\.q\|\|\[\]/);
+    assert.doesNotMatch(stub, /clarity\.ms\/tag/);
   });
 
   it('bootstraps the public project tag and queues early calls', () => {
