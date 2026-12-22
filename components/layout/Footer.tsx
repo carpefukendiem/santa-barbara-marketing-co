@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { Wordmark } from '@/components/brand/Wordmark';
 import { NapBlock } from '@/components/layout/NapBlock';
 import { Button } from '@/components/ui/Button';
@@ -13,13 +10,11 @@ import {
   type FooterLink,
 } from '@/data/navigation';
 
-export function Footer() {
-  const pathname = usePathname();
+export function Footer({ minimal = false }: { minimal?: boolean }) {
   const year = new Date().getFullYear();
   const socials = siteSocialLinks();
-  const isMinimal = pathname === '/book-a-call';
 
-  if (isMinimal) {
+  if (minimal) {
     return (
       <footer className="bg-navy text-cream">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">

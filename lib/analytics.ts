@@ -1,26 +1,11 @@
 'use client';
 
-import { track as vercelTrack } from '@vercel/analytics';
 import { ga4MeasurementId } from '@/lib/ga4';
 
 type EventProps = Record<string, unknown> | undefined;
 
-function analyticsProps(
-  props: EventProps,
-): Record<string, string | number | boolean> | undefined {
-  if (!props) return undefined;
-  const safe: Record<string, string | number | boolean> = {};
-  for (const [key, value] of Object.entries(props)) {
-    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-      safe[key] = value;
-    }
-  }
-  return safe;
-}
-
 export function trackEvent(eventName: string, props?: EventProps): void {
   try {
-    // Prefer GA/gtag if present
     const w = window as unknown as {
       gtag?: (...args: unknown[]) => void;
       dataLayer?: Array<Record<string, unknown>>;
@@ -31,13 +16,7 @@ export function trackEvent(eventName: string, props?: EventProps): void {
     }
     if (Array.isArray(w.dataLayer)) {
       w.dataLayer.push({ event: eventName, ...(props ?? {}) });
-      return;
     }
-  } catch {
-    // ignore and fall back to @vercel/analytics
-  }
-  try {
-    vercelTrack(eventName, analyticsProps(props));
   } catch {
     // no-op when analytics is unavailable
   }

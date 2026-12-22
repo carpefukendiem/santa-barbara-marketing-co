@@ -61,6 +61,12 @@ export default {
         return new Response(asset.body, { status: asset.status, headers })
       }
     }
-    return handler.fetch(request, env, ctx)
+    const response = await handler.fetch(request, env, ctx)
+    if (url.pathname === '/_next/image') {
+      const headers = new Headers(response.headers)
+      headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+      return new Response(response.body, { status: response.status, headers })
+    }
+    return response
   },
 }

@@ -25,6 +25,20 @@ export function clarityVariantLabel(variant: HomepageVariantId): 'A' | 'B' {
   }
 }
 
+function assertClarityProjectId(projectId: string): void {
+  if (!/^[a-z0-9]+$/.test(projectId)) {
+    throw new Error('Invalid Clarity project id');
+  }
+}
+
+/**
+ * Queue stub only. Defines `window.clarity` immediately so later calls
+ * are stored until the tag finishes loading.
+ */
+export function clarityStubScript(): string {
+  return `window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};`;
+}
+
 /**
  * Official Clarity bootstrap. Defines `window.clarity` immediately so later
  * calls queue until `https://www.clarity.ms/tag/{id}` finishes loading.
@@ -32,9 +46,7 @@ export function clarityVariantLabel(variant: HomepageVariantId): 'A' | 'B' {
 export function clarityBootstrapScript(
   projectId: string = CLARITY_PROJECT_ID,
 ): string {
-  if (!/^[a-z0-9]+$/.test(projectId)) {
-    throw new Error('Invalid Clarity project id');
-  }
+  assertClarityProjectId(projectId);
   return `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${projectId}");`;
 }
 

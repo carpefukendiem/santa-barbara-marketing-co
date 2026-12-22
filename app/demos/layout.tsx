@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Analytics } from '@vercel/analytics/next';
 import '@/components/demos/demo-chrome.css';
 
 export const metadata: Metadata = {
@@ -14,10 +13,5 @@ export default function DemosLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <>
-      {children}
-      <Analytics />
-    </>
-  );
+  return children;
 }

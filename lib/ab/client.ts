@@ -1,6 +1,5 @@
 'use client';
 
-import { track as vercelTrack } from '@vercel/analytics';
 import {
   AB_EVENTS,
   HP_VARIANT_COOKIE,
@@ -45,12 +44,6 @@ export function trackAbEvent(
   const path =
     extras.path ??
     (typeof window !== 'undefined' ? window.location.pathname : '/');
-
-  try {
-    vercelTrack(event, { variant, path });
-  } catch {
-    // ignore analytics failures
-  }
 
   try {
     const body = JSON.stringify({
