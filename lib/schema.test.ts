@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { ADDONS } from '@/lib/addons'
+import { localCitationCampaign } from '@/data/a-la-carte-services'
 import { pricingPlan } from '@/data/pricing'
 import { ppcManagement } from '@/data/ppc-management'
 import {
   articleSchema,
   businessSchema,
+  localCitationCampaignServiceSchema,
   localLeadPlanSchema,
   organizationSchema,
   personSchema,
@@ -104,6 +106,28 @@ describe('schema hard rules', () => {
       new RegExp(`\\$${ppcManagement.minAdBudgetMonthly} per month minimum`),
     )
     assert.equal(blob.includes(ppcManagement.goLivePromise), false)
+  })
+
+  it('Local Citation Campaign Service Offers use $300 and $49', () => {
+    const schema = localCitationCampaignServiceSchema()
+    const offers = schema.offers as Array<Record<string, unknown>>
+    assert.equal(schema['@type'], 'Service')
+    assert.equal(offers.length, 2)
+    assert.equal(offers[0]?.price, localCitationCampaign.initialAmount.toFixed(2))
+    assert.equal(
+      offers[1]?.price,
+      localCitationCampaign.maintenanceAmount.toFixed(2),
+    )
+    const maintenanceSpec = offers[1]?.priceSpecification as Record<
+      string,
+      unknown
+    >
+    assert.equal(maintenanceSpec.unitCode, 'MON')
+    const blob = json(schema)
+    assert.match(blob, /\$300 today/)
+    assert.equal(blob.includes('streetAddress'), false)
+    assert.equal(blob.includes('aggregateRating'), false)
+    assert.equal(blob.includes('Yanonali'), false)
   })
 
   it('articles author Ruben Person @id', () => {

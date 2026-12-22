@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { industries } from '@/data/industries'
 import { locations } from '@/data/locations'
 import { publishedResources } from '@/data/resources'
+import { aLaCarteServices } from '@/data/a-la-carte-services'
 import { printServices } from '@/data/printServices'
 import { services } from '@/data/services'
 
@@ -53,6 +54,10 @@ export function pageLastModified(path: string): Date {
     if (printService && 'dateModified' in printService) {
       const value = (printService as { dateModified?: string }).dateModified
       if (value) return fromIsoDate(value)
+    }
+    const aLaCarte = aLaCarteServices.find((item) => item.slug === slug)
+    if (aLaCarte?.dateModified) {
+      return fromIsoDate(aLaCarte.dateModified)
     }
   }
 

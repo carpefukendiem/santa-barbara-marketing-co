@@ -7,6 +7,7 @@ import {
 import { industries } from '@/data/industries';
 import { locations } from '@/data/locations';
 import { publishedResources } from '@/data/resources';
+import { aLaCarteServices } from '@/data/a-la-carte-services';
 import { printServices } from '@/data/printServices';
 import { services } from '@/data/services';
 import { site } from '@/data/site';
@@ -61,6 +62,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...printServices.map((service) =>
       entry(`/services/${service.slug}`, 0.8, 'monthly'),
+    ),
+    ...aLaCarteServices.map((service) =>
+      entry(service.href, 0.8, 'monthly'),
     ),
   ];
 
