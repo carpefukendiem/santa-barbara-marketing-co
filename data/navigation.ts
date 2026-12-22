@@ -3,6 +3,12 @@ export type NavLink = {
   href: string;
 };
 
+export type MegaColumn = {
+  id: 'digital' | 'print';
+  title: string;
+  links: NavLink[];
+};
+
 export type MegaFeatureIcon =
   | 'globe'
   | 'phone'
