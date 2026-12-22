@@ -18,9 +18,16 @@ export function LocationCard({
   image,
   className,
 }: LocationCardProps) {
+  const proof = image.src.startsWith('/images/heroes/');
+
   return (
     <Link href={href} className={cn('group block', className)}>
-      <div className="relative aspect-[3/4] overflow-hidden bg-sand">
+      <div
+        className={cn(
+          'relative overflow-hidden bg-sand',
+          proof ? 'aspect-[4/3]' : 'aspect-[3/4]',
+        )}
+      >
         <Image
           src={image.src}
           alt={image.alt}
@@ -28,7 +35,11 @@ export function LocationCard({
           loading="eager"
           sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 25vw"
           quality={78}
-          className="object-cover grayscale transition duration-500 group-hover:grayscale-0"
+          className={
+            proof
+              ? 'object-contain object-center'
+              : 'object-cover grayscale transition duration-500 group-hover:grayscale-0'
+          }
           style={{ objectPosition: image.focalPoint }}
         />
       </div>

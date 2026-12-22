@@ -23,7 +23,7 @@ export function IntentNotes({ path }: { path: string }) {
           >
             {note.lead}{' '}
             {note.links.map((link, index) => (
-              <span key={link.href}>
+              <span key={`${link.href}-${link.anchor}`}>
                 {joinLinks(note.links.length, index)}
                 <Link
                   href={link.href}

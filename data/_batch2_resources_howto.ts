@@ -265,7 +265,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `This article merges the practical "how do I rank higher on Google Maps" question with the local search ranking factors owners actually need. It is written for 805 businesses, not a national SaaS checklist. We do this work in <a href="/services/local-seo">Local SEO</a> and in <a href="/services/google-business-profile">Google Business Profile</a> optimization. For the wider county picture, read <a href="/resources/local-seo-santa-barbara">local SEO in Santa Barbara</a>. We will not promise a Map Pack slot. We will explain what usually moves, what is overhyped, and how geography on this coast changes the fight.`,
+        html: `This article merges the practical "how do I rank higher on Google Maps" question with the local search ranking factors owners actually need. It is written for 805 businesses, not a national SaaS checklist. We do this work in <a href="/services/local-seo">Local SEO</a> and in <a href="/services/google-business-profile">Google Business Profile</a> optimization. For the commercial Santa Barbara Maps offer, see <a href="/santa-barbara-google-maps-seo">Santa Barbara Google Maps SEO</a>. For the wider county picture, read <a href="/resources/local-seo-santa-barbara">local SEO in Santa Barbara</a>. We will not promise a Map Pack slot. We will explain what usually moves, what is overhyped, and how geography on this coast changes the fight.`,
       },
       {
         type: 'h2',

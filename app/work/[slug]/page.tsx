@@ -34,7 +34,7 @@ type Props = {
 
 export function generateStaticParams() {
   return caseStudies
-    .filter((study) => !study.isPlaceholder)
+    .filter((study) => !study.isPlaceholder && study.slug !== 'gizzmovest')
     .map((study) => ({ slug: study.slug }));
 }
 
