@@ -29,6 +29,7 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
 
     const name = String(data.get('name') ?? '').trim()
     const phone = String(data.get('phone') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
     const bestTime = String(data.get('best_time') ?? '').trim()
     const note = String(data.get('note') ?? '').trim()
 
@@ -38,9 +39,15 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
       return
     }
 
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormState('error')
+      setErrorMessage('Please enter a valid email address.')
+      return
+    }
+
     if (!businessSlug || !businessName) {
       setFormState('error')
-      setErrorMessage(`Couldn't send. Call or text ${FALLBACK_PHONE}.`)
+      setErrorMessage("Couldn't send.")
       return
     }
 
@@ -59,25 +66,28 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
         body: JSON.stringify({
           name,
           phone,
+          email,
           best_time: bestTime,
           note,
           business_slug: businessSlug,
           business_name: businessName,
           demo_url: demoUrl,
+          page_url: typeof window !== 'undefined' ? window.location.href : demoUrl,
+          form_type: 'demo-claim',
           company_website: String(data.get('company_website') ?? ''),
         }),
       })
 
       if (!res.ok) {
         setFormState('error')
-        setErrorMessage(`Couldn't send. Call or text ${FALLBACK_PHONE}.`)
+        setErrorMessage("Couldn't send.")
         return
       }
 
       setFormState('success')
     } catch {
       setFormState('error')
-      setErrorMessage(`Couldn't send. Call or text ${FALLBACK_PHONE}.`)
+      setErrorMessage("Couldn't send.")
     }
   }
 
@@ -116,6 +126,16 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
         />
       </label>
       <label className="block">
+        <span className="mb-1 block text-sm font-medium text-ink">Email (optional)</span>
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          disabled={submitting}
+          className="w-full rounded-md border border-line bg-white px-3 py-3 text-base text-ink"
+        />
+      </label>
+      <label className="block">
         <span className="mb-1 block text-sm font-medium text-ink">Best time to reach you</span>
         <select
           name="best_time"
@@ -145,7 +165,13 @@ export function DemoClaimForm({ businessSlug, businessName }: DemoClaimFormProps
       </label>
       {formState === 'error' ? (
         <p className="text-sm text-ink" role="alert">
-          {errorMessage} <a href={FALLBACK_TEL}>{FALLBACK_PHONE}</a>
+          {errorMessage}
+          {errorMessage.includes(FALLBACK_PHONE) ? null : (
+            <>
+              {' '}
+              <a href={FALLBACK_TEL}>{FALLBACK_PHONE}</a>
+            </>
+          )}
         </p>
       ) : null}
       <button

@@ -1,6 +1,10 @@
 import { z } from 'zod';
+import { crmConfigured, createCrmNote, upsertCrmContact } from '@/lib/ghl';
+import { GIZZMOVEST_QUESTIONS_TAG } from '@/lib/demo-leads';
+import { LEAD_DELIVERY_ERROR } from '@/lib/lead-delivery';
+import { SITE_URL } from '@/lib/siteUrl';
 
-/** Same server-side destination as /api/demo-lead. Never send this URL to the browser. */
+/** CRM tag for GizzMoVest demo owner questions. */
 export const OWNER_ANSWERS_SOURCE = 'gizzmovest-owner-questions' as const;
 
 export const OWNER_ANSWERS_MAX_BODY = 300_000;
@@ -33,6 +37,7 @@ export const ownerAnswersSchema = z
       .min(1, 'Add at least one answer.')
       .max(OWNER_ANSWERS_MAX_ANSWERS, 'Too many answers.'),
     company_website: z.string().max(500).optional().default(''),
+    page_url: z.string().trim().max(500).optional().default(''),
   })
   .superRefine((value, ctx) => {
     const total = value.answers.reduce((sum, item) => sum + item.answer.length, 0);
@@ -56,6 +61,7 @@ export type OwnerAnswersInput = {
   email: string;
   partial: boolean;
   answers: OwnerAnswer[];
+  pageUrl?: string;
 };
 
 export type OwnerAnswersPayload = {
@@ -68,6 +74,7 @@ export type OwnerAnswersPayload = {
   text: string;
   /** Same readable block as `text`, in the field demo leads already send. */
   note: string;
+  page_url: string;
 };
 
 export function formatOwnerAnswersText(input: OwnerAnswersInput, submittedAt: Date): string {
@@ -109,6 +116,7 @@ export function buildOwnerAnswersPayload(
     })),
     text,
     note: text,
+    page_url: input.pageUrl?.trim() || `${SITE_URL}/demos/gizzmovest/owner-questions`,
   };
 }
 
@@ -117,12 +125,42 @@ export type OwnerAnswersResult = {
   body: { ok: true } | { ok: false; error: string };
 };
 
-const SEND_ERROR = 'Could not send right now.';
+export type OwnerAnswersDeliver = (payload: OwnerAnswersPayload) => Promise<boolean>;
+
+async function deliverOwnerAnswersToCrm(payload: OwnerAnswersPayload): Promise<boolean> {
+  if (!crmConfigured()) {
+    console.error('[crm] owner answers skipped because CRM credentials are missing');
+    return false;
+  }
+  try {
+    const contactId = await upsertCrmContact({
+      name: payload.name,
+      email: payload.email || undefined,
+      companyName: 'GizzMoVest',
+      source: 'Website GizzMoVest demo questions',
+      tags: [GIZZMOVEST_QUESTIONS_TAG],
+      customFields: [
+        { key: 'lead_page_url', field_value: payload.page_url },
+        { key: 'lead_form_type', field_value: 'gizzmovest-demo-questions' },
+      ],
+    });
+    const note = [
+      'Form type: gizzmovest-demo-questions',
+      `Page URL: ${payload.page_url}`,
+      '',
+      payload.note,
+    ].join('\n');
+    await createCrmNote(contactId, note);
+    return true;
+  } catch (error) {
+    console.error('[crm] owner answers delivery failed', error);
+    return false;
+  }
+}
 
 export async function handleOwnerAnswersPost(options: {
   raw: string;
-  webhookUrl: string | undefined;
-  fetchImpl?: typeof fetch;
+  deliver?: OwnerAnswersDeliver;
   now?: Date;
 }): Promise<OwnerAnswersResult> {
   if (options.raw.length > OWNER_ANSWERS_MAX_BODY) {
@@ -157,33 +195,25 @@ export async function handleOwnerAnswersPost(options: {
     return { status: 200, body: { ok: true } };
   }
 
-  const webhookUrl = options.webhookUrl?.trim();
-  if (!webhookUrl) {
-    return { status: 502, body: { ok: false, error: SEND_ERROR } };
-  }
-
   const payload = buildOwnerAnswersPayload(
     {
       name: parsed.data.name,
       email: parsed.data.email,
       partial: parsed.data.partial,
       answers: parsed.data.answers,
+      pageUrl: parsed.data.page_url,
     },
     options.now ?? new Date(),
   );
 
-  const fetchImpl = options.fetchImpl ?? fetch;
+  const deliver = options.deliver ?? deliverOwnerAnswersToCrm;
   try {
-    const res = await fetchImpl(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) {
-      return { status: 502, body: { ok: false, error: SEND_ERROR } };
+    const delivered = await deliver(payload);
+    if (!delivered) {
+      return { status: 502, body: { ok: false, error: LEAD_DELIVERY_ERROR } };
     }
   } catch {
-    return { status: 502, body: { ok: false, error: SEND_ERROR } };
+    return { status: 502, body: { ok: false, error: LEAD_DELIVERY_ERROR } };
   }
 
   return { status: 200, body: { ok: true } };

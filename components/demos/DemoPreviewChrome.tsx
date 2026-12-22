@@ -35,6 +35,7 @@ type Copy = {
   success: ReactNode;
   name: ReactNode;
   phone: ReactNode;
+  email: ReactNode;
   bestTime: ReactNode;
   select: string;
   morning: string;
@@ -44,6 +45,7 @@ type Copy = {
   note: ReactNode;
   companyWebsite: string;
   requiredError: string;
+  emailError: string;
   sendError: string;
   sending: string;
   send: string;
@@ -61,6 +63,7 @@ const EN: Copy = {
   success: <>Thanks, we&apos;ll reach out soon.</>,
   name: 'Name',
   phone: 'Phone',
+  email: 'Email (optional)',
   bestTime: 'Best time to reach you',
   select: 'Select…',
   morning: 'Morning',
@@ -70,7 +73,8 @@ const EN: Copy = {
   note: 'Note (optional)',
   companyWebsite: 'Company website',
   requiredError: 'Name and phone are required.',
-  sendError: `Couldn't send. Call or text ${FALLBACK_PHONE}.`,
+  emailError: 'Please enter a valid email address.',
+  sendError: "Couldn't send.",
   sending: 'Sending…',
   send: 'Send',
 };
@@ -113,6 +117,11 @@ const ES: Copy = {
       Teléfono <small lang="en">Phone</small>
     </>
   ),
+  email: (
+    <>
+      Correo (opcional) <small lang="en">Email (optional)</small>
+    </>
+  ),
   bestTime: (
     <>
       Mejor hora para llamarte <small lang="en">Best time to reach you</small>
@@ -130,7 +139,8 @@ const ES: Copy = {
   ),
   companyWebsite: 'Sitio web de la empresa',
   requiredError: 'Nombre y teléfono son obligatorios. / Name and phone are required.',
-  sendError: `No se pudo enviar. Llama o escribe al ${FALLBACK_PHONE}.`,
+  emailError: 'Escribe un correo válido. / Please enter a valid email address.',
+  sendError: 'No se pudo enviar. / Couldn\'t send.',
   sending: 'Enviando…',
   send: 'Enviar',
 };
@@ -220,12 +230,19 @@ export function DemoPreviewChrome({
 
     const name = String(data.get('name') ?? '').trim();
     const phone = String(data.get('phone') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
     const bestTime = String(data.get('best_time') ?? '').trim();
     const note = String(data.get('note') ?? '').trim();
 
     if (!name || !phone) {
       setFormState('error');
       setErrorMessage(copy.requiredError);
+      return;
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormState('error');
+      setErrorMessage(copy.emailError);
       return;
     }
 
@@ -239,12 +256,16 @@ export function DemoPreviewChrome({
         body: JSON.stringify({
           name,
           phone,
+          email,
           best_time: bestTime,
           note,
           business_slug: businessSlug,
           business_name: crmName || businessName,
           demo_url:
             typeof window !== 'undefined' ? window.location.href : undefined,
+          page_url:
+            typeof window !== 'undefined' ? window.location.href : undefined,
+          form_type: 'demo-claim',
           company_website: String(data.get('company_website') ?? ''),
         }),
       });
@@ -363,6 +384,15 @@ export function DemoPreviewChrome({
                 />
               </label>
               <label>
+                <span>{copy.email}</span>
+                <input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  disabled={formState === 'submitting'}
+                />
+              </label>
+              <label>
                 <span>{copy.bestTime}</span>
                 <select name="best_time" disabled={formState === 'submitting'} defaultValue="">
                   <option value="">{copy.select}</option>
@@ -391,8 +421,13 @@ export function DemoPreviewChrome({
               </label>
               {formState === 'error' ? (
                 <p className="sbmc-demo-modal__error" role="alert">
-                  {errorMessage}{' '}
-                  <a href={FALLBACK_TEL}>{FALLBACK_PHONE}</a>
+                  {errorMessage}
+                  {errorMessage.includes(FALLBACK_PHONE) ? null : (
+                    <>
+                      {' '}
+                      <a href={FALLBACK_TEL}>{FALLBACK_PHONE}</a>
+                    </>
+                  )}
                 </p>
               ) : null}
               <button

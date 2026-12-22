@@ -25,7 +25,7 @@ export function FormStatus({
         className="border-t border-rule py-8"
       >
         <p className="font-display text-2xl text-ink">
-          Thanks — we will reply with a next step within one business day.
+          Thanks. We will reply with a next step within one business day.
         </p>
       </div>
     );
@@ -38,11 +38,28 @@ export function FormStatus({
       role="alert"
       className="mb-4 border-t-2 border-tile py-4 text-sm text-ink"
     >
-      {error} You can also email{' '}
-      <a className="underline" href={`mailto:${site.email}`}>
-        {site.email}
-      </a>
-      .
+      {error}{' '}
+      {error?.includes('(805) 307-7600') ? (
+        <>
+          You can also email{' '}
+          <a className="underline" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          .
+        </>
+      ) : (
+        <>
+          You can also call or text{' '}
+          <a className="underline" href="tel:+18053077600">
+            (805) 307-7600
+          </a>{' '}
+          or email{' '}
+          <a className="underline" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          .
+        </>
+      )}
     </div>
   );
 }

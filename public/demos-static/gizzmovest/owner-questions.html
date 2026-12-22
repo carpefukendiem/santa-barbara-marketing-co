@@ -227,7 +227,8 @@
         email: email,
         partial: partial,
         answers: collectAnswers(),
-        company_website: companyEl ? companyEl.value : ''
+        company_website: companyEl ? companyEl.value : '',
+        page_url: window.location.href
       })
     }).then(function (res) {
       return res.json().then(function (data) {
@@ -237,12 +238,12 @@
       });
     }).then(function (result) {
       if (!result.ok || !result.data || !result.data.ok) {
-        showError((result.data && result.data.error) || 'Could not send.');
+        showError((result.data && result.data.error) || 'Could not send. Call or text (805) 307-7600.');
         return;
       }
       showDone(partial);
     }).catch(function () {
-      showError('Could not send.');
+      showError('Could not send. Call or text (805) 307-7600.');
     }).then(function () {
       sending = false;
       if (submitBtn) {

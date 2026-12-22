@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 
 /**
  * Owner questionnaire for the GizzMoVest demo.
- * Forwards JSON to DEMO_LEAD_WEBHOOK_URL, the same server-only webhook as /api/demo-lead.
+ * Upserts the contact in the active SBMC CRM sub-account and writes a full-detail note.
  */
 export async function POST(request: Request) {
   const ip = clientIp(request.headers);
@@ -32,7 +32,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Invalid request.' }, { status: 400 });
   }
 
-  const webhookUrl = process.env.DEMO_LEAD_WEBHOOK_URL;
-  const result = await handleOwnerAnswersPost({ raw, webhookUrl });
+  const result = await handleOwnerAnswersPost({ raw });
   return NextResponse.json(result.body, { status: result.status });
 }

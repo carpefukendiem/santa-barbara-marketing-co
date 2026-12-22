@@ -3,6 +3,7 @@ import { resolveAttribution } from '@/lib/attribution';
 import { contactSchema } from '@/lib/schemas';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
 import { submitWebsiteLead } from '@/lib/ghl';
+import { LEAD_DELIVERY_ERROR } from '@/lib/lead-delivery';
 
 export const runtime = 'nodejs';
 
@@ -38,6 +39,12 @@ export async function POST(request: Request) {
   }
 
   const attribution = resolveAttribution(request.headers.get('cookie'), lead.attribution);
-  await submitWebsiteLead({ ...lead, attribution }, lead.pagePath || '/');
+  const result = await submitWebsiteLead({ ...lead, attribution }, lead.pagePath || '/');
+  if (!result.ok) {
+    return NextResponse.json(
+      { ok: false, error: result.error || LEAD_DELIVERY_ERROR },
+      { status: 502 },
+    );
+  }
   return NextResponse.json({ ok: true });
 }

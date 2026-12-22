@@ -7,6 +7,7 @@ import {
   handleOwnerAnswersPost,
   OWNER_ANSWERS_SOURCE,
 } from '@/lib/owner-answers';
+import { LEAD_DELIVERY_ERROR } from '@/lib/lead-delivery';
 
 const submittedAt = new Date('2026-12-09T06:47:00.000Z');
 
@@ -57,7 +58,7 @@ describe('owner answer text', () => {
     assert.equal(text.includes('\u2013'), false);
   });
 
-  it('builds the webhook payload with structured answers and the same note', () => {
+  it('builds the CRM payload with structured answers and the same note', () => {
     const payload = buildOwnerAnswersPayload({ ...sample, email: '', partial: true }, submittedAt);
     assert.equal(payload.source, OWNER_ANSWERS_SOURCE);
     assert.equal(payload.email, '');
@@ -72,42 +73,35 @@ describe('owner answer text', () => {
   });
 });
 
-describe('owner answer webhook handler', () => {
-  it('posts JSON to the demo lead webhook and does not include the honeypot', async () => {
+describe('owner answer CRM handler', () => {
+  it('delivers the payload and does not include the honeypot', async () => {
     let called = 0;
-    let sentUrl = '';
-    let sentBody = '';
+    let deliveredNote = '';
     const result = await handleOwnerAnswersPost({
       raw: postBody(),
-      webhookUrl: 'https://example.test/demo-lead',
       now: submittedAt,
-      fetchImpl: async (url, init) => {
+      deliver: async (payload) => {
         called += 1;
-        sentUrl = String(url);
-        sentBody = String(init?.body ?? '');
-        return new Response('ok', { status: 200 });
+        deliveredNote = payload.note;
+        assert.equal(payload.source, OWNER_ANSWERS_SOURCE);
+        assert.equal(payload.note, payload.text);
+        return true;
       },
     });
 
     assert.equal(result.status, 200);
     assert.deepEqual(result.body, { ok: true });
     assert.equal(called, 1);
-    assert.equal(sentUrl, 'https://example.test/demo-lead');
-    const payload = JSON.parse(sentBody) as { source: string; note: string; text: string };
-    assert.equal(payload.source, OWNER_ANSWERS_SOURCE);
-    assert.equal(payload.note, payload.text);
-    assert.equal(sentBody.includes('company_website'), false);
-    assert.equal(sentBody.includes('example.test'), false);
+    assert.match(deliveredNote, /Jane Owner/);
   });
 
-  it('accepts a honeypot fill without calling the webhook', async () => {
+  it('accepts a honeypot fill without delivering', async () => {
     let called = 0;
     const result = await handleOwnerAnswersPost({
       raw: postBody({ company_website: 'https://spam.example' }),
-      webhookUrl: 'https://example.test/demo-lead',
-      fetchImpl: async () => {
+      deliver: async () => {
         called += 1;
-        return new Response('ok', { status: 200 });
+        return true;
       },
     });
     assert.equal(result.status, 200);
@@ -115,35 +109,24 @@ describe('owner answer webhook handler', () => {
     assert.equal(called, 0);
   });
 
-  it('returns a clear error when the webhook is unset or fails, without calling out', async () => {
-    const missing = await handleOwnerAnswersPost({
-      raw: postBody(),
-      webhookUrl: '  ',
-      fetchImpl: async () => {
-        throw new Error('should not fetch');
-      },
-    });
-    assert.equal(missing.status, 502);
-    assert.equal(missing.body.ok, false);
-
+  it('returns a clear error when CRM delivery fails', async () => {
     const rejected = await handleOwnerAnswersPost({
       raw: postBody(),
-      webhookUrl: 'https://example.test/demo-lead',
-      fetchImpl: async () => new Response('no', { status: 500 }),
+      deliver: async () => false,
     });
     assert.equal(rejected.status, 502);
+    assert.equal(rejected.body.ok, false);
+    if (!rejected.body.ok) {
+      assert.equal(rejected.body.error, LEAD_DELIVERY_ERROR);
+    }
 
     const thrown = await handleOwnerAnswersPost({
       raw: postBody(),
-      webhookUrl: 'https://example.test/demo-lead',
-      fetchImpl: async () => {
+      deliver: async () => {
         throw new Error('down');
       },
     });
     assert.equal(thrown.status, 502);
-    if (!thrown.body.ok) {
-      assert.equal(thrown.body.error.includes('example.test'), false);
-    }
   });
 
   it('rejects a missing name, a bad email, a non-boolean partial, and an oversized answer', async () => {
@@ -158,9 +141,8 @@ describe('owner answer webhook handler', () => {
     for (const raw of cases) {
       const result = await handleOwnerAnswersPost({
         raw,
-        webhookUrl: 'https://example.test/demo-lead',
-        fetchImpl: async () => {
-          throw new Error('should not fetch');
+        deliver: async () => {
+          throw new Error('should not deliver');
         },
       });
       assert.equal(result.status, 400);

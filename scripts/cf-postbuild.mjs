@@ -7,7 +7,7 @@ const common = [
   '  X-Content-Type-Options: nosniff',
   '  Referrer-Policy: strict-origin-when-cross-origin',
   '  X-Frame-Options: DENY',
-  '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://link.rankingsb.com")',
+  '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://link.sbmc.io")',
 ]
 const out = ['/*', ...common, '', '/demos-static/*', '  X-Robots-Tag: noindex, nofollow', ''].join('\n')
 writeFileSync('.open-next/assets/_headers', out)

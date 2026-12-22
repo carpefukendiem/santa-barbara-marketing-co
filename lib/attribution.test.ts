@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
   attributionFromSearch,
+  crmSafeAttributionCustomFields,
+  formatAttributionNote,
   mergeAttribution,
   resolveAttribution,
   ATTRIBUTION_COOKIE,
@@ -41,5 +43,16 @@ describe('attribution', () => {
     assert.equal(resolved.utm_campaign, 'test')
     assert.equal(resolved.gclid, 'TEST123,NEWCLICK')
     assert.equal(resolved.first_landing_page, stored.first_landing_page)
+  })
+
+  it('keeps gclid in the note and omits it from CRM custom fields', () => {
+    const attribution = attributionFromSearch(
+      'utm_source=google&utm_medium=cpc&gclid=CLICK123',
+      '/contact',
+    )
+    const fields = crmSafeAttributionCustomFields(attribution)
+    assert.equal(fields.some((field) => field.key === 'gclid'), false)
+    assert.equal(fields.some((field) => field.key === 'utm_source'), true)
+    assert.match(formatAttributionNote(attribution), /gclid: CLICK123/)
   })
 })
