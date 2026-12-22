@@ -1464,7 +1464,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
   {
     slug: 'marketing-a-restaurant-in-santa-barbara',
     title: 'Marketing a Restaurant in Santa Barbara',
-    metaTitle: 'Restaurant Marketing in Santa Barbara',
+    metaTitle: 'Restaurant Marketing Guide for SB Kitchens',
     metaDescription:
       'Restaurant marketing in Santa Barbara: Google Maps, menus, seasonality, tourist versus local demand, ads, and reviews. Practical playbook for South Coast kitchens.',
     category: 'strategy',

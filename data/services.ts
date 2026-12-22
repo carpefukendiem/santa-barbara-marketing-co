@@ -60,11 +60,11 @@ export const services: Service[] = [
     iconBg: 'var(--sbmc-aqua)',
     cardBlurb:
       'Get found in Google Search and Maps when locals are ready to buy.',
-    metaTitle: 'Santa Barbara Local SEO',
+    metaTitle: 'Local SEO Services for Maps Listings',
     metaDescription:
-      'Santa Barbara local SEO for the Map Pack and the results under it. We align the listing, the pages, and reviews for this county. Book a 20-Minute Call.',
-    h1: 'Santa Barbara local SEO for Google Maps and local search',
-    dateModified: '2026-12-09',
+      'Local SEO services for Google Maps listings, categories, reviews, and supporting pages. Built so the pin, the profile, and the site agree. Book a call.',
+    h1: 'Local SEO services for Maps, listings, and reviews',
+    dateModified: '2026-12-21',
     eyebrow: 'Get Found',
     heroLede:
       'When someone on State Street, in Old Town Goleta, or sitting in a hotel off Cabrillo types a service into Google, the Map Pack usually decides who gets the call. Local SEO is the work of earning a place in that map and in the local results under it. Google weighs three things: how close you are to the searcher, how prominent your business looks, and how clearly your listing and website match the query. We work those three levers for owners who want calls from people already trying to hire someone. We will not promise a number-one ranking. We will tell you which geography is realistic for your pin, and we will measure the calls and direction requests that follow.',
@@ -210,11 +210,11 @@ export const services: Service[] = [
     iconBg: 'var(--sbmc-aqua)',
     cardBlurb:
       'Technical health, site architecture, and content pages worth ranking.',
-    metaTitle: 'Santa Barbara SEO Company',
+    metaTitle: 'Organic SEO Services and Site Structure',
     metaDescription:
-      'Santa Barbara SEO for technical health, site structure, and pages that should rank. An SEO company for county businesses. Book a 20-Minute Call.',
-    h1: 'Santa Barbara SEO for pages under the Map Pack',
-    dateModified: '2026-12-09',
+      'Organic SEO services for technical health, information architecture, and pages worth ranking. Content and crawl work for county businesses. Book a call.',
+    h1: 'Organic SEO services for technical health and content pages',
+    dateModified: '2026-12-21',
     eyebrow: 'Organic Search',
     heroLede:
       'The Map Pack is three slots. Organic results underneath it, plus the way Google and other assistants summarize your pages, are how a lot of 805 businesses still get found for considered searches: a surgeon, a remodel, a lawyer, a school, a stay that is not tonight. SEO here means making your website the clearest, fastest, best-organized answer for those queries, then keeping it that way. That is content, internal linking, technical health, and a realistic view of AI search visibility. It is not a blog mill, and it is not a promise that ChatGPT will recommend you by Friday. We treat AI Overviews and similar surfaces as part of search, with the same honesty we use for rankings: we can improve the source material. We cannot control the model.',
@@ -426,11 +426,11 @@ export const services: Service[] = [
     iconBg: 'var(--sbmc-sage)',
     cardBlurb:
       'Modern, fast, and built to convert visitors into customers.',
-    metaTitle: 'Web Design Santa Barbara',
+    metaTitle: 'Website Design and Development Services',
     metaDescription:
-      'Web design in Santa Barbara for fast, accessible sites people open on a phone. Built for visitors and residents who decide quickly. Book a call.',
-    h1: 'Web design in Santa Barbara for phones and short decisions',
-    dateModified: '2026-12-09',
+      'Website design and development for fast, accessible marketing sites that convert phone visitors. Original layouts, not a cloned theme. Book a call.',
+    h1: 'Website design and development for marketing sites',
+    dateModified: '2026-12-21',
     eyebrow: 'Convert & Grow',
     heroLede:
       'Most of the people who will hire you this month are on a phone, often on cellular, often impatient. A visitor searching from a hotel near Stearns Wharf does not have a desktop and a leisurely hour. A homeowner in Carpinteria comparing two plumbers will tap the first site that loads and shows a number they can hit with a thumb. We design and build marketing websites for that reality: static-rendered where it helps, measured against Core Web Vitals, and aimed at WCAG AA the same way this agency site is. Pretty mockups that fail on a 390-pixel screen are not done. A site that looks expensive and hides the call button is not done either.',
@@ -1403,10 +1403,11 @@ export const services: Service[] = [
     icon: 'strategy',
     iconBg: 'var(--sbmc-sand)',
     cardBlurb: 'A clear plan for long-term, sustainable growth.',
-    metaTitle: 'Digital Marketing Strategy in Santa Barbara County',
+    metaTitle: '90-Day Digital Marketing Strategy',
     metaDescription:
-      'A 90-day digital marketing plan for Santa Barbara businesses: what to do first, what to wait on, and how we will measure. Book a 20-Minute Call.',
+      'A 90-day marketing plan: what to run first, what to wait on, and how we will measure. Strategy work, not an SEO agency pitch. Book a 20-minute call.',
     h1: 'Digital marketing strategy for the next 90 days, not a binder',
+    dateModified: '2026-12-21',
     eyebrow: 'The Plan',
     heroLede:
       'Most 805 owners do not need more ideas. They need a sequence. Local SEO, a website, ads, social, automation: each can be right, and doing a little of all of them is how budgets disappear by October. Digital marketing strategy here is a written plan for Santa Barbara, Goleta, Montecito, and Carpinteria businesses that says what to run first, what to ignore, who has to answer the phone, and how we will know in 90 days whether it worked. A 20-minute call is a short version of this thinking. A strategy engagement is the deeper one, with access, competitors, and a calendar you can staff. It is not a 70-page deck that dies in a drawer.',

@@ -63,8 +63,8 @@ export function LocalSeoSection() {
           ))}
         </ul>
         <p className="mt-8 text-lg text-ink">
-          <Link href="/services/local-seo" className="font-medium text-ocean underline underline-offset-4">
-            Santa Barbara local SEO
+          <Link href="/santa-barbara-seo" className="font-medium text-ocean underline underline-offset-4">
+            Santa Barbara SEO
           </Link>
           {' · '}
           <Link href="/resources/local-seo-santa-barbara" className="font-medium text-ocean underline underline-offset-4">

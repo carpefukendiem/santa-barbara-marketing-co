@@ -58,6 +58,7 @@ export const megaColumns: MegaColumn[] = [
       { label: 'Marketing Automation', href: '/services/marketing-automation' },
       { label: 'Missed Call Text-Back', href: '/services/missed-call-text-back' },
       { label: 'AI Automation', href: '/services/ai-automation' },
+      { label: 'AI Search Optimization', href: '/services/ai-search-optimization' },
       { label: 'AI Receptionist', href: '/services/ai-receptionist' },
       { label: 'Analytics & Reporting', href: '/services/analytics' },
       { label: 'Digital Marketing Strategy', href: '/services/strategy' },
@@ -147,10 +148,10 @@ export const primaryNav: NavLink[] = [
 export const locationLinks: NavLink[] = [
   { label: 'All service areas', href: '/service-areas' },
   { label: 'Santa Barbara', href: '/santa-barbara-digital-marketing' },
-  { label: 'Santa Barbara SEO', href: '/services/seo' },
-  { label: 'Downtown Map Pack', href: '/santa-barbara-seo' },
-  { label: 'Web design in Santa Barbara', href: '/services/web-design' },
-  { label: 'Waterfront phone sites', href: '/santa-barbara-web-design' },
+  { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+  { label: 'Organic SEO services', href: '/services/seo' },
+  { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
+  { label: 'Website design services', href: '/services/web-design' },
   { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
   { label: 'Santa Barbara Social Media', href: '/santa-barbara-social-media' },
   { label: 'Goleta', href: '/goleta-digital-marketing' },
@@ -162,14 +163,23 @@ export const locationLinks: NavLink[] = [
   { label: 'Montecito Web Design', href: '/montecito-web-design' },
   { label: 'Carpinteria', href: '/carpinteria-digital-marketing' },
   { label: 'Carpinteria SEO', href: '/carpinteria-seo' },
+  { label: 'Carpinteria Web Design', href: '/carpinteria-web-design' },
   { label: 'Santa Maria', href: '/santa-maria-digital-marketing' },
   { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
   { label: 'Santa Maria Web Design', href: '/santa-maria-web-design' },
   { label: 'Lompoc', href: '/lompoc-digital-marketing' },
   { label: 'Lompoc SEO', href: '/lompoc-seo' },
+  { label: 'Lompoc Web Design', href: '/lompoc-web-design' },
   { label: 'Santa Ynez Valley', href: '/santa-ynez-valley-digital-marketing' },
   { label: 'Santa Ynez Valley web design', href: '/santa-ynez-valley-web-design' },
+  { label: 'Santa Ynez Valley SEO', href: '/santa-ynez-valley-seo' },
   { label: 'San Luis Obispo SEO', href: '/san-luis-obispo-seo' },
+  { label: 'San Luis Obispo web design', href: '/san-luis-obispo-web-design' },
+  { label: 'San Luis Obispo digital marketing', href: '/san-luis-obispo-digital-marketing' },
+  { label: 'Santa Barbara ecommerce web design', href: '/santa-barbara-ecommerce-web-design' },
+  { label: 'Santa Barbara Google Maps SEO', href: '/santa-barbara-google-maps-seo' },
+  { label: 'Central Coast Google Ads', href: '/central-coast-google-ads' },
+  { label: 'Walk-In Websites', href: '/walk-in-websites' },
   { label: 'Santa Barbara advertising', href: '/santa-barbara-advertising-agency' },
   { label: 'Central Coast marketing', href: '/central-coast-marketing' },
 ];
@@ -208,7 +218,7 @@ export const industryLinks: NavLink[] = [
 
 export const resourceLinks: NavLink[] = [
   { label: 'All resources', href: '/resources' },
-  { label: 'Santa Barbara local SEO', href: '/services/local-seo' },
+  { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
   { label: 'How Maps ranks here', href: '/resources/local-seo-santa-barbara' },
   { label: 'SEO vs Google Ads', href: '/resources/seo-vs-google-ads' },
   {
@@ -317,8 +327,8 @@ export const locationFeatures: MegaFeature[] = [
 ];
 
 export const santaBarbaraServiceLinks: NavLink[] = [
-  { label: 'Santa Barbara SEO', href: '/services/seo' },
-  { label: 'Web design in Santa Barbara', href: '/services/web-design' },
+  { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
+  { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
   { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
   { label: 'Santa Barbara Social Media', href: '/santa-barbara-social-media' },
 ];
