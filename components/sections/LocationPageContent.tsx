@@ -22,7 +22,7 @@ import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { getIndustry } from '@/data/industries';
-import { getLocation, overviewLocations, type Location } from '@/data/locations';
+import { getLocation, locationCardImage, overviewLocations, type Location } from '@/data/locations';
 import { primaryCta } from '@/data/navigation';
 import { pricingPlan } from '@/data/pricing';
 import { getService, serviceHref } from '@/data/services';
@@ -43,6 +43,22 @@ const NEW_CITY_SLUGS = new Set([
   'lompoc-web-design',
   'san-luis-obispo-web-design',
   'san-luis-obispo-digital-marketing',
+]);
+
+const PROOF_HERO_SLUGS = new Set([
+  ...NEW_CITY_SLUGS,
+  'santa-barbara-seo',
+  'santa-barbara-web-design',
+  'santa-barbara-digital-marketing',
+  'santa-barbara-google-ads',
+  'santa-barbara-social-media',
+  'santa-barbara-advertising-agency',
+  'goleta-seo',
+  'goleta-web-design',
+  'goleta-digital-marketing',
+  'goleta-google-ads',
+  'central-coast-marketing',
+  'san-luis-obispo-seo',
 ]);
 
 const santaBarbaraNav = [
@@ -96,9 +112,9 @@ export function generateLocationMetadata(slug: string): Metadata {
     title: location.metaTitle,
     description: location.metaDescription,
     path: `/${slug}`,
-    image: NEW_CITY_SLUGS.has(slug) ? location.heroImage.src : undefined,
-    imageWidth: NEW_CITY_SLUGS.has(slug) ? location.heroImage.width : undefined,
-    imageHeight: NEW_CITY_SLUGS.has(slug) ? location.heroImage.height : undefined,
+    image: PROOF_HERO_SLUGS.has(slug) ? location.heroImage.src : undefined,
+    imageWidth: PROOF_HERO_SLUGS.has(slug) ? location.heroImage.width : undefined,
+    imageHeight: PROOF_HERO_SLUGS.has(slug) ? location.heroImage.height : undefined,
   });
 }
 
@@ -236,7 +252,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
         subhead={location.heroLede}
         breadcrumbs={crumbItems}
         image={location.heroImage}
-        proof={NEW_CITY_SLUGS.has(location.slug)}
+        proof={PROOF_HERO_SLUGS.has(location.slug)}
         primaryCta={
           NEW_CITY_SLUGS.has(location.slug)
             ? { href: '/get-started', label: 'Get started' }
@@ -391,7 +407,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                   href={`/${area.slug}`}
                   city={area.city}
                   tagline={taglines[area.slug] ?? area.city}
-                  image={area.heroImage}
+                  image={locationCardImage(area)}
                 />
               ))}
             </div>

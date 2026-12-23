@@ -1,5 +1,5 @@
 import type { Location } from './locations';
-import { photos, type SiteImage } from './images';
+import { heroes, photos, type SiteImage } from './images';
 
 const valleyHero: SiteImage = {
   ...photos.localStreet,
@@ -9,16 +9,6 @@ const valleyHero: SiteImage = {
 const northCountyHero: SiteImage = {
   ...photos.communitySantaMaria,
   alt: 'Crop rows and hills under a clear sky in northern Santa Barbara County.',
-};
-
-const coastHero: SiteImage = {
-  ...photos.hero,
-  alt: 'Santa Barbara coastline at sunset. Santa Barbara Marketing Co. is based here and also takes San Luis Obispo work.',
-};
-
-const courthouseHero: SiteImage = {
-  ...photos.communitySantaBarbara,
-  alt: 'Santa Barbara County Courthouse, with its clock tower, palms, and lawn.',
 };
 
 export const batch3Locations: Location[] = [
@@ -279,7 +269,7 @@ export const batch3Locations: Location[] = [
       'San Luis Obispo SEO is search work for businesses whose customers are in SLO County. Santa Barbara Marketing Co. is based in Santa Barbara and does not pretend to have a San Luis Obispo office. The Local Lead Plan is $297/mo or $2,970/yr. Santa Barbara SEO stays on its own page.',
     heroLede:
       'San Luis Obispo is an hour up the 101 and a different map. Cal Poly, downtown Higuera, and the Madonna corridor do not share a pack with State Street. We will not paste Santa Barbara paragraphs onto this city.',
-    heroImage: coastHero,
+    heroImage: heroes.sanLuisObispoSeo,
     dateModified: '2026-12-09',
     intro:
       'People searching "seo san luis obispo" are usually owners in SLO County who want the listing and the website fixed, not a tour of Santa Barbara neighborhoods. Downtown SLO, the Cal Poly edge, Los Osos, and the commercial strips toward Madonna are their own geography. A pin in San Luis Obispo competes with SLO businesses. Our pin in Santa Barbara does not need to rank there. Your pin does.\n\nThat is the whole point of a separate page. Santa Maria SEO is North Santa Barbara County. Lompoc SEO is the west side of that county. San Luis Obispo is the next county north. The drive is real, the competitors are different, and the queries are different. We take the work remotely: calls, shared logins, and a written plan. We do not invent an SLO storefront.',
@@ -399,7 +389,7 @@ export const batch3Locations: Location[] = [
       'This is the paid advertising page: Google Ads management at $150/mo plus the budget you pay Google, and social ads at $200/mo plus the budget you pay Meta, with custom graphics included. The Santa Barbara marketing agency page is the broader offer (website, local SEO, and follow-up). Book a call at (805) 307-7600.',
     heroLede:
       'Advertising here means media you can pause: search ads, social ads, and retargeting for people who already visited. It is not the same job as building the website or earning the Map Pack.',
-    heroImage: courthouseHero,
+    heroImage: heroes.santaBarbaraAdvertisingAgency,
     dateModified: '2026-12-09',
     intro:
       'Owners searching for a Santa Barbara advertising agency are usually comparing who will run Google Ads or Meta, not who will rewrite the whole company. The marketing agency page on this site is that broader job: site, local search, reviews, and follow-up on the Local Lead Plan. This page is the media.\n\nGoogle Ads management is $150 a month. You pay Google for the clicks on your own card, and you own the account. Social ads, meaning Facebook and Instagram, are $200 a month plus the budget you pay Meta, with custom graphics included. There is no setup fee on either. Retargeting is not a third mystery product. It is how we spend part of that budget on people who already hit your site or your listing and did not call. If your category qualifies, Google Local Services Ads can sit beside Search. If they do not, we say so and run Search.',

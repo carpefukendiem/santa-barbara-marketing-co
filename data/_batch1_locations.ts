@@ -1,5 +1,5 @@
 import type { Location } from './locations';
-import { photos } from './images';
+import { heroes, photos } from './images';
 
 export const batch1Locations: Location[] = [
   {
@@ -447,7 +447,7 @@ export const batch1Locations: Location[] = [
     h1: 'Goleta SEO Company',
     heroLede:
       'Goleta SEO is a relevance fight against more famous Santa Barbara listings. Residents already type Goleta. Your categories, pages, and pin have to agree with that word before Maps will prefer you.',
-    heroImage: photos.communityGoleta,
+    heroImage: heroes.goletaSeo,
     intro:
       'If you sell in Goleta, the three-pack for a Hollister or Marketplace query is often the whole game. Someone searching from Ellwood, Old Town, or a campus apartment is looking at Maps first. The blue links under that pack still matter for research-heavy work and for B2B buyers in the tech and industrial corridor. They are the second screen for a same-day plumber or a lunch stop.\n\nThis page stays on ranking mechanics. Categories, reviews, proximity, and on-site relevance, with Goleta\'s actual competition in view. Santa Barbara Marketing Co. will not sell you a downtown Santa Barbara pack from an Old Town pin. We will tell you which Goleta packs you can enter and which organic pages are worth writing.',
     marketProfile:
@@ -593,7 +593,7 @@ export const batch1Locations: Location[] = [
     h1: 'Goleta web design for Old Town, Hollister, and Isla Vista',
     heroLede:
       'A Goleta site that opens with Santa Barbara branding has already lost the resident who typed Goleta on purpose. The first screen has to name this city, load on a phone, and offer a tap.',
-    heroImage: photos.communityGoleta,
+    heroImage: heroes.goletaWebDesign,
     intro:
       'Someone searching from Isla Vista, Old Town, or an office near the airport is not browsing the way a designer browses on a fast connection. Students decide quickly. Parents compare from another city. Engineers and office managers will read a capabilities page if you do not hide it behind a cinematic homepage.\n\nWe design and build marketing sites for Goleta businesses that live with those windows. Information architecture, compressed photography, type you can read outdoors, and a call or booking action that does not require a desktop. Pretty is allowed. Pretty that fails on a small screen is not finished. Founded in 2026, Santa Barbara Marketing Co. builds the site inside the Local Lead Plan at $297/mo or $2,970/yr when the fit is right.',
     marketProfile:

@@ -17,7 +17,7 @@ import { PlanLinks } from '@/components/seo/PlanLinks';
 import { ClientProof } from '@/components/work/ClientProof';
 import { getResource, resourceCategoryLabels } from '@/data/resources';
 import { getChildIndustries, getIndustry, type Industry } from '@/data/industries';
-import { getLocation } from '@/data/locations';
+import { getLocation, locationCardImage } from '@/data/locations';
 import { getService, serviceHref } from '@/data/services';
 import { primaryCta } from '@/data/navigation';
 import { serviceLucide } from '@/lib/lucideIcons';
@@ -221,7 +221,7 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
                   href={`/${location.slug}`}
                   city={location.city}
                   tagline={locationTaglines[location.slug] ?? location.heroLede}
-                  image={location.heroImage}
+                  image={locationCardImage(location)}
                 />
               ))}
             </div>
