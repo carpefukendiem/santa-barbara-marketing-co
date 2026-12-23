@@ -26,7 +26,7 @@ import { StaggerReveal } from '@/components/ui/StaggerReveal';
 import cityPageStyles from '@/components/ui/city-page-motion.module.css';
 import { getIndustry } from '@/data/industries';
 import { getLocation, locationCardImage, overviewLocations, type Location } from '@/data/locations';
-import { primaryCta } from '@/data/navigation';
+import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { pricingPlan } from '@/data/pricing';
 import { getService, serviceHref } from '@/data/services';
 import {
@@ -270,16 +270,8 @@ export function LocationPageContent({ slug }: { slug: string }) {
         breadcrumbs={crumbItems}
         image={location.heroImage}
         proof={PROOF_HERO_SLUGS.has(location.slug)}
-        primaryCta={
-          NEW_CITY_SLUGS.has(location.slug)
-            ? { href: '/get-started', label: 'Get started' }
-            : { href: primaryCta.href, label: primaryCta.label }
-        }
-        secondaryCta={
-          NEW_CITY_SLUGS.has(location.slug)
-            ? { href: '/book-a-call', label: 'Schedule a call' }
-            : { href: '/services', label: 'Our Services' }
-        }
+        primaryCta={standardPrimaryCta}
+        secondaryCta={standardSecondaryCta}
       />
 
       {isSantaBarbara ? <SantaBarbaraSubnav currentSlug={location.slug} /> : null}
@@ -465,11 +457,9 @@ export function LocationPageContent({ slug }: { slug: string }) {
             <Eyebrow>Questions</Eyebrow>
             <Heading className="mt-4">{location.city} FAQs</Heading>
             <FAQAccordion className="mt-10" items={location.faqs} revealItems />
-            {NEW_CITY_SLUGS.has(location.slug) ? (
-              <div className="mt-10">
-                <DualCta />
-              </div>
-            ) : null}
+            <div className="mt-10">
+              <DualCta />
+            </div>
           </Reveal>
         </Section>
       ) : null}
@@ -481,8 +471,8 @@ export function LocationPageContent({ slug }: { slug: string }) {
             ? 'A written 90-day plan for the cities you actually serve.'
             : 'A written 90-day plan for your pin, your category, and this city.'
         }
-        ctaLabel={NEW_CITY_SLUGS.has(location.slug) ? 'Get started' : undefined}
-        ctaHref={NEW_CITY_SLUGS.has(location.slug) ? '/get-started' : undefined}
+        ctaLabel={standardPrimaryCta.label}
+        ctaHref={standardPrimaryCta.href}
       />
       </div>
     </>

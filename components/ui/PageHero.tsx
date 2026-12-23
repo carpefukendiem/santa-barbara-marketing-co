@@ -7,7 +7,10 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SealWatermark } from '@/components/ui/SealWatermark';
 import { Breadcrumbs, type Crumb } from '@/components/layout/Breadcrumbs';
 import type { SiteImage } from '@/data/images';
-import { primaryCta as siteCta } from '@/data/navigation';
+import {
+  standardPrimaryCta,
+  standardSecondaryCta,
+} from '@/data/navigation';
 import {
   HERO_IMAGE_QUALITY,
   PAGE_HERO_IMAGE_SIZES,
@@ -129,7 +132,9 @@ export function PageHero({
   overlay = true,
   proof = false,
 }: PageHeroProps) {
-  const resolvedCta = primaryCta === undefined ? siteCta : primaryCta;
+  const resolvedCta = primaryCta === undefined ? standardPrimaryCta : primaryCta;
+  const resolvedSecondaryCta =
+    secondaryCta ?? (resolvedCta ? standardSecondaryCta : undefined);
   const showPhoto = Boolean(image) && (variant === 'photo' || variant === 'split');
   const lastWord = accent ?? title.trim().split(/\s+/).pop();
 
@@ -139,7 +144,7 @@ export function PageHero({
     subhead,
     breadcrumbs,
     resolvedCta,
-    secondaryCta,
+    secondaryCta: resolvedSecondaryCta,
     tightMobile: proof ? true : tightMobile,
     proof,
   };

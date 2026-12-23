@@ -1,9 +1,8 @@
 import { MarketSketch } from '@/components/graphics/MarketSketch';
-import { Button } from '@/components/ui/Button';
+import { DualCta } from '@/components/pages/DualCta';
 import { Card } from '@/components/ui/Card';
 import { Prose } from '@/components/ui/Prose';
 import type { ResourceBlock } from '@/data/resources';
-import { primaryCta } from '@/data/navigation';
 import { slugify } from '@/lib/utils';
 
 export function headingId(text: string): string {
@@ -123,7 +122,7 @@ function ResourceBlockView({
 function InlineArticleCta() {
   return (
     <Card className="my-12 p-7">
-      <p className="text-eyebrow text-ocean">20-Minute Call</p>
+      <p className="text-eyebrow text-ocean">Next step</p>
       <p className="mt-3 text-h3 text-navy">
         Want this applied to your listing and your pages?
       </p>
@@ -132,7 +131,7 @@ function InlineArticleCta() {
         priority list. A person writes it. No contract attached.
       </p>
       <div className="mt-5">
-        <Button href={primaryCta.href}>{primaryCta.label}</Button>
+        <DualCta />
       </div>
     </Card>
   );

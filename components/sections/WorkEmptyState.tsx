@@ -1,12 +1,11 @@
-import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading } from '@/components/ui/Heading';
 import { PageHero } from '@/components/ui/PageHero';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
+import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
-import { primaryCta } from '@/data/navigation';
 import { site } from '@/data/site';
 
 const fields = [
@@ -104,7 +103,7 @@ export function WorkEmptyState() {
               when the work and the permission exist.
             </p>
             <div className="mt-8">
-              <Button href={primaryCta.href}>{primaryCta.label}</Button>
+              <DualCta />
             </div>
           </Card>
         </Reveal>

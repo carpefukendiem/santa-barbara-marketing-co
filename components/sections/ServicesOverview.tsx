@@ -7,6 +7,7 @@ import { Heading } from '@/components/ui/Heading';
 import { PageHero } from '@/components/ui/PageHero';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
+import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { IntentNotes } from '@/components/seo/IntentNotes';
@@ -19,7 +20,6 @@ import { aLaCarteServices } from '@/data/a-la-carte-services';
 import { printHub, printServices } from '@/data/printServices';
 import { pricingPlan } from '@/data/pricing';
 import { getService, serviceHref, services, type ServiceNavGroup } from '@/data/services';
-import { primaryCta } from '@/data/navigation';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema';
 
 const groupOrder: ServiceNavGroup[] = ['found', 'convert', 'systems'];
@@ -139,7 +139,7 @@ export function ServicesOverview({
             buy any of them.
           </p>
           <div className="mt-8">
-            <Button href={primaryCta.href}>{primaryCta.label}</Button>
+            <DualCta />
           </div>
           <NumberedList
             className="mt-14"

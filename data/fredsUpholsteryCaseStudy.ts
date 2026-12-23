@@ -241,14 +241,14 @@ export const fredsCaseStudy = {
     metaLine:
       'Rank checked on Google Maps, Dec 1, 2026. Search Console data through Nov 30, 2026.',
     primaryCta: {
-      label: 'Book a 20-Minute Call',
-      href: '/book-a-call',
-      dataCta: 'case-study-freds-hero-book',
+      label: 'Get started',
+      href: '/get-started',
+      dataCta: 'case-study-freds-hero-start',
     },
     secondaryCta: {
-      label: 'See the Local Lead Plan',
-      href: '/local-lead-plan',
-      dataCta: 'case-study-freds-hero-plan',
+      label: 'Schedule a call',
+      href: '/book-a-call',
+      dataCta: 'case-study-freds-hero-book',
     },
     image: {
       src: `${IMAGE_BASE}/grid-boat-upholstery.png`,
@@ -606,14 +606,14 @@ export const fredsCaseStudy = {
     heading: 'Want to see your own map grid?',
     body: 'On a 20-minute call, we check where your business shows up on Google Maps around town, the same way we did for Fred\'s. You will see where you are strong, where you are missing, and what we would fix first. No pitch deck.',
     primaryCta: {
-      label: 'Book a 20-Minute Call',
-      href: '/book-a-call',
-      dataCta: 'case-study-freds-cta-book',
+      label: 'Get started',
+      href: '/get-started',
+      dataCta: 'case-study-freds-cta-start',
     },
     secondaryCta: {
-      label: 'See the Local Lead Plan',
-      href: '/local-lead-plan',
-      dataCta: 'case-study-freds-cta-plan',
+      label: 'Schedule a call',
+      href: '/book-a-call',
+      dataCta: 'case-study-freds-cta-book',
     },
     planLine: `The Local Lead Plan is $${pricingPlan.monthlyAmount} a month: website, local SEO, review requests and follow-up for Santa Barbara businesses. Optional add-ons are separate.`,
     disclaimer:

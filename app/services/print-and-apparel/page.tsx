@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/sections/CtaBand';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { NumberedList } from '@/components/ui/NumberedList';
 import { printHub, printServices } from '@/data/printServices';
-import { primaryCta } from '@/data/navigation';
+import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { site } from '@/data/site';
@@ -45,8 +45,8 @@ export default function PrintAndApparelPage() {
           { label: 'Services', href: '/services' },
           { label: 'Print & Apparel' },
         ]}
-        primaryCta={primaryCta}
-        secondaryCta={{ href: '/services', label: 'Our Services' }}
+        primaryCta={standardPrimaryCta}
+        secondaryCta={standardSecondaryCta}
       />
       <Section>
         <div className="grid lg:grid-cols-12">

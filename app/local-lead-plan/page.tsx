@@ -9,7 +9,7 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { pricingPlan } from '@/data/pricing';
 import { ppcManagement } from '@/data/ppc-management';
-import { primaryCta } from '@/data/navigation';
+import { standardSecondaryCta } from '@/data/navigation';
 import { ADDONS } from '@/lib/addons';
 import { formatUsd } from '@/lib/utils';
 
@@ -39,7 +39,7 @@ export default function LocalLeadPlanPage() {
           { label: 'The Local Lead Plan' },
         ]}
         primaryCta={{ href: '/get-started', label: 'Get Started' }}
-        secondaryCta={primaryCta}
+        secondaryCta={standardSecondaryCta}
         compact
       />
       <Section bg="cream">
@@ -56,8 +56,8 @@ export default function LocalLeadPlanPage() {
         </ul>
         <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <Button href="/get-started">Get Started</Button>
-          <Button variant="ghost" href={primaryCta.href}>
-            Rather talk first? Book a call
+          <Button variant="ghost" href={standardSecondaryCta.href}>
+            {standardSecondaryCta.label}
           </Button>
         </div>
       </Section>

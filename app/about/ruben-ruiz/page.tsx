@@ -7,10 +7,10 @@ import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { FAQAccordion } from '@/components/ui/Accordion';
+import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { primaryCta } from '@/data/navigation';
 import { site } from '@/data/site';
 import {
   breadcrumbSchema,
@@ -225,8 +225,8 @@ export default function RubenRuizPage() {
               founder. Both should agree.
             </p>
           </Prose>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Button href={primaryCta.href}>{primaryCta.label}</Button>
+          <div className="mt-8 flex flex-col items-start gap-4">
+            <DualCta />
             <Button variant="ghost" href="/about">
               About the agency
             </Button>

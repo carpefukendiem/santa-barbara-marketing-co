@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/Button'
+import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation'
 
 export function DualCta({
   className,
@@ -9,13 +10,13 @@ export function DualCta({
 }) {
   return (
     <div className={className ?? 'flex flex-col items-start gap-4 sm:flex-row sm:items-center'}>
-      <Button href="/get-started">Get started</Button>
+      <Button href={standardPrimaryCta.href}>{standardPrimaryCta.label}</Button>
       <Button
         variant="ghost"
         tone={tone === 'dark' ? 'dark' : 'light'}
-        href="/book-a-call"
+        href={standardSecondaryCta.href}
       >
-        Schedule a call
+        {standardSecondaryCta.label}
       </Button>
     </div>
   )

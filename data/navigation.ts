@@ -471,3 +471,13 @@ export const checkoutCta = {
   label: 'Get Started',
   href: '/get-started',
 } as const;
+
+export const standardPrimaryCta = {
+  label: 'Get started',
+  href: '/get-started',
+} as const;
+
+export const standardSecondaryCta = {
+  label: 'Schedule a call',
+  href: '/book-a-call',
+} as const;
