@@ -272,7 +272,7 @@ export default function ProcessPage() {
               See pricing
             </Button>
             <Button variant="ghost" href="/book-a-call">
-              Book a 20-Minute Call
+              Schedule a call
             </Button>
           </div>
         </Reveal>

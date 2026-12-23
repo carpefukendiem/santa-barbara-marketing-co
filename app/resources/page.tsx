@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/Button';
+import { DualCta } from '@/components/pages/DualCta';
 import { Heading } from '@/components/ui/Heading';
 import { PageHero } from '@/components/ui/PageHero';
 import { ResourceFilter } from '@/components/resources/ResourceFilter';
@@ -8,7 +8,6 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { publishedResources, type Resource } from '@/data/resources';
-import { primaryCta } from '@/data/navigation';
 import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { readingTimeLabel } from '@/lib/utils';
@@ -80,7 +79,7 @@ export default function ResourcesPage() {
                 searches you can actually win.
               </p>
               <div className="mt-8">
-                <Button href={primaryCta.href}>{primaryCta.label}</Button>
+                <DualCta />
               </div>
             </div>
           </div>

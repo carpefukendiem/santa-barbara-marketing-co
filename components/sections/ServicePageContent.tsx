@@ -7,6 +7,7 @@ import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { MarketSketch } from '@/components/graphics/MarketSketch';
+import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { PlanLinks } from '@/components/seo/PlanLinks';
 import type { MarketSketchVariant } from '@/data/sketches';
@@ -19,7 +20,7 @@ import {
   fredsCaseStudyPublished,
 } from '@/data/fredsUpholsteryCaseStudy';
 import { getLocation } from '@/data/locations';
-import { primaryCta } from '@/data/navigation';
+import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { getResource, resourceCategoryLabels, type Resource } from '@/data/resources';
 import { getService, serviceHref, type Service } from '@/data/services';
 import { pricingPlan } from '@/data/pricing';
@@ -115,8 +116,8 @@ export function ServicePageContent({ service }: { service: Service }) {
         accent={accentWord(service.h1)}
         subhead={service.heroLede}
         breadcrumbs={crumbs}
-        primaryCta={{ href: primaryCta.href, label: primaryCta.label }}
-        secondaryCta={{ href: '/services', label: 'Our Services' }}
+        primaryCta={standardPrimaryCta}
+        secondaryCta={standardSecondaryCta}
       />
 
       <AnswerFirst
@@ -239,7 +240,7 @@ export function ServicePageContent({ service }: { service: Service }) {
                   </>
                 ) : null}
                 <div className="mt-8">
-                  <Button href={primaryCta.href}>{primaryCta.label}</Button>
+                  <DualCta className="flex flex-col items-start gap-4" />
                 </div>
               </div>
             </aside>
@@ -283,7 +284,7 @@ export function ServicePageContent({ service }: { service: Service }) {
 
       <CtaBand
         heading={`Ready to talk about ${service.shortName.toLowerCase()}?`}
-        subline="Book a 20-Minute Call. A person looks at your visibility first. No contract attached."
+        subline="Get started, or schedule a call. A person looks at your visibility first. No contract attached."
       />
 
       {relatedResources.length > 0 ? (

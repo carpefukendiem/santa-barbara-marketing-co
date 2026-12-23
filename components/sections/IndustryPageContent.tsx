@@ -10,6 +10,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
+import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { PrintApparelRow } from '@/components/sections/PrintApparelRow';
 import { IntentNotes } from '@/components/seo/IntentNotes';
@@ -19,7 +20,7 @@ import { getResource, resourceCategoryLabels } from '@/data/resources';
 import { getChildIndustries, getIndustry, type Industry } from '@/data/industries';
 import { getLocation, locationCardImage } from '@/data/locations';
 import { getService, serviceHref } from '@/data/services';
-import { primaryCta } from '@/data/navigation';
+import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { serviceLucide } from '@/lib/lucideIcons';
 import { accentWord } from '@/lib/utils';
 
@@ -82,7 +83,8 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
         accent={accentWord(industry.h1)}
         subhead={industry.heroLede}
         breadcrumbs={breadcrumbs}
-        primaryCta={{ href: primaryCta.href, label: primaryCta.label }}
+        primaryCta={standardPrimaryCta}
+        secondaryCta={standardSecondaryCta}
         chips={chips}
         icon={Icon}
       />
@@ -271,7 +273,7 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
                   .
                 </p>
                 <div className="mt-6">
-                  <Button href={primaryCta.href}>{primaryCta.label}</Button>
+                  <DualCta />
                 </div>
               </div>
               <FAQAccordion items={industry.faqs} />

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Layers, MapPin, Shield } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { DualCta } from '@/components/pages/DualCta';
 import { Card } from '@/components/ui/Card';
 import { IconCircle } from '@/components/ui/IconCircle';
 import { PageHero } from '@/components/ui/PageHero';
@@ -13,7 +13,6 @@ import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { photos } from '@/data/images';
-import { primaryCta } from '@/data/navigation';
 import { site } from '@/data/site';
 import {
   breadcrumbSchema,
@@ -242,7 +241,7 @@ export default function AboutPage() {
             </p>
           </Prose>
           <div className="mt-8">
-            <Button href={primaryCta.href}>{primaryCta.label}</Button>
+            <DualCta />
           </div>
         </Reveal>
       </Section>

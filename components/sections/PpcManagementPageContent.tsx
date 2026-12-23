@@ -6,12 +6,13 @@ import { NumberedList } from '@/components/ui/NumberedList';
 import { PageHero } from '@/components/ui/PageHero';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
+import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { RoiCalculator } from '@/components/ppc/RoiCalculator';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { primaryCta } from '@/data/navigation';
+import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { pricingPlan } from '@/data/pricing';
 import { ppcManagement } from '@/data/ppc-management';
 import { getResource, resourceCategoryLabels, type Resource } from '@/data/resources';
@@ -79,8 +80,8 @@ export function PpcManagementPageContent() {
         title={ppcManagement.h1}
         subhead={ppcManagement.heroLede}
         breadcrumbs={crumbs}
-        primaryCta={{ href: primaryCta.href, label: primaryCta.label }}
-        secondaryCta={{ href: '/pricing', label: 'See Local Lead Plan' }}
+        primaryCta={standardPrimaryCta}
+        secondaryCta={standardSecondaryCta}
       />
 
       <AnswerFirst
@@ -165,7 +166,7 @@ export function PpcManagementPageContent() {
                   <h3 className="font-display text-2xl text-ink">Standalone</h3>
                   <p className="mt-3 text-stone">{ppcManagement.standaloneNote}</p>
                   <div className="mt-5 flex flex-wrap gap-3">
-                    <Button href={primaryCta.href}>{primaryCta.label}</Button>
+                    <DualCta />
                     <Button variant="ghost" href="/local-lead-plan">
                       About The Local Lead Plan
                     </Button>
@@ -282,7 +283,7 @@ export function PpcManagementPageContent() {
                 {managementFee}/mo on top when you add it.
               </p>
               <div className="mt-6">
-                <Button href={primaryCta.href}>{primaryCta.label}</Button>
+                <DualCta className="flex flex-col items-start gap-4" />
               </div>
               <p className="mt-4 text-sm text-stone">
                 <a href={ppcManagement.contactPhoneHref}>
@@ -300,7 +301,7 @@ export function PpcManagementPageContent() {
 
       <CtaBand
         heading="Ready to turn on Google Ads?"
-        subline="Book a 20-Minute Call for standalone, or open Pricing if you already want The Local Lead Plan."
+        subline="Get started for standalone, or open Pricing if you already want The Local Lead Plan."
       />
 
       {relatedResources.length > 0 ? (

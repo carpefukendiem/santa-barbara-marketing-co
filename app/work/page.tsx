@@ -1,5 +1,5 @@
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
-import { Button } from '@/components/ui/Button';
+import { DualCta } from '@/components/pages/DualCta';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading } from '@/components/ui/Heading';
 import { Reveal } from '@/components/ui/Reveal';
@@ -9,7 +9,6 @@ import { WorkGrid } from '@/components/work/WorkGrid';
 import { WorkScopeGrid } from '@/components/work/WorkScopeGrid';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { caseStudies, hasCaseStudies, shotsFor } from '@/data/caseStudies';
-import { primaryCta } from '@/data/navigation';
 import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
@@ -57,7 +56,7 @@ export default function WorkPage() {
             shows up only when we already have it on file.
           </p>
           <div className="mt-8">
-            <Button href={primaryCta.href}>{primaryCta.label}</Button>
+            <DualCta />
           </div>
         </Reveal>
       </Section>

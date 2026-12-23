@@ -2,13 +2,13 @@ import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
 import { Reveal } from '@/components/ui/Reveal';
 import { SealWatermark } from '@/components/ui/SealWatermark';
-import { primaryCta } from '@/data/navigation';
+import { standardPrimaryCta } from '@/data/navigation';
 
 export function CtaBand({
   heading = "Let's Grow Your Business.",
   subline = 'Strategy. Marketing. Real Results.',
-  ctaLabel = primaryCta.label,
-  ctaHref = primaryCta.href,
+  ctaLabel = standardPrimaryCta.label,
+  ctaHref = standardPrimaryCta.href,
 }: {
   heading?: string;
   subline?: string;

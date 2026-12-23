@@ -24,6 +24,7 @@ import {
   fredsCaseStudy,
   fredsCaseStudyPublished,
 } from '@/data/fredsUpholsteryCaseStudy';
+import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { serviceHref } from '@/data/services';
 import { breadcrumbSchema, personId } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
@@ -121,6 +122,8 @@ export default async function CaseStudyPage({ params }: Props) {
         headline={study.client}
         headingId={`${study.slug}-title`}
         lead={study.summary}
+        primaryCta={standardPrimaryCta}
+        secondaryCta={standardSecondaryCta}
         visual={
           desktop ? (
             <BrowserMock

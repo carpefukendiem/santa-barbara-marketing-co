@@ -5,12 +5,13 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
+import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { NumberedList, type NumberedListItem } from '@/components/ui/NumberedList';
 import type { PrintService } from '@/data/printServices';
 import { printServices } from '@/data/printServices';
-import { primaryCta } from '@/data/navigation';
+import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 import { site } from '@/data/site';
 
@@ -56,8 +57,8 @@ export function PrintServicePageContent({
           { label: 'Print & Apparel', href: '/services/print-and-apparel' },
           { label: service.name },
         ]}
-        primaryCta={primaryCta}
-        secondaryCta={{ href: '/services', label: 'Our Services' }}
+        primaryCta={standardPrimaryCta}
+        secondaryCta={standardSecondaryCta}
       />
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
@@ -84,7 +85,7 @@ export function PrintServicePageContent({
                 ))}
               </ul>
               <div className="mt-8">
-                <Button href={primaryCta.href}>{primaryCta.label}</Button>
+                <DualCta className="flex flex-col items-start gap-4" />
               </div>
             </div>
           </aside>

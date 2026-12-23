@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FAQAccordion } from '@/components/ui/Accordion';
-import { Button } from '@/components/ui/Button';
+import { DualCta } from '@/components/pages/DualCta';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { PageHero } from '@/components/ui/PageHero';
 import { Reveal } from '@/components/ui/Reveal';
@@ -8,7 +8,6 @@ import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory, type FaqItem } from '@/data/faqs';
-import { primaryCta } from '@/data/navigation';
 import { breadcrumbSchema, faqPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
@@ -65,7 +64,7 @@ export default function FaqPage() {
           .
         </p>
         <div className="mt-8">
-          <Button href={primaryCta.href}>{primaryCta.label}</Button>
+          <DualCta />
         </div>
       </Section>
       {grouped.map((group) => (

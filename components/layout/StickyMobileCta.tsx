@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useBundleOptional } from '@/components/a-la-carte/BundleProvider';
 import { Button } from '@/components/ui/Button';
-import { primaryCta } from '@/data/navigation';
+import { standardPrimaryCta } from '@/data/navigation';
 
 const HIDDEN_ON = [
   '/',
@@ -29,8 +29,8 @@ export function StickyMobileCta() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
-      <Button href={primaryCta.href} className="w-full">
-        {primaryCta.label}
+      <Button href={standardPrimaryCta.href} className="w-full">
+        {standardPrimaryCta.label}
       </Button>
     </div>
   );
