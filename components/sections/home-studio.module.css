@@ -335,6 +335,10 @@
   color: #f7f1e6;
 }
 
+.section h2#stack-title {
+  max-width: 22ch;
+}
+
 .lede {
   margin: 1rem 0 0;
   max-width: 38rem;
@@ -389,6 +393,70 @@
   color: var(--muted);
   font-size: 1.0625rem;
   line-height: 1.6;
+}
+
+.stackGroups {
+  margin-top: 2.4rem;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 980px) {
+  .stackGroups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.stackGroup {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.4rem 1.3rem 1.5rem;
+}
+
+.stackGroup h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--navy);
+}
+
+.stackList {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.stackList li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.stackList h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.stackList p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.stackNote {
+  margin: 1.35rem 0 0;
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--muted);
 }
 
 .stepNum {

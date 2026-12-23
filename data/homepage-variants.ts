@@ -5,6 +5,16 @@ export type IncludedItemCopy = {
   description: string;
 };
 
+export type StackItemCopy = {
+  name: string;
+  description: string;
+};
+
+export type StackGroupCopy = {
+  title: string;
+  items: readonly StackItemCopy[];
+};
+
 export type HomepageCopy = {
   hero: {
     eyebrow: string;
@@ -64,6 +74,11 @@ export type HomepageCopy = {
     doneSub: string;
     doneSubh: string;
     doneForYou: readonly [string, string][];
+    stackKicker: string;
+    stackTitle: string;
+    stackLede: string;
+    stackGroups: readonly StackGroupCopy[];
+    stackNote: string;
     howKicker: string;
     howTitle: string;
     howLede: string;
@@ -88,9 +103,9 @@ const variantA: HomepageCopy = {
     headline: 'The whole customer-getting system. Set up for you.',
     headlinePrice: '$297/mo.',
     supportNarrow:
-      'Website, full CRM, follow-up, reporting, and training, from a local team that will come meet you.',
+      'Website, SEO, full CRM, follow-up, reporting, and training, from a local team that will come meet you.',
     supportDesk:
-      'A custom website, your own full CRM, follow-up, reporting, and training, from a local team that will come meet you.',
+      'A custom website, SEO and local search, your own full CRM, follow-up, reporting, and training, from a local team that will come meet you.',
     priceLine: null,
     primaryCta: 'Start The Local Lead Plan, $297/mo',
     secondaryCta: 'Prefer to talk first? Book a call',
@@ -104,11 +119,11 @@ const variantA: HomepageCopy = {
     recapLabel: 'What’s included, set up for you',
     recap: [
       'Website + full CRM',
+      'SEO + Local SEO',
       'Email & text follow-up',
+      'Tracking + reporting',
       'Website chat',
       'App setup + training',
-      'Local SEO + reviews',
-      'Monthly reporting',
     ],
     panelStripTitle: 'The Local Lead Plan',
     panelStripPrice: '$297/mo · all included',
@@ -182,7 +197,8 @@ const variantA: HomepageCopy = {
       },
       {
         name: 'Local SEO',
-        description: 'Show up locally',
+        description:
+          'Google Business Profile, Map Pack, and local pages so nearby customers find you',
       },
     ],
     closer: 'Close enough to shake your hand. We’ll come to you.',
@@ -205,7 +221,7 @@ const variantA: HomepageCopy = {
       },
       {
         lead: 'We set it all up.',
-        body: ' Website, full CRM, follow-up, and the app, then we train you.',
+        body: ' Website, SEO, tracking, full CRM, follow-up, and the app, then we train you.',
       },
     ],
     howAddonsLead: 'Optional add-ons, if you want them.',
@@ -216,7 +232,7 @@ const variantA: HomepageCopy = {
     includedKicker: 'What’s included',
     includedTitle: 'Your full CRM, and the work we do for you.',
     includedLede:
-      'All in The Local Lead Plan, for one monthly price. Set up under your name.',
+      'All in The Local Lead Plan, for one monthly price. Set up under your name. Search, tracking, and the rest of the technical stack sit in the next section.',
     crmLab: 'Your full CRM',
     crmSub: 'What the system does',
     crmSubh: 'Catch every lead and follow up until it books.',
@@ -255,8 +271,79 @@ const variantA: HomepageCopy = {
         'Sent to your customer list.',
       ],
       ['Monthly reporting', 'We walk you through what’s working.'],
-      ['Local SEO', 'Show up locally.'],
+      [
+        'Local SEO',
+        'Google Business Profile, Map Pack, and local pages so nearby customers find you.',
+      ],
     ],
+    stackKicker: 'Done for you',
+    stackTitle: 'Everything we set up for you.',
+    stackLede:
+      'Search, AI visibility, 24/7 lead capture, and tracking, handled white-glove. You stay on the work that pays. We handle every login, tag, listing, and setting.',
+    stackGroups: [
+      {
+        title: 'Search and AI visibility',
+        items: [
+          {
+            name: 'SEO',
+            description:
+              'Full on-page and technical search work so the right people find your site, stay, and call.',
+          },
+          {
+            name: 'Local SEO',
+            description:
+              'Google Business Profile, Map Pack visibility, local citations, and service-area pages so nearby customers find you first.',
+          },
+          {
+            name: 'AI SEO',
+            description:
+              'We set the business up to show up and get cited in ChatGPT, Perplexity, Google AI Overviews, and AI search answers.',
+          },
+          {
+            name: 'Schema Markup',
+            description:
+              'In-depth structured data so Google and AI engines clearly understand your services, reviews, hours, and service areas.',
+          },
+        ],
+      },
+      {
+        title: '24/7 AI lead capture',
+        items: [
+          {
+            name: 'AI Voice',
+            description:
+              'A 24/7 AI voice receptionist that answers missed or after-hours calls, qualifies the lead, and books the appointment. Optional add-on, set up for you.',
+          },
+          {
+            name: 'AI Chat',
+            description:
+              '24/7 website AI chat that answers visitor questions and captures the lead around the clock. Optional add-on, set up for you.',
+          },
+        ],
+      },
+      {
+        title: 'Analytics and technical setup',
+        items: [
+          {
+            name: 'Google Analytics (GA4)',
+            description:
+              'GA4 set up so you can see which visits turn into calls, forms, and booked work.',
+          },
+          {
+            name: 'Google Search Console (GSC)',
+            description:
+              'Search Console connected so we can see the searches that already find you, and fix what is blocking the rest.',
+          },
+          {
+            name: 'Conversion tracking',
+            description:
+              'Calls, forms, bookings, and ad or search attribution wired end to end, so you can see what produced the work, with no technical headaches on your plate.',
+          },
+        ],
+      },
+    ],
+    stackNote:
+      'You do not need to be technical. We set it up under your name, connect the accounts, and manage the work.',
     howKicker: 'How it starts',
     howTitle: 'From first call to a system that works while you work.',
     howLede:
@@ -277,7 +364,7 @@ const variantA: HomepageCopy = {
       },
       {
         title: 'We set it all up.',
-        body: 'Website, full CRM, follow-up, and the app, then we train you.',
+        body: 'Website, SEO, tracking, full CRM, follow-up, and the app, then we train you.',
       },
     ],
     localKicker: 'Santa Barbara and nearby',
@@ -308,9 +395,9 @@ const variantB: HomepageCopy = {
       'Get more calls from Google, and never lose another lead to a missed call.',
     headlinePrice: null,
     supportNarrow:
-      'We build your website, set up your full CRM, and run the follow-up for you. Your site is live in 30 days. You get back to the work that pays.',
+      'We build your website, set up SEO and tracking, run your full CRM, and handle the follow-up. Your site is live in 30 days. You get back to the work that pays.',
     supportDesk:
-      'We build your website, set up your full CRM, and run the follow-up for you. Your site is live in 30 days. You get back to the work that pays.',
+      'We build your website, set up SEO, local search, and tracking, run your full CRM, and handle the follow-up. Your site is live in 30 days. You get back to the work that pays.',
     priceLine: '$297/mo or $2,970/yr (2 months free, save $594)',
     primaryCta: 'Start the Plan',
     secondaryCta: 'Book a 20-Minute Call',
@@ -324,11 +411,11 @@ const variantB: HomepageCopy = {
     recapLabel: 'What’s included, set up for you',
     recap: [
       'Website + full CRM',
+      'SEO + Local SEO',
       'Email & text follow-up',
+      'Tracking + reporting',
       'Website chat',
       'App setup + training',
-      'Local SEO + reviews',
-      'Monthly reporting',
     ],
     panelStripTitle: 'The Local Lead Plan',
     panelStripPrice: '$297/mo · all included',
@@ -435,7 +522,7 @@ const variantB: HomepageCopy = {
       },
       {
         lead: 'We set it all up.',
-        body: ' Website, full CRM, follow-up, and the app, then we train you.',
+        body: ' Website, SEO, tracking, full CRM, follow-up, and the app, then we train you.',
       },
     ],
     howAddonsLead: 'Optional add-ons, if you want them.',
@@ -446,7 +533,7 @@ const variantB: HomepageCopy = {
     includedKicker: 'What’s included',
     includedTitle: 'Your full CRM, and the work we do for you.',
     includedLede:
-      'All in The Local Lead Plan, for one monthly price. Set up under your name.',
+      'All in The Local Lead Plan, for one monthly price. Set up under your name. Search, tracking, and the rest of the technical stack sit in the next section.',
     crmLab: 'Your full CRM',
     crmSub: 'What the system does',
     crmSubh: 'Catch every lead and follow up until it books.',
@@ -508,6 +595,74 @@ const variantB: HomepageCopy = {
         'Your Google Business Profile and local pages set up so nearby customers find you, not the shop down the street.',
       ],
     ],
+    stackKicker: 'Done for you',
+    stackTitle: 'The technical stack behind more calls and booked jobs.',
+    stackLede:
+      'We handle the search, AI, and tracking setup that turns a visitor into a call, a booking, and revenue you can see. White-glove, under your name, with none of the technical work on your plate.',
+    stackGroups: [
+      {
+        title: 'Search and AI visibility',
+        items: [
+          {
+            name: 'SEO',
+            description:
+              'Full on-page and technical SEO so people searching for the work you do land on your site and call.',
+          },
+          {
+            name: 'Local SEO',
+            description:
+              'Google Business Profile optimization, Map Pack visibility, local citations, and service-area relevance for the cities you actually serve.',
+          },
+          {
+            name: 'AI SEO',
+            description:
+              'We optimize the business to show up and get cited in ChatGPT, Perplexity, Google AI Overviews, and AI search answers.',
+          },
+          {
+            name: 'Schema Markup',
+            description:
+              'In-depth structured data so Google and AI engines clearly understand the business, services, reviews, hours, and service areas.',
+          },
+        ],
+      },
+      {
+        title: '24/7 AI lead capture',
+        items: [
+          {
+            name: 'AI Voice',
+            description:
+              'A 24/7 AI voice receptionist that answers missed or after-hours calls, qualifies leads, and books appointments. Optional add-on. We set it up for you.',
+          },
+          {
+            name: 'AI Chat',
+            description:
+              '24/7 website AI chat that answers visitor questions and captures leads around the clock. Optional add-on. We set it up for you.',
+          },
+        ],
+      },
+      {
+        title: 'Analytics and technical setup',
+        items: [
+          {
+            name: 'Google Analytics (GA4)',
+            description:
+              'Google Analytics 4 configured so you can see which visits become calls, forms, and bookings.',
+          },
+          {
+            name: 'Google Search Console (GSC)',
+            description:
+              'Google Search Console connected and watched, so search demand and site issues are visible instead of guessed.',
+          },
+          {
+            name: 'Conversion tracking',
+            description:
+              'Calls, forms, bookings, and ad or search attribution wired end to end, so you can see what produced the job, with zero technical headaches on your plate.',
+          },
+        ],
+      },
+    ],
+    stackNote:
+      'You run the business. We set up and manage the technical stack under your name.',
     howKicker: 'How it starts',
     howTitle: 'From first call to a system that works while you work.',
     howLede:
@@ -528,7 +683,7 @@ const variantB: HomepageCopy = {
       },
       {
         title: 'We set it all up.',
-        body: 'Website, full CRM, follow-up, and the app, then we train you.',
+        body: 'Website, SEO, tracking, full CRM, follow-up, and the app, then we train you.',
       },
     ],
     localKicker: 'Santa Barbara and nearby',
@@ -540,7 +695,7 @@ const variantB: HomepageCopy = {
     closeKicker: 'The Local Lead Plan',
     closeTitle: 'Stop letting good leads go cold.',
     closeLede:
-      'Website, full CRM, follow-up, reporting and training from a local team that comes to meet you. Live in 30 days.',
+      'Website, SEO, tracking, full CRM, follow-up, reporting and training from a local team that comes to meet you. Live in 30 days.',
     closePrimaryCta: 'Start the Plan',
     closeSecondaryCta: 'Book a 20-Minute Call',
     // No dedicated risk-reversal section on the live homepage.
