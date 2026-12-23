@@ -1,0 +1,98 @@
+.cityPage :global(.reveal) {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(var(--read-progress, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, #d9a441, #b8432b);
+}
+
+.stagger > * {
+  opacity: 1;
+  transform: none;
+}
+
+.staggerItem {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stagger[data-stagger='wait'] > *,
+  .stagger[data-stagger='wait'] .staggerItem {
+    opacity: 0.28;
+    transform: translateY(1.15rem);
+  }
+
+  .stagger[data-stagger='shown'] > *,
+  .stagger[data-stagger='shown'] .staggerItem {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--stagger-index, 0) * 70ms);
+  }
+
+  .cityPage :global(a.group) {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cityPage :global([data-card]) {
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cityPage :global(table tbody tr) {
+    transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cityPage :global(button[aria-expanded]) {
+    transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cityPage :global(a.group:hover) {
+    transform: translateY(-5px);
+  }
+
+  .cityPage :global([data-card]:hover) {
+    transform: translateY(-3px);
+    border-color: rgb(11 31 51 / 0.28);
+    box-shadow: 0 12px 28px rgb(11 31 51 / 0.08);
+  }
+
+  .cityPage :global(table tbody tr:hover) {
+    background: rgb(11 31 51 / 0.035);
+  }
+
+  .cityPage :global(button[aria-expanded='false']:hover) {
+    color: #b8432b;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    display: none;
+  }
+
+  .stagger > *,
+  .stagger .staggerItem,
+  .stagger[data-stagger='wait'] > *,
+  .stagger[data-stagger='wait'] .staggerItem {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

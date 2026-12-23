@@ -1,5 +1,5 @@
 import type { Location } from './locations';
-import { photos } from './images';
+import { heroes, photos } from './images';
 
 export const batch4Locations: Location[] = [
   {
@@ -13,7 +13,8 @@ export const batch4Locations: Location[] = [
     dateModified: '2026-12-09',
     heroLede:
       'Online marketing on the Central Coast is a set of cities, not one keyword with the town swapped. The office stays in Santa Barbara.',
-    heroImage: photos.hero,
+    heroImage: heroes.centralCoastMarketing,
+    cardImage: photos.hero,
     answerFirst:
       'Santa Barbara Marketing Co. is a Central Coast marketing agency based at 10 E Yanonali St Ste 150, Santa Barbara. We cover Santa Barbara County and San Luis Obispo from that office. The Local Lead Plan is $297/mo. Google Ads management is $150/mo plus the ad budget.',
     sketch: 'coast',

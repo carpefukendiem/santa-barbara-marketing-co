@@ -1,5 +1,5 @@
 import type { Location } from './locations';
-import { photos } from './images';
+import { heroes, photos } from './images';
 
 export const batch2Locations: Array<Location & { dateModified: string }> = [
   {
@@ -12,7 +12,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     h1: 'Goleta Google Ads',
     heroLede:
       'Goleta clicks are cheap to waste. A Santa Barbara radius, campus curiosity, and presence-or-interest settings will spend the budget on people who never meant to hire a Hollister business.',
-    heroImage: photos.communityGoleta,
+    heroImage: heroes.goletaGoogleAds,
     intro:
       'Paid search in Goleta fails in a predictable way. The account is built like a Santa Barbara campaign, the radius swallows downtown and the waterfront, and the reports celebrate clicks from people who typed Goleta by accident while planning a trip somewhere else. Residents who live in Ellwood or Old Town still search with this city name on purpose. Students and parents search with campus words. Engineers and office managers near the airport search with category-plus-Goleta or a brand. Those three auctions should not share one ad group.\n\nSanta Barbara Marketing Co. builds and manages Google Ads for businesses that trade west of the airport and along Hollister, Camino Real, Storke, and the industrial parks. Media spend goes to Google. Our fee is for structure, geo, negatives, creative, and the honesty to pause what is not producing a call or a booking. Founded in 2026. We will also tell you when organic and the Google Business Profile should take the branded demand so ads are not paying for your own name forever.',
     marketProfile:
@@ -585,7 +585,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     h1: 'Santa Barbara Social Media Marketing',
     heroLede:
       'Social in Santa Barbara can fill a Thursday in the Funk Zone or confirm a State Street shop before someone walks in. It can also become a calendar of sunsets that never touch the phone.',
-    heroImage: photos.communitySantaBarbara,
+    heroImage: heroes.santaBarbaraSocialMedia,
     intro:
       'People still discover restaurants on Maps while walking State Street. They still hire plumbers from a search. They use Instagram to confirm a vibe, follow a chef, see a room, or remember a shop before they cross the door. If your business is not that kind of business, a content calendar is a hobby with a monthly invoice.\n\nSanta Barbara Marketing Co. plans and produces social media for 805 businesses when the channel matches the customer: visual hospitality, local retail, real estate, wellness, and brands that live on Instagram and, when it is useful, Facebook or short video. We will also tell you when Google Ads and the Google Business Profile will hire faster than another Reel. Community is the point. Volume for its own sake is not. Founded in 2026. Scope is written after we see how your customers actually choose you.',
     marketProfile:

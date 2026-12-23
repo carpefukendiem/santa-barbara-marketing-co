@@ -3,7 +3,7 @@ import { Heading } from '@/components/ui/Heading';
 import { LocationCard } from '@/components/ui/LocationCard';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
-import { overviewLocations } from '@/data/locations';
+import { locationCardImage, overviewLocations } from '@/data/locations';
 
 const taglines: Record<string, string> = {
   'santa-barbara-digital-marketing': 'Local. Vibrant. Together.',
@@ -25,7 +25,7 @@ export function CommunityGrid() {
               href={`/${location.slug}`}
               city={location.city}
               tagline={taglines[location.slug] ?? location.heroLede}
-              image={location.heroImage}
+              image={locationCardImage(location)}
             />
           ))}
         </div>

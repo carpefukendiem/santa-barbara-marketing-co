@@ -1,5 +1,5 @@
 import type { FaqItem } from './faqs';
-import { photos } from './images';
+import { heroes, photos } from './images';
 import type { SiteImage } from './images';
 import type { MarketSketchVariant } from './sketches';
 import { batch1Locations } from './_batch1_locations';
@@ -25,6 +25,8 @@ export type Location = {
   h1: string;
   heroLede: string;
   heroImage: SiteImage;
+  /** Photo used on nearby-area and community cards. Defaults to heroImage. */
+  cardImage?: SiteImage;
   intro: string;
   marketProfile: string;
   neighborhoods: Array<{ name: string; context: string }>;
@@ -61,7 +63,8 @@ export const locations: Location[] = [
     dateModified: '2026-12-09',
     heroLede:
       'Santa Barbara is two search markets sharing one map. Residents look for people they can hire again. Visitors decide in a few minutes from a hotel room or a parking garage.',
-    heroImage: photos.communitySantaBarbara,
+    heroImage: heroes.santaBarbaraDigitalMarketing,
+    cardImage: photos.communitySantaBarbara,
     intro:
       'Santa Barbara looks simple from the freeway. Red tile, a walkable downtown, the water on one side and the mountains on the other. Search does not treat it as one marketplace. A restaurant on State Street, a tasting room in the Funk Zone, and a plumber on the Mesa are asking Google for different people, at different hours, with different amounts of time to decide.\n\nWe work with businesses that sell inside this city. The job is to get you found by residents who will hire you again, and by visitors who will hire you before they walk into the next doorway, then to make the page they open able to take that call. Santa Barbara Marketing Co. writes for this geography because a statewide template cannot tell those two jobs apart.',
     marketProfile:
@@ -239,7 +242,7 @@ export const locations: Location[] = [
     dateModified: '2026-12-21',
     heroLede:
       'Santa Barbara SEO is local search and Map Pack growth for businesses that sell in this city. Ranking here is mostly a Maps problem with an organic problem underneath it. The pack is shallow, downtown phrases are crowded, and your pin\'s location decides more than a clever title tag.',
-    heroImage: photos.communitySantaBarbara,
+    heroImage: heroes.santaBarbaraSeo,
     intro:
       'This is the Santa Barbara SEO agency page for local search, organic rankings, and Map Pack growth. If you sell in Santa Barbara, the listing that appears in the three-pack is often the whole game. Someone standing on State Street, sitting in a hotel on Cabrillo, or searching from a kitchen on the Mesa is looking at Maps first. The blue links under that pack still matter for research-heavy work (legal, medical, complex home projects). They are the second screen for a dinner reservation or a same-day plumber.\n\nThis page stays on ranking mechanics for Santa Barbara searches. Categories, reviews, proximity, and on-site relevance, in that kind of order, with the city\'s actual competition in view. Two businesses on the same street can sit in very different packs. We change the listing, the pages, and the geography story until yours is the one that appears.',
     marketProfile:
@@ -402,7 +405,7 @@ export const locations: Location[] = [
     dateModified: '2026-12-21',
     heroLede:
       'Santa Barbara web design here means custom local business websites, not a cloned theme. Most visits happen on a phone, often on cellular, often while the person is already deciding whether to walk in. The page has a short window to load, make sense, and offer a tap.',
-    heroImage: photos.communitySantaBarbara,
+    heroImage: heroes.santaBarbaraWebDesign,
     intro:
       'This is the Santa Barbara web design page for custom local business websites. A visitor standing on Stearns Wharf or in the Funk Zone is not browsing the way a designer browses on a fast office connection. They have a hotel check-in, a hungry group, and a signal that drops when they turn away from the buildings. If your hero image is a six-megabyte sunset and the phone number is in a footer they will never reach, they will open the next listing.\n\nWe design and build marketing sites for businesses that live with that window. The work is information architecture, photography that is compressed on purpose, type you can read outdoors, and a call or booking action that does not require a desktop. Pretty is allowed. Pretty that fails on a 390-pixel screen is not finished.',
     marketProfile:
@@ -559,7 +562,7 @@ export const locations: Location[] = [
     h1: 'Santa Barbara Google Ads agency for AdWords and hire-intent search',
     heroLede:
       'Clicks in Santa Barbara are easy to buy and easy to waste. Visitor curiosity, seasonal spikes, and broad match on pretty keywords will spend a budget before a single qualified call lands.',
-    heroImage: photos.communitySantaBarbara,
+    heroImage: heroes.santaBarbaraGoogleAds,
     intro:
       'Paid search in this city looks busy in the dashboard and quiet on the phone when the account is aimed at the wrong people. Someone in another county planning a vacation next fall will click a restaurant ad. Someone on State Street tonight will too. Only one of those clicks should have been eligible. Home-service ads collect the same kind of waste when "Santa Barbara" is treated as a vanity geo and the campaign also shows in cities you will never drive to.\n\nWe build and manage Google Ads for businesses that need a call or a booking this week, with tracking that can tell the difference. Media spend goes to Google. Our fee is for structure, creative, negative keywords, and the honesty to pause what is not producing work.',
     marketProfile:
@@ -721,7 +724,8 @@ export const locations: Location[] = [
     h1: 'Digital Marketing in Goleta',
     heroLede:
       'Goleta is not a neighborhood of Santa Barbara in search. Residents type Goleta. Students type Isla Vista or UCSB. Engineers type the vendor\'s name. Treating all three as "Santa Barbara SEO" is how Goleta businesses stay invisible.',
-    heroImage: photos.communityGoleta,
+    heroImage: heroes.goletaDigitalMarketing,
+    cardImage: photos.communityGoleta,
     intro:
       'Goleta has its own main street, its own shopping center, its own campus economy, and its own industrial park by the airport. People who live here notice when a website talks about them as if they were a suburb waiting to drive downtown. Google notices too. Prominence often leans toward Santa Barbara businesses that have more reviews, more links, and a more famous city name. A Goleta company that copies a Santa Barbara page and swaps the title is volunteering to lose.\n\nWe write and run marketing for businesses that actually trade in Goleta. The work starts with naming the city the way your customers name it, then building relevance that Maps cannot confuse with a State Street pin.',
     marketProfile:
@@ -1139,6 +1143,10 @@ export const locations: Location[] = [
 
 export function getLocation(slug: string): Location | undefined {
   return locations.find((location) => location.slug === slug);
+}
+
+export function locationCardImage(location: Location): SiteImage {
+  return location.cardImage ?? location.heroImage;
 }
 
 export const overviewLocations: Location[] = locations.filter(
