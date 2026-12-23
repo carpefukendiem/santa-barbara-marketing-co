@@ -5,6 +5,7 @@ import { getIndustry, industries } from '@/data/industries';
 import {
   breadcrumbSchema,
   faqPageSchema,
+  industryServiceName,
   serviceSchema,
   webPageSchema,
 } from '@/lib/schema';
@@ -72,7 +73,7 @@ export default async function IndustryDetailPage({ params }: Props) {
           }),
           breadcrumbSchema(breadcrumbItems),
           serviceSchema({
-            name: `${industry.name} marketing`,
+            name: industryServiceName(industry.name),
             serviceType: industry.name,
             description: industry.metaDescription,
             url: absoluteUrl(`/industries/${industry.slug}`),
