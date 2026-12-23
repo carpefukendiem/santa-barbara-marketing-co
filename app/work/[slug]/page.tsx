@@ -24,6 +24,7 @@ import {
   fredsCaseStudy,
   fredsCaseStudyPublished,
 } from '@/data/fredsUpholsteryCaseStudy';
+import { serviceHref } from '@/data/services';
 import { breadcrumbSchema, personId } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/utils';
@@ -34,7 +35,12 @@ type Props = {
 
 export function generateStaticParams() {
   return caseStudies
-    .filter((study) => !study.isPlaceholder && study.slug !== 'gizzmovest')
+    .filter(
+      (study) =>
+        !study.isPlaceholder &&
+        study.slug !== 'gizzmovest' &&
+        study.slug !== 'freds-upholstery',
+    )
     .map((study) => ({ slug: study.slug }));
 }
 
@@ -228,7 +234,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <ul className="mt-6 flex flex-wrap gap-3">
               {relatedServices.map((service) => (
                 <li key={service.slug}>
-                  <Chip href={`/services/${service.slug}`}>{service.name}</Chip>
+                  <Chip href={serviceHref(service.slug)}>{service.name}</Chip>
                 </li>
               ))}
             </ul>

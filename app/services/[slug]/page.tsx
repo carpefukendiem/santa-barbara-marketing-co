@@ -14,7 +14,9 @@ type ServicePageProps = {
 export function generateStaticParams() {
   return [
     ...services
-      .filter((service) => service.slug !== 'google-ads')
+      .filter(
+        (service) => service.slug !== 'google-ads' && service.slug !== 'meta-ads',
+      )
       .map((service) => ({ slug: service.slug })),
     ...printServices.map((service) => ({ slug: service.slug })),
   ];

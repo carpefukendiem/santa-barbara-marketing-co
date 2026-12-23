@@ -1,0 +1,173 @@
+import Link from 'next/link'
+import { ComparisonTable } from '@/components/pages/ComparisonTable'
+import { MoneyPage, RelatedLinks, ScopeCards } from '@/components/pages/MoneyPage'
+import { Heading } from '@/components/ui/Heading'
+import { Reveal } from '@/components/ui/Reveal'
+import { Section } from '@/components/ui/Section'
+import { heroes } from '@/data/images'
+import { ADDONS } from '@/lib/addons'
+import { buildMetadata } from '@/lib/seo'
+
+const path = '/services/ai-chat'
+
+export const metadata = buildMetadata({
+  title: 'Website Chat for Small Business',
+  description:
+    'AI chat for website visitors, white-glove, at $29/mo. Instant SMS lead routing to the owner. Real proof from Mission Sanitation. Get started or schedule a call.',
+  path,
+  image: heroes.aiChat.src,
+  imageWidth: heroes.aiChat.width,
+  imageHeight: heroes.aiChat.height,
+})
+
+const faqs = [
+  {
+    question: 'What is website chat for a small business?',
+    answer:
+      'It is a chat window on the site that answers common questions and captures the lead when the owner cannot sit on the inbox. At Santa Barbara Marketing Co this is Chat AI, a white-glove add-on at $29/mo, with instant SMS lead routing to the owner.',
+  },
+  {
+    question: 'How is AI chat for a website different from a contact form?',
+    answer:
+      'A form waits. Chat answers the hours, the service area, and the next step while the visitor is still on the page, then texts the owner the moment a real inquiry lands.',
+  },
+  {
+    question: 'Do you have a live example?',
+    answer:
+      'Yes. Mission Sanitation in Solvang uses website chat that texts the owner when a lead comes in. See /work/mission-sanitation and /industries/portable-restroom-rental.',
+  },
+  {
+    question: 'Is Chat AI the same as Voice AI?',
+    answer:
+      'No. Chat AI handles website chats at $29/mo. Voice AI answers phone calls at $99/mo. Some shops need one. Some need both. Website chat is the gap this page covers.',
+  },
+  {
+    question: 'How do we start?',
+    answer:
+      'Get started or schedule a call. Bring the website, the questions customers already ask, and the phone that should receive the SMS. Office: 10 E Yanonali St Ste 150, Santa Barbara, CA 93101. Phone (805) 307-7600.',
+  },
+]
+
+export default function AiChatPage() {
+  return (
+    <MoneyPage
+      path={path}
+      title="Website Chat for Small Business"
+      description="White-glove AI chat for website visitors, with instant SMS lead routing."
+      h1="Website chat for small business"
+      accent="chat"
+      lede="A visitor who cannot reach you on the first try will open the next listing. AI chat for a website answers, qualifies, and texts the owner before that happens."
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services' },
+        { label: 'AI Chat' },
+      ]}
+      image={heroes.aiChat}
+      answer={`Santa Barbara Marketing Co offers website chat for small business as a white-glove Chat AI add-on at $${ADDONS.chat_ai.monthlyAmount}/mo. The chat answers common questions and sends an instant SMS lead alert to the owner. Mission Sanitation in Solvang is a live example. Voice AI for phone calls is a separate $99/mo add-on.`}
+      facts={[
+        { label: 'Chat AI', value: `$${ADDONS.chat_ai.monthlyAmount}/mo` },
+        { label: 'Lead alert', value: 'Instant SMS to the owner' },
+        { label: 'Proof', value: 'Mission Sanitation' },
+        { label: 'Phone', value: '(805) 307-7600' },
+      ]}
+      serviceName="Website chat and Chat AI"
+      serviceType="AI chat for website lead capture"
+      faqs={faqs}
+    >
+      <Section bg="white">
+        <Reveal>
+          <Heading as="h2">The chat has to finish as a text, not a transcript</Heading>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone">
+            Website chat for a small business fails when the visitor types a
+            real job and the message sits until morning. We set the answers,
+            the handoff, and the SMS so the owner sees the lead while the
+            customer is still deciding. This is done for you. You do not
+            configure a bot on a weekend.
+          </p>
+          <ScopeCards
+            items={[
+              {
+                title: 'Answers that match the business',
+                body: 'Hours, service area, what you sell, and the next step. We write those from how you already answer the phone, not from a generic script.',
+              },
+              {
+                title: 'Instant SMS lead routing',
+                body: 'When a real inquiry lands, the owner gets a text. The lead also belongs in the full CRM so it does not live only on a phone lock screen.',
+              },
+              {
+                title: 'White-glove setup',
+                body: 'We install, train, and watch the first conversations. Chat AI is $29/mo on top of the site and follow-up system that already hold the contact.',
+              },
+              {
+                title: 'Honest limits',
+                body: 'Chat does not replace a person for a quote that needs judgment. It captures the job, the callback number, and the urgency, then gets out of the way.',
+              },
+            ]}
+          />
+        </Reveal>
+      </Section>
+
+      <Section bg="sand">
+        <Reveal>
+          <Heading as="h2">Mission Sanitation: chat that texts the owner</Heading>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone">
+            Mission Sanitation rents portable restrooms in Solvang and the
+            Santa Ynez Valley. Chat leads on the site reach the owner by text
+            the moment they come in. That is the proof we will stand behind.
+            We will not invent a conversion rate. See the{' '}
+            <Link
+              href="/work/mission-sanitation"
+              className="text-ocean underline underline-offset-4"
+            >
+              Mission Sanitation work page
+            </Link>{' '}
+            and the{' '}
+            <Link
+              href="/industries/portable-restroom-rental"
+              className="text-ocean underline underline-offset-4"
+            >
+              portable restroom rental marketing page
+            </Link>
+            .
+          </p>
+          <div className="mt-12">
+            <ComparisonTable
+              caption="Which URL owns which chat search"
+              columns={['Search intent', 'Canonical page', 'Keep separate']}
+              rows={[
+                [
+                  'Website chat for small business / AI chat for website',
+                  'This page',
+                  '/services/ai-receptionist stays phone answering',
+                ],
+                [
+                  'AI receptionist vs answering service',
+                  '/resources/ai-receptionist-vs-answering-service',
+                  'The comparison guide, not the chat offer',
+                ],
+                [
+                  'Portable restroom rental marketing',
+                  '/industries/portable-restroom-rental',
+                  'Industry page that links here for chat-to-SMS',
+                ],
+              ]}
+            />
+          </div>
+          <RelatedLinks
+            links={[
+              { href: '/services', label: 'All services' },
+              { href: '/get-started', label: 'Get started' },
+              { href: '/book-a-call', label: 'Schedule a call' },
+              {
+                href: '/industries/portable-restroom-rental',
+                label: 'Portable restroom rental marketing',
+              },
+              { href: '/work/mission-sanitation', label: 'Mission Sanitation' },
+              { href: '/services/ai-receptionist', label: 'AI receptionist' },
+            ]}
+          />
+        </Reveal>
+      </Section>
+    </MoneyPage>
+  )
+}

@@ -15,7 +15,7 @@ import { primaryCta } from '@/data/navigation';
 import { pricingPlan } from '@/data/pricing';
 import { ppcManagement } from '@/data/ppc-management';
 import { getResource, resourceCategoryLabels, type Resource } from '@/data/resources';
-import { getService, type Service } from '@/data/services';
+import { getService, serviceHref, type Service } from '@/data/services';
 import {
   breadcrumbSchema,
   faqPageSchema,
@@ -265,7 +265,7 @@ export function PpcManagementPageContent() {
                     {relatedServices.map((related) => (
                       <li key={related.slug}>
                         <Link
-                          href={`/services/${related.slug}`}
+                          href={serviceHref(related.slug)}
                           className="font-display text-xl text-ink"
                         >
                           {related.shortName}

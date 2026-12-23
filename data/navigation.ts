@@ -44,7 +44,8 @@ export const megaColumns: MegaColumn[] = [
       { label: 'SEO', href: '/services/seo' },
       { label: 'Google Ads', href: '/services/google-ads' },
       { label: 'Local Service Ads', href: '/services/local-service-ads' },
-      { label: 'Meta Ads', href: '/services/meta-ads' },
+      { label: 'Social Ads', href: '/services/social-ads' },
+      { label: 'AI Chat', href: '/services/ai-chat' },
       { label: 'Google Business Profile', href: '/services/google-business-profile' },
       { label: 'Local Citation Campaign', href: '/services/local-citation-campaign' },
       { label: 'Review Management', href: '/services/review-management' },
@@ -168,6 +169,7 @@ export const locationLinks: NavLink[] = [
   { label: 'Santa Maria', href: '/santa-maria-digital-marketing' },
   { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
   { label: 'Santa Maria Web Design', href: '/santa-maria-web-design' },
+  { label: 'Santa Maria Google Ads', href: '/santa-maria-google-ads' },
   { label: 'Lompoc', href: '/lompoc-digital-marketing' },
   { label: 'Lompoc SEO', href: '/lompoc-seo' },
   { label: 'Lompoc Web Design', href: '/lompoc-web-design' },
@@ -215,6 +217,10 @@ export const industryLinks: NavLink[] = [
   { label: 'Demolition', href: '/industries/demolition' },
   { label: 'Upholstery', href: '/industries/upholstery' },
   { label: 'Executive services', href: '/industries/executive-services' },
+  { label: 'Junk Removal', href: '/industries/junk-removal' },
+  { label: 'Portable Restroom Rental', href: '/industries/portable-restroom-rental' },
+  { label: 'Solar', href: '/industries/solar' },
+  { label: 'Holiday Lighting', href: '/industries/holiday-lighting' },
 ];
 
 export const resourceLinks: NavLink[] = [
@@ -285,6 +291,30 @@ export const resourceLinks: NavLink[] = [
   {
     label: 'Santa Barbara marketing calendar',
     href: '/resources/santa-barbara-marketing-calendar',
+  },
+  {
+    label: 'NAP consistency and local citations',
+    href: '/resources/local-citations-nap-consistency',
+  },
+  {
+    label: 'Schema markup for local business',
+    href: '/resources/schema-markup-local-business',
+  },
+  {
+    label: 'Core Web Vitals for small business',
+    href: '/resources/website-speed-core-web-vitals',
+  },
+  {
+    label: 'Service area business Google Maps',
+    href: '/resources/service-area-business-google-maps',
+  },
+  {
+    label: 'AI receptionist vs answering service',
+    href: '/resources/ai-receptionist-vs-answering-service',
+  },
+  {
+    label: 'Redesign without losing SEO',
+    href: '/resources/website-redesign-without-losing-seo',
   },
 ];
 

@@ -18,7 +18,7 @@ import { ClientProof } from '@/components/work/ClientProof';
 import { getResource, resourceCategoryLabels } from '@/data/resources';
 import { getChildIndustries, getIndustry, type Industry } from '@/data/industries';
 import { getLocation } from '@/data/locations';
-import { getService } from '@/data/services';
+import { getService, serviceHref } from '@/data/services';
 import { primaryCta } from '@/data/navigation';
 import { serviceLucide } from '@/lib/lucideIcons';
 import { accentWord } from '@/lib/utils';
@@ -132,7 +132,7 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
             <Heading className="mt-4">Services that matter here</Heading>
             <div className="mt-10 flex flex-wrap gap-3">
               {services.map(({ service }) => (
-                <Chip key={service.slug} href={`/services/${service.slug}`}>
+                <Chip key={service.slug} href={serviceHref(service.slug)}>
                   {service.shortName}
                 </Chip>
               ))}
@@ -143,11 +143,11 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
                 <Card key={service.slug} className="flex h-full flex-col p-7">
                   <p className="text-eyebrow text-ocean">{service.eyebrow}</p>
                   <h3 className="mt-3 text-h3 text-navy">
-                    <Link href={`/services/${service.slug}`}>{service.name}</Link>
+                    <Link href={serviceHref(service.slug)}>{service.name}</Link>
                   </h3>
                   <p className="mt-3 flex-1 text-stone">{why}</p>
                   <div className="mt-5">
-                    <Button variant="ghost" href={`/services/${service.slug}`}>
+                    <Button variant="ghost" href={serviceHref(service.slug)}>
                       {service.shortName}
                     </Button>
                   </div>

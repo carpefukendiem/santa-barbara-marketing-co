@@ -10,14 +10,14 @@ export const batch1Services: Array<Service & { dateModified: string }> = [
     iconBg: 'var(--sbmc-peach)',
     dateModified: '2026-12-09',
     cardBlurb:
-      'Social ads at $150/mo plus the budget you pay Meta. No setup fee. You own the ad account.',
-    metaTitle: 'Social Ads Management for $150/mo',
+      'Social ads at $200/mo plus the budget you pay Meta. Custom graphics included. No setup fee. You own the ad account.',
+    metaTitle: 'Social Ads Management for $200/mo',
     metaDescription:
       'Facebook and Instagram ads for Santa Barbara County. Ad spend stays separate from management. Clear tracking and seasonal budgets. Book a 20-Minute Call.',
-    h1: 'Social ads management for $150 a month, plus the budget you pay Meta',
+    h1: 'Social ads management for $200 a month, plus the budget you pay Meta',
     eyebrow: 'Paid Social',
     heroLede:
-      'Social ads management is $150 a month. You pay Meta for the ad budget on your own account. There is no setup fee. Facebook and Instagram can put your offer in front of people who live, work, or visit Santa Barbara County when search alone is too slow or too narrow. They can also burn a month of budget on tourist scrollers, lookalike audiences built from the wrong list, and a landing page that never asks for the call. We manage Meta ads with the same rules we use for Google Ads: hire-intent where it exists, creative that looks like this county, tracking you can audit, and a hard split between what you pay Meta for media and what you pay us to manage. Ad spend is never folded into our fee. If organic social or Google search would hire faster for your category, we will say so before we open Ads Manager.',
+      'Social ads management is $200 a month, with custom graphics included. You pay Meta for the ad budget on your own account. There is no setup fee. Facebook and Instagram can put your offer in front of people who live, work, or visit Santa Barbara County when search alone is too slow or too narrow. They can also burn a month of budget on tourist scrollers, lookalike audiences built from the wrong list, and a landing page that never asks for the call. We manage Meta ads with the same rules we use for Google Ads: hire-intent where it exists, creative that looks like this county, tracking you can audit, and a hard split between what you pay Meta for media and what you pay us to manage. Ad spend is never folded into our fee. If organic social or Google search would hire faster for your category, we will say so before we open Ads Manager.',
     problemFraming:
       'The common Santa Barbara County Meta story starts with a boosted post from last summer. A plate, a truck, a smiling team photo. Reach goes up. Comments stay quiet. Nobody can say which dollar produced a reservation, a consult, or a booked estimate. The next vendor rebuilds the account with broad interests, a pixel that never fired a purchase or lead event, and a creative set that could sit on any coast. The dashboard looks busy. The floor does not.\n\nAttribution is the real job. A winery pouring on Foxen Canyon Road, a restaurant near State Street, and a home-service van covering the 101 corridor do not share a conversion definition. One needs tasting reservations. One needs covers on a Tuesday in February. One needs a phone call that becomes a job. If we cannot tell a real inquiry from a profile visit, we should not scale. We install or repair the pixel, the Conversions API when it helps, and the thank-you or call events that mean someone asked for work. We will not treat a thruplay or a page like as proof the account is working.\n\nSeasonality here is not a spreadsheet average. Summer visitors change hospitality auctions. Fiesta and Solstice weekends spike some categories and fill others with noise. UCSB calendars move Goleta traffic. Slow months after Labor Day still need a phone that rings for plumbers, clinics, and shops that live on residents. We plan budgets and creative around that calendar. When the offer cannot win on paid social at the budget you have, we will say so instead of "optimizing" a sample of clicks that never had a chance to teach the algorithm anything useful.',
     whatsIncluded: [
@@ -94,9 +94,9 @@ export const batch1Services: Array<Service & { dateModified: string }> = [
     faqs: [
       {
         category: 'ads',
-        question: 'Is Meta ads spend included in the $150 management fee?',
+        question: 'Is Meta ads spend included in the $200 management fee?',
         answer:
-          'No. The $150/mo is management: structure, tracking, creative, and ongoing judgment. Ad spend goes to Meta from your billing account. There is no setup fee. You will see both numbers every cycle. Google Ads management is a separate $150/mo plus the budget you pay Google.',
+          'No. The $200/mo is management: structure, tracking, custom graphics, and ongoing judgment. Ad spend goes to Meta from your billing account. There is no setup fee. You will see both numbers every cycle. Google Ads management is a separate $150/mo plus the budget you pay Google.',
       },
       {
         category: 'ads',
@@ -156,7 +156,7 @@ export const batch1Services: Array<Service & { dateModified: string }> = [
     ],
     relatedIndustries: ['restaurants-hospitality', 'wineries', 'ecommerce'],
     pricingNote:
-      'Social ads management is $150/mo. There is no setup fee. Media is separate: you pay Meta from your own account, and we do not mark it up. Google Ads management is also $150/mo plus the budget you pay Google. After we look at the current account and the page those ads would hit, we confirm the media band for learning. The Local Lead Plan is $297/mo, or $2,970/yr, for its bundled website, local SEO, review requests, and follow-up. Ad management sits outside that bundle unless we write it in. Cancel anytime with 30-day written notice.',
+      'Social ads management is $200/mo, with custom graphics included. There is no setup fee. Media is separate: you pay Meta from your own account, and we do not mark it up. Google Ads management is $150/mo plus the budget you pay Google. After we look at the current account and the page those ads would hit, we confirm the media band for learning. The Local Lead Plan is $297/mo, or $2,970/yr, for its bundled website, local SEO, review requests, and follow-up. Ad management sits outside that bundle unless we write it in. Cancel anytime with 30-day written notice.',
   },
   {
     slug: 'review-management',

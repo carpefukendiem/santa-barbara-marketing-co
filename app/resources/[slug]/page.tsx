@@ -27,8 +27,19 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+const DEDICATED_RESOURCE_SLUGS = new Set([
+  'local-citations-nap-consistency',
+  'schema-markup-local-business',
+  'website-speed-core-web-vitals',
+  'service-area-business-google-maps',
+  'ai-receptionist-vs-answering-service',
+  'website-redesign-without-losing-seo',
+]);
+
 export function generateStaticParams() {
-  return publishedResources.map((resource) => ({ slug: resource.slug }));
+  return publishedResources
+    .filter((resource) => !DEDICATED_RESOURCE_SLUGS.has(resource.slug))
+    .map((resource) => ({ slug: resource.slug }));
 }
 
 export const dynamicParams = false;

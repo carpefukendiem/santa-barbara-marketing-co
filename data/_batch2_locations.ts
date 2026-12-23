@@ -566,6 +566,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
       { label: 'Digital marketing in Santa Maria', href: '/santa-maria-digital-marketing' },
       { label: 'Web design service', href: '/services/web-design' },
       { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
+      { label: 'Santa Maria Google Ads', href: '/santa-maria-google-ads' },
       { label: 'Goleta web design', href: '/goleta-web-design' },
       { label: 'Montecito web design', href: '/montecito-web-design' },
       { label: 'Pricing', href: '/pricing' },

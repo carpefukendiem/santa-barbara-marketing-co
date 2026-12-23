@@ -494,6 +494,14 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
       ],
     },
   ],
+  '/central-coast-google-ads': [
+    {
+      lead: 'Santa Maria Google Ads and PPC searches belong on',
+      links: [
+        { href: '/santa-maria-google-ads', anchor: 'Santa Maria Google Ads' },
+      ],
+    },
+  ],
   '/central-coast-marketing': [
     {
       lead: 'Google AdWords Central Coast searches belong on',
@@ -502,6 +510,49 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
           href: '/central-coast-google-ads',
           anchor: 'Central Coast Google Ads',
         },
+      ],
+    },
+  ],
+  '/santa-maria-seo': [
+    {
+      lead: 'Santa Maria Google Ads and PPC searches belong on',
+      links: [
+        { href: '/santa-maria-google-ads', anchor: 'Santa Maria Google Ads' },
+      ],
+    },
+  ],
+  '/santa-maria-web-design': [
+    {
+      lead: 'Santa Maria Google Ads searches belong on',
+      links: [
+        { href: '/santa-maria-google-ads', anchor: 'Santa Maria Google Ads' },
+      ],
+    },
+  ],
+  '/santa-maria-digital-marketing': [
+    {
+      lead: 'Santa Maria Google Ads and PPC searches belong on',
+      links: [
+        { href: '/santa-maria-google-ads', anchor: 'Santa Maria Google Ads' },
+      ],
+    },
+  ],
+  '/services/ai-receptionist': [
+    {
+      lead: 'The comparison of an AI receptionist and an answering service is',
+      links: [
+        {
+          href: '/resources/ai-receptionist-vs-answering-service',
+          anchor: 'AI receptionist vs answering service',
+        },
+      ],
+    },
+  ],
+  '/services/website-maintenance': [
+    {
+      lead: 'Managed website hosting, separate from maintenance, updates, and security, is',
+      links: [
+        { href: '/services/website-hosting', anchor: 'website hosting' },
       ],
     },
   ],

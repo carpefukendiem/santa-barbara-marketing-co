@@ -134,7 +134,7 @@ export const batch3Industries: Industry[] = [
         category: 'ads',
         question: 'Do you run ads for tint shops?',
         answer:
-          'Yes, as Google Ads management at $150/mo plus ad spend, or social ads at $150/mo plus the Meta budget. No setup fee. The Local Lead Plan at $297/mo is the website and local SEO bundle if you want that too.',
+          'Yes, as Google Ads management at $150/mo plus ad spend, or social ads at $200/mo plus the Meta budget, with custom graphics included. The Local Lead Plan at $297/mo is the website and local SEO bundle if you want that too.',
       },
       {
         category: 'getting-started',

@@ -46,7 +46,7 @@ export const batch4Resources: Resource[] = [
         category: 'ads',
         question: 'What do social ads and social posting cost?',
         answer:
-          'Social ads management is $150 a month plus the budget you pay Meta. Social posting is a separate $200 a month. Posting is the content calendar. Ads management is the paid campaigns. Retargeting, when it fits, sits inside the Google or Meta budget. It is not a third monthly fee.',
+          'Social ads management is $200 a month plus the budget you pay Meta, with custom graphics included. Social posting is a separate $200 a month. Posting is the content calendar. Ads management is the paid campaigns. Retargeting, when it fits, sits inside the Google or Meta budget. It is not a third monthly fee.',
       },
       {
         category: 'getting-started',
@@ -80,7 +80,7 @@ export const batch4Resources: Resource[] = [
       },
       {
         type: 'p',
-        html: `Google Ads management is $150 a month, as an add-on or on its own. You pay Google for the clicks. You own the ad account. The published minimum ad budget is $300 a month, and $500 or more is the practical floor for competitive trades. Social ads management is another $150 a month, plus the budget you pay Meta. Social posting is $200 a month. That is the posting fee, not an ad budget, and not the ads management fee. Retargeting belongs inside the Google or Meta budget when it fits. It is not a third product. None of these lines has a setup fee.`,
+        html: `Google Ads management is $150 a month, as an add-on or on its own. You pay Google for the clicks. You own the ad account. The published minimum ad budget is $300 a month, and $500 or more is the practical floor for competitive trades. Social ads management is $200 a month, plus the budget you pay Meta, with custom graphics included. Social posting is $200 a month. That is the posting fee, not an ad budget, and not the ads management fee. Retargeting belongs inside the Google or Meta budget when it fits. It is not a third product. None of these lines has a setup fee.`,
       },
       {
         type: 'p',
@@ -122,7 +122,7 @@ export const batch4Resources: Resource[] = [
         type: 'takeaways',
         items: [
           'Local Lead Plan: $297/mo or $2,970/yr. No setup fee. Cancel anytime with 30-day written notice.',
-          'Google Ads management and social ads management are $150/mo each. You pay the ad platforms for spend.',
+          'Google Ads management is $150/mo. Social ads management is $200/mo, with custom graphics included. You pay the ad platforms for spend.',
           'Social posting is $200/mo. It is not the ads fee and not the ad budget.',
           'More locations, a missing site, seasonality, language, and photos change the work. They are not a published county average.',
         ],

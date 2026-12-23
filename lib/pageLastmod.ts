@@ -116,5 +116,22 @@ export function pageLastModified(path: string): Date {
     return fromIsoDate('2026-12-22')
   }
 
+  if (
+    path === '/services/ai-chat' ||
+    path === '/santa-maria-google-ads' ||
+    path === '/industries/junk-removal' ||
+    path === '/industries/portable-restroom-rental' ||
+    path === '/industries/solar' ||
+    path === '/industries/holiday-lighting' ||
+    path === '/resources/local-citations-nap-consistency' ||
+    path === '/resources/schema-markup-local-business' ||
+    path === '/resources/website-speed-core-web-vitals' ||
+    path === '/resources/service-area-business-google-maps' ||
+    path === '/resources/ai-receptionist-vs-answering-service' ||
+    path === '/resources/website-redesign-without-losing-seo'
+  ) {
+    return fromIsoDate('2026-12-23')
+  }
+
   return new Date('2026-08-29T12:00:00-07:00')
 }

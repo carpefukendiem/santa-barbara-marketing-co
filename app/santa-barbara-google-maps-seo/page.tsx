@@ -101,7 +101,7 @@ export default function SantaBarbaraGoogleMapsSeoPage() {
                 Verified rank grid for Fred&apos;s Upholstery, measured Dec 1,
                 2026. Full notes sit on the{' '}
                 <Link
-                  href="/case-studies/freds-upholstery"
+                  href="/work/freds-upholstery"
                   className="text-ocean underline underline-offset-4"
                 >
                   Fred&apos;s case study

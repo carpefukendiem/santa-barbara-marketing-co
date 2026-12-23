@@ -293,7 +293,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `Boosting a post is not a media strategy. Structured Meta campaigns with clear audiences, creative tests, and conversion events are a different product. Management fees and media spend should stay separate, the same way they should for Google. When paid social is the goal, pair this page with <a href="/services/meta-ads">Meta ads</a> scope and the Facebook ads cost guide. Do not bury ad spend inside a "social media management" line unless the contract says so in plain English.`,
+        html: `Boosting a post is not a media strategy. Structured Meta campaigns with clear audiences, creative tests, and conversion events are a different product. Management fees and media spend should stay separate, the same way they should for Google. When paid social is the goal, pair this page with <a href="/services/social-ads">Social ads</a> scope and the Facebook ads cost guide. Do not bury ad spend inside a "social media management" line unless the contract says so in plain English.`,
       },
       {
         type: 'h2',
@@ -436,7 +436,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `<a href="/services/meta-ads">Meta ads</a> can work for restaurants, retail, events, clinics with clear offers, home services with strong creative, and local brands that need reach beyond the Map Pack. They fail when the pixel is broken, the landing page is the homepage, or the campaign optimizes for cheap clicks from outside the service area. For channel fit versus Search, read <a href="/resources/facebook-ads-vs-google-ads">Facebook ads versus Google Ads</a>. This page is the cost layer: media, management, and creative.`,
+        html: `<a href="/services/social-ads">Social ads</a> can work for restaurants, retail, events, clinics with clear offers, home services with strong creative, and local brands that need reach beyond the Map Pack. They fail when the pixel is broken, the landing page is the homepage, or the campaign optimizes for cheap clicks from outside the service area. For channel fit versus Search, read <a href="/resources/facebook-ads-vs-google-ads">Facebook ads versus Google Ads</a>. This page is the cost layer: media, management, and creative.`,
       },
       {
         type: 'h2',

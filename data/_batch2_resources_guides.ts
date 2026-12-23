@@ -501,7 +501,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     body: [
     {
       type: 'p',
-      html: `Owners often treat "ads" as one bucket. On the Central Coast that bucket usually splits into two behaviors: people searching on Google because they already want the job, and people scrolling Instagram or Facebook when they did not wake up hunting for your offer. <a href="/services/google-ads">Google Ads</a> captures demand. <a href="/services/meta-ads">Meta ads</a> create or intercept attention. Using one playbook for both burns money.`,
+      html: `Owners often treat "ads" as one bucket. On the Central Coast that bucket usually splits into two behaviors: people searching on Google because they already want the job, and people scrolling Instagram or Facebook when they did not wake up hunting for your offer. <a href="/services/google-ads">Google Ads</a> captures demand. <a href="/services/social-ads">Social ads</a> create or intercept attention. Using one playbook for both burns money.`,
     },
     {
       type: 'p',
@@ -602,7 +602,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     },
     {
       type: 'p',
-      html: `Santa Barbara Marketing Co. runs <a href="/services/meta-ads">Meta ads</a> and <a href="/services/google-ads">Google Ads</a> as separate crafts with shared measurement. We will not force Facebook spend onto a plumber who only needs Search, and we will not pretend text ads replace a restaurant's visual story. Media stays with the platforms. The Local Lead Plan is $297/mo, or $2,970/yr, for the bundled local system when that is the foundation. Paid media is scoped on top so invoices stay readable.`,
+      html: `Santa Barbara Marketing Co. runs <a href="/services/social-ads">Social ads</a> and <a href="/services/google-ads">Google Ads</a> as separate crafts with shared measurement. We will not force Facebook spend onto a plumber who only needs Search, and we will not pretend text ads replace a restaurant's visual story. Media stays with the platforms. The Local Lead Plan is $297/mo, or $2,970/yr, for the bundled local system when that is the foundation. Paid media is scoped on top so invoices stay readable.`,
     },
     {
       type: 'p',

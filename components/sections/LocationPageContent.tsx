@@ -25,7 +25,7 @@ import { getIndustry } from '@/data/industries';
 import { getLocation, overviewLocations, type Location } from '@/data/locations';
 import { primaryCta } from '@/data/navigation';
 import { pricingPlan } from '@/data/pricing';
-import { getService } from '@/data/services';
+import { getService, serviceHref } from '@/data/services';
 import {
   breadcrumbSchema,
   faqPageSchema,
@@ -281,7 +281,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                   {locationServices.map(({ service }) => (
                     <li key={service.slug}>
                       <Link
-                        href={`/services/${service.slug}`}
+                        href={serviceHref(service.slug)}
                         className="font-medium text-navy hover:text-ocean"
                       >
                         {service.shortName}
