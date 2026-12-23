@@ -18,9 +18,12 @@ import { Heading } from '@/components/ui/Heading';
 import { IconCircle } from '@/components/ui/IconCircle';
 import { LocationCard } from '@/components/ui/LocationCard';
 import { PageHero } from '@/components/ui/PageHero';
+import { PageScrollProgress } from '@/components/ui/PageScrollProgress';
 import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
+import { StaggerReveal } from '@/components/ui/StaggerReveal';
+import cityPageStyles from '@/components/ui/city-page-motion.module.css';
 import { getIndustry } from '@/data/industries';
 import { getLocation, locationCardImage, overviewLocations, type Location } from '@/data/locations';
 import { primaryCta } from '@/data/navigation';
@@ -223,6 +226,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
 
   return (
     <>
+      <PageScrollProgress />
       <JsonLd
         data={[
           webPageSchema({
@@ -244,6 +248,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
         ]}
       />
 
+      <div className={cityPageStyles.cityPage}>
       <PageHero
         variant="photo"
         eyebrow={`Serving ${placeLabel}`}
@@ -267,12 +272,14 @@ export function LocationPageContent({ slug }: { slug: string }) {
 
       {isSantaBarbara ? <SantaBarbaraSubnav currentSlug={location.slug} /> : null}
 
-      <AnswerFirst
-        answer={
-          location.answerFirst ??
-          `Santa Barbara Marketing Co helps ${location.city} businesses with websites, local SEO, Google Business Profile work, and follow-up. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr. We serve all of Santa Barbara County.`
-        }
-      />
+      <Reveal>
+        <AnswerFirst
+          answer={
+            location.answerFirst ??
+            `Santa Barbara Marketing Co helps ${location.city} businesses with websites, local SEO, Google Business Profile work, and follow-up. The Local Lead Plan is $${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr. We serve all of Santa Barbara County.`
+          }
+        />
+      </Reveal>
       <IntentNotes path={`/${location.slug}`} />
 
       <Section bg="white">
@@ -326,7 +333,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
             <Heading className="mt-4">
               How {placeLabel} actually breaks apart
             </Heading>
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2">
+            <StaggerReveal as="ul" className="mt-12 grid gap-5 sm:grid-cols-2">
               {location.neighborhoods.map((neighborhood) => (
                 <li key={neighborhood.name}>
                   <Card className="h-full p-6">
@@ -336,7 +343,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                   </Card>
                 </li>
               ))}
-            </ul>
+            </StaggerReveal>
           </Reveal>
         </Section>
       ) : null}
@@ -362,7 +369,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
           <Reveal>
             <Eyebrow>On the ground</Eyebrow>
             <Heading className="mt-4">What works here</Heading>
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <StaggerReveal className="mt-12 grid gap-6 md:grid-cols-2">
               {location.localChallenges.map((challenge) => (
                 <Card key={challenge.title} className="p-7">
                   <IconCircle icon={MapPin} />
@@ -370,7 +377,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                   <p className="mt-3 text-stone">{challenge.body}</p>
                 </Card>
               ))}
-            </div>
+            </StaggerReveal>
           </Reveal>
         </Section>
       ) : null}
@@ -400,7 +407,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
           <Reveal>
             <Eyebrow>Nearby</Eyebrow>
             <Heading className="mt-4">Nearby areas</Heading>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerReveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {otherAreas.map((area) => (
                 <LocationCard
                   key={area.slug}
@@ -410,7 +417,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                   image={locationCardImage(area)}
                 />
               ))}
-            </div>
+            </StaggerReveal>
             {location.nearbyLinks.length > 0 ? (
               <ul className="mt-8 flex flex-wrap gap-3">
                 {location.nearbyLinks.map((link) => (
@@ -445,7 +452,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
           <Reveal>
             <Eyebrow>Questions</Eyebrow>
             <Heading className="mt-4">{location.city} FAQs</Heading>
-            <FAQAccordion className="mt-10" items={location.faqs} />
+            <FAQAccordion className="mt-10" items={location.faqs} revealItems />
             {NEW_CITY_SLUGS.has(location.slug) ? (
               <div className="mt-10">
                 <DualCta />
@@ -465,6 +472,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
         ctaLabel={NEW_CITY_SLUGS.has(location.slug) ? 'Get started' : undefined}
         ctaHref={NEW_CITY_SLUGS.has(location.slug) ? '/get-started' : undefined}
       />
+      </div>
     </>
   );
 }

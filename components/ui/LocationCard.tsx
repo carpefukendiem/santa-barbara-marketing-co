@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
 import type { SiteImage } from '@/data/images';
 
@@ -9,6 +10,7 @@ export type LocationCardProps = {
   tagline: string;
   image: SiteImage;
   className?: string;
+  style?: CSSProperties;
 };
 
 export function LocationCard({
@@ -17,11 +19,12 @@ export function LocationCard({
   tagline,
   image,
   className,
+  style,
 }: LocationCardProps) {
   const proof = image.src.startsWith('/images/heroes/');
 
   return (
-    <Link href={href} className={cn('group block', className)}>
+    <Link href={href} className={cn('group block', className)} style={style}>
       <div
         className={cn(
           'relative overflow-hidden bg-sand',

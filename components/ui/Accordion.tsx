@@ -1,7 +1,9 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, type CSSProperties } from 'react';
+import { useReveal } from '@/lib/useReveal';
 import { cn } from '@/lib/utils';
+import styles from './city-page-motion.module.css';
 
 export type AccordionItem = {
   question: string;
@@ -11,21 +13,39 @@ export type AccordionItem = {
 export function FAQAccordion({
   items,
   className,
+  revealItems = false,
 }: {
   items: AccordionItem[];
   className?: string;
+  revealItems?: boolean;
 }) {
   const baseId = useId();
   const [open, setOpen] = useState<number | null>(0);
+  const { ref, waiting } = useReveal<HTMLDivElement>();
 
   return (
-    <div className={cn('max-w-4xl', className)}>
+    <div
+      ref={revealItems ? ref : undefined}
+      data-stagger={revealItems ? (waiting ? 'wait' : 'shown') : undefined}
+      className={cn('max-w-4xl', revealItems && styles.stagger, className)}
+    >
       {items.map((item, index) => {
         const isOpen = open === index;
         const panelId = `${baseId}-panel-${index}`;
         const buttonId = `${baseId}-button-${index}`;
         return (
-          <div key={item.question} className="border-t border-rule py-7 last:border-b">
+          <div
+            key={item.question}
+            className={cn(
+              'border-t border-rule py-7 last:border-b',
+              revealItems && styles.staggerItem,
+            )}
+            style={
+              revealItems
+                ? ({ '--stagger-index': String(index) } as CSSProperties)
+                : undefined
+            }
+          >
             <h3>
               <button
                 type="button"

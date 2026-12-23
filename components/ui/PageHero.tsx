@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
+import { ProofHeroVisual } from '@/components/ui/ProofHeroVisual';
 import { Reveal } from '@/components/ui/Reveal';
 import { SealWatermark } from '@/components/ui/SealWatermark';
 import { Breadcrumbs, type Crumb } from '@/components/layout/Breadcrumbs';
@@ -47,6 +48,8 @@ function HeroCopy({
   resolvedCta,
   secondaryCta,
   tightMobile,
+  proof = false,
+  omitBreadcrumbs = false,
 }: {
   title: string;
   lastWord?: string;
@@ -55,14 +58,22 @@ function HeroCopy({
   resolvedCta: Cta | null;
   secondaryCta?: Cta;
   tightMobile: boolean;
+  proof?: boolean;
+  omitBreadcrumbs?: boolean;
 }) {
   return (
     <>
-      <Breadcrumbs items={breadcrumbs} light className="pt-4" />
+      {omitBreadcrumbs ? null : (
+        <Breadcrumbs items={breadcrumbs} light className="pt-4" />
+      )}
       <Heading
         as="h1"
         className={cn(
-          tightMobile ? 'mt-5 sm:mt-8 !text-cream' : 'mt-6 sm:mt-8 !text-cream',
+          omitBreadcrumbs
+            ? 'mt-5 sm:mt-6 !text-cream'
+            : tightMobile
+              ? 'mt-5 sm:mt-8 !text-cream'
+              : 'mt-6 sm:mt-8 !text-cream',
           /* Accent words use ochre on dark heroes (tile fails on bright photo areas). */
           'drop-shadow-[0_1px_12px_rgba(11,31,51,0.45)] [&_em]:!text-ochre',
         )}
@@ -81,7 +92,12 @@ function HeroCopy({
         </p>
       ) : null}
       {resolvedCta || secondaryCta ? (
-        <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <div
+          className={cn(
+            'flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4',
+            proof ? 'mt-6 sm:mt-8' : 'mt-8',
+          )}
+        >
           {resolvedCta ? (
             <Button href={resolvedCta.href}>{resolvedCta.label}</Button>
           ) : null}
@@ -124,7 +140,8 @@ export function PageHero({
     breadcrumbs,
     resolvedCta,
     secondaryCta,
-    tightMobile,
+    tightMobile: proof ? true : tightMobile,
+    proof,
   };
 
   if (proof && image) {
@@ -135,24 +152,14 @@ export function PageHero({
           overlay && 'hero-overlay',
         )}
       >
-        <div className="relative z-[1] mx-auto grid max-w-[1440px] items-start gap-10 px-6 pb-12 lg:grid-cols-12 lg:gap-12 lg:px-14 lg:pb-16">
-          <Reveal className="min-w-0 lg:col-span-6">
-            <HeroCopy {...copyProps} />
-          </Reveal>
-          <div className="min-w-0 lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                priority
-                fetchPriority="high"
-                loading="eager"
-                quality={HERO_IMAGE_QUALITY}
-                sizes="(max-width: 1024px) 100vw, 46vw"
-                className="h-full w-full object-contain object-center"
-              />
+        <div className="relative z-[1] mx-auto max-w-[1440px] px-6 pb-8 lg:px-14 lg:pb-16">
+          <Breadcrumbs items={breadcrumbs} light className="pt-4" />
+          <div className="mt-5 grid items-start gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-center lg:gap-10 xl:gap-14">
+            <Reveal className="min-w-0">
+              <HeroCopy {...copyProps} omitBreadcrumbs />
+            </Reveal>
+            <div className="min-w-0 p-1 sm:p-1.5 lg:pt-1 lg:pr-0 lg:pb-2 lg:pl-2">
+              <ProofHeroVisual image={image} />
             </div>
           </div>
         </div>

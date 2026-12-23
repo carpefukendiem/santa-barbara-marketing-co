@@ -9,8 +9,11 @@ import { FAQAccordion } from '@/components/ui/Accordion'
 import { Card } from '@/components/ui/Card'
 import { Heading } from '@/components/ui/Heading'
 import { PageHero } from '@/components/ui/PageHero'
+import { PageScrollProgress } from '@/components/ui/PageScrollProgress'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
+import { StaggerReveal } from '@/components/ui/StaggerReveal'
+import cityPageStyles from '@/components/ui/city-page-motion.module.css'
 import type { SiteImage } from '@/data/images'
 import {
   breadcrumbSchema,
@@ -67,6 +70,7 @@ export function MoneyPage({
 
   return (
     <>
+      <PageScrollProgress />
       <JsonLd
         data={[
           webPageSchema({ path, name: title, description }),
@@ -82,6 +86,7 @@ export function MoneyPage({
           ...extraSchema,
         ]}
       />
+      <div className={cityPageStyles.cityPage}>
       <PageHero
         variant="photo"
         title={h1}
@@ -93,13 +98,15 @@ export function MoneyPage({
         primaryCta={{ href: '/get-started', label: 'Get started' }}
         secondaryCta={{ href: '/book-a-call', label: 'Schedule a call' }}
       />
-      <AnswerFirst answer={answer} facts={facts} />
+      <Reveal>
+        <AnswerFirst answer={answer} facts={facts} />
+      </Reveal>
       <IntentNotes path={path} />
       {children}
       <Section bg="sand">
         <Reveal>
           <Heading as="h2">Questions owners ask</Heading>
-          <FAQAccordion className="mt-10" items={faqs} />
+          <FAQAccordion className="mt-10" items={faqs} revealItems />
           <div className="mt-10">
             <DualCta />
           </div>
@@ -111,6 +118,7 @@ export function MoneyPage({
         ctaLabel="Get started"
         ctaHref="/get-started"
       />
+      </div>
     </>
   )
 }
@@ -142,7 +150,7 @@ export function ScopeCards({
   items: Array<{ title: string; body: string }>
 }) {
   return (
-    <ul className="mt-10 grid gap-5 md:grid-cols-2">
+    <StaggerReveal as="ul" className="mt-10 grid gap-5 md:grid-cols-2">
       {items.map((item) => (
         <li key={item.title}>
           <Card className="h-full p-6">
@@ -151,6 +159,6 @@ export function ScopeCards({
           </Card>
         </li>
       ))}
-    </ul>
+    </StaggerReveal>
   )
 }
