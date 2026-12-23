@@ -1,15 +1,5 @@
 import type { Location } from './locations';
-import { heroes, photos, type SiteImage } from './images';
-
-const valleyHero: SiteImage = {
-  ...photos.localStreet,
-  alt: 'White Spanish-colonial houses, palms, and the Santa Ynez Mountains.',
-};
-
-const northCountyHero: SiteImage = {
-  ...photos.communitySantaMaria,
-  alt: 'Crop rows and hills under a clear sky in northern Santa Barbara County.',
-};
+import { heroes } from './images';
 
 export const batch3Locations: Location[] = [
   {
@@ -26,7 +16,7 @@ export const batch3Locations: Location[] = [
       'Santa Barbara Marketing Co. builds websites for Santa Ynez Valley businesses: tasting rooms, shops on Mission Drive, and trades that serve Solvang, Buellton, Los Olivos, and Santa Ynez. A marketing site is included in the Local Lead Plan at $297/mo or $2,970/yr and is typically live in 30 days once we have logins, photos, and content. We are based at 10 E Yanonali St, Santa Barbara.',
     heroLede:
       'A Solvang visitor, a Buellton commuter, and a Los Olivos tasting appointment are not the same person on the same page. The site has to say which town you are in, and what to do next, before the phone signal drops on Highway 246.',
-    heroImage: valleyHero,
+    heroImage: heroes.santaYnezValleyWebDesign,
     dateModified: '2026-12-09',
     intro:
       'The Santa Ynez Valley is one wine country on a map and four different decisions on a phone. Solvang searchers are often visitors who have already parked. They want hours, a short walk, and a reason to step inside before the next Danish bakery. Buellton sits on the 101. A lot of those sessions are people passing through or living just off Avenue of the Flags, comparing a service they will use again. Los Olivos is appointment and tasting-room traffic: fewer sessions, longer consideration, and a page that has to look specific or it looks like a template. Santa Ynez and the horse properties around it search more like a small town than a tourist strip.\n\nWe design the website for that split. One brand, one phone number, and pages that do not pretend Mission Drive and a Buellton service bay are the same storefront. Santa Barbara Marketing Co. is based in Santa Barbara. Valley clients work with us by phone and shared logins. For a Solvang operator, we built the site for Mission Sanitation, a portable restroom rental company, with chat leads that reach the owner by text. That is a valley website with a real next step, not a brochure.',
@@ -151,7 +141,7 @@ export const batch3Locations: Location[] = [
       'Lompoc SEO at Santa Barbara Marketing Co. is local search for businesses in Lompoc: the Google Business Profile, service pages, and the calls those pages should produce. The Local Lead Plan is $297/mo or $2,970/yr. The primary Santa Barbara SEO offer stays on the Santa Barbara SEO page. This page is Lompoc only.',
     heroLede:
       'A Lompoc pin does not win Santa Maria, and a Santa Barbara agency page does not answer someone who typed Lompoc on purpose. Search here is H Street errands, Old Town walk-ins, and Vandenberg schedules.',
-    heroImage: northCountyHero,
+    heroImage: heroes.lompocSeo,
     dateModified: '2026-12-09',
     intro:
       'Lompoc is not a smaller Santa Barbara and it is not the Santa Ynez Valley with the name swapped. Old Town still has storefronts people walk to. H Street is the commercial strip where errands and "near me" searches happen from a car. Ocean Avenue and the west side mix residents with people tied to Vandenberg, whose hours follow shifts rather than a tasting-room calendar. Flower-field season brings visitors. It does not replace the year-round searches for dentists, auto repair, contractors, and food.\n\nSEO for this city means a listing and a site that can win the searches a Lompoc address can honestly enter. We will not promise the Santa Barbara Map Pack from an H Street pin. We will not publish a page for every block. The Lompoc digital marketing page is the city overview. This page is the search work: categories, pages, reviews, and whether the site agrees with the profile.',

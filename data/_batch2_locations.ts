@@ -1,5 +1,5 @@
 import type { Location } from './locations';
-import { heroes, photos } from './images';
+import { heroes } from './images';
 
 export const batch2Locations: Array<Location & { dateModified: string }> = [
   {
@@ -157,7 +157,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     h1: 'Montecito SEO Company',
     heroLede:
       'Montecito SEO is not a traffic project. The searches are few, the jobs are expensive, and Maps will not pretend a Santa Barbara office sits on Coast Village Road.',
-    heroImage: photos.communityMontecito,
+    heroImage: heroes.montecitoSeo,
     intro:
       'If you sell in Montecito, ranking mechanics still matter, but the scoreboard is different. A landscaper, an architect, a discreet clinic, a Coast Village Road restaurant, a real estate team. Ten genuine inquiries can matter more than a thousand tire-kickers somewhere else. Someone searching from Upper Village or checking a name after dinner is looking for fit, not for entertainment.\n\nThis page stays on SEO for this village. Categories, proximity, prominence, and on-site relevance, with the geographic limit stated plainly. Santa Barbara Marketing Co. will not sell you a Montecito Map Pack from a Santa Barbara pin. We will tell you which organic pages, profile work, and service-area signals are honest, and which tactics get listings suspended. Founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr and includes local SEO and on-site SEO when the fit is right. Email info@sbmc.io or call (805) 307-7600 if you want that eligibility question answered before you spend a year chasing the wrong pack.',
     marketProfile:
@@ -296,7 +296,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     h1: 'Carpinteria SEO Company',
     heroLede:
       'Carpinteria SEO is still underbuilt. Linden, the campground, the greenhouse belt, and Summerland each search differently, and almost nobody has written a ranking page that treats them as real places.',
-    heroImage: photos.communityCarpinteria,
+    heroImage: heroes.carpinteriaSeo,
     intro:
       'If you sell in Carpinteria, the three-pack for a Linden or beach query is often the whole discovery path. Someone searching from a house a few blocks off the Avenue, from a tent at the state beach, or from a phone in Summerland is looking at Maps first. Organic results under the pack still matter for medical, legal, larger home projects, and B2B work tied to nurseries and greenhouses.\n\nThis page stays on ranking mechanics for Carpinteria and covers Summerland inside the same story. Summerland is too small for its own service page, and searchers still type it. Santa Barbara Marketing Co. will not fold either town into a South Coast paragraph and change the title. Founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr and includes local SEO and on-site SEO when the fit is right.',
     marketProfile:
@@ -440,7 +440,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     h1: 'Santa Maria Web Design',
     heroLede:
       'A Santa Maria site that opens with South Coast branding has already lost the resident who typed Santa Maria or Orcutt on purpose. The first screen has to name this city, load on a phone, and offer a tap.',
-    heroImage: photos.communitySantaMaria,
+    heroImage: heroes.santaMariaWebDesign,
     intro:
       'Someone searching from Orcutt, Broadway, or a yard on Betteravia is not browsing the way a designer browses on a fast connection. Trades decide quickly. Clinics and professional offices get compared from a kitchen table. Food and retail get a glance from a parking lot. B2B buyers tied to agriculture and processing will read a capabilities page if you do not hide it behind a coastal film.\n\nWe design and build marketing sites for Santa Maria and Orcutt businesses that live with those windows. Information architecture, compressed photography of the actual premises, type you can read outdoors, and a call or booking action that does not require a desktop. Pretty is allowed. Pretty that fails on a small screen is not finished. Founded in 2026, Santa Barbara Marketing Co. builds the site inside the Local Lead Plan at $297/mo or $2,970/yr when the fit is right. South Coast agencies still ship waterfront templates into this metro. Residents notice before Google does.',
     marketProfile:
