@@ -393,16 +393,16 @@ export const batch3Locations: Location[] = [
     workSlugs: ['101-jiu-jitsu-kickboxing'],
     metaTitle: 'Santa Barbara Advertising Agency',
     metaDescription:
-      'Santa Barbara advertising agency for Google Ads and Meta ads. $150/mo management plus your ad budget. No setup fee. Retargeting included in the media plan.',
+      'Santa Barbara advertising agency for Google Ads and social ads. Google Ads management is $150/mo plus ad spend. Social ads are $200/mo plus ad spend, with custom graphics included.',
     h1: 'Santa Barbara advertising agency for Google Ads, Meta, and retargeting',
     answerFirst:
-      'This is the paid advertising page: Google Ads management at $150/mo plus the budget you pay Google, and social ads at $150/mo plus the budget you pay Meta. No setup fee. The Santa Barbara marketing agency page is the broader offer (website, local SEO, and follow-up). Book a call at (805) 307-7600.',
+      'This is the paid advertising page: Google Ads management at $150/mo plus the budget you pay Google, and social ads at $200/mo plus the budget you pay Meta, with custom graphics included. The Santa Barbara marketing agency page is the broader offer (website, local SEO, and follow-up). Book a call at (805) 307-7600.',
     heroLede:
       'Advertising here means media you can pause: search ads, social ads, and retargeting for people who already visited. It is not the same job as building the website or earning the Map Pack.',
     heroImage: courthouseHero,
     dateModified: '2026-12-09',
     intro:
-      'Owners searching for a Santa Barbara advertising agency are usually comparing who will run Google Ads or Meta, not who will rewrite the whole company. The marketing agency page on this site is that broader job: site, local search, reviews, and follow-up on the Local Lead Plan. This page is the media.\n\nGoogle Ads management is $150 a month. You pay Google for the clicks on your own card, and you own the account. Social ads, meaning Facebook and Instagram, are $150 a month as well, plus the budget you pay Meta. There is no setup fee on either. Retargeting is not a third mystery product. It is how we spend part of that budget on people who already hit your site or your listing and did not call. If your category qualifies, Google Local Services Ads can sit beside Search. If they do not, we say so and run Search.',
+      'Owners searching for a Santa Barbara advertising agency are usually comparing who will run Google Ads or Meta, not who will rewrite the whole company. The marketing agency page on this site is that broader job: site, local search, reviews, and follow-up on the Local Lead Plan. This page is the media.\n\nGoogle Ads management is $150 a month. You pay Google for the clicks on your own card, and you own the account. Social ads, meaning Facebook and Instagram, are $200 a month plus the budget you pay Meta, with custom graphics included. There is no setup fee on either. Retargeting is not a third mystery product. It is how we spend part of that budget on people who already hit your site or your listing and did not call. If your category qualifies, Google Local Services Ads can sit beside Search. If they do not, we say so and run Search.',
     marketProfile:
       'Santa Barbara paid search mixes residents and visitors, and the auction changes with them. A State Street restaurant in July is not a Mesa plumber in February. Visitor clicks are short. Resident clicks for home services and professional firms are closer to a hire. We structure campaigns so those do not share one vague ad group.\n\nGoleta, Montecito, and Carpinteria can be in the geo when you actually serve them. A downtown pin advertising the entire county will buy clicks from people who will not drive. We set the radius from the jobs you want, including the ones you will decline. Fiesta, Solstice, and the summer peak change hospitality costs. They should be a calendar you approve, not a surprise invoice.\n\nRetargeting matters when the first visit is research: contractors, clinics, professional services, and shops with a considered purchase. It is a poor use of money when the searcher needed a same-hour plumber and already called someone else. We will say which you are.\n\nFor 101 Jiu Jitsu & Kickboxing in Goleta we built the site and then ran Google Ads for a summer membership special. That is an example of ads pointed at a real offer and a landing page, not a screenshot of a ranking. We do not publish cost-per-lead trophies from that work. Media math on your account uses your spend and your leads.',
     neighborhoods: [
@@ -442,7 +442,7 @@ export const batch3Locations: Location[] = [
       },
       {
         service: 'meta-ads',
-        why: 'Social ads at $150/mo plus the budget you pay Meta. Separate from the Google Ads fee.',
+        why: 'Social ads at $200/mo plus the budget you pay Meta. Custom graphics included. Separate from the Google Ads fee.',
       },
       {
         service: 'local-service-ads',
@@ -471,7 +471,7 @@ export const batch3Locations: Location[] = [
       {
         question: 'What does advertising management cost?',
         answer:
-          'Google Ads management is $150/mo plus the ad budget you pay Google. Social ads are $150/mo plus the budget you pay Meta. No setup fee. You own the ad accounts. Cancel anytime with 30-day written notice.',
+          'Google Ads management is $150/mo plus the ad budget you pay Google. Social ads are $200/mo plus the budget you pay Meta, with custom graphics included. You own the ad accounts. Cancel anytime with 30-day written notice.',
         category: 'ads',
       },
       {
@@ -495,7 +495,7 @@ export const batch3Locations: Location[] = [
     ],
     nearbyLinks: [
       { label: 'Google Ads management for $150/mo', href: '/services/google-ads' },
-      { label: 'Social ads management', href: '/services/meta-ads' },
+      { label: 'Social ads management', href: '/services/social-ads' },
       { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
       { label: 'Goleta Google Ads', href: '/goleta-google-ads' },
       { label: 'Full marketing for Santa Barbara businesses', href: '/santa-barbara-digital-marketing' },

@@ -544,6 +544,20 @@ export function articleSchema(input: {
   };
 }
 
+export function techArticleSchema(input: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+  image?: string;
+}): JsonLd {
+  return {
+    ...articleSchema(input),
+    '@type': 'TechArticle',
+  };
+}
+
 /** @deprecated Use businessSchema / sitewideGraph. Kept as alias during migration. */
 export function localBusinessSchema(): JsonLd {
   return businessSchema();

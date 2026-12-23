@@ -104,7 +104,7 @@ export const smallBusinessWebsiteGuide: Resource = {
     },
     {
       type: 'p',
-      html: `Fred's Upholstery at 132 Garden Street has a page for each service the shop actually sells. The <a href="/case-studies/freds-upholstery">boat upholstery case study</a> shows Google Maps ranks checked December 1, 2026. Those numbers belong to that shop. They are not a promise for the next one. The <a href="/industries/upholstery">upholstery page</a> explains the pattern without turning it into a template you can stamp on a different trade.`,
+      html: `Fred's Upholstery at 132 Garden Street has a page for each service the shop actually sells. The <a href="/work/freds-upholstery">boat upholstery case study</a> shows Google Maps ranks checked December 1, 2026. Those numbers belong to that shop. They are not a promise for the next one. The <a href="/industries/upholstery">upholstery page</a> explains the pattern without turning it into a template you can stamp on a different trade.`,
     },
     {
       type: 'h2',
@@ -112,7 +112,7 @@ export const smallBusinessWebsiteGuide: Resource = {
     },
     {
       type: 'p',
-      html: `Hours change. A form breaks. A summer offer stays up in November. <a href="/services/website-maintenance">Santa Barbara web hosting and maintenance</a> is how we keep a site we support on the Local Lead Plan: hosting, small edits, and checks that the form still reaches the CRM. A $10 host with nobody watching the phone number is not cheaper once the ads hit a dead page.`,
+      html: `Hours change. A form breaks. A summer offer stays up in November. <a href="/services/website-maintenance">Website maintenance</a> is how we keep a site we support updated and secure: small edits, security checks, and confirmation that the form still reaches the CRM. Hosting lives on <a href="/services/website-hosting">website hosting</a>. A $10 host with nobody watching the phone number is not cheaper once the ads hit a dead page.`,
     },
     {
       type: 'p',

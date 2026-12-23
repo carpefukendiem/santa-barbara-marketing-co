@@ -83,11 +83,11 @@ function scene(variant: MarketSketchVariant): { label: string; body: ReactNode }
       };
     case 'ads':
       return {
-        label: 'Three ways to buy attention. One management pattern: $150 a month plus the budget you pay the platform. No setup fee.',
+        label: 'Three ways to buy attention. Google Ads management is $150 a month. Social ads management is $200 a month. Ad spend is paid to the platform. No setup fee.',
         body: (
           <div className="grid gap-3 sm:grid-cols-3">
             <Tile title="Google Ads" note="$150/mo + Google budget" />
-            <Tile title="Meta ads" note="$150/mo + Meta budget" tone="tile" />
+            <Tile title="Social ads" note="$200/mo + Meta budget" tone="tile" />
             <Tile title="Retargeting" note="People who already visited" tone="line" />
           </div>
         ),
@@ -154,7 +154,7 @@ function scene(variant: MarketSketchVariant): { label: string; body: ReactNode }
           <div className="grid gap-3 sm:grid-cols-2">
             <Tile title="Local Lead Plan" note="$297/mo or $2,970/yr" />
             <Tile title="Google Ads" note="$150/mo plus the ad budget" tone="tile" />
-            <Tile title="Social ads" note="$150/mo plus the Meta budget" tone="line" />
+            <Tile title="Social ads" note="$200/mo plus the Meta budget" tone="line" />
             <Tile title="Social posting" note="$200/mo. No setup fee." />
           </div>
         ),

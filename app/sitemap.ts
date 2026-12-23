@@ -1,9 +1,5 @@
 import type { MetadataRoute } from 'next';
 import { caseStudies } from '@/data/caseStudies';
-import {
-  FREDS_CASE_STUDY_PATH,
-  fredsCaseStudyPublished,
-} from '@/data/fredsUpholsteryCaseStudy';
 import { industries } from '@/data/industries';
 import { locations } from '@/data/locations';
 import { publishedResources } from '@/data/resources';
@@ -49,7 +45,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/santa-barbara-ecommerce-web-design', 0.9, 'monthly'),
     entry('/santa-barbara-google-maps-seo', 0.9, 'monthly'),
     entry('/central-coast-google-ads', 0.8, 'monthly'),
+    entry('/santa-maria-google-ads', 0.8, 'monthly'),
     entry('/services/ai-search-optimization', 0.8, 'monthly'),
+    entry('/services/ai-chat', 0.8, 'monthly'),
     entry('/walk-in-websites', 0.8, 'monthly'),
     entry('/privacy-policy', 0.1, 'yearly'),
     entry('/terms', 0.1, 'yearly'),
@@ -57,9 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const serviceEntries = [
-    ...services.map((service) =>
-      entry(`/services/${service.slug}`, 0.8, 'monthly'),
-    ),
+    ...services
+      .filter((service) => service.slug !== 'meta-ads')
+      .map((service) => entry(`/services/${service.slug}`, 0.8, 'monthly')),
     ...printServices.map((service) =>
       entry(`/services/${service.slug}`, 0.8, 'monthly'),
     ),
@@ -88,10 +86,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/resources/${resource.slug}`, 0.6, 'monthly'),
   );
 
-  const caseStudyEntries = fredsCaseStudyPublished
-    ? [entry(FREDS_CASE_STUDY_PATH, 0.7, 'monthly')]
-    : [];
-
   const seen = new Set<string>();
   return [
     ...staticEntries,
@@ -100,7 +94,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...industryEntries,
     ...workEntries,
     ...resourceEntries,
-    ...caseStudyEntries,
   ].filter((item) => {
     if (isSearchExcludedUrl(item.url) || seen.has(item.url)) return false;
     seen.add(item.url);

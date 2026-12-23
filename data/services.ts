@@ -1543,6 +1543,12 @@ export function getService(slug: string): Service | undefined {
   return services.find((service) => service.slug === slug);
 }
 
+/** Public href for a service slug. Meta ads now lives on Social Ads. */
+export function serviceHref(slug: string): string {
+  if (slug === 'meta-ads') return '/services/social-ads';
+  return `/services/${slug}`;
+}
+
 export const featuredServiceSlugs = [
   'local-seo',
   'google-ads',

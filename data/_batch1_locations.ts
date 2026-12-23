@@ -137,6 +137,7 @@ export const batch1Locations: Location[] = [
     nearbyLinks: [
       { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
       { label: 'Santa Maria web design', href: '/santa-maria-web-design' },
+      { label: 'Santa Maria Google Ads', href: '/santa-maria-google-ads' },
       { label: 'Lompoc digital marketing', href: '/lompoc-digital-marketing' },
       { label: 'Santa Ynez Valley digital marketing', href: '/santa-ynez-valley-digital-marketing' },
       { label: 'Santa Barbara digital marketing', href: '/santa-barbara-digital-marketing' },
@@ -996,6 +997,7 @@ export const batch1Locations: Location[] = [
     nearbyLinks: [
       { label: 'Digital marketing in Santa Maria', href: '/santa-maria-digital-marketing' },
       { label: 'Santa Maria web design', href: '/santa-maria-web-design' },
+      { label: 'Santa Maria Google Ads', href: '/santa-maria-google-ads' },
       { label: 'Lompoc digital marketing', href: '/lompoc-digital-marketing' },
       { label: 'Santa Ynez Valley digital marketing', href: '/santa-ynez-valley-digital-marketing' },
       { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },

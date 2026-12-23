@@ -4,6 +4,7 @@ import { howToGetMoreGoogleReviews } from './_batch1_resource';
 import { batch2Resources } from './_batch2_resources';
 import { smallBusinessWebsiteGuide } from './_batch3_resource';
 import { batch4Resources } from './_batch4_resources';
+import { batch6Resources } from './_batch6_resources';
 
 export type ResourceStatus = 'published' | 'planned';
 export type ResourceCategory = 'seo' | 'ads' | 'websites' | 'ai' | 'strategy';
@@ -1028,6 +1029,7 @@ export const resources: Resource[] = [
   ...batch2Resources,
   smallBusinessWebsiteGuide,
   ...batch4Resources,
+  ...batch6Resources,
 ];
 
 export function getResource(slug: string): Resource | undefined {

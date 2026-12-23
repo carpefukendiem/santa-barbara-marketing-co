@@ -119,6 +119,181 @@ const nextConfig: NextConfig = {
         destination: '/work/donahue-inspection',
         statusCode: 301,
       },
+      {
+        source: '/case-studies/freds-upholstery',
+        destination: '/work/freds-upholstery',
+        statusCode: 301,
+      },
+      {
+        source: '/case-studies/freds-upholstery/',
+        destination: '/work/freds-upholstery',
+        statusCode: 301,
+      },
+      {
+        source: '/case-studies',
+        destination: '/work',
+        statusCode: 301,
+      },
+      {
+        source: '/case-studies/',
+        destination: '/work',
+        statusCode: 301,
+      },
+      {
+        source: '/services/meta-ads',
+        destination: '/services/social-ads',
+        statusCode: 301,
+      },
+      {
+        source: '/services/meta-ads/',
+        destination: '/services/social-ads',
+        statusCode: 301,
+      },
+      {
+        source: '/services/facebook-ads',
+        destination: '/services/social-ads',
+        statusCode: 301,
+      },
+      {
+        source: '/services/instagram-ads',
+        destination: '/services/social-ads',
+        statusCode: 301,
+      },
+      {
+        source: '/industries/hvac-seo',
+        destination: '/industries/hvac',
+        statusCode: 301,
+      },
+      {
+        source: '/industries/hvac-seo/',
+        destination: '/industries/hvac',
+        statusCode: 301,
+      },
+      {
+        source: '/locations/goleta-seo',
+        destination: '/goleta-seo',
+        statusCode: 301,
+      },
+      {
+        source: '/locations/goleta-seo/',
+        destination: '/goleta-seo',
+        statusCode: 301,
+      },
+      {
+        source: '/locations/:slug',
+        destination: '/:slug',
+        statusCode: 301,
+      },
+      {
+        source: '/industries/solar-seo',
+        destination: '/industries/solar',
+        statusCode: 301,
+      },
+      {
+        source: '/industries/solar-marketing',
+        destination: '/industries/solar',
+        statusCode: 301,
+      },
+      {
+        source: '/industries/solar-company',
+        destination: '/industries/solar',
+        statusCode: 301,
+      },
+      {
+        source: '/services/local-citations',
+        destination: '/services/local-citation-campaign',
+        statusCode: 301,
+      },
+      {
+        source: '/local-citations',
+        destination: '/resources/local-citations-nap-consistency',
+        statusCode: 301,
+      },
+      {
+        source: '/resources/local-citations',
+        destination: '/resources/local-citations-nap-consistency',
+        statusCode: 301,
+      },
+      {
+        source: '/resources/nap-consistency',
+        destination: '/resources/local-citations-nap-consistency',
+        statusCode: 301,
+      },
+      {
+        source: '/resources/schema-markup',
+        destination: '/resources/schema-markup-local-business',
+        statusCode: 301,
+      },
+      {
+        source: '/services/schema-markup',
+        destination: '/resources/schema-markup-local-business',
+        statusCode: 301,
+      },
+      {
+        source: '/schema-markup',
+        destination: '/resources/schema-markup-local-business',
+        statusCode: 301,
+      },
+      {
+        source: '/services/hosting',
+        destination: '/services/website-hosting',
+        statusCode: 301,
+      },
+      {
+        source: '/services/website-chat',
+        destination: '/services/ai-chat',
+        statusCode: 301,
+      },
+      {
+        source: '/services/chat',
+        destination: '/services/ai-chat',
+        statusCode: 301,
+      },
+      {
+        source: '/santa-maria-ppc',
+        destination: '/santa-maria-google-ads',
+        statusCode: 301,
+      },
+      {
+        source: '/google-ads-santa-maria',
+        destination: '/santa-maria-google-ads',
+        statusCode: 301,
+      },
+      {
+        source: '/industries/portable-toilet',
+        destination: '/industries/portable-restroom-rental',
+        statusCode: 301,
+      },
+      {
+        source: '/industries/porta-potty',
+        destination: '/industries/portable-restroom-rental',
+        statusCode: 301,
+      },
+      {
+        source: '/industries/holiday-lights',
+        destination: '/industries/holiday-lighting',
+        statusCode: 301,
+      },
+      {
+        source: '/resources/core-web-vitals',
+        destination: '/resources/website-speed-core-web-vitals',
+        statusCode: 301,
+      },
+      {
+        source: '/core-web-vitals',
+        destination: '/resources/website-speed-core-web-vitals',
+        statusCode: 301,
+      },
+      {
+        source: '/resources/website-redesign',
+        destination: '/resources/website-redesign-without-losing-seo',
+        statusCode: 301,
+      },
+      {
+        source: '/ai-receptionist',
+        destination: '/services/ai-receptionist',
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

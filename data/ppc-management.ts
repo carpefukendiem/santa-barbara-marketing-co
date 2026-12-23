@@ -42,7 +42,7 @@ export const ppcManagement = {
       'The $150/mo is our management fee. It covers campaign build, ongoing management, tracking, reporting, and a short monthly check-in.',
     adSpend: `Your ad budget is separate. You pay Google directly on your own card, and you own the ad account. There is a $${MIN_AD_BUDGET_MONTHLY}/mo minimum ad budget. $500+ recommended for competitive trades. There is no ad-spend cap. There is no setup fee.`,
     socialAds:
-      'Social ads are a separate $150/mo management fee plus the budget you pay Meta. No setup fee on that either. Retargeting is part of the Google or Meta budget when it fits, not a third monthly product.',
+      'Social ads are a separate $200/mo management fee plus the budget you pay Meta. Custom ad graphics are included. Retargeting is part of the Google or Meta budget when it fits, not a third monthly product.',
     twoWays:
       'Same $150/mo price either way: as an add-on to The Local Lead Plan, or as a standalone service. Standalone starts with a 20-Minute Call.',
   },
@@ -89,7 +89,7 @@ export const ppcManagement = {
 
   notIncluded: [
     'Ad spend (you pay Google directly)',
-    'Meta ads, which are a separate $150/mo management fee plus the budget you pay Meta',
+    'Social ads, which are a separate $200/mo management fee plus the budget you pay Meta',
     'TikTok ads',
     'Video production',
   ],
@@ -116,7 +116,7 @@ export const ppcManagement = {
   whoItsNotFor: {
     title: 'Who this is not for',
     items: [
-      'Businesses that need TikTok or video production inside the Google Ads fee. Meta ads are available separately at $150/mo plus budget.',
+      'Businesses that need TikTok or video production inside the Google Ads fee. Social ads are available separately at $200/mo plus budget, with custom graphics included.',
       `Accounts that cannot fund the $${MIN_AD_BUDGET_MONTHLY}/mo minimum ad budget`,
       'Multi-location rollouts that need a custom quote before anything launches',
       'Anyone looking for a results, ranking, or revenue guarantee',
@@ -145,7 +145,7 @@ export const ppcManagement = {
       category: 'ads' as const,
       question: 'Is this an add-on or a standalone service?',
       answer:
-        'Both, at the same $150/mo price, with no setup fee either way. As an add-on to The Local Lead Plan, leads land in your full CRM with instant follow-up. As a standalone service, book a 20-Minute Call to start. Social ads are a separate $150/mo plus the budget you pay Meta. We will recommend a site that converts and fast lead follow-up, and point you to The Local Lead Plan when that upgrade fits.',
+        'Both, at the same $150/mo price, with no setup fee either way. As an add-on to The Local Lead Plan, leads land in your full CRM with instant follow-up. As a standalone service, book a 20-Minute Call to start. Social ads are a separate $200/mo plus the budget you pay Meta, with custom graphics included. We will recommend a site that converts and fast lead follow-up, and point you to The Local Lead Plan when that upgrade fits.',
     },
     {
       category: 'ads' as const,

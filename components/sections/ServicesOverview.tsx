@@ -18,7 +18,7 @@ import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
 import { aLaCarteServices } from '@/data/a-la-carte-services';
 import { printHub, printServices } from '@/data/printServices';
 import { pricingPlan } from '@/data/pricing';
-import { getService, services, type ServiceNavGroup } from '@/data/services';
+import { getService, serviceHref, services, type ServiceNavGroup } from '@/data/services';
 import { primaryCta } from '@/data/navigation';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema';
 
@@ -137,11 +137,13 @@ export function ServicesOverview({
           <NumberedList
             className="mt-14"
             items={[
-              ...services.map((service, index) => ({
+              ...services
+                .filter((service) => service.slug !== 'meta-ads')
+                .map((service, index) => ({
                 index: index + 1,
                 name: service.name,
                 description: service.cardBlurb,
-                href: `/services/${service.slug}`,
+                href: serviceHref(service.slug),
                 group: index === 0 ? 'Digital Marketing' : undefined,
               })),
               {
@@ -206,7 +208,8 @@ export function ServicesOverview({
           {groupOrder.map((groupId) => {
             const copy = groupCopy[groupId];
             const groupServices = services.filter(
-              (service) => service.navGroup === groupId,
+              (service) =>
+                service.navGroup === groupId && service.slug !== 'meta-ads',
             );
             return (
               <section
@@ -221,7 +224,7 @@ export function ServicesOverview({
                 <ul className="mt-6 flex flex-wrap gap-3">
                   {groupServices.map((service) => (
                     <li key={service.slug}>
-                      <Button variant="ghost" href={`/services/${service.slug}`}>
+                      <Button variant="ghost" href={serviceHref(service.slug)}>
                         {service.shortName}
                       </Button>
                     </li>
@@ -285,7 +288,7 @@ export function ServicesOverview({
                   <p className="mt-3 flex-1 text-stone">{scenario.body}</p>
                   <p className="mt-6 text-eyebrow text-ocean">Start with</p>
                   <div className="mt-3">
-                    <Button variant="ghost" href={`/services/${recommended.slug}`}>
+                    <Button variant="ghost" href={serviceHref(recommended.slug)}>
                       {recommended.shortName}
                     </Button>
                   </div>

@@ -15,8 +15,17 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+const DEDICATED_INDUSTRY_SLUGS = new Set([
+  'junk-removal',
+  'portable-restroom-rental',
+  'solar',
+  'holiday-lighting',
+]);
+
 export function generateStaticParams() {
-  return industries.map((industry) => ({ slug: industry.slug }));
+  return industries
+    .filter((industry) => !DEDICATED_INDUSTRY_SLUGS.has(industry.slug))
+    .map((industry) => ({ slug: industry.slug }));
 }
 
 export const dynamicParams = false;

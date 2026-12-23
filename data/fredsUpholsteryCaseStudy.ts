@@ -4,9 +4,9 @@ import { pricingPlan } from '@/data/pricing';
 
 /** Typed page content. Numbers come from the JSON and CSV data files only. */
 
-export const FREDS_CASE_STUDY_PATH = '/case-studies/freds-upholstery' as const;
+export const FREDS_CASE_STUDY_PATH = '/work/freds-upholstery' as const;
 export const FREDS_CASE_STUDY_URL =
-  'https://www.sbmc.io/case-studies/freds-upholstery' as const;
+  'https://www.sbmc.io/work/freds-upholstery' as const;
 
 /** Flip only after Ruben approves in his own words. */
 export const fredsCaseStudyPublished = true;

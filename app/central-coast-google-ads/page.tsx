@@ -176,6 +176,7 @@ export default function CentralCoastGoogleAdsPage() {
               { href: '/central-coast-marketing', label: 'Central Coast marketing' },
               { href: '/services/google-ads', label: 'Google Ads management' },
               { href: '/goleta-google-ads', label: 'Goleta Google Ads' },
+              { href: '/santa-maria-google-ads', label: 'Santa Maria Google Ads' },
               { href: '/santa-barbara-advertising-agency', label: 'Santa Barbara advertising agency' },
             ]}
           />
