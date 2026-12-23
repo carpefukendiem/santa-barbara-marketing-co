@@ -61,7 +61,7 @@ function areaServedNodes(
 function reserveAction(): JsonLd {
   return {
     '@type': 'ReserveAction',
-    name: 'Book a 20-Minute Call',
+    name: 'Schedule a call',
     target: {
       '@type': 'EntryPoint',
       urlTemplate: `${site.url}/book-a-call`,
@@ -71,6 +71,39 @@ function reserveAction(): JsonLd {
       ],
     },
   };
+}
+
+/** Official 24/7 hours for LocalBusiness / ProfessionalService JSON-LD. */
+export function hours24x7(): JsonLd {
+  return {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
+    ],
+    opens: '00:00',
+    closes: '23:59',
+  };
+}
+
+/**
+ * Industry Service.name helper. Labels that already end with "Marketing"
+ * (case-insensitive) stay unchanged so JSON-LD never emits "marketing marketing".
+ */
+export function industryServiceName(industryName: string): string {
+  const trimmed = industryName.trim();
+  if (/marketing$/i.test(trimmed)) return trimmed;
+  return `${trimmed} marketing`;
+}
+
+/** Collapse repeated "marketing marketing" while keeping the first token's casing. */
+export function dedupeMarketingServiceName(name: string): string {
+  return name.replace(/(\bmarketing\b)(?:\s+marketing\b)+/gi, '$1');
 }
 
 /** Organization node. Stable @id referenced site-wide. */
@@ -122,6 +155,7 @@ export function businessSchema(): JsonLd {
     ],
     sameAs: organizationSameAsLinks(),
     hasOfferCatalog: { '@id': offerCatalogId() },
+    openingHoursSpecification: hours24x7(),
     potentialAction: reserveAction(),
   };
 }
@@ -480,7 +514,7 @@ export function serviceSchema(input: {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: input.name,
+    name: dedupeMarketingServiceName(input.name),
     serviceType: input.serviceType,
     description: input.description,
     url: input.url,

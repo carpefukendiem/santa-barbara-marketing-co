@@ -2,16 +2,20 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { ADDONS } from '@/lib/addons'
 import { localCitationCampaign } from '@/data/a-la-carte-services'
+import { industries } from '@/data/industries'
 import { pricingPlan } from '@/data/pricing'
 import { ppcManagement } from '@/data/ppc-management'
 import {
   articleSchema,
   businessSchema,
+  dedupeMarketingServiceName,
+  industryServiceName,
   localCitationCampaignServiceSchema,
   localLeadPlanSchema,
   organizationSchema,
   personSchema,
   ppcManagementServiceSchema,
+  serviceSchema,
   sitewideGraph,
   websiteSchema,
 } from '@/lib/schema'
@@ -161,6 +165,73 @@ describe('schema hard rules', () => {
     assert.deepEqual(website.publisher, {
       '@id': 'https://www.sbmc.io/#organization',
     })
+  })
+
+  it('uses Schedule a call for ReserveAction and 24/7 hours on LocalBusiness', () => {
+    const orgAction = organizationSchema().potentialAction as Record<
+      string,
+      unknown
+    >
+    const business = businessSchema()
+    const businessAction = business.potentialAction as Record<string, unknown>
+    assert.equal(orgAction.name, 'Schedule a call')
+    assert.equal(businessAction.name, 'Schedule a call')
+    const orgTarget = orgAction.target as Record<string, unknown>
+    const businessTarget = businessAction.target as Record<string, unknown>
+    assert.equal(orgTarget.urlTemplate, 'https://www.sbmc.io/book-a-call')
+    assert.equal(businessTarget.urlTemplate, 'https://www.sbmc.io/book-a-call')
+
+    const hours = business.openingHoursSpecification as Record<string, unknown>
+    assert.equal(hours['@type'], 'OpeningHoursSpecification')
+    assert.deepEqual(hours.dayOfWeek, [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
+    ])
+    assert.equal(hours.opens, '00:00')
+    assert.equal(hours.closes, '23:59')
+
+    const graph = sitewideGraph()
+    const blob = json(graph)
+    assert.equal(blob.includes('Book a 20-Minute Call'), false)
+    assert.match(blob, /"name":"Schedule a call"/)
+    assert.match(blob, /"opens":"00:00"/)
+    assert.match(blob, /"closes":"23:59"/)
+  })
+
+  it('never doubles marketing in industry Service schema names', () => {
+    const doubled = industries.filter((industry) =>
+      /marketing$/i.test(industry.name),
+    )
+    assert.equal(doubled.length, 30)
+    assert.equal(industryServiceName('HVAC Marketing'), 'HVAC Marketing')
+    assert.equal(industryServiceName('Plumbing Marketing'), 'Plumbing Marketing')
+    assert.equal(industryServiceName('Home Services'), 'Home Services marketing')
+    assert.equal(
+      dedupeMarketingServiceName('HVAC Marketing marketing'),
+      'HVAC Marketing',
+    )
+
+    for (const industry of industries) {
+      const name = industryServiceName(industry.name)
+      const schema = serviceSchema({
+        name,
+        serviceType: industry.name,
+        description: industry.metaDescription,
+        url: `https://www.sbmc.io/industries/${industry.slug}`,
+      })
+      const blob = json(schema)
+      assert.equal(
+        /marketing marketing/i.test(blob),
+        false,
+        `${industry.slug}: ${String(schema.name)}`,
+      )
+      assert.equal(/marketing marketing/i.test(name), false, industry.slug)
+    }
   })
 
   it('JSON-LD round-trips through JSON.parse', () => {

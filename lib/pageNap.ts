@@ -1,6 +1,8 @@
 import { site } from '@/data/site'
 import type { JsonLd } from '@/lib/schema'
-import { businessId, organizationId } from '@/lib/schema'
+import { businessId, hours24x7, organizationId } from '@/lib/schema'
+
+export { hours24x7 }
 
 /** Official NAP used on new money pages. Sitewide schema stays city-level. */
 export const officialNap = {
@@ -23,23 +25,6 @@ export function officialPostalAddress(): JsonLd {
     addressRegion: officialNap.addressRegion,
     postalCode: officialNap.postalCode,
     addressCountry: officialNap.addressCountry,
-  }
-}
-
-export function hours24x7(): JsonLd {
-  return {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ],
-    opens: '00:00',
-    closes: '23:59',
   }
 }
 
