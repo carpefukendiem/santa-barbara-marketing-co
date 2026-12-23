@@ -62,6 +62,18 @@ const PROOF_HERO_SLUGS = new Set([
   'goleta-google-ads',
   'central-coast-marketing',
   'san-luis-obispo-seo',
+  'montecito-seo',
+  'montecito-web-design',
+  'montecito-digital-marketing',
+  'carpinteria-seo',
+  'carpinteria-digital-marketing',
+  'santa-maria-seo',
+  'santa-maria-web-design',
+  'santa-maria-digital-marketing',
+  'santa-ynez-valley-digital-marketing',
+  'santa-ynez-valley-web-design',
+  'lompoc-seo',
+  'lompoc-digital-marketing',
 ]);
 
 const santaBarbaraNav = [

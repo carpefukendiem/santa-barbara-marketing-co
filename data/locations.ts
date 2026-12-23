@@ -867,7 +867,8 @@ export const locations: Location[] = [
     h1: 'Digital Marketing in Montecito',
     heroLede:
       'Montecito does not produce a lot of searches. The searches it does produce are attached to expensive jobs, private households, and businesses that would rather be referred than advertised. Volume is the wrong scoreboard.',
-    heroImage: photos.communityMontecito,
+    heroImage: heroes.montecitoDigitalMarketing,
+    cardImage: photos.communityMontecito,
     intro:
       'Coast Village Road, the Upper Village at San Ysidro, Butterfly Beach, and the residential streets behind the hedges are a small commercial map with a large average ticket. A landscaper, an architect, a discreet medical practice, a restaurant on CVR, a real estate team. Ten genuine inquiries a month can matter more than a thousand tire-kickers somewhere else. Marketing that chases traffic for its own sake feels off here, and it usually attracts the wrong people.\n\nSanta Barbara Marketing Co. treats Montecito as its own market. We will also say the geographic limit out loud, because a lot of firms that "serve Montecito" are physically in Santa Barbara, and Maps cares about that more than a tagline does.',
     marketProfile:
@@ -1004,7 +1005,8 @@ export const locations: Location[] = [
     h1: 'Digital Marketing in Carpinteria',
     heroLede:
       'Carpinteria is a small, complete market that most agencies skip. Linden Avenue, the state beach, the bluffs, and the greenhouse belt each produce different searches, and almost nobody has written a real page about any of them.',
-    heroImage: photos.communityCarpinteria,
+    heroImage: heroes.carpinteriaDigitalMarketing,
+    cardImage: photos.communityCarpinteria,
     intro:
       'Carpinteria still has a main street you can walk. Linden Avenue holds the restaurants, shops, and services that residents actually use. A few blocks away the state beach and the campgrounds fill with visitors who decided to stop between Ventura and Santa Barbara, or who booked a site for a week. Inland, Casitas Pass Road climbs toward Ojai. Along the flats, nurseries and greenhouses still employ people and still need vendors. That is a whole economy, small enough that a business which shows up clearly in Maps can be found by much of the town this month.\n\nOut-of-town marketing shops tend to fold Carpinteria into a Santa Barbara County paragraph and move on. Local competitors rarely publish a page that is actually about this town. This one is. The work is still listings, pages, ads, and follow-up. The pack is not a wall of national brands, which is why the same work often lands faster here.',
     marketProfile:

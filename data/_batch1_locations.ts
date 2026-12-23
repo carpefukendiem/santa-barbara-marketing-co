@@ -12,7 +12,8 @@ export const batch1Locations: Location[] = [
     h1: 'Digital Marketing in Santa Maria',
     heroLede:
       'Santa Maria is the largest city in the county and the one most South Coast agencies skip. Broadway, Main Street, Orcutt, and the industrial belt along Betteravia are four different search jobs sharing one metro name.',
-    heroImage: photos.communitySantaMaria,
+    heroImage: heroes.santaMariaDigitalMarketing,
+    cardImage: photos.communitySantaMaria,
     intro:
       'Santa Maria sits at the north end of Santa Barbara County with its own downtown, its own suburbs, and an economy built on agriculture, food processing, retail, healthcare, and the everyday trades that keep a working city running. People who live here type Santa Maria. They do not type Santa Barbara when they need a dentist on Main, a contractor in Orcutt, or a lunch stop off Broadway. A marketing page that folds this city into a South Coast paragraph is asking to be ignored.\n\nSanta Barbara Marketing Co. writes for businesses that sell inside Santa Maria and Orcutt. The work is listings, pages, ads, and follow-up aimed at the searches that happen here, not at a waterfront template with the city name swapped. Founded in 2026, we serve the whole county. North County is not a footnote on that list.',
     marketProfile:
@@ -159,7 +160,8 @@ export const batch1Locations: Location[] = [
     h1: 'Digital Marketing in the Santa Ynez Valley',
     heroLede:
       'The Santa Ynez Valley is five towns sharing one wine-country reputation. Solvang, Buellton, Los Olivos, Santa Ynez, and Ballard each produce different searches, and a single "valley" homepage usually serves none of them well.',
-    heroImage: photos.communityMontecito,
+    heroImage: heroes.santaYnezValleyDigitalMarketing,
+    cardImage: photos.communityMontecito,
     intro:
       'Highway 246 ties Solvang, Buellton, Santa Ynez, Los Olivos, and Ballard into a visitor map that looks simple from a tasting-room brochure. Search does not treat it as one marketplace. A hotel on Copenhagen Drive, a taco spot off the 101 in Buellton, a tasting room on Grand Avenue in Los Olivos, and a plumber who serves valley addresses are asking Google for different people, at different hours, with different amounts of time to decide.\n\nWe work with businesses that sell inside this valley. The job is to get you found by visitors who decide in a few minutes, and by residents who will hire you again, then to make the page they open able to take that call. Santa Barbara Marketing Co. writes for this geography because a statewide wine-country template cannot tell those jobs apart. Founded in 2026, we treat the valley as its own market, not a scenic sidebar on a South Coast brochure. The Local Lead Plan is $297/mo or $2,970/yr when the fit is right.',
     marketProfile:
@@ -303,7 +305,8 @@ export const batch1Locations: Location[] = [
     h1: 'Digital Marketing in Lompoc',
     heroLede:
       'Lompoc is a military town, a valley town, and a wine-adjacent town at once. H Street, Ocean Avenue, Old Town, and the hills toward the STA do not share one search intent, and agencies that skip this city leave that gap open.',
-    heroImage: photos.communityGoleta,
+    heroImage: heroes.lompocDigitalMarketing,
+    cardImage: photos.communityGoleta,
     intro:
       'Lompoc sits west of the Santa Ynez Valley with a commercial grid locals actually use, a historic Old Town, and Vandenberg Space Force Base shaping housing, hiring, and weekend demand. People who live here search Lompoc. Transferring families search from somewhere else before they arrive. Wine visitors headed to the Sta. Rita Hills pass through or stay over. Those three people should not land on the same vague county paragraph.\n\nSanta Barbara Marketing Co. writes marketing for businesses that trade in Lompoc. Listings, websites, ads, and follow-up aimed at this grid, not at a South Coast template with the name replaced. Founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will say when a category here is already crowded, and when a complete profile is still the shortest path to the phone.',
     marketProfile:
@@ -735,7 +738,7 @@ export const batch1Locations: Location[] = [
     h1: 'Montecito Web Design',
     heroLede:
       'Montecito sites are often a second look after a referral. The page has to feel like it belongs in that conversation: fast, specific, and quiet enough that a household manager will trust the next tap.',
-    heroImage: photos.communityMontecito,
+    heroImage: heroes.montecitoWebDesign,
     intro:
       'Coast Village Road restaurants, Upper Village offices, and estate-service firms do not need a loud luxury template. They need a site that loads, names the work, shows something real, and makes it easy to call or request a visit without a chatbot in the way.\n\nWe design marketing sites for Montecito businesses and for Santa Barbara firms that serve the village honestly. Volume is the wrong scoreboard. Ten careful inquiries can matter more than a thousand tire-kickers. Pretty is allowed. Marble-stock theatrics and invented pedigree are not. Founded in 2026, Santa Barbara Marketing Co. includes the marketing website in the Local Lead Plan at $297/mo or $2,970/yr when the fit is right.',
     marketProfile:
@@ -873,7 +876,7 @@ export const batch1Locations: Location[] = [
     h1: 'Santa Maria SEO Company',
     heroLede:
       'Santa Maria SEO is still underbuilt. The packs on Broadway, Main, and Orcutt are often missing a serious local operator who kept the profile complete and wrote a page that is actually about this city.',
-    heroImage: photos.communitySantaMaria,
+    heroImage: heroes.santaMariaSeo,
     intro:
       'If you sell in Santa Maria, the listing in the three-pack is often the whole discovery path for trades, food, clinics, and local services. Someone searching from Orcutt, east Main, or a truck on Betteravia is looking at Maps first. Organic results under the pack still matter for medical, legal, multi-location home projects, and B2B work tied to agriculture and processing.\n\nThis page stays on ranking mechanics for this metro. Categories, reviews, proximity, and on-site relevance. Santa Barbara Marketing Co. treats Santa Maria as its own market. We do not stamp a South Coast paragraph and change the title. Founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr and includes local SEO and on-site SEO when the fit is right.',
     marketProfile:
