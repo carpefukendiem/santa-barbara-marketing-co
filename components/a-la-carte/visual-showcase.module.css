@@ -77,6 +77,7 @@
 .frame {
   margin: 0;
   overflow: hidden;
+  aspect-ratio: 16 / 9;
   border-radius: 1.15rem;
   border: 1px solid var(--frame-line);
   background: #0b1f33;
@@ -88,16 +89,10 @@
 .image {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  transition: transform 280ms ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .frame:hover .image {
-    transform: scale(1.025);
-  }
+  object-fit: contain;
+  object-position: center;
 }
 
 .copy h2 {
@@ -134,9 +129,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .image {
-    transition: none;
-    transform: none;
-  }
-}
