@@ -154,8 +154,10 @@ export function HomeStudio({
           Santa Barbara Marketing Co is a marketing agency based in Santa
           Barbara, serving all of Santa Barbara County. The Local Lead Plan is
           $297/mo or $2,970/yr and includes a website (typically live in 30
-          days), local SEO, Google Business Profile work, and a full CRM with
-          follow-up. English and Spanish.
+          days), SEO, local SEO, Google Business Profile work, and a full CRM
+          with follow-up. We also set up and manage schema markup, AI search
+          visibility, analytics, Search Console, and conversion tracking.
+          English and Spanish.
         </p>
       </section>
 
@@ -177,6 +179,34 @@ export function HomeStudio({
 
       <section
         className={`${styles.section} ${styles.sectionAlt}`}
+        id="technical-stack"
+        aria-labelledby="stack-title"
+      >
+        <div className={styles.wrap}>
+          <p className={styles.kicker}>{trim.stackKicker}</p>
+          <h2 id="stack-title">{trim.stackTitle}</h2>
+          <p className={styles.lede}>{trim.stackLede}</p>
+          <div className={styles.stackGroups}>
+            {trim.stackGroups.map((group) => (
+              <article key={group.title} className={styles.stackGroup}>
+                <h3>{group.title}</h3>
+                <ul className={styles.stackList}>
+                  {group.items.map((item) => (
+                    <li key={item.name}>
+                      <h4>{item.name}</h4>
+                      <p>{item.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className={styles.stackNote}>{trim.stackNote}</p>
+        </div>
+      </section>
+
+      <section
+        className={styles.section}
         id="how-it-starts"
         aria-labelledby="how-title"
       >
@@ -197,7 +227,7 @@ export function HomeStudio({
       </section>
 
       <section
-        className={styles.section}
+        className={`${styles.section} ${styles.sectionAlt}`}
         id="a-la-carte"
         aria-labelledby="ala-title"
       >
@@ -288,7 +318,7 @@ export function HomeStudio({
       </section>
 
       <section
-        className={`${styles.section} ${styles.sectionAlt}`}
+        className={styles.section}
         id="local"
         aria-labelledby="local-title"
       >
@@ -304,7 +334,11 @@ export function HomeStudio({
         </div>
       </section>
 
-      <section className={styles.section} id="faq" aria-labelledby="faq-title">
+      <section
+        className={`${styles.section} ${styles.sectionAlt}`}
+        id="faq"
+        aria-labelledby="faq-title"
+      >
         <div className={styles.wrap}>
           <p className={styles.kicker}>Questions</p>
           <h2 id="faq-title">A few straight answers.</h2>
@@ -315,6 +349,14 @@ export function HomeStudio({
                 <p>{answer}</p>
               </article>
             ))}
+            <article>
+              <h3>Do I have to set up SEO, analytics, or tracking myself?</h3>
+              <p>
+                No. We handle the technical setup under your name: search,
+                listings, schema, analytics, Search Console, and conversion
+                tracking. You do not need to be technical.
+              </p>
+            </article>
             <article>
               <h3>Can I buy citations without the full plan?</h3>
               <p>
