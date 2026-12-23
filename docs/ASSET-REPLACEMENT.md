@@ -1,12 +1,11 @@
 # Asset replacement guide
 
-Photography now comes from the high-resolution sources in `public/images/bg/`. `next/image` serves WebP/AVIF derivatives from `public/images/photos/`.
+Photography is served from the WebP files in `public/images/photos/`. The original PNG sources that used to live in `public/images/bg/` are no longer in the repo.
 
 ## How to replace
 
-1. Drop the new original into `public/images/bg/` using the same naming prefix (`Hero`, `Street photo`, `Santa Barbara card`, and so on).
-2. Run `npm run prepare-assets` to rewrite the WebP files in `public/images/photos/`.
-3. Update width, height, alt, and focal point in `data/images.ts` if the crop changed.
+1. Replace the matching WebP in `public/images/photos/`, or drop a new original into `public/images/bg/` using the same naming prefix (`Hero`, `Street photo`, `Santa Barbara card`, and so on) and run `npm run prepare-assets`.
+2. Update width, height, alt, and focal point in `data/images.ts` if the crop changed.
 
 Do not set `quality` above 80.
 

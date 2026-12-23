@@ -106,7 +106,7 @@ export const localCitationCampaign: ALaCarteService = {
   theme: 'citation',
   visualSrc: '/images/a-la-carte/local-citation-visual.webp',
   visualAlt:
-    'Gold map pin on a dark coastal relief, linked by fine lines to a ring of green markers.',
+    'Master NAP card for Santa Barbara Marketing Co linked to Google, Apple Maps, Yelp, and Bing listings marked as exact matches.',
   visualTitle: 'One master record, built by hand.',
   visualLead:
     'We lock the NAP, clean duplicates, and fill out each listing ourselves. Every login stays in your name.',
@@ -222,7 +222,7 @@ export const googleAdsManagement: ALaCarteService = {
   theme: 'google-ads',
   visualSrc: '/images/a-la-carte/google-ads-visual.webp',
   visualAlt:
-    'Precision lens sending a blue beam onto a glowing green local target.',
+    'Example Google Ads layout for an emergency plumber in Santa Barbara, with a CRM panel tracking phone calls and quote forms.',
   visualTitle: 'Search work, aimed with care.',
   visualLead:
     'Our team maps local intent, writes the ads, and watches the account so spend stays on the jobs you actually want.',
@@ -315,7 +315,7 @@ export const socialAdsManagement: ALaCarteService = {
   theme: 'social-ads',
   visualSrc: '/images/a-la-carte/social-ads-visual.webp',
   visualAlt:
-    'Studio lights illuminating translucent ad frames in warm coral light.',
+    'Example social ad for a taqueria on a phone, with a captured lead form and a new lead alert.',
   visualTitle: 'Creative built in the studio, then launched.',
   visualLead:
     'Custom graphics, local targeting, and lead routing are handled for you. Ad spend stays on your Meta account.',
@@ -408,7 +408,7 @@ export const localSeoTechnicalOptimization: ALaCarteService = {
   theme: 'local-seo-technical',
   visualSrc: '/images/a-la-carte/local-seo-technical-visual.webp',
   visualAlt:
-    'Gold wireframe structure on a dark grid, circled by a soft green scan ring.',
+    'Example technical SEO dashboard showing a 98 performance score, LocalBusiness schema, and healthy crawl, sitemap, and Map Pack checks.',
   visualTitle: 'A technical pass, then a report you can read.',
   visualLead:
     'We crawl the site, repair the structure, add local schema, and write down what changed.',
@@ -499,7 +499,7 @@ export const websiteHosting: ALaCarteService = {
   theme: 'website-hosting',
   visualSrc: '/images/a-la-carte/website-hosting-visual.webp',
   visualAlt:
-    'Faceted dark vault with a teal core, sending light along a ring of edge nodes.',
+    'Example hosting dashboard for sbmc.io with mobile performance, Cloudflare Edge, SSL, and automated backups.',
   visualTitle: 'Hosting with a local team behind the vault.',
   visualLead:
     'Edge delivery, SSL, backups, and monitoring stay under our care, with a Santa Barbara number if you need help.',
@@ -592,7 +592,7 @@ export const technicalSetup: ALaCarteService = {
   theme: 'technical-setup',
   visualSrc: '/images/a-la-carte/technical-setup-visual.webp',
   visualAlt:
-    'Glass signal blocks feeding blue and amber light into a central glowing sphere.',
+    'Example technical setup board with verified GA4 conversions, Search Console, email authentication, and form routing.',
   visualTitle: 'Tracking installed in accounts you own.',
   visualLead:
     'GA4, Search Console, pixels, and conversion tags are set and verified before we call the work done.',
@@ -683,7 +683,7 @@ export const socialPosting: ALaCarteService = {
   theme: 'social-posting',
   visualSrc: '/images/a-la-carte/social-posting-visual.webp',
   visualAlt:
-    'Sunlit stone table with blank paper cards, a clay dish, olive leaves, and a black lens.',
+    'Example weekly social posting calendar for a cafe, with scheduled posts and a four-photo Instagram grid.',
   visualTitle: 'A monthly calendar that sounds like your business.',
   visualLead:
     'Graphics, captions, and weekly publishing are handled white-glove, so your profiles stay active and local.',

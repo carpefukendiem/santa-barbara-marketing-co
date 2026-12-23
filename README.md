@@ -94,7 +94,7 @@ Unfinished prospects stay off the index by not being registered. `/demos` and `/
 
 ## How to replace images
 
-See [docs/ASSET-REPLACEMENT.md](docs/ASSET-REPLACEMENT.md). Put originals in `public/images/bg/` and run `npm run prepare-assets`.
+See [docs/ASSET-REPLACEMENT.md](docs/ASSET-REPLACEMENT.md). Served photography lives in `public/images/photos/`. To regenerate those files from new originals, put them in `public/images/bg/` and run `npm run prepare-assets`.
 
 Brand icons are inline SVG in `components/icons/` and should not be swapped back to the 70×70 rasters.
 
