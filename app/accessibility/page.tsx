@@ -69,6 +69,14 @@ export default function AccessibilityPage() {
               businesses and want the site to work for the owners, staff, and
               customers who use it.
             </p>
+            <p>
+              For California business context on WCAG 2.1 AA, overlays, and
+              semantic builds, read the educational guide on{' '}
+              <a href="/resources/ada-website-accessibility-california">
+                ADA website compliance California
+              </a>
+              . That guide is not legal advice.
+            </p>
           </Prose>
         </div>
       </Section>

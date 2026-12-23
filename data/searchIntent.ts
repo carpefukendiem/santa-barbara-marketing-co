@@ -555,6 +555,119 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
         { href: '/services/website-hosting', anchor: 'website hosting' },
       ],
     },
+    {
+      lead: 'The pricing guide for hosting, maintenance, and care plans is',
+      links: [
+        {
+          href: '/resources/website-maintenance-cost',
+          anchor: 'website maintenance cost',
+        },
+      ],
+    },
+  ],
+  '/services/website-hosting': [
+    {
+      lead: 'Website maintenance cost, hosting cost, and care plan pricing are on',
+      links: [
+        {
+          href: '/resources/website-maintenance-cost',
+          anchor: 'website maintenance cost',
+        },
+      ],
+    },
+  ],
+  '/services/seo': [
+    {
+      lead: 'SEO content writing and website copywriting for Santa Barbara businesses are on',
+      links: [
+        { href: '/services/content-marketing', anchor: 'content marketing' },
+      ],
+    },
+  ],
+  '/industries/collision-repair': [
+    {
+      lead: 'Auto body shop marketing, photo-estimate forms, and SMS lead alerts are on',
+      links: [
+        { href: '/industries/auto-body', anchor: 'auto body shop marketing' },
+      ],
+    },
+  ],
+  '/industries/hotels-lodging': [
+    {
+      lead: 'Vacation rental and short-term rental marketing is on',
+      links: [
+        {
+          href: '/industries/vacation-rentals',
+          anchor: 'vacation rental marketing',
+        },
+      ],
+    },
+  ],
+  '/industries/medical-wellness': [
+    {
+      lead: 'Physical therapy clinic marketing is on',
+      links: [
+        {
+          href: '/industries/physical-therapy',
+          anchor: 'physical therapy marketing',
+        },
+      ],
+    },
+    {
+      lead: 'Veterinary clinic marketing is on',
+      links: [
+        { href: '/industries/veterinarians', anchor: 'veterinary marketing' },
+      ],
+    },
+  ],
+  '/industries/professional-services': [
+    {
+      lead: 'Financial advisor and RIA marketing is on',
+      links: [
+        {
+          href: '/industries/financial-advisors',
+          anchor: 'financial advisor marketing',
+        },
+      ],
+    },
+  ],
+  '/resources/ai-receptionist-vs-answering-service': [
+    {
+      lead: 'AI receptionist cost and virtual receptionist pricing are on',
+      links: [
+        { href: '/resources/ai-receptionist-cost', anchor: 'AI receptionist cost' },
+      ],
+    },
+  ],
+  '/santa-barbara-google-maps-seo': [
+    {
+      lead: 'How to show up in near me searches is on',
+      links: [
+        { href: '/resources/near-me-searches', anchor: 'near me searches' },
+      ],
+    },
+  ],
+  '/accessibility': [
+    {
+      lead: 'The California ADA website accessibility guide, which is educational and not legal advice, is',
+      links: [
+        {
+          href: '/resources/ada-website-accessibility-california',
+          anchor: 'ADA website compliance California',
+        },
+      ],
+    },
+  ],
+  '/resources/marketing-agency-cost-santa-barbara': [
+    {
+      lead: 'The comparison of agency, freelancer, and in-house marketing is',
+      links: [
+        {
+          href: '/resources/agency-vs-freelancer-vs-in-house',
+          anchor: 'marketing agency vs freelancer vs in-house',
+        },
+      ],
+    },
   ],
   '/services/google-ads': [
     {

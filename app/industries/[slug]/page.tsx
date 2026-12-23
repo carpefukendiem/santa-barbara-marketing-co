@@ -20,6 +20,11 @@ const DEDICATED_INDUSTRY_SLUGS = new Set([
   'portable-restroom-rental',
   'solar',
   'holiday-lighting',
+  'physical-therapy',
+  'veterinarians',
+  'vacation-rentals',
+  'auto-body',
+  'financial-advisors',
 ]);
 
 export function generateStaticParams() {

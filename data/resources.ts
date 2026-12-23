@@ -5,6 +5,7 @@ import { batch2Resources } from './_batch2_resources';
 import { smallBusinessWebsiteGuide } from './_batch3_resource';
 import { batch4Resources } from './_batch4_resources';
 import { batch6Resources } from './_batch6_resources';
+import { batch7Resources } from './_batch7_resources';
 
 export type ResourceStatus = 'published' | 'planned';
 export type ResourceCategory = 'seo' | 'ads' | 'websites' | 'ai' | 'strategy';
@@ -1030,6 +1031,7 @@ export const resources: Resource[] = [
   smallBusinessWebsiteGuide,
   ...batch4Resources,
   ...batch6Resources,
+  ...batch7Resources,
 ];
 
 export function getResource(slug: string): Resource | undefined {
