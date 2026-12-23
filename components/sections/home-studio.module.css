@@ -96,7 +96,8 @@
 
 .hero h1 {
   margin: 1rem 0 0;
-  max-width: 14ch;
+  /* 14ch of Source Serif 4. em stays stable when the fallback face swaps. */
+  max-width: 7.532em;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(2.6rem, 6.4vw, 5rem);
@@ -696,6 +697,15 @@
 
   .planPrice {
     font-size: 2.8rem;
+  }
+}
+
+/* Variant B CTAs sit on the wrap edge near 390px. Stack them so fallback
+   metrics cannot keep one row while Inter Tight wraps to two. */
+@media (max-width: 394px) {
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
