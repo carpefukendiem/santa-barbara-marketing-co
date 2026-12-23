@@ -61,6 +61,7 @@ export const megaColumns: MegaColumn[] = [
       { label: 'Missed Call Text-Back', href: '/services/missed-call-text-back' },
       { label: 'AI Automation', href: '/services/ai-automation' },
       { label: 'AI Search Optimization', href: '/services/ai-search-optimization' },
+      { label: 'Content Marketing', href: '/services/content-marketing' },
       { label: 'AI Receptionist', href: '/services/ai-receptionist' },
       { label: 'Analytics & Reporting', href: '/services/analytics' },
       { label: 'Digital Marketing Strategy', href: '/services/strategy' },
@@ -221,6 +222,11 @@ export const industryLinks: NavLink[] = [
   { label: 'Portable Restroom Rental', href: '/industries/portable-restroom-rental' },
   { label: 'Solar', href: '/industries/solar' },
   { label: 'Holiday Lighting', href: '/industries/holiday-lighting' },
+  { label: 'Physical Therapy', href: '/industries/physical-therapy' },
+  { label: 'Veterinarians', href: '/industries/veterinarians' },
+  { label: 'Vacation Rentals', href: '/industries/vacation-rentals' },
+  { label: 'Auto Body', href: '/industries/auto-body' },
+  { label: 'Financial Advisors', href: '/industries/financial-advisors' },
 ];
 
 export const resourceLinks: NavLink[] = [
@@ -315,6 +321,30 @@ export const resourceLinks: NavLink[] = [
   {
     label: 'Redesign without losing SEO',
     href: '/resources/website-redesign-without-losing-seo',
+  },
+  {
+    label: 'AI receptionist cost',
+    href: '/resources/ai-receptionist-cost',
+  },
+  {
+    label: 'CRM cost for small business',
+    href: '/resources/crm-cost-small-business',
+  },
+  {
+    label: 'Website maintenance cost',
+    href: '/resources/website-maintenance-cost',
+  },
+  {
+    label: 'Near me searches',
+    href: '/resources/near-me-searches',
+  },
+  {
+    label: 'ADA website accessibility California',
+    href: '/resources/ada-website-accessibility-california',
+  },
+  {
+    label: 'Agency vs freelancer vs in-house',
+    href: '/resources/agency-vs-freelancer-vs-in-house',
   },
 ];
 

@@ -111,6 +111,13 @@ export function ServicesOverview({
           >
             AI search optimization
           </Link>
+          . SEO content writing and website copywriting live on{' '}
+          <Link
+            href="/services/content-marketing"
+            className="font-medium text-ocean underline underline-offset-4"
+          >
+            content marketing
+          </Link>
           . Santa Barbara ecommerce builds live on{' '}
           <Link
             href="/santa-barbara-ecommerce-web-design"

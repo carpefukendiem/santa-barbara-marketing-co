@@ -128,7 +128,19 @@ export function pageLastModified(path: string): Date {
     path === '/resources/website-speed-core-web-vitals' ||
     path === '/resources/service-area-business-google-maps' ||
     path === '/resources/ai-receptionist-vs-answering-service' ||
-    path === '/resources/website-redesign-without-losing-seo'
+    path === '/resources/website-redesign-without-losing-seo' ||
+    path === '/services/content-marketing' ||
+    path === '/industries/physical-therapy' ||
+    path === '/industries/veterinarians' ||
+    path === '/industries/vacation-rentals' ||
+    path === '/industries/auto-body' ||
+    path === '/industries/financial-advisors' ||
+    path === '/resources/ai-receptionist-cost' ||
+    path === '/resources/crm-cost-small-business' ||
+    path === '/resources/website-maintenance-cost' ||
+    path === '/resources/near-me-searches' ||
+    path === '/resources/ada-website-accessibility-california' ||
+    path === '/resources/agency-vs-freelancer-vs-in-house'
   ) {
     return fromIsoDate('2026-12-23')
   }

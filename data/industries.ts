@@ -3,6 +3,7 @@ import { batch1Industries } from './_batch1_industries';
 import { batch2Industries } from './_batch2_industries';
 import { batch3Industries } from './_batch3_industries';
 import { batch6Industries } from './_batch6_industries';
+import { batch7Industries } from './_batch7_industries';
 
 export type Industry = {
   slug: string;
@@ -405,6 +406,7 @@ export const industries: Industry[] = [
   ...batch2Industries,
   ...batch3Industries,
   ...batch6Industries,
+  ...batch7Industries,
 ];
 
 export function getIndustry(slug: string): Industry | undefined {

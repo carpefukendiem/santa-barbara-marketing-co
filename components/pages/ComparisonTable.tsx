@@ -4,12 +4,15 @@ export function ComparisonTable({
   rows,
 }: {
   caption: string
-  columns: [string, string, string]
-  rows: Array<[string, string, string]>
+  columns: readonly string[]
+  rows: ReadonlyArray<readonly string[]>
 }) {
+  const wide = columns.length > 3
   return (
     <div className="overflow-x-auto border border-rule bg-white">
-      <table className="w-full min-w-[36rem] border-collapse text-left">
+      <table
+        className={`w-full border-collapse text-left ${wide ? 'min-w-[48rem]' : 'min-w-[36rem]'}`}
+      >
         <caption className="border-b border-rule bg-cream px-5 py-4 text-left text-lg font-medium text-navy">
           {caption}
         </caption>
@@ -25,11 +28,24 @@ export function ComparisonTable({
         <tbody>
           {rows.map((row) => (
             <tr key={row[0]} className="border-t border-rule">
-              <th scope="row" className="px-5 py-4 text-base font-medium text-navy">
-                {row[0]}
-              </th>
-              <td className="px-5 py-4 text-base leading-relaxed text-ink">{row[1]}</td>
-              <td className="px-5 py-4 text-base leading-relaxed text-ink">{row[2]}</td>
+              {row.map((cell, index) =>
+                index === 0 ? (
+                  <th
+                    key={`${row[0]}-${index}`}
+                    scope="row"
+                    className="px-5 py-4 text-base font-medium text-navy"
+                  >
+                    {cell}
+                  </th>
+                ) : (
+                  <td
+                    key={`${row[0]}-${index}`}
+                    className="px-5 py-4 text-base leading-relaxed text-ink"
+                  >
+                    {cell}
+                  </td>
+                ),
+              )}
             </tr>
           ))}
         </tbody>

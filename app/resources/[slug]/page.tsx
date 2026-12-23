@@ -34,6 +34,12 @@ const DEDICATED_RESOURCE_SLUGS = new Set([
   'service-area-business-google-maps',
   'ai-receptionist-vs-answering-service',
   'website-redesign-without-losing-seo',
+  'ai-receptionist-cost',
+  'crm-cost-small-business',
+  'website-maintenance-cost',
+  'near-me-searches',
+  'ada-website-accessibility-california',
+  'agency-vs-freelancer-vs-in-house',
 ]);
 
 export function generateStaticParams() {
