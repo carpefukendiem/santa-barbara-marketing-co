@@ -253,7 +253,7 @@ export const heroes = {
   },
   contentMarketing: {
     src: '/images/heroes/hero-content-marketing.webp',
-    alt: 'Content marketing proof board showing service and city topic clusters, SEO copywriting, and conversion-focused landing pages for Santa Barbara businesses.',
+    alt: 'Content marketing proof board showing a local topic cluster of pillar and spoke pages, Google search rankings, an AI Overview citation, and a lead conversion form.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -261,7 +261,7 @@ export const heroes = {
   },
   industriesPhysicalTherapy: {
     src: '/images/heroes/hero-industries-physical-therapy.webp',
-    alt: 'Physical therapy marketing proof board showing Map Pack visibility, patient booking, review requests, and Google Ads for PT clinics.',
+    alt: 'Physical therapy marketing proof board showing a Map Pack for physical therapist near me, online appointment booking, and a patient review trust strip.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -269,7 +269,7 @@ export const heroes = {
   },
   industriesVeterinarians: {
     src: '/images/heroes/hero-industries-veterinarians.webp',
-    alt: 'Veterinary marketing proof board showing Map Pack listings, same-day appointment ads, a mobile clinic site, and automated review requests.',
+    alt: 'Veterinary marketing proof board showing a Santa Barbara County Map Pack, urgent care click-to-call, appointment requests, and SMS confirmation.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -277,7 +277,7 @@ export const heroes = {
   },
   industriesVacationRentals: {
     src: '/images/heroes/hero-industries-vacation-rentals.webp',
-    alt: 'Vacation rental marketing proof board showing a direct-booking website, local SEO, Google Ads, and guest follow-up in a full CRM.',
+    alt: 'Vacation rental marketing proof board showing a direct-booking coastal stay website and an illustrative comparison of direct versus marketplace fees.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -285,7 +285,7 @@ export const heroes = {
   },
   industriesAutoBody: {
     src: '/images/heroes/hero-industries-auto-body.webp',
-    alt: 'Auto body shop marketing proof board showing Map Pack results, a mobile photo-estimate form, and instant SMS lead alerts.',
+    alt: 'Auto body shop marketing proof board showing a collision repair Map Pack, a mobile photo-estimate form, and SMS lead flow saved in Our CRM.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -293,7 +293,7 @@ export const heroes = {
   },
   industriesFinancialAdvisors: {
     src: '/images/heroes/hero-industries-financial-advisors.webp',
-    alt: 'Financial advisor marketing proof board showing authority-first web design, structured schema, and local SEO for Santa Barbara and Montecito RIAs.',
+    alt: 'Financial advisor marketing proof board showing an RIA website, FinancialService JSON-LD, and private consultation booking for Santa Barbara and Montecito.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -301,7 +301,7 @@ export const heroes = {
   },
   guideAiReceptionistCost: {
     src: '/images/heroes/hero-guide-ai-receptionist-cost.webp',
-    alt: 'AI receptionist cost guide board comparing Voice AI at $99/mo with traditional answering services and front-desk staffing.',
+    alt: 'AI receptionist cost guide board comparing SBMC Voice AI and CRM at $99/mo with a traditional answering service and a full-time front desk.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -309,7 +309,7 @@ export const heroes = {
   },
   guideCrmCost: {
     src: '/images/heroes/hero-guide-crm-cost.webp',
-    alt: 'Small business CRM cost guide board comparing a stack of separate tools with a full CRM included in The Local Lead Plan.',
+    alt: 'CRM cost guide board comparing a pieced-together stack of separate tools with Our CRM included in The Local Lead Plan at $297/mo.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -317,7 +317,7 @@ export const heroes = {
   },
   guideWebsiteMaintenanceCost: {
     src: '/images/heroes/hero-guide-website-maintenance-cost.webp',
-    alt: 'Website maintenance cost guide board covering managed hosting at $40/mo, care plans, and what small businesses actually pay.',
+    alt: 'Website maintenance cost guide board showing SBMC managed hosting at $40/mo beside a typical agency care retainer and DIY hosting risks.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -325,7 +325,7 @@ export const heroes = {
   },
   guideNearMeSearches: {
     src: '/images/heroes/hero-guide-near-me-searches.webp',
-    alt: 'Near me search guide board covering Google Business Profile categories, proximity, NAP consistency, reviews, and localized pages.',
+    alt: 'Near me searches guide board covering proximity geo grid, primary category and exact NAP, and review velocity plus recency.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -333,7 +333,7 @@ export const heroes = {
   },
   guideAdaAccessibilityCa: {
     src: '/images/heroes/hero-guide-ada-accessibility-ca.webp',
-    alt: 'California ADA website accessibility guide board covering WCAG 2.1 AA fundamentals, Unruh Act context, and semantic Next.js builds.',
+    alt: 'California ADA website accessibility guide board showing a WCAG 2.1 AA checklist, a live code audit, contrast, keyboard focus, and semantic headings.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -341,7 +341,7 @@ export const heroes = {
   },
   guideAgencyVsFreelancer: {
     src: '/images/heroes/hero-guide-agency-vs-freelancer.webp',
-    alt: 'Agency versus freelancer versus in-house marketing comparison board covering cost, turnaround, skill breadth, and continuity.',
+    alt: 'Agency versus freelancer versus in-house guide board comparing monthly cost, turnaround, marketing breadth, and coverage against The Local Lead Plan at $297/mo.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
