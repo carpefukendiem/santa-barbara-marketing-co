@@ -15,6 +15,12 @@ export const STATIC_PROSPECT_DEMO_SLUGS = [
   'the-tully',
   'test-pilot',
   'disfruta-catering',
+  'champagne-nail-bar',
+  'angel-de-la-paz-massage',
+  'donnells-electric',
+  'premier-auto-finish',
+  'raymond-arias-construction',
+  'storke-car-wash',
 ] as const
 
 export type StaticProspectDemoSlug = (typeof STATIC_PROSPECT_DEMO_SLUGS)[number]
