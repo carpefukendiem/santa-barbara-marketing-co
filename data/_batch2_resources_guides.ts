@@ -1233,7 +1233,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     },
     {
       type: 'p',
-      html: `This guide explains how to approach Spanish-language marketing for small businesses on the Central Coast. We will not invent language-share percentages. If you need city-level figures, look up American Community Survey tables from the U.S. Census Bureau for your place and year, then decide what your staffing can support. For execution help, see <a href="/services/spanish-language-marketing">Spanish-language marketing</a>. Local context: <a href="/santa-maria-digital-marketing">Santa Maria</a> and <a href="/lompoc-digital-marketing">Lompoc</a>, with Oxnard just south in Ventura County. <a href="/book-a-call">Book a 20-minute call</a> when you want a priority order for your path.`,
+      html: `This guide explains how to approach Spanish-language marketing for small businesses on the Central Coast. We will not invent language-share percentages. If you need city-level figures, look up American Community Survey tables from the U.S. Census Bureau for your place and year, then decide what your staffing can support. For execution help, see <a href="/services/spanish-language-marketing">Spanish-language marketing in Santa Barbara</a>. Local context: <a href="/santa-maria-digital-marketing">Santa Maria</a> and <a href="/lompoc-digital-marketing">Lompoc</a>, with Oxnard just south in Ventura County. <a href="/get-started">Get started</a> or <a href="/book-a-call">schedule a call</a> when you want a priority order for your path.`,
     },
     {
       type: 'h2',
@@ -1457,7 +1457,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
       category: 'getting-started',
       question: 'Does SBMC offer Spanish-language marketing?',
       answer:
-        'Yes. See /services/spanish-language-marketing. Book a 20-minute call, email info@sbmc.io, or call (805) 307-7600. The Local Lead Plan is $297/mo, or $2,970/yr, when that bundle fits.',
+        'Yes. See /services/spanish-language-marketing. Get started or schedule a call, email info@sbmc.io, or call (805) 307-7600. The Local Lead Plan is $297/mo, or $2,970/yr, when that bundle fits.',
     },
     ],
   },

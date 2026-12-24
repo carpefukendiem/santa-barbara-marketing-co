@@ -724,7 +724,7 @@ export const services: Service[] = [
       'Turn the traffic you already pay for into more calls, forms, and booked jobs.',
     metaTitle: 'Conversion Optimization for Local Business',
     metaDescription:
-      'Turn Santa Barbara site traffic into more calls and forms. Landing pages, mobile CTAs, and tests based on real behavior. Book a 20-Minute Call.',
+      'Turn Santa Barbara site traffic into more calls and forms. Landing pages, mobile CTAs, and tests based on real behavior. Get started or schedule a call.',
     h1: 'Conversion optimization for local sites that get visits and miss the call',
     eyebrow: 'Convert & Grow',
     heroLede:

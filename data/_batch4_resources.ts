@@ -402,7 +402,7 @@ export const batch4Resources: Resource[] = [
     body: [
       {
         type: 'p',
-        html: `Winery website design in the Santa Ynez Valley fails in a specific way. The homepage is a film still, and the facts a driver needs are under it: which town, whether you take reservations, what the tasting includes, and how to join the club without calling three times. People search the winery name, "tasting room near Solvang," and "Los Olivos wine tasting" on a phone in the car. The page has to answer before the next turnout. This guide is that page. The build, if you want it from us, is <a href="/santa-ynez-valley-web-design">Santa Ynez Valley web design</a>. The trade context is <a href="/industries/wineries">winery marketing</a>.`,
+        html: `Winery website design in the Santa Ynez Valley fails in a specific way. The homepage is a film still, and the facts a driver needs are under it: which town, whether you take reservations, what the tasting includes, and how to join the club without calling three times. People search the winery name, "tasting room near Solvang," and "Los Olivos wine tasting" on a phone in the car. The page has to answer before the next turnout. This guide is that page. The build, if you want it from us, is <a href="/santa-ynez-valley-web-design">Santa Ynez Valley web design</a>. The trade context is <a href="/industries/wineries">Santa Ynez Valley winery SEO</a>.`,
       },
       {
         type: 'figure',

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { SchemaStackVisual } from '@/components/graphics/SchemaStackVisual'
 import { ComparisonTable } from '@/components/pages/ComparisonTable'
 import { MoneyPage, RelatedLinks, ScopeCards } from '@/components/pages/MoneyPage'
@@ -12,7 +13,7 @@ const path = '/services/ai-search-optimization'
 export const metadata = buildMetadata({
   title: 'AI Search Optimization for Local Business',
   description:
-    'AI search optimization and answer engine work for local businesses: JSON-LD schema, entity clarity, NAP citations, and pages ChatGPT and Google AI Overviews can cite.',
+    'AI website optimization and AI search work for Santa Barbara and Central Coast businesses: schema, NAP, and pages ChatGPT and Google AI Overviews can cite.',
   path,
   image: heroes.aiSearchOptimization.src,
   imageWidth: heroes.aiSearchOptimization.width,
@@ -26,9 +27,19 @@ const faqs = [
       'It is the work of making the business unmistakable to ChatGPT, Perplexity, and Google AI Overviews: consistent NAP, clear entities, JSON-LD schema, and pages that answer the question without filler. It sits on top of SEO. It is not a separate spam channel.',
   },
   {
+    question: 'What is AI website optimization?',
+    answer:
+      'AI website optimization is the on-site half of this service: pages that name the business, the city, the service, and the next step in language a person and an answer engine can quote. Schema has to match that visible page.',
+  },
+  {
     question: 'Can you guarantee a ChatGPT citation?',
     answer:
       'No. We will not invent citations or ranking claims. We make the source easy to quote: official NAP, service pages, FAQs, and schema that match the visible page.',
+  },
+  {
+    question: 'How is this different from traditional SEO?',
+    answer:
+      'Traditional SEO still matters: crawl, speed, titles, and local relevance. AI search optimization adds entity clarity, direct-answer summaries, and markup so an overview can cite the page. One does not replace the other.',
   },
   {
     question: 'How is this different from the AI visibility article?',
@@ -41,9 +52,14 @@ const faqs = [
       'No. We write pages a person would finish, then mark them up. Generated doorway pages are how local SERPs filled with sludge. We will not add to that pile.',
   },
   {
+    question: 'Does this cover Santa Barbara and the Central Coast?',
+    answer:
+      'Yes. The office is 10 E Yanonali St Ste 150, Santa Barbara, CA 93101. City pages stay the local detail. This page is the AI search and AI website optimization service.',
+  },
+  {
     question: 'How do we start?',
     answer:
-      'Get started or schedule a call. Bring the website, the Google Business Profile, and the cities you serve. Office: 10 E Yanonali St Ste 150, Santa Barbara, CA 93101.',
+      'Get started or schedule a call. Bring the website, the Google Business Profile, and the cities you serve. Phone (805) 307-7600. Email info@sbmc.io.',
   },
 ]
 
@@ -52,8 +68,8 @@ export default function AiSearchOptimizationPage() {
     <MoneyPage
       path={path}
       title="AI Search Optimization for Local Business"
-      description="AI search optimization for local businesses that need to be cited, not just ranked."
-      h1="AI search optimization for local businesses"
+      description="AI search optimization and AI website optimization for Santa Barbara and Central Coast businesses."
+      h1="AI search optimization"
       accent="AI"
       lede="Answer engines cite businesses they can identify. Schema, NAP, and a page that answers the question do more than a paragraph of generated FAQs."
       breadcrumbs={[
@@ -62,11 +78,11 @@ export default function AiSearchOptimizationPage() {
         { label: 'AI Search Optimization' },
       ]}
       image={heroes.aiSearchOptimization}
-      answer="Santa Barbara Marketing Co offers AI search optimization for local businesses: structured JSON-LD schema, entity clarity, NAP citations, and authoritative local content so ChatGPT, Perplexity, and Google AI Overviews can cite the business. The how-to guide stays on /resources/ai-search-visibility-local-business. This page is the done-for-you service."
+      answer="Santa Barbara Marketing Co offers AI search optimization and AI website optimization for Santa Barbara and Central Coast businesses: structured JSON-LD schema, entity clarity, NAP citations, and pages ChatGPT, Perplexity, and Google AI Overviews can cite. The Local Lead Plan is $297/mo or $2,970/yr. Get started or schedule a call."
       facts={[
         { label: 'Also called', value: 'Answer engine optimization' },
         { label: 'Core work', value: 'Schema, NAP, entities, pages' },
-        { label: 'Plan', value: 'Scoped with SEO and the site' },
+        { label: 'Plan', value: '$297/mo or $2,970/yr' },
         { label: 'Phone', value: '(805) 307-7600' },
       ]}
       serviceName="AI search optimization"
@@ -77,12 +93,26 @@ export default function AiSearchOptimizationPage() {
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
             <div>
-              <Heading as="h2">Make the business easy to cite</Heading>
+              <Heading as="h2">AI website optimization</Heading>
               <p className="mt-4 text-lg leading-relaxed text-stone">
                 AI Overviews and chat tools still need sources. They prefer a
                 clear name, a consistent address, hours, services, and a page
-                that answers the question in the first screen. We build that
-                source. We do not sell a bolt-on paragraph of generated FAQs.
+                that answers the question in the first screen. AI website
+                optimization is that source work on the URLs you already own.
+                We do not sell a bolt-on paragraph of generated FAQs.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-stone">
+                In Santa Barbara the citation has to survive a tourist overlay
+                and a resident who already knows the neighborhood. On the
+                Central Coast it has to name the city, not a vague regional
+                slogan. The{' '}
+                <Link
+                  href="/central-coast-marketing"
+                  className="text-ocean underline underline-offset-4"
+                >
+                  Central Coast marketing
+                </Link>{' '}
+                page is the regional hub. City SEO pages keep the local packs.
               </p>
             </div>
             <SchemaStackVisual caption="The markup stack we ship on money pages: business identity, service, FAQ, and a single breadcrumb path." />
@@ -105,7 +135,7 @@ export default function AiSearchOptimizationPage() {
               },
               {
                 title: 'NAP citations',
-                body: 'Name, address, and phone that agree. For this agency that is 10 E Yanonali St Ste 150, Santa Barbara, CA 93101, (805) 307-7600, info@sbmc.io.',
+                body: 'Name, address, and phone that agree. For this agency that is 10 E Yanonali St Ste 150, Santa Barbara, CA 93101, (805) 307-7600, info@sbmc.io. Hours are 24/7.',
               },
               {
                 title: 'Authoritative local content',
@@ -113,36 +143,96 @@ export default function AiSearchOptimizationPage() {
               },
             ]}
           />
-          <div className="mt-12">
+        </Reveal>
+      </Section>
+
+      <Section bg="white">
+        <Reveal>
+          <Heading as="h2">How the work runs</Heading>
+          <ol className="mt-10 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                step: '01',
+                title: 'Read the live sources',
+                body: 'Website, Google Business Profile, and the cities you serve. We note where the name, address, hours, or services disagree.',
+              },
+              {
+                step: '02',
+                title: 'Write the answer a person would finish',
+                body: 'Direct-answer summaries, FAQs, and service pages that name Santa Barbara or the city that matches the pin. No doorway clones.',
+              },
+              {
+                step: '03',
+                title: 'Mark up what the page actually says',
+                body: 'JSON-LD for the business, the service, the FAQ, and one breadcrumb path. Schema that invents ratings stays off the page.',
+              },
+              {
+                step: '04',
+                title: 'Keep the sources aligned',
+                body: 'When hours, offers, or cities change, the page, the listing, and the markup change together. We do not promise a citation count.',
+              },
+            ].map((item) => (
+              <li key={item.step} className="border border-rule bg-cream p-6">
+                <p className="font-mono text-sm tracking-[0.12em] text-ocean">{item.step}</p>
+                <h3 className="mt-3 font-display text-2xl text-navy">{item.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-stone">{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </Section>
+
+      <Section bg="sand">
+        <Reveal>
+          <Heading as="h2">Traditional SEO versus AI search optimization</Heading>
+          <div className="mt-10">
             <ComparisonTable
-              caption="Guide versus service"
-              columns={['Need', 'Go here', 'Why']}
+              caption="SEO and GEO work together"
+              columns={['Layer', 'Traditional SEO', 'AI search / GEO optimization']}
               rows={[
                 [
-                  'Understand AI visibility',
-                  '/resources/ai-search-visibility-local-business',
-                  'Informational guide for owners',
+                  'Goal',
+                  'Rank in Maps and organic results',
+                  'Be cited in AI Overviews and chat answers',
                 ],
                 [
-                  'Hire the work done',
-                  'This page',
-                  'Commercial AI search optimization service',
+                  'On-page',
+                  'Titles, speed, internal links, local relevance',
+                  'Direct answers, entity clarity, quotable FAQs',
                 ],
                 [
-                  'Broader organic SEO',
-                  '/services/seo',
-                  'Technical and content SEO, linked from this offer',
+                  'Markup',
+                  'Helpful, matching the visible page',
+                  'The same markup, written so a model can identify the business',
+                ],
+                [
+                  'Proof',
+                  'Search Console and calls',
+                  'No invented citation counts. We show the source we shipped.',
                 ],
               ]}
             />
           </div>
+          <Heading as="h2" className="mt-12">
+            AI search optimization pricing
+          </Heading>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone">
+            The Local Lead Plan is $297/mo or $2,970/yr and includes the
+            website, local SEO, and the technical stack when that plan is the
+            fit. Standalone AI website optimization is scoped after we see the
+            live pages and the listing. There is no setup fee on the plan.
+            Cancel anytime with 30-day written notice. Get started or schedule
+            a call.
+          </p>
           <RelatedLinks
             links={[
               { href: '/resources/ai-search-visibility-local-business', label: 'AI search visibility guide' },
-              { href: '/services', label: 'All services' },
               { href: '/services/seo', label: 'Organic SEO services' },
               { href: '/services/local-seo', label: 'Local SEO services' },
               { href: '/santa-barbara-seo', label: 'Santa Barbara SEO' },
+              { href: '/goleta-seo', label: 'Goleta SEO company' },
+              { href: '/get-started', label: 'Get started' },
+              { href: '/book-a-call', label: 'Schedule a call' },
             ]}
           />
         </Reveal>

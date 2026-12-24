@@ -355,6 +355,10 @@ export const intentNotesByPath: Record<string, IntentNote[]> = {
         },
       ],
     },
+    {
+      lead: 'Search work for this city belongs on the',
+      links: [{ href: '/goleta-seo', anchor: 'Goleta SEO company' }],
+    },
   ],
   '/lompoc-digital-marketing': [
     {
@@ -467,8 +471,38 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
       links: [
         {
           href: '/services/ai-search-optimization',
-          anchor: 'AI search optimization',
+          anchor: 'AI website optimization',
         },
+      ],
+    },
+  ],
+  '/resources/how-to-get-more-google-reviews': [
+    {
+      lead: 'Done-for-you reputation management is',
+      links: [
+        {
+          href: '/services/review-management',
+          anchor: 'Google review management',
+        },
+      ],
+    },
+  ],
+  '/resources/bilingual-marketing-guide-central-coast': [
+    {
+      lead: 'The commercial bilingual service is',
+      links: [
+        {
+          href: '/services/spanish-language-marketing',
+          anchor: 'Spanish-language marketing in Santa Barbara',
+        },
+      ],
+    },
+  ],
+  '/santa-barbara-digital-marketing': [
+    {
+      lead: 'Regional coverage beyond the city is',
+      links: [
+        { href: '/central-coast-marketing', anchor: 'Central Coast marketing' },
       ],
     },
   ],
@@ -671,11 +705,11 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
   ],
   '/services/google-ads': [
     {
-      lead: 'Santa Barbara AdWords agency searches belong on',
+      lead: 'Santa Barbara Google Ads management searches belong on',
       links: [
         {
           href: '/santa-barbara-google-ads',
-          anchor: 'Santa Barbara Google Ads agency',
+          anchor: 'Santa Barbara Google Ads management',
         },
       ],
     },
