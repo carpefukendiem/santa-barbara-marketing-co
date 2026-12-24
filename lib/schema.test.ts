@@ -10,6 +10,7 @@ import {
   businessSchema,
   dedupeMarketingServiceName,
   industryServiceName,
+  locationServiceName,
   localCitationCampaignServiceSchema,
   localLeadPlanSchema,
   organizationSchema,
@@ -201,6 +202,45 @@ describe('schema hard rules', () => {
     assert.match(blob, /"name":"Schedule a call"/)
     assert.match(blob, /"opens":"00:00"/)
     assert.match(blob, /"closes":"23:59"/)
+  })
+
+  it('names Central Coast marketing without the overview website formula', () => {
+    assert.equal(
+      locationServiceName({
+        slug: 'central-coast-marketing',
+        city: 'Central Coast',
+        pageType: 'overview',
+        h1: 'Central Coast marketing',
+      }),
+      'Central Coast marketing',
+    )
+    assert.equal(
+      locationServiceName({
+        slug: 'santa-barbara-digital-marketing',
+        city: 'Santa Barbara',
+        pageType: 'overview',
+        h1: 'Santa Barbara marketing agency for residents and visitors',
+      }),
+      'Website design and local SEO in Santa Barbara',
+    )
+    assert.equal(
+      locationServiceName({
+        slug: 'goleta-digital-marketing',
+        city: 'Goleta',
+        pageType: 'overview',
+        h1: 'Digital Marketing in Goleta',
+      }),
+      'Website design and local SEO in Goleta',
+    )
+    assert.equal(
+      locationServiceName({
+        slug: 'goleta-seo',
+        city: 'Goleta',
+        pageType: 'seo',
+        h1: 'Goleta SEO Company',
+      }),
+      'Goleta SEO Company',
+    )
   })
 
   it('never doubles marketing in industry Service schema names', () => {

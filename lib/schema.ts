@@ -504,6 +504,21 @@ export function webPageSchema(input: {
   };
 }
 
+export function locationServiceName(input: {
+  slug: string
+  city: string
+  pageType: string
+  h1: string
+}): string {
+  if (input.slug === 'central-coast-marketing') {
+    return 'Central Coast marketing'
+  }
+  if (input.pageType === 'overview') {
+    return `Website design and local SEO in ${input.city}`
+  }
+  return input.h1
+}
+
 export function serviceSchema(input: {
   name: string;
   serviceType: string;

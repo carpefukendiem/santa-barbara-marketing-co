@@ -539,6 +539,38 @@ export const heroes = {
     focalPoint: '50% 50%',
     needsHighRes: false,
   },
+  conversionOptimization: {
+    src: '/images/heroes/hero-conversion-optimization.webp',
+    alt: 'Conversion optimization proof board with a mobile plumbing landing page, tap-to-call, a short quote form, and Our CRM tracking calls and forms as they arrive.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  reviewManagement: {
+    src: '/images/heroes/hero-review-management.webp',
+    alt: 'Review management proof board showing a Google Business Profile review card, a post-job review request text, and Our CRM drafting and posting the owner reply.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  spanishLanguageMarketing: {
+    src: '/images/heroes/hero-spanish-language-marketing.webp',
+    alt: 'Spanish-language marketing proof board with matching English and Spanish websites, Google Business Profiles, and a Spanish message routed to the team in Our CRM.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  industriesWineries: {
+    src: '/images/heroes/hero-wineries-santa-ynez.webp',
+    alt: 'Santa Ynez Valley winery SEO proof board with a tasting-room Map Pack for winery santa ynez and a wine club signup saved in Our CRM.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
 } as const satisfies Record<string, SiteImage>;
 
 export const decor = {

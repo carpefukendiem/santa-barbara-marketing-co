@@ -78,7 +78,7 @@ function HeroCopy({
               ? 'mt-5 sm:mt-8 !text-cream'
               : 'mt-6 sm:mt-8 !text-cream',
           /* Accent words use ochre on dark heroes (tile fails on bright photo areas). */
-          'drop-shadow-[0_1px_12px_rgba(11,31,51,0.45)] [&_em]:!text-ochre',
+          'max-w-full min-w-0 drop-shadow-[0_1px_12px_rgba(11,31,51,0.45)] [&_em]:!text-ochre',
         )}
         accent={lastWord}
       >
@@ -153,11 +153,11 @@ export function PageHero({
     return (
       <section
         className={cn(
-          'hero-pad relative overflow-hidden bg-navy',
+          'hero-pad hero-proof relative overflow-hidden bg-navy',
           overlay && 'hero-overlay',
         )}
       >
-        <div className="relative z-[1] mx-auto max-w-[1440px] px-6 pb-8 lg:px-14 lg:pb-16">
+        <div className="relative z-[1] mx-auto max-w-[1440px] px-6 pb-24 lg:px-14 lg:pb-16">
           <Breadcrumbs items={breadcrumbs} light className="pt-4" />
           <div className="mt-5 grid items-start gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-center lg:gap-10 xl:gap-14">
             <Reveal className="min-w-0">

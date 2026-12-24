@@ -476,7 +476,7 @@ export const batch3Locations: Location[] = [
     nearbyLinks: [
       { label: 'Google Ads management for $150/mo', href: '/services/google-ads' },
       { label: 'Social ads management', href: '/services/social-ads' },
-      { label: 'Santa Barbara Google Ads', href: '/santa-barbara-google-ads' },
+      { label: 'Santa Barbara Google Ads management', href: '/santa-barbara-google-ads' },
       { label: 'Goleta Google Ads', href: '/goleta-google-ads' },
       { label: 'Full marketing for Santa Barbara businesses', href: '/santa-barbara-digital-marketing' },
       { label: 'Local Services Ads', href: '/services/local-service-ads' },

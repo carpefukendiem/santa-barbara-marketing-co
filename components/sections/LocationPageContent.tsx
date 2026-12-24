@@ -32,6 +32,7 @@ import { getService, serviceHref } from '@/data/services';
 import {
   breadcrumbSchema,
   faqPageSchema,
+  locationServiceName,
   serviceSchema,
   webPageSchema,
 } from '@/lib/schema';
@@ -94,15 +95,22 @@ const serviceTypeLabel: Record<Location['pageType'], string> = {
 };
 
 const taglines: Record<string, string> = {
-  'santa-barbara-digital-marketing': 'Local. Vibrant. Together.',
-  'goleta-digital-marketing': 'Businesses Build Community.',
-  'montecito-digital-marketing': 'Local Roots. Lasting Impact.',
-  'carpinteria-digital-marketing': 'Small Town. Big Opportunity.',
-  'santa-maria-digital-marketing': 'North county, its own search.',
-  'lompoc-digital-marketing': 'Old Town, H Street, Vandenberg.',
-  'santa-ynez-valley-digital-marketing': 'Solvang, Buellton, Los Olivos.',
-  'san-luis-obispo-digital-marketing': 'SLO County, its own map.',
-  'central-coast-marketing': 'South Coast to San Luis Obispo.',
+  'santa-barbara-digital-marketing': 'Santa Barbara marketing agency',
+  'goleta-digital-marketing': 'Goleta digital marketing',
+  'goleta-seo': 'Goleta SEO company',
+  'goleta-web-design': 'Goleta web design',
+  'goleta-google-ads': 'Goleta Google Ads',
+  'montecito-digital-marketing': 'Montecito digital marketing',
+  'montecito-seo': 'Montecito SEO',
+  'carpinteria-digital-marketing': 'Carpinteria digital marketing',
+  'santa-maria-digital-marketing': 'Santa Maria digital marketing',
+  'lompoc-digital-marketing': 'Lompoc digital marketing',
+  'santa-ynez-valley-digital-marketing': 'Santa Ynez Valley digital marketing',
+  'santa-ynez-valley-seo': 'Santa Ynez Valley SEO',
+  'san-luis-obispo-digital-marketing': 'San Luis Obispo digital marketing',
+  'san-luis-obispo-seo': 'San Luis Obispo SEO',
+  'central-coast-marketing': 'Central Coast marketing',
+  'santa-barbara-seo': 'Santa Barbara SEO',
 };
 
 function paragraphs(text: string): string[] {
@@ -207,9 +215,12 @@ export function LocationPageContent({ slug }: { slug: string }) {
   ];
 
   const pageSchema = serviceSchema({
-    name: isOverview
-      ? `Website design and local SEO in ${location.city}`
-      : location.h1,
+    name: locationServiceName({
+      slug: location.slug,
+      city: location.city,
+      pageType: location.pageType,
+      h1: location.h1,
+    }),
     serviceType: serviceTypeLabel[location.pageType],
     description: location.metaDescription,
     url: pageUrl,
@@ -234,7 +245,12 @@ export function LocationPageContent({ slug }: { slug: string }) {
       Boolean(item),
     );
 
-  const otherAreas = overviewLocations.filter((item) => item.city !== location.city);
+  const otherAreas = location.nearbyCardSlugs
+    ? location.nearbyCardSlugs.flatMap((slug) => {
+        const area = getLocation(slug);
+        return area ? [area] : [];
+      })
+    : overviewLocations.filter((item) => item.city !== location.city);
 
   return (
     <>
@@ -274,7 +290,9 @@ export function LocationPageContent({ slug }: { slug: string }) {
         secondaryCta={standardSecondaryCta}
       />
 
-      {isSantaBarbara ? <SantaBarbaraSubnav currentSlug={location.slug} /> : null}
+      {isSantaBarbara && location.slug !== 'santa-barbara-google-ads' ? (
+        <SantaBarbaraSubnav currentSlug={location.slug} />
+      ) : null}
 
       <Reveal>
         <AnswerFirst
@@ -285,6 +303,20 @@ export function LocationPageContent({ slug }: { slug: string }) {
         />
       </Reveal>
       <IntentNotes path={`/${location.slug}`} />
+
+      {location.ownerH2 ? (
+        <Section bg="cream">
+          <Reveal>
+            <Eyebrow>The offer on this page</Eyebrow>
+            <Heading className="mt-4">{location.ownerH2}</Heading>
+            {location.ownerH2Body ? (
+              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-stone">
+                {location.ownerH2Body}
+              </p>
+            ) : null}
+          </Reveal>
+        </Section>
+      ) : null}
 
       <Section bg="white">
         <Reveal>
@@ -368,6 +400,21 @@ export function LocationPageContent({ slug }: { slug: string }) {
         </Section>
       ) : null}
 
+      {location.pricingTitle && location.pricingBody ? (
+        <Section bg="sand">
+          <Reveal>
+            <Eyebrow>Pricing</Eyebrow>
+            <Heading className="mt-4">{location.pricingTitle}</Heading>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-stone">
+              {location.pricingBody}
+            </p>
+            <div className="mt-10">
+              <DualCta />
+            </div>
+          </Reveal>
+        </Section>
+      ) : null}
+
       {location.localChallenges.length > 0 ? (
         <Section bg="white">
           <Reveal>
@@ -417,7 +464,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                   key={area.slug}
                   href={`/${area.slug}`}
                   city={area.city}
-                  tagline={taglines[area.slug] ?? area.city}
+                  tagline={taglines[area.slug] ?? area.h1}
                   image={locationCardImage(area)}
                 />
               ))}

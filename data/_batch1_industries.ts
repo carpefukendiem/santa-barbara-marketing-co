@@ -648,6 +648,7 @@ export const batch1Industries: Industry[] = [
     locations: [
       'santa-barbara-digital-marketing',
       'carpinteria-digital-marketing',
+      'santa-ynez-valley-digital-marketing',
     ],
     faqs: [
       {
@@ -682,7 +683,7 @@ export const batch1Industries: Industry[] = [
       'local-seo-santa-barbara',
       'winery-wine-club-marketing',
     ],
-    dateModified: '2026-11-22',
+    dateModified: '2026-12-23',
     parent: 'restaurants-hospitality',
   },
   {

@@ -161,7 +161,7 @@ export const batch1Locations: Location[] = [
     heroLede:
       'The Santa Ynez Valley is five towns sharing one wine-country reputation. Solvang, Buellton, Los Olivos, Santa Ynez, and Ballard each produce different searches, and a single "valley" homepage usually serves none of them well.',
     heroImage: heroes.santaYnezValleyDigitalMarketing,
-    cardImage: photos.communityMontecito,
+    cardImage: heroes.santaYnezValleyDigitalMarketing,
     intro:
       'Highway 246 ties Solvang, Buellton, Santa Ynez, Los Olivos, and Ballard into a visitor map that looks simple from a tasting-room brochure. Search does not treat it as one marketplace. A hotel on Copenhagen Drive, a taco spot off the 101 in Buellton, a tasting room on Grand Avenue in Los Olivos, and a plumber who serves valley addresses are asking Google for different people, at different hours, with different amounts of time to decide.\n\nWe work with businesses that sell inside this valley. The job is to get you found by visitors who decide in a few minutes, and by residents who will hire you again, then to make the page they open able to take that call. Santa Barbara Marketing Co. writes for this geography because a statewide wine-country template cannot tell those jobs apart. Founded in 2026, we treat the valley as its own market, not a scenic sidebar on a South Coast brochure. The Local Lead Plan is $297/mo or $2,970/yr when the fit is right.',
     marketProfile:
@@ -306,7 +306,7 @@ export const batch1Locations: Location[] = [
     heroLede:
       'Lompoc is a military town, a valley town, and a wine-adjacent town at once. H Street, Ocean Avenue, Old Town, and the hills toward the STA do not share one search intent, and agencies that skip this city leave that gap open.',
     heroImage: heroes.lompocDigitalMarketing,
-    cardImage: photos.communityGoleta,
+    cardImage: heroes.lompocDigitalMarketing,
     intro:
       'Lompoc sits west of the Santa Ynez Valley with a commercial grid locals actually use, a historic Old Town, and Vandenberg Space Force Base shaping housing, hiring, and weekend demand. People who live here search Lompoc. Transferring families search from somewhere else before they arrive. Wine visitors headed to the Sta. Rita Hills pass through or stay over. Those three people should not land on the same vague county paragraph.\n\nSanta Barbara Marketing Co. writes marketing for businesses that trade in Lompoc. Listings, websites, ads, and follow-up aimed at this grid, not at a South Coast template with the name replaced. Founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will say when a category here is already crowded, and when a complete profile is still the shortest path to the phone.',
     marketProfile:
@@ -446,11 +446,51 @@ export const batch1Locations: Location[] = [
     pageType: 'seo',
     metaTitle: 'Goleta SEO Company',
     metaDescription:
-      'Goleta SEO for Old Town, Camino Real, UCSB-adjacent search, and the industrial park. Map Pack and organic work aimed at Goleta, not a borrowed Santa Barbara pin.',
+      'Goleta SEO company for Old Town, Camino Real, UCSB-adjacent search, and the industrial park. Map Pack and organic work aimed at Goleta, not a borrowed Santa Barbara pin.',
     h1: 'Goleta SEO Company',
+    dateModified: '2026-12-23',
     heroLede:
       'Goleta SEO is a relevance fight against more famous Santa Barbara listings. Residents already type Goleta. Your categories, pages, and pin have to agree with that word before Maps will prefer you.',
     heroImage: heroes.goletaSeo,
+    cardImage: heroes.goletaSeo,
+    answerFirst:
+      'A Goleta SEO company at Santa Barbara Marketing Co does Map Pack and organic search for businesses that trade in Goleta: Old Town, Camino Real, UCSB-adjacent demand, and the industrial parks. The Local Lead Plan is $297/mo or $2,970/yr. Santa Barbara SEO stays on its own page. The office is 10 E Yanonali St Ste 150, Santa Barbara, CA 93101.',
+    ownerH2: 'Goleta SEO company',
+    ownerH2Body:
+      'This page is the Goleta SEO company offer. Categories, reviews, proximity, and on-site relevance, with Goleta competition in view. We will not sell a downtown Santa Barbara pack from an Old Town pin. We will say which Goleta packs you can enter and which organic pages are worth writing.',
+    workSlugs: ['101-jiu-jitsu-kickboxing'],
+    comparison: {
+      caption: 'Goleta SEO versus nearby search pages',
+      columns: ['Search', 'This page', 'Keep separate'],
+      rows: [
+        [
+          'Goleta SEO company',
+          'Map Pack and organic work for Goleta',
+          'Santa Barbara SEO stays the South Coast pillar',
+        ],
+        [
+          'Goleta web design',
+          'Linked from here',
+          'The site build, not the ranking work',
+        ],
+        [
+          'Goleta Google Ads',
+          'Paid search when organic is too slow',
+          'Ads management at $150/mo plus ad spend',
+        ],
+      ],
+    },
+    pricingTitle: 'Goleta SEO pricing',
+    pricingBody:
+      'The Local Lead Plan is $297/mo or $2,970/yr and includes local SEO and on-site SEO when that plan is the fit. There is no setup fee. Cancel anytime with 30-day written notice. Get started or schedule a call. Phone (805) 307-7600.',
+    nearbyCardSlugs: [
+      'goleta-digital-marketing',
+      'goleta-web-design',
+      'goleta-google-ads',
+      'santa-barbara-seo',
+      'santa-ynez-valley-seo',
+      'montecito-seo',
+    ],
     intro:
       'If you sell in Goleta, the three-pack for a Hollister or Marketplace query is often the whole game. Someone searching from Ellwood, Old Town, or a campus apartment is looking at Maps first. The blue links under that pack still matter for research-heavy work and for B2B buyers in the tech and industrial corridor. They are the second screen for a same-day plumber or a lunch stop.\n\nThis page stays on ranking mechanics. Categories, reviews, proximity, and on-site relevance, with Goleta\'s actual competition in view. Santa Barbara Marketing Co. will not sell you a downtown Santa Barbara pack from an Old Town pin. We will tell you which Goleta packs you can enter and which organic pages are worth writing.',
     marketProfile:
@@ -567,7 +607,7 @@ export const batch1Locations: Location[] = [
       {
         question: 'How do we start SEO work together?',
         answer:
-          'Book a call or email info@sbmc.io. We audit the pack and the site first. The Local Lead Plan is $297/mo or $2,970/yr and includes local SEO and on-site SEO. Cancel anytime with 30-day written notice. Call (805) 307-7600 if you prefer the phone.',
+          'Get started or schedule a call, or email info@sbmc.io. We audit the pack and the site first. The Local Lead Plan is $297/mo or $2,970/yr and includes local SEO and on-site SEO. Cancel anytime with 30-day written notice. Call (805) 307-7600 if you prefer the phone.',
         category: 'working-together',
       },
     ],
@@ -577,13 +617,14 @@ export const batch1Locations: Location[] = [
       { label: 'Goleta Google Ads', href: '/goleta-google-ads' },
       { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
       { label: 'Santa Barbara digital marketing', href: '/santa-barbara-digital-marketing' },
-      { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
+      { label: 'Montecito SEO', href: '/montecito-seo' },
+      { label: 'Google review management', href: '/services/review-management' },
+      { label: 'AI search optimization', href: '/services/ai-search-optimization' },
     ],
     relatedResources: [
       'how-to-rank-in-google-maps',
       'google-business-profile-optimization',
     ],
-    dateModified: '2026-11-22',
   },
   {
     slug: 'goleta-web-design',

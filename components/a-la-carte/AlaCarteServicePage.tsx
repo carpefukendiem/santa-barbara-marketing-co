@@ -3,6 +3,7 @@ import { ALaCartePayButton } from '@/components/a-la-carte/ALaCartePayButton';
 import { AlaCarteHeroGraphic } from '@/components/a-la-carte/AlaCarteHeroGraphics';
 import { ALaCarteVisualShowcase } from '@/components/a-la-carte/ALaCarteVisualShowcase';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { Reveal } from '@/components/ui/Reveal';
@@ -102,6 +103,7 @@ export function AlaCarteServicePage({
       </section>
 
       <ALaCarteVisualShowcase service={service} />
+      <IntentNotes path={service.href} />
 
       <section className={styles.section} aria-labelledby={`${service.slug}-proof`}>
         <div className={styles.wrap}>

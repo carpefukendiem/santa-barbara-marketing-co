@@ -88,7 +88,7 @@ export const batch5Locations: Location[] = [
     nearbyLinks: [
       { label: 'Santa Ynez Valley digital marketing', href: '/santa-ynez-valley-digital-marketing' },
       { label: 'Santa Ynez Valley web design', href: '/santa-ynez-valley-web-design' },
-      { label: 'Winery marketing', href: '/industries/wineries' },
+      { label: 'Santa Ynez Valley winery SEO', href: '/industries/wineries' },
       { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
       { label: 'Local SEO services', href: '/services/local-seo' },
     ],

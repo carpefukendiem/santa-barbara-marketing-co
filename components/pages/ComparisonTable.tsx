@@ -11,15 +11,19 @@ export function ComparisonTable({
   return (
     <div className="overflow-x-auto border border-rule bg-white">
       <table
-        className={`w-full border-collapse text-left ${wide ? 'min-w-[48rem]' : 'min-w-[36rem]'}`}
+        className={`w-full table-fixed border-collapse text-left ${wide ? 'md:min-w-[48rem]' : ''}`}
       >
-        <caption className="border-b border-rule bg-cream px-5 py-4 text-left text-lg font-medium text-navy">
+        <caption className="border-b border-rule bg-cream px-4 py-4 text-left text-lg font-medium text-navy md:px-5">
           {caption}
         </caption>
         <thead>
           <tr className="bg-navy text-cream">
             {columns.map((column) => (
-              <th key={column} scope="col" className="px-5 py-3 text-base font-medium">
+              <th
+                key={column}
+                scope="col"
+                className="break-words px-2 py-3 text-[15px] font-medium leading-snug md:px-5 md:text-base"
+              >
                 {column}
               </th>
             ))}
@@ -33,14 +37,14 @@ export function ComparisonTable({
                   <th
                     key={`${row[0]}-${index}`}
                     scope="row"
-                    className="px-5 py-4 text-base font-medium text-navy"
+                    className="break-words px-2 py-3 text-[15px] font-medium leading-snug text-navy md:px-5 md:py-4 md:text-base"
                   >
                     {cell}
                   </th>
                 ) : (
                   <td
                     key={`${row[0]}-${index}`}
-                    className="px-5 py-4 text-base leading-relaxed text-ink"
+                    className="break-words px-2 py-3 text-[15px] leading-relaxed text-ink md:px-5 md:py-4 md:text-base"
                   >
                     {cell}
                   </td>

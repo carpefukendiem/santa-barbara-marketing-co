@@ -49,6 +49,13 @@ export type Location = {
     columns: [string, string, string];
     rows: Array<[string, string, string]>;
   };
+  /** Exact-target H2 for the owner page. */
+  ownerH2?: string;
+  ownerH2Body?: string;
+  pricingTitle?: string;
+  pricingBody?: string;
+  /** When set, nearby cards use these location slugs instead of every overview. */
+  nearbyCardSlugs?: string[];
 };
 
 export const locations: Location[] = [
@@ -388,7 +395,7 @@ export const locations: Location[] = [
       { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
       { label: 'Local SEO services', href: '/services/local-seo' },
       { label: 'Organic SEO services', href: '/services/seo' },
-      { label: 'Goleta SEO', href: '/goleta-seo' },
+      { label: 'Goleta SEO company', href: '/goleta-seo' },
       { label: 'Montecito SEO', href: '/montecito-seo' },
       { label: 'Carpinteria SEO', href: '/carpinteria-seo' },
     ],
@@ -558,13 +565,50 @@ export const locations: Location[] = [
     pageType: 'google-ads',
     metaTitle: 'Santa Barbara Google Ads Agency',
     metaDescription:
-      'Santa Barbara Google Ads and AdWords agency. Seasonal demand, costly clicks, and hire-intent search. Management $150/mo plus ad spend. Book a call.',
-    h1: 'Santa Barbara Google Ads agency for AdWords and hire-intent search',
+      'Santa Barbara Google Ads and AdWords agency. Seasonal demand, costly clicks, and hire-intent search. Management $150/mo plus ad spend. Get started.',
+    h1: 'Santa Barbara Google Ads',
+    dateModified: '2026-12-23',
     heroLede:
       'Clicks in Santa Barbara are easy to buy and easy to waste. Visitor curiosity, seasonal spikes, and broad match on pretty keywords will spend a budget before a single qualified call lands.',
     heroImage: heroes.santaBarbaraGoogleAds,
+    answerFirst:
+      'Santa Barbara Google Ads management at Santa Barbara Marketing Co is Google advertising for hire-intent search in this city, including queries that still say AdWords. Management is $150/mo plus the ad spend you pay Google, or the work can sit beside The Local Lead Plan at $297/mo or $2,970/yr. The office is 10 E Yanonali St Ste 150, Santa Barbara, CA 93101.',
+    ownerH2: 'Google advertising and AdWords for Santa Barbara businesses',
+    ownerH2Body:
+      'Google advertising is the paid search work on this page. AdWords is the older product name many owners still type. The account Google runs today is Google Ads. We manage that account for Santa Barbara businesses that need a call or a booking, with geo, negatives, and tracking that can tell a qualified conversation from a tourist click.',
+    workSlugs: ['101-jiu-jitsu-kickboxing', 'donahue-inspection'],
+    comparison: {
+      caption: 'Santa Barbara Google Ads management versus a typical agency retainer',
+      columns: ['Item', 'Santa Barbara Marketing Co', 'Typical agency retainer'],
+      rows: [
+        [
+          'Management fee',
+          '$150/mo plus ad spend, or scoped with The Local Lead Plan',
+          'Often $1,000 to $3,000/mo for local Search, or a percent of spend',
+        ],
+        [
+          'Ad spend',
+          'Paid directly to Google. You own the account.',
+          'Sometimes blended into one muddy ads package',
+        ],
+        [
+          'What the fee covers',
+          'Structure, geo, negatives, tracking, and a monthly report',
+          'Varies. Ask for the split before you compare a single number.',
+        ],
+      ],
+    },
+    pricingTitle: 'Santa Barbara Google Ads pricing',
+    pricingBody:
+      'Google Ads management is $150/mo. You pay Google for the clicks. There is no setup fee. The Local Lead Plan is $297/mo or $2,970/yr for the website, local SEO, and follow-up system. Ads sit beside that plan unless we write them in. Cancel anytime with 30-day written notice. Get started or schedule a call.',
+    nearbyCardSlugs: [
+      'goleta-google-ads',
+      'santa-barbara-advertising-agency',
+      'santa-barbara-digital-marketing',
+      'central-coast-marketing',
+    ],
     intro:
-      'Paid search in this city looks busy in the dashboard and quiet on the phone when the account is aimed at the wrong people. Someone in another county planning a vacation next fall will click a restaurant ad. Someone on State Street tonight will too. Only one of those clicks should have been eligible. Home-service ads collect the same kind of waste when "Santa Barbara" is treated as a vanity geo and the campaign also shows in cities you will never drive to.\n\nWe build and manage Google Ads for businesses that need a call or a booking this week, with tracking that can tell the difference. Media spend goes to Google. Our fee is for structure, creative, negative keywords, and the honesty to pause what is not producing work.',
+      'Paid search in this city looks busy in the dashboard and quiet on the phone when the account is aimed at the wrong people. Someone in another county planning a vacation next fall will click a restaurant ad. Someone on State Street tonight will too. Only one of those clicks should have been eligible. Home-service ads collect the same kind of waste when "Santa Barbara" is treated as a vanity geo and the campaign also shows in cities you will never drive to.\n\nWe build and manage Google Ads for businesses that need a call or a booking this week, with tracking that can tell the difference. Google advertising here means Search campaigns aimed at hire intent, not a display leftover. People still search AdWords when they mean this product. Media spend goes to Google. Our fee is for structure, creative, negative keywords, and the honesty to pause what is not producing work.',
     marketProfile:
       'Cost per click in Santa Barbara follows intent, not scenery. Emergency trades, legal, medical, and some home services bid in a more expensive auction because the job value is high and the searcher is ready. Hospitality terms look cheaper until you notice they are soaked with researchers, bargain hunters, and people who will never leave the hotel website. We do not quote a citywide average CPC here because that number would be a fiction. We look at your category, your close rate, and what a qualified call is worth, then we set a budget that can actually learn.\n\nSeasonality is a bid problem as much as a staffing problem. Fiesta, Summer Solstice, graduation weekends, and the summer visitor peak inflate auctions for anything a tourist might want. A restaurant that leaves "open now" bids flat during those weeks goes invisible. A plumber who bids on "Santa Barbara vacation" is buying noise. We write the calendar into the campaigns. Dayparting, bid adjustments, and paused ad groups keep you from paying for January traffic with an August brain, and the reverse.\n\nGeo targeting is where local accounts usually leak. A radius around downtown will still show to people passing through on the 101 who are not your customer. A "presence or interest" setting will show to people in other states who have Santa Barbara on a mood board. For most service businesses we target people who are in the area (or a tight set of zips), and we exclude the queries that mean trip planning. For hotels and true visitor offers we widen on purpose, with landing pages that match a future stay, and we still keep a separate campaign for same-day local demand.\n\nBrand campaigns defend your name when competitors bid on it, which they will. Non-brand campaigns do the expensive work. Mixing them in one ad group is how you congratulate yourself for ranking on your own name while category terms go to a cleaner account. We split them. Paid traffic goes to a page that loads and asks for the call, never to a homepage that still thinks it is a brochure.',
     neighborhoods: [
@@ -850,7 +894,7 @@ export const locations: Location[] = [
       { label: 'Santa Barbara digital marketing', href: '/santa-barbara-digital-marketing' },
       { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
       { label: 'Carpinteria digital marketing', href: '/carpinteria-digital-marketing' },
-      { label: 'Goleta SEO', href: '/goleta-seo' },
+      { label: 'Goleta SEO company', href: '/goleta-seo' },
       { label: 'Goleta web design', href: '/goleta-web-design' },
       { label: 'Goleta Google Ads', href: '/goleta-google-ads' },
       { label: 'Santa Maria digital marketing', href: '/santa-maria-digital-marketing' },

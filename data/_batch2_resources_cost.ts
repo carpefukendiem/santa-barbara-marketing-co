@@ -96,7 +96,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `Presence versus interest targeting changes who you pay for. A downtown restaurant may want visitors planning from out of town. A Goleta HVAC company usually wants people physically in the service area. <a href="/santa-barbara-google-ads">Santa Barbara Google Ads</a> work is not interchangeable with a radius that swallows Ventura or a "Santa Barbara interest" setting that bills tourists who will never book a water heater. User location reports tell the truth. Tight geo is often the cheapest optimization you can make.`,
+        html: `Presence versus interest targeting changes who you pay for. A downtown restaurant may want visitors planning from out of town. A Goleta HVAC company usually wants people physically in the service area. <a href="/santa-barbara-google-ads">Santa Barbara Google Ads management</a> work is not interchangeable with a radius that swallows Ventura or a "Santa Barbara interest" setting that bills tourists who will never book a water heater. User location reports tell the truth. Tight geo is often the cheapest optimization you can make.`,
       },
       {
         type: 'h3',
@@ -154,7 +154,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
       },
       {
         type: 'p',
-        html: `Santa Barbara Marketing Co. prices Google Ads work by scope after we see the category, the geo, and the page that will take the click. We do not publish a fake county average to win an RFP. Media spend remains separate from any management fee. The Local Lead Plan is $297/mo, or $2,970/yr, and covers the website, local SEO, and follow-up system. Paid search management is an add-on when Search is the right next dollar. If you want a straight look at an existing account or a greenfield budget, <a href="/book-a-call">book a 20-minute call</a>. Email info@sbmc.io or call (805) 307-7600. Bring access if you have it. We will tell you whether the first dollar belongs in media, the page, or the phone path.`,
+        html: `Santa Barbara Marketing Co. prices Google Ads work by scope after we see the category, the geo, and the page that will take the click. We do not publish a fake county average to win an RFP. Media spend remains separate from any management fee. The city offer for that work is <a href="/santa-barbara-google-ads">Santa Barbara Google Ads management</a>. The Local Lead Plan is $297/mo, or $2,970/yr, and covers the website, local SEO, and follow-up system. Paid search management is an add-on when Search is the right next dollar. If you want a straight look at an existing account or a greenfield budget, <a href="/book-a-call">schedule a call</a>. Email info@sbmc.io or call (805) 307-7600. Bring access if you have it. We will tell you whether the first dollar belongs in media, the page, or the phone path.`,
       },
       {
         type: 'takeaways',

@@ -35,7 +35,7 @@ export const howToGetMoreGoogleReviews: Resource & { faqs: FaqItem[] } = {
     },
     {
       type: 'p',
-      html: `This guide is for owners and managers in the 805 who need a review process that actually runs. It covers timing, how to share your review link, what staff can say without sounding like a script robot, how to answer good and bad reviews, and the lines you must not cross. We pair this with <a href="/services/google-business-profile">Google Business Profile</a> work and with <a href="/services/review-management">review management</a> when you want the habit installed and kept. There is no magic count of reviews that unlocks the Map Pack. There is a clear way to earn a steady stream of honest ones.`,
+      html: `This guide is for owners and managers in the 805 who need a review process that actually runs. It covers timing, how to share your review link, what staff can say without sounding like a script robot, how to answer good and bad reviews, and the lines you must not cross. We pair this with <a href="/services/google-business-profile">Google Business Profile</a> work and with <a href="/services/review-management">Google review management</a> when you want the habit installed and kept. There is no magic count of reviews that unlocks the Map Pack. There is a clear way to earn a steady stream of honest ones.`,
     },
     {
       type: 'h2',

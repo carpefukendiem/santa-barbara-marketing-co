@@ -26,6 +26,7 @@ const DEDICATED_INDUSTRY_SLUGS = new Set([
   'vacation-rentals',
   'auto-body',
   'financial-advisors',
+  'wineries',
 ]);
 
 export function generateStaticParams() {

@@ -1,5 +1,5 @@
 import type { Location } from './locations';
-import { heroes, photos } from './images';
+import { heroes } from './images';
 
 export const batch4Locations: Location[] = [
   {
@@ -9,14 +9,50 @@ export const batch4Locations: Location[] = [
     metaTitle: 'Central Coast Marketing Agency',
     metaDescription:
       'Central Coast marketing agency for online marketing and Google Ads, from Santa Barbara County to San Luis Obispo. One office, at 10 E Yanonali St.',
-    h1: 'Central Coast marketing agency for online marketing and Google Ads',
-    dateModified: '2026-12-09',
+    h1: 'Central Coast marketing',
+    dateModified: '2026-12-23',
     heroLede:
       'Online marketing on the Central Coast is a set of cities, not one keyword with the town swapped. The office stays in Santa Barbara.',
     heroImage: heroes.centralCoastMarketing,
-    cardImage: photos.hero,
+    cardImage: heroes.centralCoastMarketing,
     answerFirst:
-      'Santa Barbara Marketing Co. is a Central Coast marketing agency based at 10 E Yanonali St Ste 150, Santa Barbara. We cover Santa Barbara County and San Luis Obispo from that office. The Local Lead Plan is $297/mo. Google Ads management is $150/mo plus the ad budget.',
+      'Central Coast marketing at Santa Barbara Marketing Co is the regional hub for websites, local SEO, and Google Ads from Santa Barbara County through San Luis Obispo. The office is 10 E Yanonali St Ste 150, Santa Barbara, CA 93101. The Local Lead Plan is $297/mo or $2,970/yr. Google Ads management is $150/mo plus the ad budget.',
+    ownerH2: 'Central Coast marketing',
+    ownerH2Body:
+      'Central Coast marketing is the regional offer on this URL. City pages keep the local detail. A swapped city name is not a strategy, and a Santa Barbara pin does not inherit a San Luis Obispo ranking. We cover the coast from one office and send each reader to the city page that matches the pin.',
+    workSlugs: ['freds-upholstery', 'gizzmovest', 'mission-sanitation'],
+    comparison: {
+      caption: 'Central Coast marketing versus a city page',
+      columns: ['Search', 'This page', 'Keep separate'],
+      rows: [
+        [
+          'Central Coast marketing',
+          'Regional hub for coverage and the office',
+          'Santa Barbara marketing agency stays the city pillar',
+        ],
+        [
+          'City SEO or web design',
+          'Linked from here',
+          'Goleta, Santa Maria, SLO, and valley pages own those searches',
+        ],
+        [
+          'Google Ads',
+          '$150/mo management plus ad spend',
+          'Central Coast Google Ads stays the ads URL',
+        ],
+      ],
+    },
+    pricingTitle: 'Central Coast marketing pricing',
+    pricingBody:
+      'The Local Lead Plan is $297/mo or $2,970/yr. Google Ads management is $150/mo plus the budget you pay Google. There is no setup fee. Cancel anytime with 30-day written notice. Get started or schedule a call.',
+    nearbyCardSlugs: [
+      'santa-barbara-digital-marketing',
+      'goleta-digital-marketing',
+      'santa-ynez-valley-digital-marketing',
+      'santa-maria-digital-marketing',
+      'lompoc-digital-marketing',
+      'san-luis-obispo-digital-marketing',
+    ],
     sketch: 'coast',
     intro:
       'People still search "online marketing Central Coast" and "Google AdWords Central Coast" when they want a firm that will drive to the job. AdWords is the old product name. The ads are Google Ads. The geography is the real question. Santa Barbara, Goleta, Montecito, Carpinteria, the Santa Ynez Valley, Santa Maria, Lompoc, and San Luis Obispo do not share a customer, a pin, or a weekday.\n\nThis page is the regional hub. Each city keeps its own page because a swapped city name is not a strategy. We do not have a second office in San Luis Obispo. Work north of the county line is run from Santa Barbara, and we say that on the SLO page.',
@@ -111,9 +147,10 @@ export const batch4Locations: Location[] = [
       },
     ],
     nearbyLinks: [
-      { label: 'Goleta', href: '/goleta-digital-marketing' },
-      { label: 'Montecito', href: '/montecito-digital-marketing' },
-      { label: 'Carpinteria', href: '/carpinteria-digital-marketing' },
+      { label: 'Goleta digital marketing', href: '/goleta-digital-marketing' },
+      { label: 'Goleta SEO company', href: '/goleta-seo' },
+      { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
+      { label: 'Carpinteria digital marketing', href: '/carpinteria-digital-marketing' },
       { label: 'Santa Maria SEO', href: '/santa-maria-seo' },
       { label: 'Santa Ynez Valley web design', href: '/santa-ynez-valley-web-design' },
       { label: 'Lompoc SEO', href: '/lompoc-seo' },
@@ -121,6 +158,8 @@ export const batch4Locations: Location[] = [
       { label: 'Google Ads management', href: '/services/google-ads' },
       { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
       { label: 'Santa Barbara web design', href: '/santa-barbara-web-design' },
+      { label: 'Spanish-language marketing in Santa Barbara', href: '/services/spanish-language-marketing' },
+      { label: 'AI search optimization', href: '/services/ai-search-optimization' },
       { label: 'All service areas', href: '/service-areas' },
       {
         label: 'Small business marketing costs for 2027',

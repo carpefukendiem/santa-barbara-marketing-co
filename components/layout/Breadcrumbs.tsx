@@ -20,17 +20,13 @@ export function Breadcrumbs({
     <nav
       aria-label="Breadcrumb"
       className={cn(
-        'min-w-0 max-w-full font-mono text-[13px] uppercase tracking-[0.12em] sm:text-[12px] sm:tracking-[0.14em]',
+        'min-w-0 max-w-full font-mono text-[14px] uppercase tracking-[0.12em] sm:tracking-[0.14em]',
         light ? 'text-cream' : 'text-stone',
         className,
       )}
     >
-      {/*
-        Single row by default: earlier crumbs do not shrink; the last crumb
-        truncates with ellipsis (min-width:0). flex-wrap only kicks in if the
-        earlier crumbs alone cannot fit the viewport.
-      */}
-      <ol className="flex min-w-0 flex-nowrap items-center gap-x-1.5">
+      {/* Single path breadcrumb. Wraps on small screens so the last crumb stays readable. */}
+      <ol className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
@@ -38,7 +34,7 @@ export function Breadcrumbs({
               key={`${item.label}-${index}`}
               className={cn(
                 'flex items-center gap-1.5',
-                isLast ? 'min-w-0 basis-0 grow' : 'shrink-0',
+                isLast ? 'min-w-0' : 'shrink-0',
               )}
             >
               {item.href && !isLast ? (
@@ -56,8 +52,7 @@ export function Breadcrumbs({
                 <span
                   className={cn(
                     isLast && (light ? 'text-white' : 'text-navy'),
-                    isLast &&
-                      'block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap',
+                    isLast && 'min-w-0',
                   )}
                   title={isLast ? item.label : undefined}
                 >
