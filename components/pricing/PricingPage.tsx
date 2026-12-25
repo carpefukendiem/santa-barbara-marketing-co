@@ -443,6 +443,12 @@ export function PricingPage({
             </Link>
             .
           </p>
+          <p className={styles.relatedTools}>
+            Run your own missed-call numbers on the{' '}
+            <Link href="/roi-calculator">ROI calculator</Link>
+            , or{' '}
+            <Link href="/compare">compare SBMC with a typical agency and a DIY builder</Link>.
+          </p>
         </div>
       </section>
 

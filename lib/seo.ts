@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import { absoluteUrl } from './utils';
 
+export type LanguageAlternates = {
+  'en-US'?: string;
+  'es-US'?: string;
+};
+
 export type BuildMetadataInput = {
   title: string;
   description: string;
@@ -10,7 +15,24 @@ export type BuildMetadataInput = {
   imageHeight?: number;
   noIndex?: boolean;
   absoluteTitle?: boolean;
+  locale?: 'en_US' | 'es_US';
+  languages?: LanguageAlternates;
 };
+
+function languageUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  return absoluteUrl(pathOrUrl);
+}
+
+export function languageAlternates(
+  enPath: string,
+  esPath: string,
+): LanguageAlternates {
+  return {
+    'en-US': enPath,
+    'es-US': esPath,
+  };
+}
 
 export function buildMetadata({
   title,
@@ -21,21 +43,35 @@ export function buildMetadata({
   imageHeight,
   noIndex,
   absoluteTitle,
+  locale,
+  languages,
 }: BuildMetadataInput): Metadata {
   const url = absoluteUrl(path);
   const ogImage = image ?? '/images/brand/og-default.png';
+  const languageEntries = languages
+    ? Object.fromEntries(
+        Object.entries(languages)
+          .filter((entry): entry is [string, string] => Boolean(entry[1]))
+          .map(([code, value]) => [code, languageUrl(value)]),
+      )
+    : undefined;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(languageEntries && Object.keys(languageEntries).length > 0
+        ? { languages: languageEntries }
+        : {}),
+    },
     openGraph: {
       type: 'website',
       url,
       siteName: 'Santa Barbara Marketing Co.',
       title,
       description,
-      locale: 'en_US',
+      locale: locale ?? 'en_US',
       images: [
         {
           url: ogImage,
