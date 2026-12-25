@@ -8,6 +8,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { MarketSketch } from '@/components/graphics/MarketSketch';
 import { DualCta } from '@/components/pages/DualCta';
+import { ThemedPage } from '@/components/pages/ThemedPage';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { PlanLinks } from '@/components/seo/PlanLinks';
 import type { MarketSketchVariant } from '@/data/sketches';
@@ -23,6 +24,7 @@ import { getLocation } from '@/data/locations';
 import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { getResource, resourceCategoryLabels, type Resource } from '@/data/resources';
 import { getService, serviceHref, type Service } from '@/data/services';
+import { wave1ServicePage } from '@/data/wave1PageThemes';
 import { pricingPlan } from '@/data/pricing';
 import {
   breadcrumbSchema,
@@ -84,9 +86,10 @@ export function ServicePageContent({ service }: { service: Service }) {
     { label: 'Services', href: '/services' },
     { label: service.shortName },
   ];
+  const wave1 = wave1ServicePage(service.slug);
 
   return (
-    <>
+    <ThemedPage theme={wave1?.theme}>
       <JsonLd
         data={[
           webPageSchema({
@@ -110,12 +113,15 @@ export function ServicePageContent({ service }: { service: Service }) {
       />
 
       <PageHero
-        variant="simple"
+        variant={wave1 ? 'photo' : 'simple'}
         eyebrow={service.eyebrow}
         title={service.h1}
         accent={accentWord(service.h1)}
         subhead={service.heroLede}
         breadcrumbs={crumbs}
+        image={wave1?.image}
+        proof={Boolean(wave1)}
+        theme={wave1?.theme}
         primaryCta={standardPrimaryCta}
         secondaryCta={standardSecondaryCta}
       />
@@ -308,6 +314,6 @@ export function ServicePageContent({ service }: { service: Service }) {
           </Reveal>
         </Section>
       ) : null}
-    </>
+    </ThemedPage>
   );
 }

@@ -7,6 +7,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SealWatermark } from '@/components/ui/SealWatermark';
 import { Breadcrumbs, type Crumb } from '@/components/layout/Breadcrumbs';
 import type { SiteImage } from '@/data/images';
+import type { PageTheme } from '@/data/wave1PageThemes';
 import {
   standardPrimaryCta,
   standardSecondaryCta,
@@ -41,6 +42,8 @@ type PageHeroProps = {
   overlay?: boolean;
   /** Show a 4:3 proof board in full, with no edge crop. */
   proof?: boolean;
+  /** Optional vertical theme. Pages without a theme keep the default navy hero. */
+  theme?: PageTheme;
 };
 
 function HeroCopy({
@@ -131,6 +134,7 @@ export function PageHero({
   tightMobile = false,
   overlay = true,
   proof = false,
+  theme,
 }: PageHeroProps) {
   const resolvedCta = primaryCta === undefined ? standardPrimaryCta : primaryCta;
   const resolvedSecondaryCta =
@@ -153,20 +157,58 @@ export function PageHero({
     return (
       <section
         className={cn(
-          'hero-pad hero-proof relative overflow-hidden bg-navy',
+          'hero-pad hero-proof relative overflow-hidden',
+          theme ? 'page-hero-themed' : 'bg-navy',
           overlay && 'hero-overlay',
         )}
+        data-page-theme={theme}
       >
         <div className="relative z-[1] mx-auto max-w-[1440px] px-6 pb-24 lg:px-14 lg:pb-16">
           <Breadcrumbs items={breadcrumbs} light className="pt-4" />
-          <div className="mt-5 grid items-start gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-center lg:gap-10 xl:gap-14">
-            <Reveal className="min-w-0">
-              <HeroCopy {...copyProps} omitBreadcrumbs />
-            </Reveal>
-            <div className="min-w-0 p-1 sm:p-1.5 lg:pt-1 lg:pr-0 lg:pb-2 lg:pl-2">
-              <ProofHeroVisual image={image} />
+          {theme ? (
+            <div className="mt-5 grid items-start gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-center lg:gap-10 xl:gap-14">
+              <Reveal className="order-1 min-w-0 lg:col-start-1 lg:row-start-1">
+                <Heading
+                  as="h1"
+                  className="mt-5 max-w-full min-w-0 !text-cream drop-shadow-[0_1px_12px_rgba(11,31,51,0.45)] sm:mt-6 [&_em]:!text-ochre"
+                  accent={lastWord}
+                >
+                  {title}
+                </Heading>
+              </Reveal>
+              <div className="order-2 min-w-0 p-1 sm:p-1.5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-1 lg:pr-0 lg:pb-2 lg:pl-2">
+                <ProofHeroVisual image={image} />
+              </div>
+              <Reveal className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
+                {subhead ? (
+                  <p className="mt-3 max-w-xl text-base leading-[1.6] text-cream sm:mt-5 sm:text-lg">
+                    {subhead}
+                  </p>
+                ) : null}
+                {resolvedCta || resolvedSecondaryCta ? (
+                  <div className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4">
+                    {resolvedCta ? (
+                      <Button href={resolvedCta.href}>{resolvedCta.label}</Button>
+                    ) : null}
+                    {resolvedSecondaryCta ? (
+                      <Button variant="ghost" tone="dark" href={resolvedSecondaryCta.href}>
+                        {resolvedSecondaryCta.label}
+                      </Button>
+                    ) : null}
+                  </div>
+                ) : null}
+              </Reveal>
             </div>
-          </div>
+          ) : (
+            <div className="mt-5 grid items-start gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-center lg:gap-10 xl:gap-14">
+              <Reveal className="min-w-0">
+                <HeroCopy {...copyProps} omitBreadcrumbs />
+              </Reveal>
+              <div className="min-w-0 p-1 sm:p-1.5 lg:pt-1 lg:pr-0 lg:pb-2 lg:pl-2">
+                <ProofHeroVisual image={image} />
+              </div>
+            </div>
+          )}
         </div>
       </section>
     );
@@ -175,11 +217,13 @@ export function PageHero({
   return (
     <section
       className={cn(
-        'hero-pad relative overflow-hidden bg-navy',
+        'hero-pad relative overflow-hidden',
+        theme ? 'page-hero-themed' : 'bg-navy',
         overlay && 'hero-overlay',
         compact && 'hero-pad-compact',
         !compact && 'md:min-h-[56vh]',
       )}
+      data-page-theme={theme}
     >
       {showPhoto && image ? (
         <div className="pointer-events-none absolute inset-0">
