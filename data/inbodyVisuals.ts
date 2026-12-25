@@ -13,7 +13,7 @@ export type BodyVisuals = {
 
 export type InbodyPageVisuals = {
   path: string;
-  kind: 'location' | 'industry';
+  kind: 'location' | 'industry' | 'service';
   slug: string;
   mid: BodyVisual;
   lower: BodyVisual;
@@ -339,8 +339,164 @@ export const INBODY_BATCH2: InbodyPageVisuals[] = [
   },
 ];
 
+export const INBODY_BATCH3: InbodyPageVisuals[] = [
+  {
+    path: '/services/local-seo',
+    kind: 'service',
+    slug: 'local-seo',
+    mid: visual(
+      'lseo-mid.webp',
+      'Spanish arcade sidewalk with Map Pack pins for Downtown, the Funk Zone, and the Mesa, plus a citation consistency card.',
+      'Neighborhood Map Pack coverage with matching name, address, and phone, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'lseo-lower.webp',
+      'Shop owner at a wooden counter beside a CRM card logging Maps calls, direction taps, and saved leads.',
+      'Maps calls and directions logged automatically, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/services/web-design',
+    kind: 'service',
+    slug: 'web-design',
+    mid: visual(
+      'wdes-mid.webp',
+      'Laptop and phone showing a matching site layout on a sunlit desk with a notebook, coffee, and a 99 mobile speed score.',
+      'Custom mobile and desktop builds with a high mobile speed score, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'wdes-lower.webp',
+      'Visitor filling a quote form on a phone at a Santa Barbara patio, with the form lead captured in the CRM.',
+      'A quote request captured from a mobile form, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/services/google-ads',
+    kind: 'service',
+    slug: 'google-ads',
+    mid: visual(
+      'gads-mid.webp',
+      'White cottage with a work van and a sponsored Google Search card for a trusted local Santa Barbara service.',
+      'A top-of-page Search ad with call and website actions, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'gads-lower.webp',
+      'Owner reviewing papers at a laptop beside a verified Google Ads call tracked in the CRM.',
+      'Ad calls verified and booked revenue attributed, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/chiropractors',
+    kind: 'industry',
+    slug: 'chiropractors',
+    mid: visual(
+      'chiro-mid.webp',
+      'Bright chiropractic treatment room overlooking the ocean with a same-week adjustment booked for a new patient.',
+      'A same-week adjustment booked and a reminder sent, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'chiro-lower.webp',
+      'Chiropractor shaking hands with a patient at the front desk beside a five-star review request card.',
+      'A review request sent after the visit, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/accountants-tax-preparers',
+    kind: 'industry',
+    slug: 'accountants-tax-preparers',
+    mid: visual(
+      'acct-mid.webp',
+      'CPA office desk with books, glasses, and a top organic Google result for a Santa Barbara CPA search.',
+      'Local CPA search visibility as the top organic result, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'acct-lower.webp',
+      'Accountant meeting a small business owner over coffee with a tax consult booked in the CRM calendar.',
+      'A tax consult booked and confirmation sent, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/ventura-digital-marketing',
+    kind: 'location',
+    slug: 'ventura-digital-marketing',
+    mid: visual(
+      'vent-dm-mid.webp',
+      'Palm-lined Ventura shopping street with a growth path from Maps to website to CRM follow-up.',
+      'Found on Maps, visited on the website, and followed up, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'vent-dm-lower.webp',
+      'Ventura shop owner answering a phone beside a new lead card from a Midtown Ventura Maps call.',
+      'An inbound Ventura call answered and queued for text follow-up, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/ventura-seo',
+    kind: 'location',
+    slug: 'ventura-seo',
+    mid: visual(
+      'vent-seo-mid.webp',
+      'Ventura Pier and shoreline beside a local rank grid marking first place in Midtown, the Pier, and the East End.',
+      'Local rank coverage across Midtown, the Pier, and the East End, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'vent-seo-lower.webp',
+      'Two field technicians beside a white van on a Ventura street with an organic Google Maps call logged.',
+      'An organic Maps call with no ad spend, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/ojai-digital-marketing',
+    kind: 'location',
+    slug: 'ojai-digital-marketing',
+    mid: visual(
+      'ojai-dm-mid.webp',
+      'Ojai citrus grove and mission-style arcade under the mountains with a Maps card ranking first on Ojai Avenue.',
+      'Ojai Avenue Maps visibility for a local boutique and stays, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'ojai-dm-lower.webp',
+      'Ojai courtyard with olive trees and lounge chairs beside a weekend suite request and a direct booking inquiry.',
+      'A direct booking inquiry captured from a courtyard stay request, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/paso-robles-digital-marketing',
+    kind: 'location',
+    slug: 'paso-robles-digital-marketing',
+    mid: visual(
+      'paso-dm-mid.webp',
+      'Paso Robles vineyard tasting patio with a Google Search card ranking a downtown tasting room first.',
+      'Winery tasting room search visibility in Paso Robles, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'paso-dm-lower.webp',
+      'Downtown Paso Robles park, gazebo, and cafe tables with a reservation and quote logged in the CRM.',
+      'A reservation and quote logged after the visit, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/solvang-digital-marketing',
+    kind: 'location',
+    slug: 'solvang-digital-marketing',
+    mid: visual(
+      'solv-dm-mid.webp',
+      'Danish village bakery street in Solvang with a Maps card ranking first in Solvang and the Santa Ynez Valley.',
+      'Solvang village Maps coverage across the Santa Ynez Valley, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'solv-dm-lower.webp',
+      'Visitor checking a phone in a Solvang courtyard with Directions and Call actions saved to the CRM.',
+      'Directions and call taps captured from a Solvang listing, shown as an illustrative layout.',
+    ),
+  },
+];
+
 const BY_PATH = new Map(
-  [...INBODY_BATCH1, ...INBODY_BATCH2].map((page) => [page.path, page]),
+  [...INBODY_BATCH1, ...INBODY_BATCH2, ...INBODY_BATCH3].map((page) => [
+    page.path,
+    page,
+  ]),
 );
 
 export function inbodyVisualsForPath(path: string): BodyVisuals | undefined {
@@ -355,4 +511,8 @@ export function locationBodyVisuals(slug: string): BodyVisuals | undefined {
 
 export function industryBodyVisuals(slug: string): BodyVisuals | undefined {
   return inbodyVisualsForPath(`/industries/${slug}`);
+}
+
+export function serviceBodyVisuals(slug: string): BodyVisuals | undefined {
+  return inbodyVisualsForPath(`/services/${slug}`);
 }

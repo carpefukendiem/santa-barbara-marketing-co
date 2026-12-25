@@ -7,9 +7,11 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQAccordion } from '@/components/ui/Accordion';
+import { BodyVisualSection } from '@/components/ui/EditorialFigure';
 import { Reveal } from '@/components/ui/Reveal';
 import { getALaCartePageContent } from '@/data/a-la-carte-page-content';
 import { type ALaCarteService } from '@/data/a-la-carte-services';
+import { serviceBodyVisuals } from '@/data/inbodyVisuals';
 import { wave1ServicePage } from '@/data/wave1PageThemes';
 import {
   aLaCarteServiceSchema,
@@ -31,6 +33,7 @@ export function AlaCarteServicePage({
 
   const lightHero = service.theme === 'social-posting';
   const wave1 = wave1ServicePage(service.slug);
+  const bodyVisuals = serviceBodyVisuals(service.slug);
 
   return (
     <div
@@ -202,6 +205,8 @@ export function AlaCarteServicePage({
         </div>
       </section>
 
+      <BodyVisualSection visual={bodyVisuals?.mid} bg="white" />
+
       <section
         className={`${styles.section} ${styles.sectionNavy}`}
         aria-labelledby={`${service.slug}-process`}
@@ -222,6 +227,8 @@ export function AlaCarteServicePage({
           </Reveal>
         </div>
       </section>
+
+      <BodyVisualSection visual={bodyVisuals?.lower} bg="cream" />
 
       <section
         className={`${styles.section} ${styles.sectionAlt}`}

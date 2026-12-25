@@ -2,6 +2,7 @@ import { FAQAccordion } from '@/components/ui/Accordion';
 import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
 import { NumberedList } from '@/components/ui/NumberedList';
+import { BodyVisualSection } from '@/components/ui/EditorialFigure';
 import { PageHero } from '@/components/ui/PageHero';
 import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
@@ -20,6 +21,7 @@ import {
   FREDS_CASE_STUDY_PATH,
   fredsCaseStudyPublished,
 } from '@/data/fredsUpholsteryCaseStudy';
+import { serviceBodyVisuals } from '@/data/inbodyVisuals';
 import { getLocation } from '@/data/locations';
 import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { getResource, resourceCategoryLabels, type Resource } from '@/data/resources';
@@ -87,6 +89,7 @@ export function ServicePageContent({ service }: { service: Service }) {
     { label: service.shortName },
   ];
   const wave1 = wave1ServicePage(service.slug);
+  const bodyVisuals = serviceBodyVisuals(service.slug);
 
   return (
     <ThemedPage theme={wave1?.theme}>
@@ -181,6 +184,8 @@ export function ServicePageContent({ service }: { service: Service }) {
           </Reveal>
         </Section>
       ) : null}
+
+      <BodyVisualSection visual={bodyVisuals?.mid} bg="white" />
 
       <Section>
         <Reveal>
@@ -277,6 +282,8 @@ export function ServicePageContent({ service }: { service: Service }) {
           </Reveal>
         </Section>
       ) : null}
+
+      <BodyVisualSection visual={bodyVisuals?.lower} bg="cream" />
 
       {service.faqs.length > 0 ? (
         <Section bg="sand">
