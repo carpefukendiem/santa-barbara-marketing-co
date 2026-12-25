@@ -41,6 +41,15 @@ const ROUTE_SOURCES = {
   '/terms': ['app/terms/page.tsx'],
   '/accessibility': ['app/accessibility/page.tsx'],
   '/service-areas': ['app/service-areas/page.tsx', 'data/site.ts'],
+  '/es': ['app/es/page.tsx', 'data/es-pages.ts'],
+  '/es/diseno-web-santa-barbara': [
+    'app/es/diseno-web-santa-barbara/page.tsx',
+    'data/es-pages.ts',
+  ],
+  '/es/seo-local-santa-barbara': [
+    'app/es/seo-local-santa-barbara/page.tsx',
+    'data/es-pages.ts',
+  ],
 }
 
 function gitDate(files) {

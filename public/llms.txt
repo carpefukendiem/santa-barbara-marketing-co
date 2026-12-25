@@ -45,6 +45,12 @@
 - [Service areas](https://www.sbmc.io/service-areas)
 - [About](https://www.sbmc.io/about)
 - [Contact](https://www.sbmc.io/contact)
+- [Spanish-language marketing](https://www.sbmc.io/services/spanish-language-marketing)
+
+## Spanish pages
+- [Marketing en español en Santa Barbara](https://www.sbmc.io/es)
+- [Diseño web en Santa Barbara](https://www.sbmc.io/es/diseno-web-santa-barbara)
+- [SEO local en Santa Barbara](https://www.sbmc.io/es/seo-local-santa-barbara)
 
 ## City and regional pages
 - [Santa Barbara digital marketing](https://www.sbmc.io/santa-barbara-digital-marketing)

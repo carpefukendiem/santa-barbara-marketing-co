@@ -111,6 +111,14 @@ export function pageLastModified(path: string): Date {
   }
 
   if (
+    path === '/es' ||
+    path === '/es/diseno-web-santa-barbara' ||
+    path === '/es/seo-local-santa-barbara'
+  ) {
+    return fromIsoDate('2026-12-25')
+  }
+
+  if (
     path === '/santa-barbara-ecommerce-web-design' ||
     path === '/santa-barbara-google-maps-seo' ||
     path === '/central-coast-google-ads' ||
