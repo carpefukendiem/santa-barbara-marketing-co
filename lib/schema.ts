@@ -504,6 +504,15 @@ export function webPageSchema(input: {
   };
 }
 
+const CORRIDOR_SERVICE_NAMES: Record<string, string> = {
+  'ventura-digital-marketing': 'Ventura digital marketing',
+  'ventura-seo': 'Ventura SEO company',
+  'ventura-web-design': 'Ventura web design',
+  'ojai-digital-marketing': 'Ojai digital marketing',
+  'paso-robles-digital-marketing': 'Paso Robles digital marketing',
+  'solvang-digital-marketing': 'Solvang digital marketing',
+}
+
 export function locationServiceName(input: {
   slug: string
   city: string
@@ -512,6 +521,10 @@ export function locationServiceName(input: {
 }): string {
   if (input.slug === 'central-coast-marketing') {
     return 'Central Coast marketing'
+  }
+  const corridorName = CORRIDOR_SERVICE_NAMES[input.slug]
+  if (corridorName) {
+    return corridorName
   }
   if (input.pageType === 'overview') {
     return `Website design and local SEO in ${input.city}`

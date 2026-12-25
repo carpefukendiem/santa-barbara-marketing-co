@@ -90,7 +90,11 @@ export function pageLastModified(path: string): Date {
     path.startsWith('/carpinteria-') ||
     path.startsWith('/lompoc-') ||
     path.startsWith('/san-luis-obispo-') ||
-    path.startsWith('/central-coast-')
+    path.startsWith('/central-coast-') ||
+    path.startsWith('/ventura-') ||
+    path.startsWith('/ojai-') ||
+    path.startsWith('/paso-robles-') ||
+    path.startsWith('/solvang-')
   ) {
     if (map['__file__:data/locations.ts']) {
       return new Date(map['__file__:data/locations.ts'])

@@ -19,7 +19,7 @@ import { absoluteUrl } from '@/lib/utils'
 export const metadata = buildMetadata({
   title: 'Service Areas in Santa Barbara County',
   description:
-    'Santa Barbara Marketing Co serves Santa Barbara County, plus San Luis Obispo SEO for businesses in the next county north. Hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, and the Santa Ynez Valley.',
+    'Santa Barbara Marketing Co serves Santa Barbara County, plus Ventura, Ojai, Paso Robles, and San Luis Obispo along the 101. Hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, Solvang, and the Santa Ynez Valley.',
   path: '/service-areas',
 })
 
@@ -27,7 +27,7 @@ const faqs = [
   {
     question: 'Do you only work in downtown Santa Barbara?',
     answer:
-      'No. We are a service-area business covering Santa Barbara County, including North County (Santa Maria, Lompoc, Orcutt, Guadalupe) and the Santa Ynez Valley (Solvang, Buellton, Santa Ynez, Los Olivos, Ballard, Los Alamos).',
+      'No. We are a service-area business covering Santa Barbara County, including North County (Santa Maria, Lompoc, Orcutt, Guadalupe) and the Santa Ynez Valley (Solvang, Buellton, Santa Ynez, Los Olivos, Ballard, Los Alamos). We also write city pages for Ventura, Ojai, and Paso Robles along the 101.',
   },
   {
     question: 'Do you have a walk-in office?',
@@ -70,14 +70,14 @@ export default function ServiceAreasPage() {
         eyebrow="Service areas"
         title="We serve all of Santa Barbara County"
         accent="Santa Barbara County"
-        subhead="From the South Coast to Santa Maria, Lompoc, and the Santa Ynez Valley. One agency, honest geography."
+        subhead="From Ventura and Ojai through the South Coast, the Santa Ynez Valley, Paso Robles, and San Luis Obispo. One agency, honest geography."
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Service Areas' },
         ]}
       />
       <AnswerFirst
-        answer="Santa Barbara Marketing Co is based at 10 E Yanonali St in Santa Barbara and serves businesses across Santa Barbara County. City hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, and the Santa Ynez Valley. San Luis Obispo SEO is a separate page for the next county north. The Local Lead Plan is $297/mo."
+        answer="Santa Barbara Marketing Co is based at 10 E Yanonali St in Santa Barbara and serves businesses across Santa Barbara County. City hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, Solvang, and the Santa Ynez Valley. Ventura, Ojai, Paso Robles, and San Luis Obispo have their own 101 corridor pages. The Local Lead Plan is $297/mo."
         facts={[
           { label: 'Base', value: 'Santa Barbara, CA' },
           { label: 'Coverage', value: 'Santa Barbara County' },
@@ -179,18 +179,26 @@ export default function ServiceAreasPage() {
                           location.slug === 'santa-maria-digital-marketing')
                       )
                     })
-                    const slo =
+                    const corridorHref =
                       place.name === 'San Luis Obispo, CA'
                         ? '/san-luis-obispo-digital-marketing'
-                        : undefined
+                        : place.name === 'Ventura, CA'
+                          ? '/ventura-digital-marketing'
+                          : place.name === 'Ojai, CA'
+                            ? '/ojai-digital-marketing'
+                            : place.name === 'Paso Robles, CA'
+                              ? '/paso-robles-digital-marketing'
+                              : place.name === 'Solvang, CA'
+                                ? '/solvang-digital-marketing'
+                                : undefined
                     return (
                       <li
                         key={place.name}
                         className="mb-2 break-inside-avoid text-ink"
                       >
-                        {hub || slo ? (
+                        {hub || corridorHref ? (
                           <Link
-                            href={slo ?? `/${hub?.slug}`}
+                            href={corridorHref ?? `/${hub?.slug}`}
                             className="text-navy underline-offset-4 hover:underline"
                           >
                             {place.name.replace(', CA', '')}

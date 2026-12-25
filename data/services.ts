@@ -48,6 +48,10 @@ const relatedLocationSlugs: Service['relatedLocations'] = [
   'santa-maria-digital-marketing',
   'lompoc-digital-marketing',
   'santa-ynez-valley-digital-marketing',
+  'ventura-digital-marketing',
+  'ojai-digital-marketing',
+  'paso-robles-digital-marketing',
+  'solvang-digital-marketing',
 ];
 
 export const services: Service[] = [

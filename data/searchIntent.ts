@@ -546,6 +546,108 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
         },
       ],
     },
+    {
+      lead: '101 corridor city pages include',
+      links: [
+        { href: '/ventura-digital-marketing', anchor: 'Ventura digital marketing' },
+        { href: '/paso-robles-digital-marketing', anchor: 'Paso Robles digital marketing' },
+        { href: '/solvang-digital-marketing', anchor: 'Solvang digital marketing' },
+      ],
+    },
+  ],
+  '/ventura-digital-marketing': [
+    {
+      lead: 'Ventura search work lives on',
+      links: [{ href: '/ventura-seo', anchor: 'Ventura SEO company' }],
+    },
+    {
+      lead: 'The Ventura site build lives on',
+      links: [{ href: '/ventura-web-design', anchor: 'Ventura web design' }],
+    },
+    {
+      lead: 'Nearby city pages include',
+      links: [
+        { href: '/carpinteria-digital-marketing', anchor: 'Carpinteria digital marketing' },
+        { href: '/ojai-digital-marketing', anchor: 'Ojai digital marketing' },
+        { href: '/santa-barbara-digital-marketing', anchor: 'Santa Barbara digital marketing' },
+      ],
+    },
+  ],
+  '/ventura-seo': [
+    {
+      lead: 'The Ventura city overview is',
+      links: [{ href: '/ventura-digital-marketing', anchor: 'Ventura digital marketing' }],
+    },
+    {
+      lead: 'Santa Barbara city SEO, separate from Ventura packs, is',
+      links: [{ href: '/santa-barbara-seo', anchor: 'Santa Barbara SEO' }],
+    },
+  ],
+  '/ventura-web-design': [
+    {
+      lead: 'The Ventura city overview is',
+      links: [{ href: '/ventura-digital-marketing', anchor: 'Ventura digital marketing' }],
+    },
+    {
+      lead: 'Santa Barbara city web design, separate from Ventura pages, is',
+      links: [{ href: '/santa-barbara-web-design', anchor: 'Santa Barbara web design' }],
+    },
+  ],
+  '/ojai-digital-marketing': [
+    {
+      lead: 'Nearby 101 city pages include',
+      links: [
+        { href: '/ventura-digital-marketing', anchor: 'Ventura digital marketing' },
+        { href: '/carpinteria-digital-marketing', anchor: 'Carpinteria digital marketing' },
+      ],
+    },
+  ],
+  '/paso-robles-digital-marketing': [
+    {
+      lead: 'Nearby Central Coast city pages include',
+      links: [
+        {
+          href: '/san-luis-obispo-digital-marketing',
+          anchor: 'San Luis Obispo digital marketing',
+        },
+        { href: '/central-coast-marketing', anchor: 'Central Coast marketing' },
+      ],
+    },
+  ],
+  '/solvang-digital-marketing': [
+    {
+      lead: 'The valley hub for Solvang, Buellton, Santa Ynez, and Los Olivos is',
+      links: [
+        {
+          href: '/santa-ynez-valley-digital-marketing',
+          anchor: 'Santa Ynez Valley digital marketing',
+        },
+      ],
+    },
+  ],
+  '/carpinteria-digital-marketing': [
+    {
+      lead: 'South along the 101, the Ventura city page is',
+      links: [{ href: '/ventura-digital-marketing', anchor: 'Ventura digital marketing' }],
+    },
+    {
+      lead: 'Inland from Carpinteria, the Ojai city page is',
+      links: [{ href: '/ojai-digital-marketing', anchor: 'Ojai digital marketing' }],
+    },
+  ],
+  '/santa-ynez-valley-digital-marketing': [
+    {
+      lead: 'The Solvang town page is',
+      links: [{ href: '/solvang-digital-marketing', anchor: 'Solvang digital marketing' }],
+    },
+  ],
+  '/san-luis-obispo-digital-marketing': [
+    {
+      lead: 'North on the 101, the Paso Robles city page is',
+      links: [
+        { href: '/paso-robles-digital-marketing', anchor: 'Paso Robles digital marketing' },
+      ],
+    },
   ],
   '/santa-maria-seo': [
     {
