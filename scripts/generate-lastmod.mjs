@@ -19,6 +19,16 @@ const ROUTE_SOURCES = {
   '/work': ['app/work/page.tsx', 'data/caseStudies.ts'],
   '/resources': ['app/resources/page.tsx', 'data/resources.ts'],
   '/pricing': ['app/pricing/page.tsx', 'data/pricing.ts', 'lib/addons.ts'],
+  '/roi-calculator': [
+    'app/roi-calculator/page.tsx',
+    'components/roi/LocalLeadRoiCalculator.tsx',
+    'lib/roi-calculator.ts',
+  ],
+  '/compare': [
+    'app/compare/page.tsx',
+    'components/compare/CompareExperience.tsx',
+    'data/compare.ts',
+  ],
   '/get-started': ['app/get-started/page.tsx'],
   '/local-lead-plan': ['app/local-lead-plan/page.tsx'],
   '/about': ['app/about/page.tsx'],

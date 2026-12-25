@@ -607,6 +607,31 @@ export function techArticleSchema(input: {
   };
 }
 
+export function webApplicationSchema(input: {
+  path: string;
+  name: string;
+  description: string;
+}): JsonLd {
+  const url = absoluteUrl(input.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: input.name,
+    url,
+    description: input.description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript for live estimates',
+    offers: {
+      '@type': 'Offer',
+      price: 0,
+      priceCurrency: 'USD',
+    },
+    provider: { '@id': businessId() },
+    isPartOf: { '@id': websiteId() },
+  };
+}
+
 /** @deprecated Use businessSchema / sitewideGraph. Kept as alias during migration. */
 export function localBusinessSchema(): JsonLd {
   return businessSchema();
