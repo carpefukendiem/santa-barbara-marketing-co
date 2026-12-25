@@ -67,6 +67,14 @@ const cityCards = [
     slug: 'carpinteria-digital-marketing',
     tagline: 'Carpinteria digital marketing',
   },
+  {
+    slug: 'solvang-digital-marketing',
+    tagline: 'Solvang digital marketing',
+  },
+  {
+    slug: 'paso-robles-digital-marketing',
+    tagline: 'Paso Robles digital marketing',
+  },
 ] as const
 
 export default function WineriesIndustryPage() {

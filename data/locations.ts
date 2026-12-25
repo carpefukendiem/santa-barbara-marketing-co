@@ -7,6 +7,7 @@ import { batch2Locations } from './_batch2_locations';
 import { batch3Locations } from './_batch3_locations';
 import { batch4Locations } from './_batch4_locations';
 import { batch5Locations } from './_batch5_locations';
+import { batch8Locations } from './_batch8_locations';
 
 export type LocationPageType =
   | 'overview'
@@ -225,6 +226,7 @@ export const locations: Location[] = [
       { label: 'Santa Maria digital marketing', href: '/santa-maria-digital-marketing' },
       { label: 'Lompoc digital marketing', href: '/lompoc-digital-marketing' },
       { label: 'Santa Ynez Valley digital marketing', href: '/santa-ynez-valley-digital-marketing' },
+      { label: 'Ventura digital marketing', href: '/ventura-digital-marketing' },
       { label: 'Santa Barbara advertising agency', href: '/santa-barbara-advertising-agency' },
       { label: 'Santa Barbara SEO', href: '/santa-barbara-seo' },
       { label: 'Organic SEO services', href: '/services/seo' },
@@ -1177,6 +1179,8 @@ export const locations: Location[] = [
       { label: 'Montecito digital marketing', href: '/montecito-digital-marketing' },
       { label: 'Carpinteria SEO', href: '/carpinteria-seo' },
       { label: 'Santa Maria digital marketing', href: '/santa-maria-digital-marketing' },
+      { label: 'Ventura digital marketing', href: '/ventura-digital-marketing' },
+      { label: 'Ojai digital marketing', href: '/ojai-digital-marketing' },
     ],
     relatedResources: ['local-seo-santa-barbara'],
   },
@@ -1185,6 +1189,7 @@ export const locations: Location[] = [
   ...batch3Locations,
   ...batch4Locations,
   ...batch5Locations,
+  ...batch8Locations,
 ];
 
 export function getLocation(slug: string): Location | undefined {

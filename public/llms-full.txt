@@ -62,7 +62,7 @@ These services can be booked without starting The Local Lead Plan. Pricing match
 - Schedule a call: https://www.sbmc.io/book-a-call
 
 ## Service area
-Santa Barbara County and the Central Coast, including Santa Barbara, Goleta, Montecito, Carpinteria, Summerland, Isla Vista, Hope Ranch, Santa Maria, Lompoc, Orcutt, Guadalupe, Buellton, Solvang, Santa Ynez, Los Olivos, Ballard, Los Alamos, New Cuyama, and San Luis Obispo.
+Santa Barbara County and the 101 corridor, including Santa Barbara, Goleta, Montecito, Carpinteria, Summerland, Isla Vista, Hope Ranch, Santa Maria, Lompoc, Orcutt, Guadalupe, Buellton, Solvang, Santa Ynez, Los Olivos, Ballard, Los Alamos, New Cuyama, Ventura, Ojai, Paso Robles, and San Luis Obispo.
 
 ## Primary pages
 - https://www.sbmc.io/
@@ -115,6 +115,12 @@ Santa Barbara County and the Central Coast, including Santa Barbara, Goleta, Mon
 - https://www.sbmc.io/san-luis-obispo-digital-marketing
 - https://www.sbmc.io/san-luis-obispo-seo
 - https://www.sbmc.io/san-luis-obispo-web-design
+- https://www.sbmc.io/ventura-digital-marketing
+- https://www.sbmc.io/ventura-seo
+- https://www.sbmc.io/ventura-web-design
+- https://www.sbmc.io/ojai-digital-marketing
+- https://www.sbmc.io/paso-robles-digital-marketing
+- https://www.sbmc.io/solvang-digital-marketing
 - https://www.sbmc.io/central-coast-marketing
 - https://www.sbmc.io/central-coast-google-ads
 

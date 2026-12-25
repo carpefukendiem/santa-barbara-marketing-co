@@ -75,6 +75,12 @@ const PROOF_HERO_SLUGS = new Set([
   'santa-ynez-valley-web-design',
   'lompoc-seo',
   'lompoc-digital-marketing',
+  'ventura-digital-marketing',
+  'ventura-seo',
+  'ventura-web-design',
+  'ojai-digital-marketing',
+  'paso-robles-digital-marketing',
+  'solvang-digital-marketing',
 ]);
 
 const santaBarbaraNav = [
@@ -122,6 +128,12 @@ const taglines: Record<string, string> = {
   'san-luis-obispo-seo': 'San Luis Obispo SEO',
   'central-coast-marketing': 'Central Coast marketing',
   'santa-barbara-seo': 'Santa Barbara SEO',
+  'ventura-digital-marketing': 'Ventura digital marketing',
+  'ventura-seo': 'Ventura SEO company',
+  'ventura-web-design': 'Ventura web design',
+  'ojai-digital-marketing': 'Ojai digital marketing',
+  'paso-robles-digital-marketing': 'Paso Robles digital marketing',
+  'solvang-digital-marketing': 'Solvang digital marketing',
 };
 
 function paragraphs(text: string): string[] {

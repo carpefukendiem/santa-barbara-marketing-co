@@ -77,6 +77,12 @@ const REQUIRED_ROUTES = [
   'https://www.sbmc.io/santa-ynez-valley-digital-marketing',
   'https://www.sbmc.io/lompoc-digital-marketing',
   'https://www.sbmc.io/san-luis-obispo-digital-marketing',
+  'https://www.sbmc.io/ventura-digital-marketing',
+  'https://www.sbmc.io/ventura-seo',
+  'https://www.sbmc.io/ventura-web-design',
+  'https://www.sbmc.io/ojai-digital-marketing',
+  'https://www.sbmc.io/paso-robles-digital-marketing',
+  'https://www.sbmc.io/solvang-digital-marketing',
 ]
 
 function assertFresh(label: string, text: string) {

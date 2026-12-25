@@ -411,6 +411,7 @@ export const batch5Locations: Location[] = [
       { label: 'San Luis Obispo web design', href: '/san-luis-obispo-web-design' },
       { label: 'Central Coast marketing', href: '/central-coast-marketing' },
       { label: 'Central Coast Google Ads', href: '/central-coast-google-ads' },
+      { label: 'Paso Robles digital marketing', href: '/paso-robles-digital-marketing' },
       { label: 'Santa Barbara marketing agency', href: '/santa-barbara-digital-marketing' },
     ],
     relatedResources: ['marketing-agency-cost-santa-barbara', 'seo-vs-google-ads'],

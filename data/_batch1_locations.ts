@@ -291,6 +291,7 @@ export const batch1Locations: Location[] = [
       { label: 'Montecito web design', href: '/montecito-web-design' },
       { label: 'Santa Ynez Valley web design', href: '/santa-ynez-valley-web-design' },
       { label: 'Santa Ynez Valley SEO', href: '/santa-ynez-valley-seo' },
+      { label: 'Solvang digital marketing', href: '/solvang-digital-marketing' },
     ],
     relatedResources: ['marketing-a-restaurant-in-santa-barbara', 'google-ads-for-local-business'],
     dateModified: '2026-11-22',

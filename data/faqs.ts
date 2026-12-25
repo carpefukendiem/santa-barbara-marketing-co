@@ -150,7 +150,7 @@ export const faqs: FaqItem[] = [
     category: 'working-together',
     question: 'Do you work with businesses outside Santa Barbara County?',
     answer:
-      'Sometimes, if the work is a fit. The agency is built around the 805. If you are in Ventura or Santa Ynez and the market maps onto what we already do, we can talk. We will not open a thin city page for a town we do not intend to serve well.',
+      'Yes, along the 101. We write city pages for Ventura, Ojai, Solvang, Paso Robles, and San Luis Obispo, and we still work from 10 E Yanonali St Ste 150 in Santa Barbara. We will not open a thin city page for a town we do not intend to serve well.',
   },
   {
     category: 'free-call',
