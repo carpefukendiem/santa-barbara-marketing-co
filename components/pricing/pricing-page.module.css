@@ -774,6 +774,22 @@
   line-height: normal;
 }
 
+.relatedTools {
+  margin-top: 14px;
+  max-width: 46rem;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.relatedTools a {
+  color: var(--tile, #b8432b);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .stepsSection {
   background: var(--navy);
   color: var(--cream);

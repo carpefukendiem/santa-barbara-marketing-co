@@ -448,6 +448,8 @@ export const footerColumns: FooterColumn[] = [
       { label: 'Process', href: '/process' },
       { label: 'Work', href: '/work' },
       { label: 'Pricing', href: '/pricing' },
+      { label: 'ROI calculator', href: '/roi-calculator' },
+      { label: 'Compare', href: '/compare' },
       { label: 'Local Lead Plan', href: '/local-lead-plan' },
       { label: 'Resources', href: '/resources' },
       { label: 'FAQ', href: '/faq' },

@@ -39,6 +39,8 @@
 - [Industries](https://www.sbmc.io/industries)
 - [Resources](https://www.sbmc.io/resources)
 - [Pricing](https://www.sbmc.io/pricing)
+- [ROI calculator](https://www.sbmc.io/roi-calculator)
+- [Compare](https://www.sbmc.io/compare)
 - [The Local Lead Plan](https://www.sbmc.io/local-lead-plan)
 - [Service areas](https://www.sbmc.io/service-areas)
 - [About](https://www.sbmc.io/about)
