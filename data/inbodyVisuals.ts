@@ -186,7 +186,162 @@ export const INBODY_BATCH1: InbodyPageVisuals[] = [
   },
 ];
 
-const BY_PATH = new Map(INBODY_BATCH1.map((page) => [page.path, page]));
+export const INBODY_BATCH2: InbodyPageVisuals[] = [
+  {
+    path: '/industries/plumbing',
+    kind: 'industry',
+    slug: 'plumbing',
+    mid: visual(
+      'plumb-mid.webp',
+      'Marble bathroom vanity with a Google Maps card ranking an emergency plumber first in Santa Barbara.',
+      'Emergency plumber search visibility on Maps, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'plumb-lower.webp',
+      'Technician shaking hands with a homeowner beside a white van and a same-day dispatch booked card.',
+      'Same-day dispatch booked and a technician assigned, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/hvac',
+    kind: 'industry',
+    slug: 'hvac',
+    mid: visual(
+      'hvac-mid.webp',
+      'Bright coastal living room beside a sponsored Google Search card for AC tune-up and repair in Santa Barbara.',
+      'A high-intent AC repair search with call and booking actions, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'hvac-lower.webp',
+      'Technician and homeowner reviewing a tablet beside cards for a tracked service call, answered visit, and follow-up.',
+      'Service call answered, visit scheduled, and follow-up sent, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/roofing',
+    kind: 'industry',
+    slug: 'roofing',
+    mid: visual(
+      'roof-mid.webp',
+      'Spanish tile roof against the Santa Ynez mountains with a Maps card for a Santa Barbara roofing estimate.',
+      'Roofing estimate visibility in the local Maps pack, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'roof-lower.webp',
+      'Roofer and homeowner reviewing terracotta tiles and shingles beside a confirmed roof inspection card.',
+      'A roof inspection booked and the homeowner notified, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/contractors',
+    kind: 'industry',
+    slug: 'contractors',
+    mid: visual(
+      'contr-mid.webp',
+      'Kitchen remodel plans and hardware on a worktable with a project estimate inquiry saved as a new CRM lead.',
+      'A remodel estimate inquiry captured with plans attached, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'contr-lower.webp',
+      'Finished custom kitchen and living space with a five-star craftsmanship review requested in the CRM.',
+      'A review requested after the remodel is complete, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/electricians',
+    kind: 'industry',
+    slug: 'electricians',
+    mid: visual(
+      'elec-mid.webp',
+      'Modern home hallway with a licensed electrician Maps ranking and a panel upgrade inquiry routed to the CRM.',
+      'Panel upgrade inquiry found on Maps and routed for follow-up, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'elec-lower.webp',
+      'Home EV charger beside a plugged-in car with a quote request logged for same-day follow-up.',
+      'An EV charger quote saved and queued for follow-up, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/auto-repair',
+    kind: 'industry',
+    slug: 'auto-repair',
+    mid: visual(
+      'auto-mid.webp',
+      'Technician inspecting an engine in a hillside Santa Barbara shop with a Maps card for local auto repair.',
+      'Local auto repair visibility with call and directions, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'auto-lower.webp',
+      'Advisor handing keys to a customer with an automated oil-change service reminder from the CRM.',
+      'A service reminder sent after pickup so drivers come back on schedule.',
+    ),
+  },
+  {
+    path: '/industries/collision-repair',
+    kind: 'industry',
+    slug: 'collision-repair',
+    mid: visual(
+      'coll-mid.webp',
+      'Blue sedan in a bright body shop beside a mobile card for a free photo estimate.',
+      'Photos sent from a phone for a collision estimate, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'coll-lower.webp',
+      'Silver sedan leaving a Santa Barbara shop at dusk with an insurance and repair status update.',
+      'Insurance and repair status updated after the job, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/real-estate',
+    kind: 'industry',
+    slug: 'real-estate',
+    mid: visual(
+      're-mid.webp',
+      'Montecito luxury home at dusk with a private showing requested for Saturday afternoon.',
+      'A private showing requested and saved, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      're-lower.webp',
+      'Agent meeting buyers over coffee with an open-house follow-up card routing the buyer lead.',
+      'Open-house buyer leads captured and routed in seconds, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/hotels-lodging',
+    kind: 'industry',
+    slug: 'hotels-lodging',
+    mid: visual(
+      'hotel-mid.webp',
+      'Boutique hotel pool terrace with a direct booking card saved without an OTA fee.',
+      'A direct hotel booking saved without an OTA fee, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'hotel-lower.webp',
+      'Boutique hotel front desk with lemons, olive branches, and a guest inquiry card from the CRM.',
+      'A guest inquiry captured at the front desk, shown as an illustrative layout.',
+    ),
+  },
+  {
+    path: '/industries/wedding-event-venues',
+    kind: 'industry',
+    slug: 'wedding-event-venues',
+    mid: visual(
+      'wed-mid.webp',
+      'Vineyard wedding ceremony aisle at golden hour with a top Google result for a Santa Barbara venue.',
+      'Wedding venue search visibility for a vineyard estate, shown as an illustrative layout.',
+    ),
+    lower: visual(
+      'wed-lower.webp',
+      'Evening reception table under string lights with a venue tour booked card from the CRM.',
+      'A venue tour booked after the couple finds the estate, shown as an illustrative layout.',
+    ),
+  },
+];
+
+const BY_PATH = new Map(
+  [...INBODY_BATCH1, ...INBODY_BATCH2].map((page) => [page.path, page]),
+);
 
 export function inbodyVisualsForPath(path: string): BodyVisuals | undefined {
   const page = BY_PATH.get(path);

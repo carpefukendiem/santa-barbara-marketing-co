@@ -89,7 +89,7 @@ describe('in-body editorial visuals batch 1', () => {
     }
 
     assert.equal(locationBodyVisuals('santa-barbara-social-media'), undefined)
-    assert.equal(industryBodyVisuals('hotels-lodging'), undefined)
+    assert.equal(industryBodyVisuals('wineries'), undefined)
 
     const locationContent = readFileSync(
       join(ROOT, 'components/sections/LocationPageContent.tsx'),
