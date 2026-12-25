@@ -11,6 +11,7 @@ import { PlanLinks } from '@/components/seo/PlanLinks';
 import { ClientProof } from '@/components/work/ClientProof';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQAccordion } from '@/components/ui/Accordion';
+import { BodyVisualSection } from '@/components/ui/EditorialFigure';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -25,6 +26,7 @@ import { Section } from '@/components/ui/Section';
 import { StaggerReveal } from '@/components/ui/StaggerReveal';
 import cityPageStyles from '@/components/ui/city-page-motion.module.css';
 import { getIndustry } from '@/data/industries';
+import { locationBodyVisuals } from '@/data/inbodyVisuals';
 import { getLocation, locationCardImage, overviewLocations, type Location } from '@/data/locations';
 import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { pricingPlan } from '@/data/pricing';
@@ -202,6 +204,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
 
   const introParagraphs = paragraphs(location.intro);
   const marketParagraphs = paragraphs(location.marketProfile);
+  const bodyVisuals = locationBodyVisuals(location.slug);
   const isSantaBarbara = location.city === 'Santa Barbara';
   const placeLabel =
     location.slug === 'central-coast-marketing' ? 'the Central Coast' : location.city;
@@ -411,6 +414,8 @@ export function LocationPageContent({ slug }: { slug: string }) {
         </Section>
       ) : null}
 
+      <BodyVisualSection visual={bodyVisuals?.mid} bg="white" />
+
       {location.comparison ? (
         <Section bg="white">
           <Reveal>
@@ -524,6 +529,8 @@ export function LocationPageContent({ slug }: { slug: string }) {
           </Reveal>
         </Section>
       ) : null}
+
+      <BodyVisualSection visual={bodyVisuals?.lower} bg="cream" />
 
       {location.faqs.length > 0 ? (
         <Section bg="sand">

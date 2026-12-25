@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { Button } from '@/components/ui/Button';
+import { BodyVisualSection } from '@/components/ui/EditorialFigure';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -19,6 +20,7 @@ import { PlanLinks } from '@/components/seo/PlanLinks';
 import { ClientProof } from '@/components/work/ClientProof';
 import { getResource, resourceCategoryLabels } from '@/data/resources';
 import { getChildIndustries, getIndustry, type Industry } from '@/data/industries';
+import { industryBodyVisuals } from '@/data/inbodyVisuals';
 import { getLocation, locationCardImage } from '@/data/locations';
 import { getService, serviceHref } from '@/data/services';
 import { wave1IndustryPage } from '@/data/wave1PageThemes';
@@ -58,6 +60,7 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
 
   const parent = industry.parent ? getIndustry(industry.parent) : undefined;
   const wave1 = wave1IndustryPage(industry.slug);
+  const bodyVisuals = industryBodyVisuals(industry.slug);
 
   const chips = [
     industry.name,
@@ -132,6 +135,8 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
           </div>
         </Reveal>
       </Section>
+
+      <BodyVisualSection visual={bodyVisuals?.mid} bg="cream" />
 
       {services.length > 0 ? (
         <Section bg="sand">
@@ -263,6 +268,8 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
           </Reveal>
         </Section>
       ) : null}
+
+      <BodyVisualSection visual={bodyVisuals?.lower} bg="white" />
 
       {industry.faqs.length > 0 ? (
         <Section bg="sand">
