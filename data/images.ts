@@ -565,7 +565,7 @@ export const heroes = {
   },
   esHome: {
     src: '/images/heroes/hero-es-home.webp',
-    alt: 'Tablero ilustrativo de inicio en español: sitio con selector EN/ES, ficha en Google Maps de Santa Barbara y bandeja de nuestro CRM con un mensaje y una llamada en español.',
+    alt: 'Ejemplo ilustrativo: dueña de un negocio en Santa Barbara recibe a un cliente en la puerta, con una ficha de Google en primer lugar y un mensaje nuevo en nuestro CRM.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -573,7 +573,7 @@ export const heroes = {
   },
   esDisenoWeb: {
     src: '/images/heroes/hero-es-diseno-web.webp',
-    alt: 'Tablero ilustrativo de diseño web en Santa Barbara: sitio de escritorio y móvil con botones para llamar y pedir cotización, carga rápida y contactos que llegan a nuestro CRM.',
+    alt: 'Ejemplo ilustrativo de diseño web en Santa Barbara: página clara con botones para llamar y pedir cotización, junto a una laptop y un teléfono, con carga rápida y contactos en nuestro CRM.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -581,7 +581,7 @@ export const heroes = {
   },
   esSeoLocal: {
     src: '/images/heroes/hero-es-seo-local.webp',
-    alt: 'Tablero ilustrativo de SEO local en Santa Barbara: Perfil de Empresa en Google con 4.9, mapa de posiciones y nuestro CRM con una llamada y un mensaje desde Google Maps.',
+    alt: 'Ejemplo ilustrativo de SEO local en Santa Barbara: calle con arcos, palmeras y montañas, pines de primer lugar y una ficha de Google con llamada en español hacia nuestro CRM.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
