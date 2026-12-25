@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './page-themes.css';
 
 /* next/font fallback faces use local(Arial) / local(Times New Roman).
    Chrome's local() lookup ignores fontconfig aliases, so those faces fail on

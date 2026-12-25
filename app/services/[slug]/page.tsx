@@ -4,6 +4,7 @@ import { buildMetadata } from '@/lib/seo';
 import { getService, services } from '@/data/services';
 import { getPrintService, printServices } from '@/data/printServices';
 import { getALaCarteService } from '@/data/a-la-carte-services';
+import { wave1ServicePage } from '@/data/wave1PageThemes';
 import { ServicePageContent } from '@/components/sections/ServicePageContent';
 import { PrintServicePageContent } from '@/components/sections/PrintServicePageContent';
 
@@ -48,10 +49,14 @@ export async function generateMetadata({
   if (!service) {
     return { title: 'Service not found' };
   }
+  const wave1 = wave1ServicePage(service.slug);
   return buildMetadata({
     title: service.metaTitle,
     description: service.metaDescription,
     path: `/services/${service.slug}`,
+    image: wave1?.image.src,
+    imageWidth: wave1?.image.width,
+    imageHeight: wave1?.image.height,
   });
 }
 

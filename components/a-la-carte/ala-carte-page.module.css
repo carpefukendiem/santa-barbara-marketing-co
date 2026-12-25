@@ -35,6 +35,13 @@
   --bg: #f4f6f8;
 }
 
+.page[data-theme='google-ads'][data-page-theme='coastal'] {
+  --hero-bg: #0d2438;
+  --signal: #1d5f6b;
+  --signal-2: #7eb0b8;
+  --bg: #f6f1e7;
+}
+
 .page[data-theme='social-ads'] {
   --hero-bg: #1a1018;
   --signal: #e07a5f;
@@ -263,6 +270,26 @@
     grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
     align-items: center;
     gap: 3.5rem;
+  }
+
+  .heroInnerWave1 {
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    grid-template-areas:
+      'head visual'
+      'rest visual';
+    align-items: center;
+  }
+
+  .wave1Head {
+    grid-area: head;
+  }
+
+  .wave1Visual {
+    grid-area: visual;
+  }
+
+  .wave1Rest {
+    grid-area: rest;
   }
 }
 
