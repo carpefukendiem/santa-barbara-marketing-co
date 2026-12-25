@@ -39,10 +39,18 @@
 - [Industries](https://www.sbmc.io/industries)
 - [Resources](https://www.sbmc.io/resources)
 - [Pricing](https://www.sbmc.io/pricing)
+- [ROI calculator](https://www.sbmc.io/roi-calculator)
+- [Compare](https://www.sbmc.io/compare)
 - [The Local Lead Plan](https://www.sbmc.io/local-lead-plan)
 - [Service areas](https://www.sbmc.io/service-areas)
 - [About](https://www.sbmc.io/about)
 - [Contact](https://www.sbmc.io/contact)
+- [Spanish-language marketing](https://www.sbmc.io/services/spanish-language-marketing)
+
+## Spanish pages
+- [Marketing en español en Santa Barbara](https://www.sbmc.io/es)
+- [Diseño web en Santa Barbara](https://www.sbmc.io/es/diseno-web-santa-barbara)
+- [SEO local en Santa Barbara](https://www.sbmc.io/es/seo-local-santa-barbara)
 
 ## City and regional pages
 - [Santa Barbara digital marketing](https://www.sbmc.io/santa-barbara-digital-marketing)
@@ -63,3 +71,10 @@
 - [Paso Robles digital marketing](https://www.sbmc.io/paso-robles-digital-marketing)
 - [Solvang digital marketing](https://www.sbmc.io/solvang-digital-marketing)
 - [Central Coast marketing](https://www.sbmc.io/central-coast-marketing)
+
+## High-ticket industry pages
+- [Auto dealership and car rental marketing](https://www.sbmc.io/industries/auto-dealerships-car-rentals)
+- [Tree service SEO and marketing](https://www.sbmc.io/industries/tree-service)
+- [Pool service marketing in Santa Barbara](https://www.sbmc.io/industries/pool-service)
+- [Painting contractor marketing and SEO](https://www.sbmc.io/industries/painters)
+- [Catering marketing and event lead generation](https://www.sbmc.io/industries/catering)

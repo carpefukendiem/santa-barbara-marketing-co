@@ -233,6 +233,11 @@ export const industryLinks: NavLink[] = [
   { label: 'Vacation Rentals', href: '/industries/vacation-rentals' },
   { label: 'Auto Body', href: '/industries/auto-body' },
   { label: 'Financial Advisors', href: '/industries/financial-advisors' },
+  { label: 'Auto Dealerships', href: '/industries/auto-dealerships-car-rentals' },
+  { label: 'Tree Service', href: '/industries/tree-service' },
+  { label: 'Pool Service', href: '/industries/pool-service' },
+  { label: 'Painters', href: '/industries/painters' },
+  { label: 'Catering', href: '/industries/catering' },
 ];
 
 export const resourceLinks: NavLink[] = [
@@ -456,6 +461,8 @@ export const footerColumns: FooterColumn[] = [
       { label: 'Process', href: '/process' },
       { label: 'Work', href: '/work' },
       { label: 'Pricing', href: '/pricing' },
+      { label: 'ROI calculator', href: '/roi-calculator' },
+      { label: 'Compare', href: '/compare' },
       { label: 'Local Lead Plan', href: '/local-lead-plan' },
       { label: 'Resources', href: '/resources' },
       { label: 'FAQ', href: '/faq' },

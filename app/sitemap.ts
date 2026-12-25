@@ -33,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/work', 0.7, 'monthly'),
     entry('/resources', 0.6, 'weekly'),
     entry('/pricing', 0.9, 'monthly'),
+    entry('/roi-calculator', 0.8, 'monthly'),
+    entry('/compare', 0.8, 'monthly'),
     entry('/get-started', 0.8, 'monthly'),
     entry('/local-lead-plan', 0.8, 'monthly'),
     entry('/about', 0.7, 'monthly'),
@@ -42,6 +44,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/faq', 0.7, 'monthly'),
     entry('/book-a-call', 0.9, 'monthly'),
     entry('/service-areas', 0.9, 'monthly'),
+    entry('/es', 0.9, 'monthly'),
+    entry('/es/diseno-web-santa-barbara', 0.8, 'monthly'),
+    entry('/es/seo-local-santa-barbara', 0.8, 'monthly'),
     entry('/santa-barbara-ecommerce-web-design', 0.9, 'monthly'),
     entry('/santa-barbara-google-maps-seo', 0.9, 'monthly'),
     entry('/central-coast-google-ads', 0.8, 'monthly'),
@@ -79,6 +84,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/industries/${industry.slug}`, 0.8, 'monthly'),
   );
 
+  const highTicketIndustryEntries = [
+    entry('/industries/auto-dealerships-car-rentals', 0.8, 'monthly'),
+    entry('/industries/tree-service', 0.8, 'monthly'),
+    entry('/industries/pool-service', 0.8, 'monthly'),
+    entry('/industries/painters', 0.8, 'monthly'),
+    entry('/industries/catering', 0.8, 'monthly'),
+  ];
+
   const workEntries = caseStudies
     .filter((study) => !study.isPlaceholder)
     .map((study) => entry(`/work/${study.slug}`, 0.8, 'monthly'));
@@ -93,6 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...serviceEntries,
     ...locationEntries,
     ...industryEntries,
+    ...highTicketIndustryEntries,
     ...workEntries,
     ...resourceEntries,
   ].filter((item) => {

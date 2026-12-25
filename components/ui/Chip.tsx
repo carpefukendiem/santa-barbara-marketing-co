@@ -22,11 +22,15 @@ export function Chip({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} data-chip="" data-chip-dark={dark ? '' : undefined}>
         {children}
       </Link>
     );
   }
 
-  return <span className={classes}>{children}</span>;
+  return (
+    <span className={classes} data-chip="" data-chip-dark={dark ? '' : undefined}>
+      {children}
+    </span>
+  );
 }

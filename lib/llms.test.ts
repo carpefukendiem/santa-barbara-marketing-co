@@ -63,6 +63,8 @@ const REQUIRED_ROUTES = [
   'https://www.sbmc.io/industries',
   'https://www.sbmc.io/resources',
   'https://www.sbmc.io/pricing',
+  'https://www.sbmc.io/roi-calculator',
+  'https://www.sbmc.io/compare',
   'https://www.sbmc.io/local-lead-plan',
   'https://www.sbmc.io/service-areas',
   'https://www.sbmc.io/about',

@@ -1,6 +1,7 @@
 import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
 import { ALaCartePayButton } from '@/components/a-la-carte/ALaCartePayButton';
 import { AlaCarteHeroGraphic } from '@/components/a-la-carte/AlaCarteHeroGraphics';
+import { ProofHeroVisual } from '@/components/ui/ProofHeroVisual';
 import { ALaCarteVisualShowcase } from '@/components/a-la-carte/ALaCarteVisualShowcase';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { IntentNotes } from '@/components/seo/IntentNotes';
@@ -9,6 +10,7 @@ import { FAQAccordion } from '@/components/ui/Accordion';
 import { Reveal } from '@/components/ui/Reveal';
 import { getALaCartePageContent } from '@/data/a-la-carte-page-content';
 import { type ALaCarteService } from '@/data/a-la-carte-services';
+import { wave1ServicePage } from '@/data/wave1PageThemes';
 import {
   aLaCarteServiceSchema,
   breadcrumbSchema,
@@ -28,9 +30,14 @@ export function AlaCarteServicePage({
   }
 
   const lightHero = service.theme === 'social-posting';
+  const wave1 = wave1ServicePage(service.slug);
 
   return (
-    <div className={styles.page} data-theme={service.theme}>
+    <div
+      className={styles.page}
+      data-theme={service.theme}
+      data-page-theme={wave1?.theme}
+    >
       <JsonLd
         data={[
           webPageSchema({
@@ -56,49 +63,102 @@ export function AlaCarteServicePage({
           <div className={styles.pulse} />
           <div className={styles.grain} />
         </div>
-        <div className={styles.heroInner}>
-          <div>
-            <Breadcrumbs
-              light={!lightHero}
-              className="!text-[14px] sm:!text-[14px]"
-              items={[
-                { label: 'Home', href: '/' },
-                { label: 'Services', href: '/services' },
-                { label: service.name },
-              ]}
-            />
-            <h1 id={`${service.slug}-title`}>{service.h1}</h1>
-            <p className={styles.lede}>{service.heroLede}</p>
-            <div className={styles.priceRow}>
-              <div className={styles.priceBlock}>
-                <p>White-glove price</p>
-                <p>{service.priceLabel}</p>
-              </div>
-            </div>
-            <div className={styles.ctaStack}>
-              <div className={styles.ctaRow}>
-                <ALaCartePayButton
-                  serviceSlugs={[service.slug]}
-                  className={styles.primaryCta}
-                  wrapperClassName={styles.ctaPay}
-                >
-                  Pay now
-                </ALaCartePayButton>
-                <AddToBundleButton
-                  slug={service.slug}
-                  tone={lightHero ? 'light' : 'dark'}
-                  addedLabel="Added ✓"
-                  className={styles.heroBundleCta}
+        <div className={wave1 ? `${styles.heroInner} ${styles.heroInnerWave1}` : styles.heroInner}>
+          {wave1 ? (
+            <>
+              <div className={styles.wave1Head}>
+                <Breadcrumbs
+                  light={!lightHero}
+                  className="!text-[14px] sm:!text-[14px]"
+                  items={[
+                    { label: 'Home', href: '/' },
+                    { label: 'Services', href: '/services' },
+                    { label: service.name },
+                  ]}
                 />
+                <h1 id={`${service.slug}-title`}>{service.h1}</h1>
               </div>
-              <p className={styles.disclosure}>{service.billingDisclosure}</p>
-              <p className={styles.disclosure}>{service.postCheckoutNote}</p>
-              <a href="tel:8053077600" className={styles.secondaryCta}>
-                Prefer to talk first? Call (805) 307-7600
-              </a>
-            </div>
-          </div>
-          <AlaCarteHeroGraphic theme={service.theme} />
+              <div className={styles.wave1Visual}>
+                <ProofHeroVisual image={wave1.image} />
+              </div>
+              <div className={styles.wave1Rest}>
+                <p className={styles.lede}>{service.heroLede}</p>
+                <div className={styles.priceRow}>
+                  <div className={styles.priceBlock}>
+                    <p>White-glove price</p>
+                    <p>{service.priceLabel}</p>
+                  </div>
+                </div>
+                <div className={styles.ctaStack}>
+                  <div className={styles.ctaRow}>
+                    <ALaCartePayButton
+                      serviceSlugs={[service.slug]}
+                      className={styles.primaryCta}
+                      wrapperClassName={styles.ctaPay}
+                    >
+                      Pay now
+                    </ALaCartePayButton>
+                    <AddToBundleButton
+                      slug={service.slug}
+                      tone={lightHero ? 'light' : 'dark'}
+                      addedLabel="Added ✓"
+                      className={styles.heroBundleCta}
+                    />
+                  </div>
+                  <p className={styles.disclosure}>{service.billingDisclosure}</p>
+                  <p className={styles.disclosure}>{service.postCheckoutNote}</p>
+                  <a href="tel:8053077600" className={styles.secondaryCta}>
+                    Prefer to talk first? Call (805) 307-7600
+                  </a>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <Breadcrumbs
+                  light={!lightHero}
+                  className="!text-[14px] sm:!text-[14px]"
+                  items={[
+                    { label: 'Home', href: '/' },
+                    { label: 'Services', href: '/services' },
+                    { label: service.name },
+                  ]}
+                />
+                <h1 id={`${service.slug}-title`}>{service.h1}</h1>
+                <p className={styles.lede}>{service.heroLede}</p>
+                <div className={styles.priceRow}>
+                  <div className={styles.priceBlock}>
+                    <p>White-glove price</p>
+                    <p>{service.priceLabel}</p>
+                  </div>
+                </div>
+                <div className={styles.ctaStack}>
+                  <div className={styles.ctaRow}>
+                    <ALaCartePayButton
+                      serviceSlugs={[service.slug]}
+                      className={styles.primaryCta}
+                      wrapperClassName={styles.ctaPay}
+                    >
+                      Pay now
+                    </ALaCartePayButton>
+                    <AddToBundleButton
+                      slug={service.slug}
+                      tone={lightHero ? 'light' : 'dark'}
+                      addedLabel="Added ✓"
+                      className={styles.heroBundleCta}
+                    />
+                  </div>
+                  <p className={styles.disclosure}>{service.billingDisclosure}</p>
+                  <p className={styles.disclosure}>{service.postCheckoutNote}</p>
+                  <a href="tel:8053077600" className={styles.secondaryCta}>
+                    Prefer to talk first? Call (805) 307-7600
+                  </a>
+                </div>
+              </div>
+              <AlaCarteHeroGraphic theme={service.theme} />
+            </>
+          )}
         </div>
       </section>
 

@@ -27,10 +27,12 @@ export function StickyMobileCta() {
   if (HIDDEN_ON.includes(pathname) || pathname.startsWith('/hp/')) return null;
   if (ready && summary.services.length > 0) return null;
 
+  const spanish = pathname === '/es' || pathname.startsWith('/es/');
+
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
       <Button href={standardPrimaryCta.href} className="w-full">
-        {standardPrimaryCta.label}
+        {spanish ? 'Comenzar ahora' : standardPrimaryCta.label}
       </Button>
     </div>
   );

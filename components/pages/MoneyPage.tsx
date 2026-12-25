@@ -43,6 +43,17 @@ export type MoneyPageProps = {
   faqs: Array<{ question: string; answer: string }>
   extraSchema?: JsonLdType[]
   children: ReactNode
+  inLanguage?: string
+  primaryCta?: { href: string; label: string }
+  secondaryCta?: { href: string; label: string }
+  faqHeading?: string
+  ctaHeading?: string
+  ctaSubline?: string
+  ctaLabel?: string
+  summaryLabel?: string
+  comfortableSummary?: boolean
+  showIntentNotes?: boolean
+  languageSwitch?: { href: string; label: string }
 }
 
 export function MoneyPage({
@@ -61,6 +72,17 @@ export function MoneyPage({
   faqs,
   extraSchema = [],
   children,
+  inLanguage,
+  primaryCta = { href: '/get-started', label: 'Get started' },
+  secondaryCta = { href: '/book-a-call', label: 'Schedule a call' },
+  faqHeading = 'Questions owners ask',
+  ctaHeading = 'Ready to put this on a calendar?',
+  ctaSubline = 'Get started on The Local Lead Plan, or schedule a call and we will write the next 90 days.',
+  ctaLabel,
+  summaryLabel,
+  comfortableSummary = false,
+  showIntentNotes = true,
+  languageSwitch,
 }: MoneyPageProps) {
   const url = absoluteUrl(path)
   const crumbSchema = breadcrumbs.map((crumb, index) => ({
@@ -73,16 +95,22 @@ export function MoneyPage({
       <PageScrollProgress />
       <JsonLd
         data={[
-          webPageSchema({ path, name: title, description }),
+          webPageSchema({
+            path,
+            name: title,
+            description,
+            inLanguage,
+          }),
           breadcrumbSchema(crumbSchema),
           serviceSchema({
             name: serviceName,
             serviceType,
             description,
             url,
+            inLanguage,
           }),
-          pageBusinessSchema({ url, description }),
-          faqPageSchema(faqs),
+          pageBusinessSchema({ url, description, inLanguage }),
+          faqPageSchema(faqs, inLanguage),
           ...extraSchema,
         ]}
       />
@@ -95,28 +123,49 @@ export function MoneyPage({
         breadcrumbs={breadcrumbs}
         image={image}
         proof
-        primaryCta={{ href: '/get-started', label: 'Get started' }}
-        secondaryCta={{ href: '/book-a-call', label: 'Schedule a call' }}
+        primaryCta={primaryCta}
+        secondaryCta={secondaryCta}
       />
+      {languageSwitch ? (
+        <div className="border-b border-rule bg-white">
+          <div className="mx-auto flex max-w-[1440px] px-6 py-4 lg:px-14">
+            <Link
+              href={languageSwitch.href}
+              hrefLang="en-US"
+              className="text-base text-ocean underline underline-offset-4"
+            >
+              {languageSwitch.label}
+            </Link>
+          </div>
+        </div>
+      ) : null}
       <Reveal>
-        <AnswerFirst answer={answer} facts={facts} />
+        <AnswerFirst
+          answer={answer}
+          facts={facts}
+          label={summaryLabel}
+          comfortable={comfortableSummary}
+        />
       </Reveal>
-      <IntentNotes path={path} />
+      {showIntentNotes ? <IntentNotes path={path} /> : null}
       {children}
       <Section bg="sand">
         <Reveal>
-          <Heading as="h2">Questions owners ask</Heading>
+          <Heading as="h2">{faqHeading}</Heading>
           <FAQAccordion className="mt-10" items={faqs} revealItems />
           <div className="mt-10">
-            <DualCta />
+            <DualCta
+              primaryLabel={primaryCta.label}
+              secondaryLabel={secondaryCta.label}
+            />
           </div>
         </Reveal>
       </Section>
       <CtaBand
-        heading="Ready to put this on a calendar?"
-        subline="Get started on The Local Lead Plan, or schedule a call and we will write the next 90 days."
-        ctaLabel="Get started"
-        ctaHref="/get-started"
+        heading={ctaHeading}
+        subline={ctaSubline}
+        ctaLabel={ctaLabel ?? primaryCta.label}
+        ctaHref={primaryCta.href}
       />
       </div>
     </>

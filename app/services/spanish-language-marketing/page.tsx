@@ -5,7 +5,7 @@ import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { heroes } from '@/data/images'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, languageAlternates } from '@/lib/seo'
 
 const path = '/services/spanish-language-marketing'
 
@@ -17,6 +17,7 @@ export const metadata = buildMetadata({
   image: heroes.spanishLanguageMarketing.src,
   imageWidth: heroes.spanishLanguageMarketing.width,
   imageHeight: heroes.spanishLanguageMarketing.height,
+  languages: languageAlternates(path, '/es'),
 })
 
 const faqs = [
@@ -149,7 +150,15 @@ export default function SpanishLanguageMarketingPage() {
             30-day written notice. Get started or schedule a call.
           </p>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone">
-            Related reading:{' '}
+            Spanish-language overview:{' '}
+            <Link
+              href="/es"
+              className="text-ocean underline underline-offset-4"
+              hrefLang="es-US"
+            >
+              marketing en español en Santa Barbara
+            </Link>
+            . Related reading:{' '}
             <Link
               href="/resources/bilingual-marketing-guide-central-coast"
               className="text-ocean underline underline-offset-4"

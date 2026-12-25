@@ -38,7 +38,7 @@ import {
 } from '@/lib/schema';
 import { IntentNotes } from '@/components/seo/IntentNotes';
 import { pageBusinessSchema } from '@/lib/pageNap';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, languageAlternates } from '@/lib/seo';
 import { accentWord, absoluteUrl } from '@/lib/utils';
 
 const NEW_CITY_SLUGS = new Set([
@@ -100,6 +100,17 @@ const serviceTypeLabel: Record<Location['pageType'], string> = {
   advertising: 'Advertising',
 };
 
+const LOCATION_LANGUAGE_PAIRS: Record<string, { en: string; es: string }> = {
+  'santa-barbara-web-design': {
+    en: '/santa-barbara-web-design',
+    es: '/es/diseno-web-santa-barbara',
+  },
+  'santa-barbara-seo': {
+    en: '/santa-barbara-seo',
+    es: '/es/seo-local-santa-barbara',
+  },
+};
+
 const taglines: Record<string, string> = {
   'santa-barbara-digital-marketing': 'Santa Barbara marketing agency',
   'goleta-digital-marketing': 'Goleta digital marketing',
@@ -143,6 +154,7 @@ export function generateLocationMetadata(slug: string): Metadata {
       noIndex: true,
     });
   }
+  const languagePair = LOCATION_LANGUAGE_PAIRS[slug];
   return buildMetadata({
     title: location.metaTitle,
     description: location.metaDescription,
@@ -150,6 +162,9 @@ export function generateLocationMetadata(slug: string): Metadata {
     image: PROOF_HERO_SLUGS.has(slug) ? location.heroImage.src : undefined,
     imageWidth: PROOF_HERO_SLUGS.has(slug) ? location.heroImage.width : undefined,
     imageHeight: PROOF_HERO_SLUGS.has(slug) ? location.heroImage.height : undefined,
+    languages: languagePair
+      ? languageAlternates(languagePair.en, languagePair.es)
+      : undefined,
   });
 }
 

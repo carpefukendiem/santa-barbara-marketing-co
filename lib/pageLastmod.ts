@@ -110,6 +110,18 @@ export function pageLastModified(path: string): Date {
       return new Date(map['__file__:data/caseStudies.ts'])
     }
   }
+  if (path === '/roi-calculator' || path === '/compare') {
+    return fromIsoDate('2026-12-25')
+  }
+
+  if (
+    path === '/es' ||
+    path === '/es/diseno-web-santa-barbara' ||
+    path === '/es/seo-local-santa-barbara'
+  ) {
+    return fromIsoDate('2026-12-25')
+  }
+
   if (
     path === '/santa-barbara-ecommerce-web-design' ||
     path === '/santa-barbara-google-maps-seo' ||
@@ -139,6 +151,11 @@ export function pageLastModified(path: string): Date {
     path === '/industries/vacation-rentals' ||
     path === '/industries/auto-body' ||
     path === '/industries/financial-advisors' ||
+    path === '/industries/auto-dealerships-car-rentals' ||
+    path === '/industries/tree-service' ||
+    path === '/industries/pool-service' ||
+    path === '/industries/painters' ||
+    path === '/industries/catering' ||
     path === '/resources/ai-receptionist-cost' ||
     path === '/resources/crm-cost-small-business' ||
     path === '/resources/website-maintenance-cost' ||

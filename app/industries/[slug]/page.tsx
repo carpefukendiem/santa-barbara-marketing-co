@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { IndustryPageContent } from '@/components/sections/IndustryPageContent';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getIndustry, industries } from '@/data/industries';
+import { wave1IndustryPage } from '@/data/wave1PageThemes';
 import {
   breadcrumbSchema,
   faqPageSchema,
@@ -27,6 +28,11 @@ const DEDICATED_INDUSTRY_SLUGS = new Set([
   'auto-body',
   'financial-advisors',
   'wineries',
+  'auto-dealerships-car-rentals',
+  'tree-service',
+  'pool-service',
+  'painters',
+  'catering',
 ]);
 
 export function generateStaticParams() {
@@ -41,10 +47,14 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) return {};
+  const wave1 = wave1IndustryPage(industry.slug);
   return buildMetadata({
     title: industry.metaTitle,
     description: industry.metaDescription,
     path: `/industries/${industry.slug}`,
+    image: wave1?.image.src,
+    imageWidth: wave1?.image.width,
+    imageHeight: wave1?.image.height,
   });
 }
 

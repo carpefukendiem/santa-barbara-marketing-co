@@ -11,6 +11,7 @@ import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { DualCta } from '@/components/pages/DualCta';
+import { ThemedPage } from '@/components/pages/ThemedPage';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { PrintApparelRow } from '@/components/sections/PrintApparelRow';
 import { IntentNotes } from '@/components/seo/IntentNotes';
@@ -20,6 +21,7 @@ import { getResource, resourceCategoryLabels } from '@/data/resources';
 import { getChildIndustries, getIndustry, type Industry } from '@/data/industries';
 import { getLocation, locationCardImage } from '@/data/locations';
 import { getService, serviceHref } from '@/data/services';
+import { wave1IndustryPage } from '@/data/wave1PageThemes';
 import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { serviceLucide } from '@/lib/lucideIcons';
 import { accentWord } from '@/lib/utils';
@@ -55,6 +57,7 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
   });
 
   const parent = industry.parent ? getIndustry(industry.parent) : undefined;
+  const wave1 = wave1IndustryPage(industry.slug);
 
   const chips = [
     industry.name,
@@ -75,14 +78,17 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
   ];
 
   return (
-    <>
+    <ThemedPage theme={wave1?.theme}>
       <PageHero
-        variant="split"
+        variant={wave1 ? 'photo' : 'split'}
         eyebrow={industry.name}
         title={industry.h1}
         accent={accentWord(industry.h1)}
         subhead={industry.heroLede}
         breadcrumbs={breadcrumbs}
+        image={wave1?.image}
+        proof={Boolean(wave1)}
+        theme={wave1?.theme}
         primaryCta={standardPrimaryCta}
         secondaryCta={standardSecondaryCta}
         chips={chips}
@@ -108,7 +114,7 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
                     <p className="mt-4 text-lg text-stone">{problem.body}</p>
                   </div>
                   <div
-                    className={`relative min-h-[200px] overflow-hidden bg-navy p-8 ${
+                    className={`page-theme-panel relative min-h-[200px] overflow-hidden bg-navy p-8 ${
                       flipped ? 'lg:order-1' : ''
                     }`}
                   >
@@ -286,6 +292,6 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
         heading="Get a plan for this vertical."
         subline="A 90-day priority list for your category and city, written by a person."
       />
-    </>
+    </ThemedPage>
   );
 }

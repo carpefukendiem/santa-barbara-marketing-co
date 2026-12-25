@@ -720,6 +720,61 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
       ],
     },
   ],
+  '/industries/auto-repair': [
+    {
+      lead: 'Dealership lots and rental counters have a dedicated page for',
+      links: [
+        {
+          href: '/industries/auto-dealerships-car-rentals',
+          anchor: 'auto dealership and car rental marketing',
+        },
+      ],
+    },
+  ],
+  '/industries/landscaping': [
+    {
+      lead: 'Arborists and tree crews have a dedicated page for',
+      links: [
+        {
+          href: '/industries/tree-service',
+          anchor: 'tree service SEO and marketing',
+        },
+      ],
+    },
+  ],
+  '/industries/home-services': [
+    {
+      lead: 'Weekly pool and spa routes have a dedicated page for',
+      links: [
+        {
+          href: '/industries/pool-service',
+          anchor: 'pool service marketing in Santa Barbara',
+        },
+      ],
+    },
+  ],
+  '/industries/contractors': [
+    {
+      lead: 'Interior and exterior painting crews have a dedicated page for',
+      links: [
+        {
+          href: '/industries/painters',
+          anchor: 'painting contractor marketing and SEO',
+        },
+      ],
+    },
+  ],
+  '/industries/restaurants-hospitality': [
+    {
+      lead: 'Event caterers have a dedicated page for',
+      links: [
+        {
+          href: '/industries/catering',
+          anchor: 'catering marketing and event lead generation',
+        },
+      ],
+    },
+  ],
   '/industries/collision-repair': [
     {
       lead: 'Auto body shop marketing, photo-estimate forms, and SMS lead alerts are on',

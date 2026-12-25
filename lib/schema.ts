@@ -538,6 +538,7 @@ export function serviceSchema(input: {
   description: string;
   url: string;
   areaServed?: ReadonlyArray<{ type: string; name: string }>;
+  inLanguage?: string;
 }): JsonLd {
   return {
     '@context': 'https://schema.org',
@@ -549,6 +550,7 @@ export function serviceSchema(input: {
     provider: { '@id': businessId() },
     areaServed: areaServedNodes(input.areaServed ?? site.areaServed),
     offers: { '@id': localLeadPlanId() },
+    ...(input.inLanguage ? { inLanguage: input.inLanguage } : {}),
   };
 }
 
@@ -569,10 +571,12 @@ export function breadcrumbSchema(
 
 export function faqPageSchema(
   faqs: Array<{ question: string; answer: string }>,
+  inLanguage?: string,
 ): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    ...(inLanguage ? { inLanguage } : {}),
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
@@ -617,6 +621,31 @@ export function techArticleSchema(input: {
   return {
     ...articleSchema(input),
     '@type': 'TechArticle',
+  };
+}
+
+export function webApplicationSchema(input: {
+  path: string;
+  name: string;
+  description: string;
+}): JsonLd {
+  const url = absoluteUrl(input.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: input.name,
+    url,
+    description: input.description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript for live estimates',
+    offers: {
+      '@type': 'Offer',
+      price: 0,
+      priceCurrency: 'USD',
+    },
+    provider: { '@id': businessId() },
+    isPartOf: { '@id': websiteId() },
   };
 }
 

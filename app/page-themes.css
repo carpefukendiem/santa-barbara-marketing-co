@@ -1,0 +1,184 @@
+/* Per-vertical visual themes. Pages without data-page-theme keep default SBMC styling. */
+
+.page-theme-root {
+  background-color: var(--page-surface, var(--cream));
+  overflow-x: clip;
+}
+
+[data-page-theme] {
+  --page-surface: #f7f1e6;
+  --page-surface-alt: #efe6d4;
+  --page-hero-bg: #0b1f33;
+  --page-accent: #b8432b;
+  --page-accent-hover: #a63b25;
+  --page-accent-ink: #8b3a24;
+  --page-divider: rgb(11 31 51 / 0.16);
+  --page-chip-border: rgb(11 31 51 / 0.2);
+  --page-frame-border: rgb(255 255 255 / 0.16);
+  --page-frame-glow: rgb(4 12 22 / 0.38);
+
+  --color-cream: var(--page-surface);
+  --color-sand: var(--page-surface-alt);
+  --color-paper: var(--page-surface);
+  --color-white: #ffffff;
+  --color-tile: var(--page-accent);
+  --color-tile-hover: var(--page-accent-hover);
+  --color-tile-ink: var(--page-accent);
+  --color-ocean: var(--page-accent-ink);
+  --color-ochre-ink: var(--page-accent-ink);
+  --color-rule: var(--page-divider);
+  --color-line: var(--page-divider);
+
+  --cream: var(--page-surface);
+  --sand: var(--page-surface-alt);
+  --bg: var(--page-surface);
+  --tile: var(--page-accent);
+  --tile-hover: var(--page-accent-hover);
+  --tile-ink: var(--page-accent);
+  --ocean: var(--page-accent-ink);
+  --ochre-ink: var(--page-accent-ink);
+  --rule: var(--page-divider);
+  --line: var(--page-divider);
+  --accent: var(--page-accent);
+}
+
+[data-page-theme='hospitality'] {
+  --page-surface: #fbf6ee;
+  --page-surface-alt: #f3e6d4;
+  --page-hero-bg: #3c241c;
+  --page-accent: #9a3f2a;
+  --page-accent-hover: #823424;
+  --page-accent-ink: #7a341f;
+  --page-divider: rgb(122 52 31 / 0.2);
+  --page-chip-border: rgb(79 92 56 / 0.38);
+  --page-frame-border: rgb(196 122 74 / 0.45);
+  --page-frame-glow: rgb(60 36 28 / 0.42);
+}
+
+[data-page-theme='medical'] {
+  --page-surface: #f3f7f6;
+  --page-surface-alt: #e5eeeb;
+  --page-hero-bg: #14332f;
+  --page-accent: #1b655c;
+  --page-accent-hover: #155249;
+  --page-accent-ink: #155249;
+  --page-divider: rgb(21 82 73 / 0.2);
+  --page-chip-border: rgb(27 101 92 / 0.32);
+  --page-frame-border: rgb(126 184 174 / 0.5);
+  --page-frame-glow: rgb(20 51 47 / 0.4);
+}
+
+[data-page-theme='luxury'] {
+  --page-surface: #f6f1e8;
+  --page-surface-alt: #ebe3d4;
+  --page-hero-bg: #1c1a17;
+  --page-accent: #7a5b22;
+  --page-accent-hover: #654b1c;
+  --page-accent-ink: #654b1c;
+  --page-divider: rgb(101 75 28 / 0.22);
+  --page-chip-border: rgb(122 91 34 / 0.34);
+  --page-frame-border: rgb(196 163 90 / 0.48);
+  --page-frame-glow: rgb(28 26 23 / 0.46);
+}
+
+[data-page-theme='editorial'] {
+  --page-surface: #f7f3ec;
+  --page-surface-alt: #ece4d6;
+  --page-hero-bg: #24211c;
+  --page-accent: #6e4e32;
+  --page-accent-hover: #5a3f28;
+  --page-accent-ink: #5a3f28;
+  --page-divider: rgb(90 63 40 / 0.2);
+  --page-chip-border: rgb(110 78 50 / 0.32);
+  --page-frame-border: rgb(176 148 112 / 0.46);
+  --page-frame-glow: rgb(36 33 28 / 0.44);
+}
+
+[data-page-theme='trades'] {
+  --page-surface: #f4f0e8;
+  --page-surface-alt: #e6e0d4;
+  --page-hero-bg: #2a3338;
+  --page-accent: #8f4728;
+  --page-accent-hover: #763a20;
+  --page-accent-ink: #763a20;
+  --page-divider: rgb(42 51 56 / 0.2);
+  --page-chip-border: rgb(143 71 40 / 0.34);
+  --page-frame-border: rgb(184 112 72 / 0.46);
+  --page-frame-glow: rgb(42 51 56 / 0.44);
+}
+
+[data-page-theme='automotive'] {
+  --page-surface: #f2f3f5;
+  --page-surface-alt: #e4e7eb;
+  --page-hero-bg: #12161c;
+  --page-accent: #1f4fba;
+  --page-accent-hover: #183e94;
+  --page-accent-ink: #183e94;
+  --page-divider: rgb(18 22 28 / 0.18);
+  --page-chip-border: rgb(31 79 186 / 0.32);
+  --page-frame-border: rgb(90 132 214 / 0.46);
+  --page-frame-glow: rgb(18 22 28 / 0.48);
+}
+
+[data-page-theme='coastal'] {
+  --page-surface: #f6f1e7;
+  --page-surface-alt: #ece3d2;
+  --page-hero-bg: #0d2438;
+  --page-accent: #1d5f6b;
+  --page-accent-hover: #174c56;
+  --page-accent-ink: #174c56;
+  --page-divider: rgb(13 36 56 / 0.18);
+  --page-chip-border: rgb(29 95 107 / 0.32);
+  --page-frame-border: rgb(126 176 184 / 0.48);
+  --page-frame-glow: rgb(13 36 56 / 0.42);
+}
+
+.page-hero-themed {
+  background-color: var(--page-hero-bg, #0b1f33);
+  background-image:
+    radial-gradient(42rem 24rem at 88% 12%, rgb(255 255 255 / 0.06), transparent 58%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 42%);
+}
+
+[data-page-theme] .page-theme-panel {
+  background-color: var(--page-hero-bg);
+}
+
+[data-page-theme] [data-chip]:not([data-chip-dark]) {
+  border-color: var(--page-chip-border);
+  color: var(--page-accent-ink);
+}
+
+[data-page-theme] [data-chip]:not([data-chip-dark]):hover {
+  background-color: var(--page-accent);
+  border-color: var(--page-accent);
+  color: #ffffff;
+}
+
+[data-page-theme] .page-theme-root section + section,
+[data-page-theme] section + section {
+  box-shadow: inset 0 1px 0 var(--page-divider);
+}
+
+[data-page-theme] [data-proof-frame] {
+  border-color: var(--page-frame-border);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 18px 42px var(--page-frame-glow),
+    0 2px 8px rgb(4 12 22 / 0.22);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-page-theme] [data-proof-frame]:hover {
+    border-color: var(--page-frame-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page-theme] [data-proof-frame],
+  [data-page-theme] [data-proof-frame]:hover {
+    transform: none;
+    transition: none;
+  }
+}
+

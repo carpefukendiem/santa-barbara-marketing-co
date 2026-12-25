@@ -32,6 +32,7 @@ export function officialPostalAddress(): JsonLd {
 export function pageBusinessSchema(input: {
   url: string
   description: string
+  inLanguage?: string
 }): JsonLd {
   return {
     '@context': 'https://schema.org',
@@ -51,5 +52,6 @@ export function pageBusinessSchema(input: {
       name: 'Santa Barbara County, CA',
     },
     provider: { '@id': businessId() },
+    ...(input.inLanguage ? { inLanguage: input.inLanguage } : {}),
   }
 }

@@ -63,6 +63,7 @@ export function ProofHeroVisual({ image }: { image: SiteImage }) {
     <div
       ref={frameRef}
       className={styles.frame}
+      data-proof-frame=""
       onPointerMove={onPointerMove}
       onPointerLeave={(event) => {
         event.currentTarget.dataset.sheen = 'off';
