@@ -147,6 +147,11 @@ export function pageLastModified(path: string): Date {
     path === '/industries/vacation-rentals' ||
     path === '/industries/auto-body' ||
     path === '/industries/financial-advisors' ||
+    path === '/industries/auto-dealerships-car-rentals' ||
+    path === '/industries/tree-service' ||
+    path === '/industries/pool-service' ||
+    path === '/industries/painters' ||
+    path === '/industries/catering' ||
     path === '/resources/ai-receptionist-cost' ||
     path === '/resources/crm-cost-small-business' ||
     path === '/resources/website-maintenance-cost' ||

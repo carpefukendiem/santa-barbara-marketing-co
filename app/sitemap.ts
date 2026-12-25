@@ -84,6 +84,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/industries/${industry.slug}`, 0.8, 'monthly'),
   );
 
+  const highTicketIndustryEntries = [
+    entry('/industries/auto-dealerships-car-rentals', 0.8, 'monthly'),
+    entry('/industries/tree-service', 0.8, 'monthly'),
+    entry('/industries/pool-service', 0.8, 'monthly'),
+    entry('/industries/painters', 0.8, 'monthly'),
+    entry('/industries/catering', 0.8, 'monthly'),
+  ];
+
   const workEntries = caseStudies
     .filter((study) => !study.isPlaceholder)
     .map((study) => entry(`/work/${study.slug}`, 0.8, 'monthly'));
@@ -98,6 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...serviceEntries,
     ...locationEntries,
     ...industryEntries,
+    ...highTicketIndustryEntries,
     ...workEntries,
     ...resourceEntries,
   ].filter((item) => {
