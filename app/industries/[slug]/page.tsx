@@ -27,6 +27,11 @@ const DEDICATED_INDUSTRY_SLUGS = new Set([
   'auto-body',
   'financial-advisors',
   'wineries',
+  'auto-dealerships-car-rentals',
+  'tree-service',
+  'pool-service',
+  'painters',
+  'catering',
 ]);
 
 export function generateStaticParams() {

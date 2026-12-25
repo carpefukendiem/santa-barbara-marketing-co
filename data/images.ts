@@ -571,6 +571,46 @@ export const heroes = {
     focalPoint: '50% 50%',
     needsHighRes: false,
   },
+  industriesAutoDealershipsCarRentals: {
+    src: '/images/heroes/hero-industry-auto-dealerships-car-rentals.webp',
+    alt: 'Auto dealership and car rental marketing proof board showing a car rental near me Map Pack for Santa Barbara, a compact SUV reservation form, and an instant booking alert in Our CRM. Illustrative layout, not a named local client.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  industriesTreeService: {
+    src: '/images/heroes/hero-industry-tree-service.webp',
+    alt: 'Tree service SEO and marketing proof board showing a tree removal Santa Barbara Map Pack, an emergency estimate form, and call tracking routed in Our CRM. Illustrative layout, not a named local client.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  industriesPoolService: {
+    src: '/images/heroes/hero-industry-pool-service.webp',
+    alt: 'Pool service marketing proof board showing a pool service Montecito Map Pack, a weekly service quote form, and lead follow-up saved in Our CRM. Illustrative layout, not a named local client.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  industriesPainters: {
+    src: '/images/heroes/hero-industry-painters.webp',
+    alt: 'Painting contractor marketing proof board showing a house painters Santa Barbara Map Pack, an interior or exterior estimate form, and an estimate pipeline in Our CRM. Illustrative layout, not a named local client.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
+  industriesCatering: {
+    src: '/images/heroes/hero-industry-catering.webp',
+    alt: 'Catering marketing proof board showing an event catering Santa Barbara Map Pack, an event date and guest count inquiry form, and a booking alert in Our CRM. Illustrative layout, not a named local client.',
+    width: 1200,
+    height: 900,
+    focalPoint: '50% 50%',
+    needsHighRes: false,
+  },
 } as const satisfies Record<string, SiteImage>;
 
 export const decor = {
