@@ -573,7 +573,7 @@ export const heroes = {
   },
   venturaDigitalMarketing: {
     src: '/images/heroes/hero-ventura-digital-marketing.webp',
-    alt: 'Ventura digital marketing proof board with an illustrative Your Ventura Co. Map Pack listing, a Ventura website with call and quote actions, and Our CRM capturing a Maps call and a website form. Your Ventura Co. is an illustrative local business example layout, not a named local property or SBMC client.',
+    alt: 'Ventura Pier and beach with palm trees, plus an illustrative Ventura digital marketing card showing a Google Map Pack listing for Your Ventura Co. and a new Maps call saved in Our CRM. The card is an illustrative layout, not a named local property or SBMC client.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -581,7 +581,7 @@ export const heroes = {
   },
   venturaSeo: {
     src: '/images/heroes/hero-ventura-seo.webp',
-    alt: 'Ventura SEO proof board showing a plumber ventura Map Pack with Your Ventura Co. first, a local rank grid across Midtown, the Pier, and the East End, and organic call tracking. Your Ventura Co. is an illustrative local business example layout, not a named local property or SBMC client.',
+    alt: 'Ventura downtown sidewalk with palms and storefronts, plus an illustrative Ventura SEO panel with a local rank grid across Midtown, the Pier, and the East End, and organic calls from Google Maps and local search. The panel is an illustrative layout, not a named local property or SBMC client.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -589,7 +589,7 @@ export const heroes = {
   },
   venturaWebDesign: {
     src: '/images/heroes/hero-ventura-web-design.webp',
-    alt: 'Ventura web design proof board with an illustrative Your Ventura Co. website on desktop and mobile, tap to call, a quote form, and a fast mobile load. Your Ventura Co. is an illustrative local business example layout, not a named local property or SBMC client.',
+    alt: 'Laptop and phone on a wooden table overlooking the Ventura coast, showing an illustrative Your Ventura Co. site with tap to call, plus a 99 mobile speed badge. The devices show an illustrative layout, not a named local property or SBMC client.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -597,7 +597,7 @@ export const heroes = {
   },
   ojaiDigitalMarketing: {
     src: '/images/heroes/hero-ojai-digital-marketing.webp',
-    alt: 'Ojai digital marketing proof board with an illustrative Your Ojai Inn Map Pack listing, a mobile booking request, and Our CRM capturing inn bookings and home-service quotes. Your Ojai Inn is an illustrative local business example layout, not a named local property or SBMC client.',
+    alt: 'Ojai Valley citrus grove, mountains, and arcade arches at sunset, with an illustrative bar for Your Ojai Inn, a Google Map Pack listing, and a booking saved in Our CRM. The bar is an illustrative layout, not a named local property or SBMC client.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -605,7 +605,7 @@ export const heroes = {
   },
   pasoRoblesDigitalMarketing: {
     src: '/images/heroes/hero-paso-robles-digital-marketing.webp',
-    alt: 'Paso Robles digital marketing proof board with an illustrative Your Paso Winery Map Pack listing, a tasting reservation form, and Our CRM saving reservations and local service quotes. Your Paso Winery is an illustrative local business example layout, not a named local property or SBMC client.',
+    alt: 'Paso Robles vineyard hills and a stone tasting patio, with an illustrative panel for wine country leads, a Google Map Pack winery search, and a tasting reservation saved in Our CRM. The panel is an illustrative layout, not a named local property or SBMC client.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
@@ -613,7 +613,7 @@ export const heroes = {
   },
   solvangDigitalMarketing: {
     src: '/images/heroes/hero-solvang-digital-marketing.webp',
-    alt: 'Solvang digital marketing proof board with an illustrative Your Solvang Inn Map Pack listing and a mobile map card with tap to call and directions. Your Solvang Inn is an illustrative local business example layout, not a named local property or SBMC client.',
+    alt: 'Solvang street with Danish-style buildings and a windmill, plus an illustrative Solvang digital marketing card with a Google Map Pack listing, tap to call, and directions. The card is an illustrative layout, not a named local property or SBMC client.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',
