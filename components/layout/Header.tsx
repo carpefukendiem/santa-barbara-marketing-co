@@ -28,7 +28,9 @@ export function Header() {
   const locationsPanelId = useId();
   const mobilePanelId = useId();
   const isMinimal = pathname === '/book-a-call';
-  const solidNavy = pathname === '/services/local-seo';
+  const solidNavy =
+    pathname === '/services/local-seo' ||
+    pathname === '/santa-barbara-google-ads';
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
