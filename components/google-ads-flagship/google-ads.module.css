@@ -29,7 +29,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  padding: calc(var(--header-height) + 2.25rem) 0 4.5rem;
+  padding: 2.25rem 0 4.5rem;
 }
 
 .ambient {
@@ -429,6 +429,7 @@
 
 .answer {
   padding: 0 0 4.5rem;
+  scroll-margin-top: calc(var(--header-height) + 0.75rem);
 }
 
 .answerBox {
@@ -466,6 +467,7 @@
 
 .section {
   padding: 0 0 5rem;
+  scroll-margin-top: calc(var(--header-height) + 0.75rem);
 }
 
 .sectionHead {
@@ -713,6 +715,7 @@
   color: var(--ga-cream);
   padding: 4.5rem 0;
   margin-bottom: 5rem;
+  scroll-margin-top: calc(var(--header-height) + 0.75rem);
 }
 
 .anatomy .h2,
