@@ -15,6 +15,7 @@ const HIDDEN_ON = [
   '/services/google-ads',
   '/services/social-ads',
   '/services/local-seo',
+  '/santa-barbara-web-design',
   '/santa-barbara-google-ads',
   '/services/local-seo-technical-optimization',
   '/services/website-hosting',
