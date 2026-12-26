@@ -37,6 +37,7 @@ const TOUCHED = [
   'components/local-seo/LocalSeoFaq.tsx',
   'components/local-seo/local-seo.module.css',
   'components/layout/StickyMobileCta.tsx',
+  'components/layout/Header.tsx',
 ]
 
 function read(relative: string): string {
@@ -60,6 +61,11 @@ describe('local seo flagship page', () => {
 
     const sticky = read('components/layout/StickyMobileCta.tsx')
     assert.match(sticky, /'\/services\/local-seo'/)
+
+    const header = read('components/layout/Header.tsx')
+    assert.match(header, /pathname === '\/services\/local-seo'/)
+    assert.match(header, /solidNavy \|\| !scrolled/)
+    assert.match(header, /bg-navy text-cream/)
   })
 
   it('keeps metadata, H1, CTAs, NAP, and pricing on the flagship copy', () => {
