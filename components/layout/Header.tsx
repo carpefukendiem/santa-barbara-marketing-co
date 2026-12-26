@@ -30,7 +30,8 @@ export function Header() {
   const isMinimal = pathname === '/book-a-call';
   const solidNavy =
     pathname === '/services/local-seo' ||
-    pathname === '/santa-barbara-web-design';
+    pathname === '/santa-barbara-web-design' ||
+    pathname === '/santa-barbara-google-ads';
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
