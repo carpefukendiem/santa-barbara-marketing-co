@@ -31,7 +31,10 @@ export function Header() {
   const solidNavy =
     pathname === '/services/local-seo' ||
     pathname === '/santa-barbara-web-design' ||
-    pathname === '/santa-barbara-google-ads';
+    pathname === '/santa-barbara-google-ads' ||
+    pathname === '/services/strategy' ||
+    pathname === '/santa-ynez-valley-web-design' ||
+    pathname === '/goleta-web-design';
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
