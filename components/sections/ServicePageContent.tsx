@@ -131,6 +131,22 @@ export function ServicePageContent({ service }: { service: Service }) {
       />
       <IntentNotes path={`/services/${service.slug}`} />
 
+      {service.slug === 'ai-automation' ? (
+        <Section className="!py-10">
+          <p className="max-w-3xl text-lg leading-[1.6] text-ink">
+            Need the broader done-for-you build across calls, quotes, inbox, and
+            a company assistant trained on your SOPs? See{' '}
+            <Link
+              href="/services/ai-implementation"
+              className="font-medium text-tile underline underline-offset-4 hover:text-navy"
+            >
+              AI implementation
+            </Link>
+            .
+          </p>
+        </Section>
+      ) : null}
+
       {fredsCaseStudyPublished && service.slug === 'local-seo' ? (
         <Section className="!py-10">
           <p className="max-w-3xl text-lg leading-[1.6] text-ink">

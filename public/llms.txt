@@ -36,6 +36,7 @@
 ## Key pages
 - [Work](https://www.sbmc.io/work)
 - [Services](https://www.sbmc.io/services)
+- [AI Implementation](https://www.sbmc.io/services/ai-implementation): done-for-you AI workflows for missed-call booking, lead follow-up, and ops agents. Schedule a free AI Roadmap Call. No public price list.
 - [Industries](https://www.sbmc.io/industries)
 - [Resources](https://www.sbmc.io/resources)
 - [Pricing](https://www.sbmc.io/pricing)
