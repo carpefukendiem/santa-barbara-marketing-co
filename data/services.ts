@@ -68,7 +68,7 @@ export const services: Service[] = [
     metaDescription:
       'Local SEO services for Google Maps listings, categories, reviews, and supporting pages. Built so the pin, the profile, and the site agree. Book a call.',
     h1: 'Local SEO services for Maps, listings, and reviews',
-    dateModified: '2026-12-21',
+    dateModified: '2026-12-26',
     eyebrow: 'Get Found',
     heroLede:
       'When someone on State Street, in Old Town Goleta, or sitting in a hotel off Cabrillo types a service into Google, the Map Pack usually decides who gets the call. Local SEO is the work of earning a place in that map and in the local results under it. Google weighs three things: how close you are to the searcher, how prominent your business looks, and how clearly your listing and website match the query. We work those three levers for owners who want calls from people already trying to hire someone. We will not promise a number-one ranking. We will tell you which geography is realistic for your pin, and we will measure the calls and direction requests that follow.',

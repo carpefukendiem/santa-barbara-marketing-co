@@ -28,6 +28,7 @@ export function Header() {
   const locationsPanelId = useId();
   const mobilePanelId = useId();
   const isMinimal = pathname === '/book-a-call';
+  const solidNavy = pathname === '/services/local-seo';
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
@@ -43,7 +44,7 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const overDark = !scrolled;
+  const overDark = solidNavy || !scrolled;
   const navItemClass = cn(
     'nav-link',
     overDark ? 'text-[var(--white)]' : 'text-ink',
@@ -53,13 +54,16 @@ export function Header() {
     <header
       className={cn(
         'site-header fixed inset-x-0 top-0 z-40',
-        scrolled
-          ? 'border-b border-rule bg-cream/95 text-ink'
-          : /* Navy wash behind white nav. Pages with a light first section set data-light-first. */
-            'border-b border-transparent bg-[linear-gradient(180deg,rgba(11,31,51,0.72)_0%,rgba(11,31,51,0.28)_70%,transparent_100%)] text-cream',
+        solidNavy
+          ? 'border-b border-cream/15 bg-navy text-cream'
+          : scrolled
+            ? 'border-b border-rule bg-cream/95 text-ink'
+            : /* Navy wash behind white nav. Pages with a light first section set data-light-first. */
+              'border-b border-transparent bg-[linear-gradient(180deg,rgba(11,31,51,0.72)_0%,rgba(11,31,51,0.28)_70%,transparent_100%)] text-cream',
       )}
       data-scrolled={scrolled ? '' : undefined}
       data-over-dark={overDark ? '' : undefined}
+      data-solid-navy={solidNavy ? '' : undefined}
     >
       <div className="relative mx-auto flex h-full w-full max-w-[1440px] items-center px-5 min-[1100px]:pr-14 min-[1100px]:pl-20">
         <Link

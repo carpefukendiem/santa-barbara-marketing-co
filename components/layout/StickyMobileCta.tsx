@@ -14,6 +14,7 @@ const HIDDEN_ON = [
   '/services/local-citation-campaign',
   '/services/google-ads',
   '/services/social-ads',
+  '/services/local-seo',
   '/services/local-seo-technical-optimization',
   '/services/website-hosting',
   '/services/technical-setup',
