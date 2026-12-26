@@ -19,6 +19,7 @@ export function generateStaticParams() {
         (service) =>
           service.slug !== 'google-ads' &&
           service.slug !== 'local-seo' &&
+          service.slug !== 'strategy' &&
           service.slug !== 'meta-ads' &&
           service.slug !== 'conversion-optimization' &&
           service.slug !== 'review-management' &&
