@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/central-coast-google-ads', 0.8, 'monthly'),
     entry('/santa-maria-google-ads', 0.8, 'monthly'),
     entry('/services/ai-search-optimization', 0.8, 'monthly'),
+    entry('/services/ai-implementation', 0.9, 'monthly'),
     entry('/services/ai-chat', 0.8, 'monthly'),
     entry('/services/content-marketing', 0.8, 'monthly'),
     entry('/walk-in-websites', 0.8, 'monthly'),

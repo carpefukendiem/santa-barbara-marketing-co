@@ -41,6 +41,7 @@ export const megaColumns: MegaColumn[] = [
     title: 'Digital Marketing',
     links: [
       { label: 'Local SEO', href: '/services/local-seo' },
+      { label: 'AI Implementation', href: '/services/ai-implementation' },
       { label: 'SEO', href: '/services/seo' },
       { label: 'Google Ads', href: '/services/google-ads' },
       { label: 'Local Service Ads', href: '/services/local-service-ads' },

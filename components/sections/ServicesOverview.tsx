@@ -9,6 +9,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { DualCta } from '@/components/pages/DualCta';
 import { CtaBand } from '@/components/sections/CtaBand';
+import { FeaturedAiImplementationBand } from '@/components/sections/FeaturedAiImplementationBand';
 import { AnswerFirst } from '@/components/seo/AnswerFirst';
 import { IntentNotes } from '@/components/seo/IntentNotes';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -129,6 +130,8 @@ export function ServicesOverview({
         </p>
       </Section>
 
+      <FeaturedAiImplementationBand />
+
       <Section bg="white">
         <Reveal>
           <p className="max-w-[65ch] text-lg text-stone">
@@ -229,6 +232,13 @@ export function ServicesOverview({
                 </h2>
                 <p className="mt-3 max-w-[65ch] text-lg text-stone">{copy.lede}</p>
                 <ul className="mt-6 flex flex-wrap gap-3">
+                  {groupId === 'systems' ? (
+                    <li>
+                      <Button variant="ghost" href="/services/ai-implementation">
+                        AI Implementation
+                      </Button>
+                    </li>
+                  ) : null}
                   {groupServices.map((service) => (
                     <li key={service.slug}>
                       <Button variant="ghost" href={serviceHref(service.slug)}>

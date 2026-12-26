@@ -20,6 +20,7 @@ const HIDDEN_ON = [
   '/services/strategy',
   '/santa-ynez-valley-web-design',
   '/goleta-web-design',
+  '/services/ai-implementation',
   '/services/local-seo-technical-optimization',
   '/services/website-hosting',
   '/services/technical-setup',

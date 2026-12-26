@@ -34,7 +34,8 @@ export function Header() {
     pathname === '/santa-barbara-google-ads' ||
     pathname === '/services/strategy' ||
     pathname === '/santa-ynez-valley-web-design' ||
-    pathname === '/goleta-web-design';
+    pathname === '/goleta-web-design' ||
+    pathname === '/services/ai-implementation';
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
