@@ -24,6 +24,11 @@ const out = [
   '/demos-static/*',
   '  X-Robots-Tag: noindex, nofollow',
   '',
+  '/demo-previews/*',
+  '  ! Cache-Control',
+  '  Cache-Control: public, max-age=86400',
+  '  X-Robots-Tag: noindex, nofollow',
+  '',
 ].join('\n')
 writeFileSync('.open-next/assets/_headers', out)
 console.log('wrote .open-next/assets/_headers')
