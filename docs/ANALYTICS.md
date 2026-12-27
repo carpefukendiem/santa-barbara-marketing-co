@@ -2,7 +2,11 @@
 
 GTM container `GTM-5FK5H5BS` is installed on every page (`gtm.js` plus a `gtag` helper on `dataLayer`). Override with `NEXT_PUBLIC_GTM_ID` only if you replace the container. Canonical host is `https://www.sbmc.io`.
 
-`NEXT_PUBLIC_GA4_MEASUREMENT_ID` adds `gtag('config', …)` for a `G-` id. If it is unset, `trackGa4` is a no-op. Prefer firing GA4 from this GTM container instead of a second gtag.js snippet.
+`NEXT_PUBLIC_GA4_MEASUREMENT_ID` adds `gtag('config', …)` for a `G-` id. Leave it empty when GA4 is a tag inside GTM, or page views and events will double count. Prefer firing GA4 from this GTM container instead of a second gtag.js snippet.
+
+Consent Mode v2 defaults run in the document head before GTM. Hotjar loads only when `NEXT_PUBLIC_HOTJAR_ID` is a numeric site id.
+
+First-party funnel events post to `POST /api/analytics/track` and are stored in Supabase (`sbmc_analytics_events`). `/admin/analytics` is password protected and `noindex`. Apply `supabase/migrations/20261208_sbmc_analytics_events.sql`, then set `ANALYTICS_DASHBOARD_PASSWORD` and `ANALYTICS_REPORT_SECRET`.
 
 | Event | When | Parameters |
 | --- | --- | --- |

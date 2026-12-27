@@ -11,7 +11,7 @@
     "prepare-assets": "node scripts/prepare-assets.mjs",
     "generate-lastmod": "node scripts/generate-lastmod.mjs",
     "submit-indexnow": "node scripts/submit-indexnow.mjs",
-    "test": "npx tsx --test lib/*.test.ts",
+    "test": "npx tsx --test lib/*.test.ts lib/analytics/*.test.ts lib/funnel/*.test.ts",
     "test:schema": "npx tsx --test lib/schema.test.ts",
     "validate-schema": "npx tsx scripts/validate-schema.mts && npx tsx scripts/validate-schema-remote.mts",
     "cf:build": "opennextjs-cloudflare build && node scripts/cf-postbuild.mjs",
