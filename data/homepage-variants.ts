@@ -392,7 +392,7 @@ const variantB: HomepageCopy = {
   hero: {
     eyebrow: 'The Local Lead Plan for Santa Barbara County businesses',
     headline:
-      'Get more calls from Google, and never lose another lead to a missed call.',
+      'Get more Google calls and never lose a missed-call lead.',
     headlinePrice: null,
     supportNarrow:
       'We build your website, set up SEO and tracking, run your full CRM, and handle the follow-up. Your site is live in 30 days. You get back to the work that pays.',

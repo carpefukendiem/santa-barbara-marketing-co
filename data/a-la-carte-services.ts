@@ -112,7 +112,7 @@ export const localCitationCampaign: ALaCarteService = {
     'We lock the NAP, clean duplicates, and fill out each listing ourselves. Every login stays in your name.',
   ctaLabel: 'Start my citation campaign',
   metaTitle:
-    'Local Citation Campaign | Done-for-You Listings for Santa Barbara Businesses',
+    'Local Citation Campaign for Santa Barbara Firms',
   metaDescription:
     'White-glove citation building for Santa Barbara County. We lock your NAP, clean duplicates, and hand-build listings on the Big 4 plus 25 to 40 directories. $300 for 3 months, then $49/mo. You own the logins.',
   h1: 'Get found with the same name, address, and phone everywhere.',
@@ -416,7 +416,7 @@ export const localSeoTechnicalOptimization: ALaCarteService = {
   metaTitle: 'Local SEO Technical Optimization for $500',
   metaDescription:
     'One-time $500 white-glove technical SEO overhaul for Santa Barbara businesses. Crawl, metadata, speed, local schema, and a written report of every fix.',
-  h1: 'A full technical SEO overhaul, then a report you can actually read.',
+  h1: 'A full technical SEO overhaul and a report you can read.',
   heroLede:
     'For $500 one-time, our team crawls the site, cleans metadata, titles, and H1s, fixes canonicals, sitemap, and robots, repairs broken links and redirects, optimizes images and speed, adds in-depth local JSON-LD schema, and delivers a written report of everything fixed plus prioritized next steps.',
   dateModified: '2026-12-21',
@@ -597,10 +597,10 @@ export const technicalSetup: ALaCarteService = {
   visualLead:
     'GA4, Search Console, pixels, and conversion tags are set and verified before we call the work done.',
   ctaLabel: 'Start technical setup',
-  metaTitle: 'Technical Setup: GA4, Pixel, and Conversion Tracking for $400',
+  metaTitle: 'GA4, Pixel, and Conversion Tracking for $400',
   metaDescription:
     'One-time $400 white-glove Technical Setup. GA4, Google Search Console, Meta Pixel, Google Ads tags, phone and form tracking, and Tag Manager in accounts you own.',
-  h1: 'The Works: tracking installed and verified in accounts you own.',
+  h1: 'The Works: tracking verified in accounts you own.',
   heroLede:
     'Technical Setup (The Works) is $400 one-time. Our team installs and verifies Google Analytics 4, Google Search Console, Meta Pixel, Google Ads conversion tags, phone click and form submission tracking, and Tag Manager. Everything is set up inside accounts you own so you never fly blind on marketing spend again.',
   dateModified: '2026-12-21',

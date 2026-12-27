@@ -6,7 +6,7 @@ export const strategyMeta = {
   title: 'Santa Barbara Digital Marketing Strategy',
   description:
     'Digital marketing strategy in Santa Barbara: website, Local SEO, Google Ads, and our CRM in one 90-day plan. The Local Lead Plan is $297 a month.',
-  h1: 'Digital marketing strategy in Santa Barbara built for measurable leads.',
+  h1: 'Santa Barbara marketing strategy built for measurable leads.',
 } as const
 
 export type StageId = 'launch' | 'page-two' | 'scaling'

@@ -130,7 +130,7 @@ describe('top 20 flagship rebuild pages', () => {
   it('keeps metadata, H1, CTAs, NAP, and pricing on the flagship copy', () => {
     assert.equal(
       strategyMeta.h1,
-      'Digital marketing strategy in Santa Barbara built for measurable leads.',
+      'Santa Barbara marketing strategy built for measurable leads.',
     )
     assert.ok(strategyMeta.title.length <= 60)
     assert.ok(strategyMeta.description.length >= 140)

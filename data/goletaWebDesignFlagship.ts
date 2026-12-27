@@ -6,7 +6,7 @@ export const goletaWebDesignMeta = {
   title: 'Goleta Web Design for Local Businesses',
   description:
     'Goleta web design for Old Town, Hollister, Calle Real, UCSB, and Isla Vista. Custom sites built to take the call. The Local Lead Plan is $297 a month.',
-  h1: 'Goleta web design for Old Town, Hollister, and the UCSB corridor.',
+  h1: 'Goleta web design for Old Town, Hollister, and UCSB.',
 } as const
 
 export type IndustryId = 'home-services' | 'auto-trades' | 'dental-wellness'

@@ -61,7 +61,7 @@ describe('head-term primaries', () => {
   it('gives each head term one title and keeps competitors off that title', () => {
     assert.equal(
       getLocation('santa-barbara-seo')?.metaTitle,
-      'Santa Barbara SEO Agency | Local Search & Map Pack Growth',
+      'Santa Barbara SEO Agency | Map Pack Growth',
     )
     assert.match(
       getLocation('santa-barbara-seo')?.h1 ?? '',
@@ -69,7 +69,7 @@ describe('head-term primaries', () => {
     )
     assert.equal(
       getLocation('santa-barbara-web-design')?.metaTitle,
-      'Santa Barbara Web Design | Custom Local Business Websites',
+      'Santa Barbara Web Design | Local Business Sites',
     )
     assert.match(
       getLocation('santa-barbara-web-design')?.h1 ?? '',

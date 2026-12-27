@@ -3,10 +3,10 @@ import type { FaqItem } from '@/data/faqs'
 export const WEB_DESIGN_PATH = '/santa-barbara-web-design' as const
 
 export const webDesignMeta = {
-  title: 'Santa Barbara Web Design | Custom Local Business Websites',
+  title: 'Santa Barbara Web Design | Local Business Sites',
   description:
     'Santa Barbara web design for custom mobile-first sites, local SEO, and CRM lead routing. The Local Lead Plan is $297 a month. Get started today.',
-  h1: 'Santa Barbara web design built to turn local searches into calls.',
+  h1: 'Santa Barbara web design built to turn searches into calls.',
 } as const
 
 export type IndustryId = 'home-services' | 'hospitality' | 'medical'

@@ -75,7 +75,7 @@ describe('santa barbara web design flagship page', () => {
   it('keeps metadata, H1, CTAs, NAP, and pricing on the flagship copy', () => {
     assert.equal(
       webDesignMeta.h1,
-      'Santa Barbara web design built to turn local searches into calls.',
+      'Santa Barbara web design built to turn searches into calls.',
     )
     assert.ok(webDesignMeta.title.length <= 60)
     assert.ok(webDesignMeta.description.length >= 140)
@@ -160,7 +160,7 @@ describe('santa barbara web design flagship page', () => {
     assert.equal(getLocation('santa-barbara-web-design')?.slug, 'santa-barbara-web-design')
     assert.equal(
       getLocation('santa-barbara-web-design')?.metaTitle,
-      'Santa Barbara Web Design | Custom Local Business Websites',
+      'Santa Barbara Web Design | Local Business Sites',
     )
   })
 })

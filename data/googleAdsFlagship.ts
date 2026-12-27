@@ -6,7 +6,7 @@ export const googleAdsMeta = {
   title: 'Santa Barbara Google Ads for Phone Calls',
   description:
     'Santa Barbara Google Ads and Google advertising for hire-intent search, including AdWords queries. Management $150/mo plus ad spend. Get started.',
-  h1: 'Santa Barbara Google Ads built for phone calls, not wasted clicks.',
+  h1: 'Santa Barbara Google Ads for phone calls, not wasted clicks.',
 } as const
 
 export type VerticalId =

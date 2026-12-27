@@ -244,10 +244,10 @@ export const locations: Location[] = [
     slug: 'santa-barbara-seo',
     city: 'Santa Barbara',
     pageType: 'seo',
-    metaTitle: 'Santa Barbara SEO Agency | Local Search & Map Pack Growth',
+    metaTitle: 'Santa Barbara SEO Agency | Map Pack Growth',
     metaDescription:
       'Santa Barbara SEO agency for local search and Map Pack growth. We align listings, pages, and reviews for businesses that sell in this city. Book a call.',
-    h1: 'Santa Barbara SEO agency for local search and Map Pack growth',
+    h1: 'Santa Barbara SEO agency for local search and Map Pack.',
     dateModified: '2026-12-21',
     heroLede:
       'Santa Barbara SEO is local search and Map Pack growth for businesses that sell in this city. Ranking here is mostly a Maps problem with an organic problem underneath it. The pack is shallow, downtown phrases are crowded, and your pin\'s location decides more than a clever title tag.',
@@ -407,7 +407,7 @@ export const locations: Location[] = [
     slug: 'santa-barbara-web-design',
     city: 'Santa Barbara',
     pageType: 'web-design',
-    metaTitle: 'Santa Barbara Web Design | Custom Local Business Websites',
+    metaTitle: 'Santa Barbara Web Design | Local Business Sites',
     metaDescription:
       'Santa Barbara web design for custom local business websites that load on a phone and make the next call obvious. Book a 20-minute call with SBMC.',
     h1: 'Santa Barbara web design for custom local business websites',

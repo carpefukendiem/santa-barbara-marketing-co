@@ -14,7 +14,7 @@ export const batch1Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'Social Ads Management for $200/mo',
     metaDescription:
       'Facebook and Instagram ads for Santa Barbara County. Ad spend stays separate from management. Clear tracking and seasonal budgets. Book a 20-Minute Call.',
-    h1: 'Social ads management for $200 a month, plus the budget you pay Meta',
+    h1: 'Social ads management for $200 a month, plus Meta ad spend',
     eyebrow: 'Paid Social',
     heroLede:
       'Social ads management is $200 a month, with custom graphics included. You pay Meta for the ad budget on your own account. There is no setup fee. Facebook and Instagram can put your offer in front of people who live, work, or visit Santa Barbara County when search alone is too slow or too narrow. They can also burn a month of budget on tourist scrollers, lookalike audiences built from the wrong list, and a landing page that never asks for the call. We manage Meta ads with the same rules we use for Google Ads: hire-intent where it exists, creative that looks like this county, tracking you can audit, and a hard split between what you pay Meta for media and what you pay us to manage. Ad spend is never folded into our fee. If organic social or Google search would hire faster for your category, we will say so before we open Ads Manager.',
@@ -171,7 +171,7 @@ export const batch1Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'Review Management in Santa Barbara County',
     metaDescription:
       'Reputation management and Google review requests for Santa Barbara County. Policy-safe process, no fake or gated reviews. Get started.',
-    h1: 'Review management for Santa Barbara County businesses that want recent proof, not fake stars',
+    h1: 'Review management that builds recent Santa Barbara proof.',
     eyebrow: 'Convert & Trust',
     heroLede:
       'Reviews are how a stranger on the South Coast decides you are safe to call. Recency and specificity matter more than a frozen five-star average from another decade. We build review request and reply systems for Santa Barbara County operators that follow Google\'s rules: no fake reviews, no gated "only happy customers" links, no incentives that buy a star. The work ties into your Google Business Profile, your follow-up habits, and the jobs you actually finish. We will not write customer reviews for you, and we will not hide a service problem behind a marketing script. If the rating is weak because the job was weak, fix the work, then ask.',
@@ -325,7 +325,7 @@ export const batch1Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'Spanish Marketing in Santa Barbara County',
     metaDescription:
       'Spanish-language marketing in Santa Barbara: bilingual pages, Google listing copy, and campaigns done with care. Get started or schedule a call.',
-    h1: 'Spanish-language marketing for Santa Barbara County businesses that need to be understood',
+    h1: 'Spanish-language marketing for Santa Barbara businesses',
     eyebrow: 'Get Found',
     heroLede:
       'A large share of Santa Barbara County customers prefer to read, call, or text in Spanish. If your website, Google Business Profile, and ads only speak English, you are asking those neighbors to do extra work before they hire you. We plan and produce Spanish-language marketing that is bilingual on purpose: pages, listing fields, review replies, and campaign copy written for real local use, not a machine-translated afterthought. We will not invent census percentages, community sizes, or "guaranteed reach" into any language group. We will tell you where Spanish belongs first (often the listing and the phone path), and where a full bilingual site or campaign is worth the build.',

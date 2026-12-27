@@ -173,7 +173,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'AI Receptionist in Santa Barbara County',
     metaDescription:
       'Voice AI receptionist for Santa Barbara County trades and clinics. $99/mo add-on, clear handoff rules, no fake guarantees. Book a 20-Minute Call.',
-    h1: 'AI receptionist for Santa Barbara County businesses that miss calls while doing the work',
+    h1: 'AI receptionist for Santa Barbara shops that miss calls.',
     eyebrow: 'Practical AI',
     heroLede:
       'When a homeowner in Carpinteria taps your Map Pack listing while you are on a roof in Goleta, the call either gets a human, a voicemail, or silence. An AI receptionist is Voice AI that can answer, gather the basics, and create a follow-up path when you cannot pick up. At Santa Barbara Marketing Co this is a published add-on: Voice AI at $99/mo on top of the systems that already hold your contacts. We will not promise you will catch every call. We will set honest hours, scripts, and handoff rules so a model does not fake being your front desk while a real emergency waits.',
@@ -316,7 +316,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'Missed Call Text-Back in Santa Barbara County',
     metaDescription:
       'Missed call text-back for Santa Barbara County trades. Same-minute recovery texts into your CRM. Honest setup, no fake stats. Book a 20-Minute Call.',
-    h1: 'Missed call text-back for Santa Barbara County businesses that lose jobs to the next pin',
+    h1: 'Santa Barbara missed call text-back that saves lost jobs.',
     eyebrow: 'Follow-up Systems',
     heroLede:
       'A missed call on a Tuesday afternoon is often a paid lead hanging up. Someone found you on Maps near State Street, in Old Town Goleta, or from a Santa Maria search, tapped call, and hit voicemail while your crew was on a job. Missed call text-back sends a short SMS within moments asking how you can help and whether they want a callback. It is one of the simplest automations in the Local Lead Plan stack, and it only works when the message sounds like your shop, stops on reply, and creates a task a human will honor. We install that workflow for Santa Barbara County operators who are tired of paying for rings that die in voicemail.',
@@ -458,7 +458,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'Email & SMS Marketing in Santa Barbara County',
     metaDescription:
       'Email and SMS marketing for Santa Barbara County. Consent-first texts, A2P brand registration, campaigns that sell. Book a 20-Minute Call.',
-    h1: 'Email and SMS marketing for Santa Barbara County businesses that want opted-in customers, not spam complaints',
+    h1: 'Santa Barbara email and SMS marketing for opted-in lists.',
     eyebrow: 'Follow-up Systems',
     heroLede:
       'Email and SMS can bring a State Street regular back on a Tuesday, fill a slow February table, or remind a Goleta client that maintenance is due. They can also get your domain blocked and your texting number shut down if you blast people who never opted in. We build email and SMS marketing inside the full CRM for Santa Barbara County shops: lists with real consent, campaigns tied to offers you can keep, and SMS that follows TCPA rules and A2P 10DLC brand registration in plain language. Customers must opt in before you text marketing messages. Your brand must be registered for business SMS. We will not grow a list by buying numbers or scraping Google reviews.',
@@ -611,7 +611,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'Local Services Ads in Santa Barbara County',
     metaDescription:
       'Google Local Services Ads management for Santa Barbara County trades. Google Guaranteed setup, lead review, clear budgets. Book a 20-Minute Call.',
-    h1: 'Local Services Ads for Santa Barbara County home services that want hire-intent leads',
+    h1: 'Santa Barbara Local Services Ads for hire-intent leads.',
     eyebrow: 'Paid Search',
     heroLede:
       'Local Services Ads sit at the top of many Google results for plumbers, HVAC techs, electricians, and other home services in Santa Barbara County. They are not the same product as Google Ads search campaigns. You pay per lead, pass Google\'s screening for the Google Guaranteed or Google Screened badge where you qualify, and live or die on how fast you dispute junk and book real jobs. We manage Local Services Ads for South Coast and North County trades with the same honesty we use on Google Ads: media is separate from management, tracking is plain, and if your reviews or phone process cannot support the badge, we will say so before you buy leads you cannot close.',
@@ -762,10 +762,10 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'Website Maintenance, Updates, and Security',
     metaDescription:
       'Ongoing website maintenance, content updates, and security for Santa Barbara County sites. Forms, SSL checks, and edits that keep the phone ringing. Book a call.',
-    h1: 'Website maintenance, updates, and security for sites that have to keep working',
+    h1: 'Website maintenance, updates, and security for live sites.',
     eyebrow: 'Convert & Grow',
     heroLede:
-      'Website maintenance is the ongoing work of updates, security, and conversion checks after launch. A marketing site only stays useful if someone updates content, watches uptime, keeps forms posting, and fixes the small breaks that appear after a phone OS update or a third-party script change. That care is not a junk drawer of WordPress plugins. Hosting itself lives on /services/website-hosting. For most clients the Local Lead Plan at $297/mo or $2,970/yr is the care plan: local SEO, review requests, follow-up, and the edits that keep the site true. If you only need a light update retainer on a site we did not build, we will say what we can support and what should be a redesign instead.',
+      'Website maintenance is the ongoing work of updates, security, and conversion checks after launch, for sites that have to keep working. A marketing site only stays useful if someone updates content, watches uptime, keeps forms posting, and fixes the small breaks that appear after a phone OS update or a third-party script change. That care is not a junk drawer of WordPress plugins. Hosting itself lives on /services/website-hosting. For most clients the Local Lead Plan at $297/mo or $2,970/yr is the care plan: local SEO, review requests, follow-up, and the edits that keep the site true. If you only need a light update retainer on a site we did not build, we will say what we can support and what should be a redesign instead.',
     problemFraming:
       'South Coast businesses often buy a site, celebrate launch, then ignore it until a form fails during Fiesta weekend or SSL warns Chrome users on Coast Village Road. Another vendor sells a cheap hosting plan with no content help. Updates stack up. The homepage still promotes a summer menu from two years ago. Competitors with quieter sites and working click-to-call take the job.\n\nPlugin-heavy builders make this worse. Each add-on is another thing that can break on mobile. Owners pay monthly for "maintenance" that is really a backup checkbox nobody tests. When something fails, the ticket sits while a plumber in Goleta keeps paying for ads that hit a dead form. Care should mean a human watches the conversion path, not only a green server light.\n\nOur framing is deliberate. The Local Lead Plan is the care plan for the websites we build and the SEO and follow-up layered on them. Hosting lives there. Content edits and SEO tasks live there. Missed-call and CRM foundations live there. A standalone maintenance upsell that duplicates those fees is how agencies double-bill. If your site is a crumbling page builder we cannot responsibly host, we will recommend website redesign before a care contract. Founded in 2026, we would rather refuse a fragile stack than bill you monthly to babysit a failure waiting to happen. Call (805) 307-7600 or email info@sbmc.io for a straight read on which bucket you are in.\n\nOwners also confuse hosting with strategy. A $10 host with no one watching forms is not cheaper once a weekend of ads hits a dead endpoint. The Local Lead Plan exists so hosting, Local SEO, review requests, and follow-up sit in one monthly relationship at $297/mo or $2,970/yr. That is the care plan we want you to evaluate, not a side retainer that quietly doubles fees. If you only need DNS and SSL on a static brochure you edit yourself, say so on the call and we will tell you when that is enough.',
     whatsIncluded: [
@@ -905,7 +905,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
     metaTitle: 'Website Redesign in Santa Barbara County',
     metaDescription:
       'Website redesign for Santa Barbara County. Preserve useful URLs, fix speed and conversion, ship phone-first. Book a 20-Minute Call.',
-    h1: 'Website redesign for Santa Barbara County businesses that outgrew a slow, dated site',
+    h1: 'Website redesign for Santa Barbara sites that feel dated.',
     eyebrow: 'Convert & Grow',
     heroLede:
       'Most owners who contact us already have a website. It loads slowly on cellular near Stearns Wharf, hides the phone number, or still runs on a page builder that fights every edit. Website redesign is the project of replacing that system with a fast, accessible, phone-first marketing site while keeping the URLs and content that still earn search traffic. We do not rebuild for a mood board alone. We rebuild when templates, speed, or conversion paths cannot be fixed inside the current stack. If conversion optimization or Local SEO would hire faster than a full redesign, we will say so before you pay for pixels.',

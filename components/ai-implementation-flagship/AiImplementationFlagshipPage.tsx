@@ -134,7 +134,8 @@ export function AiImplementationFlagshipPage() {
               It is 9 p.m. A customer calls, or a quote sits unanswered until
               morning. The job goes to whoever replies first. We build
               done-for-you workflows that answer, book, and follow up inside the
-              tools you already use. You approve what goes out.
+              tools you already use, so the work pays for itself in booked jobs.
+              You approve what goes out.
             </p>
             <div className={styles.ctaRow}>
               <Button href="/book-a-call">Schedule a call</Button>

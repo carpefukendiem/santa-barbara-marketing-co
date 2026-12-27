@@ -220,9 +220,9 @@ export const batch3Industries: Industry[] = [
     metaTitle: 'Marketing for Santa Barbara Movers',
     metaDescription:
       'Web design and local SEO for Santa Barbara moving and delivery companies. Marketing for operators, not a same-day mover directory. Book a 20-minute call.',
-    h1: 'Marketing for Santa Barbara moving, delivery, and install companies',
+    h1: 'Marketing for Santa Barbara moving and delivery companies',
     heroLede:
-      'Someone who bought a sofa, a gallery piece, or a household move needs to know you can receive it, store it, and put it in the room. A generic mover template does not say that.',
+      'Someone who bought a sofa, a gallery piece, or a household move needs to know you can receive it, store it, install it, and put it in the room. A generic mover template does not say that.',
     searchBehavior:
       'These searches split. Some people want a household mover. Some want white-glove delivery and furniture assembly. Some want receiving and storage because the house is not ready. Bright Delivery and Install in Santa Barbara does receiving, storage, white-glove delivery, installation, furniture assembly, and crating. ' +
       buildScope +
