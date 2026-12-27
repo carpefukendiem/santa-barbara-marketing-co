@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { resolveAttribution } from '@/lib/attribution';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
@@ -13,6 +14,13 @@ const demoLeadSchema = z.object({
   business_name: z.string().trim().min(1).max(200),
   demo_url: z.string().trim().max(500).optional(),
   company_website: z.string().optional(),
+  utm_source: z.string().trim().max(480).optional().default(''),
+  utm_medium: z.string().trim().max(480).optional().default(''),
+  utm_campaign: z.string().trim().max(480).optional().default(''),
+  utm_content: z.string().trim().max(480).optional().default(''),
+  utm_term: z.string().trim().max(480).optional().default(''),
+  gclid: z.string().trim().max(480).optional().default(''),
+  first_landing_page: z.string().trim().max(480).optional().default(''),
 });
 
 export async function POST(request: Request) {
@@ -54,6 +62,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Webhook unavailable.' }, { status: 502 });
   }
 
+  const attribution = resolveAttribution(request.headers.get('cookie'), lead);
+
   const payload = {
     name: lead.name,
     phone: lead.phone,
@@ -62,6 +72,13 @@ export async function POST(request: Request) {
     business_slug: lead.business_slug,
     business_name: lead.business_name,
     demo_url: lead.demo_url ?? '',
+    utm_source: attribution.utm_source,
+    utm_medium: attribution.utm_medium,
+    utm_campaign: attribution.utm_campaign,
+    utm_content: attribution.utm_content,
+    utm_term: attribution.utm_term,
+    gclid: attribution.gclid,
+    first_landing_page: attribution.first_landing_page,
     source: 'sbmc-demo' as const,
     submitted_at: new Date().toISOString(),
   };

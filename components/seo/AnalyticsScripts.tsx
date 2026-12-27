@@ -4,8 +4,10 @@ import { DeferredThirdPartyScripts } from '@/components/seo/DeferredThirdPartySc
 
 /**
  * GTM + optional GA4. Queue stubs ship immediately so pre-load events are
- * never dropped. The container itself waits for first interaction or a
- * delayed idle fallback so it stays out of the initial TBT window.
+ * never dropped. Consent Mode defaults run earlier from the document head.
+ * The container itself waits for first interaction or a delayed idle fallback
+ * so it stays out of the initial TBT window. Leave NEXT_PUBLIC_GA4_MEASUREMENT_ID
+ * empty when GA4 is configured inside GTM.
  */
 export function AnalyticsScripts() {
   const gtmId = gtmContainerId();

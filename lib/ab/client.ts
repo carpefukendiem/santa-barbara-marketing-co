@@ -8,6 +8,7 @@ import {
 } from '@/lib/ab/constants';
 import type { HomepageVariantId } from '@/data/homepage-variants';
 import { clarityEvent } from '@/lib/clarity';
+import { mirrorToDataLayer } from '@/lib/analytics';
 
 function readCookie(name: string): string | null {
   if (typeof document === 'undefined') return null;
@@ -70,6 +71,7 @@ export function trackAbEvent(
 
   // Alongside hp_ab_events. Failures here do not change that tracking.
   clarityEvent(event);
+  mirrorToDataLayer(event, { ab_variant: variant, page_path: path });
 }
 
 const EXPOSURE_KEY = 'sbmc_hp_exposure_day';

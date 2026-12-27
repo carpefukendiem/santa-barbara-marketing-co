@@ -6,7 +6,7 @@ import { ChromeGate } from '@/components/layout/ChromeGate';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { StickyMobileCta } from '@/components/layout/StickyMobileCta';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { AnalyticsScripts } from '@/components/seo/AnalyticsScripts';
+import { PublicTags } from '@/components/analytics/PublicTags';
 import { BookCallProvider } from '@/components/booking/BookCallModal';
 import { BundleRoot } from '@/components/a-la-carte/BundleRoot';
 import { PastClientsStrip } from '@/components/sections/PastClientsStrip';
@@ -16,21 +16,23 @@ import { sitewideGraph } from '@/lib/schema';
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   return (
-    <ChromeGate bare={children}>
-      <AnalyticsScripts />
-      <BookCallProvider>
-        <BundleRoot>
-          <JsonLd data={sitewideGraph()} />
-          <SkipLink />
-          <Header />
-          <main id="main">{children}</main>
-          <PastClientsStrip />
-          <FooterGate full={<Footer />} minimal={<Footer minimal />} />
-          <StickyMobileCta />
-          <SiteTrackers />
-          <DeferredChatWidget />
-        </BundleRoot>
-      </BookCallProvider>
-    </ChromeGate>
+    <>
+      <PublicTags />
+      <ChromeGate bare={children}>
+        <BookCallProvider>
+          <BundleRoot>
+            <JsonLd data={sitewideGraph()} />
+            <SkipLink />
+            <Header />
+            <main id="main">{children}</main>
+            <PastClientsStrip />
+            <FooterGate full={<Footer />} minimal={<Footer minimal />} />
+            <StickyMobileCta />
+            <SiteTrackers />
+            <DeferredChatWidget />
+          </BundleRoot>
+        </BookCallProvider>
+      </ChromeGate>
+    </>
   );
 }

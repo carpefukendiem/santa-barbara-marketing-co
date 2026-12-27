@@ -36,7 +36,12 @@ type InsertInput = {
  *
  * Without Supabase env vars, uses an in-process memory buffer for local/preview.
  */
-const memoryStore: AbEventRow[] = [];
+/** Shared across Next's route and page module copies so local previews can read what they wrote. */
+function memoryStore(): AbEventRow[] {
+  const host = globalThis as typeof globalThis & { __sbmcHpAbEvents?: AbEventRow[] };
+  if (!host.__sbmcHpAbEvents) host.__sbmcHpAbEvents = [];
+  return host.__sbmcHpAbEvents;
+}
 
 function supabaseConfig(): { url: string; key: string; via: 'anon' | 'service' } | null {
   const url = process.env.SUPABASE_URL?.replace(/\/$/, '');
@@ -88,7 +93,7 @@ export async function insertAbEvent(input: InsertInput): Promise<{ ok: true }> {
     return { ok: true };
   }
 
-  memoryStore.push({
+  memoryStore().push({
     id: randomUUID(),
     created_at: new Date().toISOString(),
     variant: row.variant,
@@ -147,7 +152,7 @@ function summarizeFromRows(rows: HpAbSummaryRow[]): AbVariantStats[] {
 
 function memorySummaryRows(): HpAbSummaryRow[] {
   const map = new Map<string, { events: number; visitors: Set<string> }>();
-  for (const row of memoryStore) {
+  for (const row of memoryStore()) {
     const key = `${row.variant}:${row.event}`;
     const current = map.get(key) ?? { events: 0, visitors: new Set<string>() };
     current.events += 1;

@@ -7,7 +7,9 @@ export function isSearchExcludedPath(pathname: string): boolean {
     pathname === '/demos' ||
     pathname.startsWith('/demos/') ||
     pathname === '/demos-static' ||
-    pathname.startsWith('/demos-static/')
+    pathname.startsWith('/demos-static/') ||
+    pathname === '/admin' ||
+    pathname.startsWith('/admin/')
   )
 }
 
