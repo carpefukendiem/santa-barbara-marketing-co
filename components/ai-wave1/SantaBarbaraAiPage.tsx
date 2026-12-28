@@ -12,6 +12,7 @@ import {
   santaBarbaraAiMeta,
   santaBarbaraAiServiceSchema,
 } from '@/data/aiWave1Pages'
+import { officialNap } from '@/lib/pageNap'
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
 import styles from './ai-wave1.module.css'
 
@@ -57,7 +58,7 @@ export function SantaBarbaraAiPage() {
               <Button href="/book-a-call">Schedule a call</Button>
             </div>
             <ul className={styles.trust}>
-              <li>Based on E Yanonali Street</li>
+              <li>Based at {officialNap.streetAddress}</li>
               <li>County and Central Coast</li>
               <li>Hours 24/7</li>
             </ul>

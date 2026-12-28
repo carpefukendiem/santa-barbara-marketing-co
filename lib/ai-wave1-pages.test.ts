@@ -169,6 +169,16 @@ describe('wave 1 AI service pages', () => {
     assert.match(read('lib/pageNap.ts'), /10 E Yanonali St Ste 150/)
     assert.match(read('lib/pageNap.ts'), /\(805\) 307-7600/)
     assert.match(read('lib/pageNap.ts'), /info@sbmc.io/)
+    assert.match(
+      read('components/ai-wave1/SantaBarbaraAiPage.tsx'),
+      /officialNap\.streetAddress/,
+    )
+    assert.equal(
+      read('components/ai-wave1/SantaBarbaraAiPage.tsx').includes(
+        'Based on E Yanonali Street',
+      ),
+      false,
+    )
   })
 
   it('gives each page a unique interactive module and real photography', () => {
