@@ -594,7 +594,7 @@ export const services: Service[] = [
     metaTitle: 'Google Maps Optimization',
     metaDescription:
       'Google Maps optimization and Google Business Profile work for Santa Barbara County. Categories, photos, reviews, and hours. Book a 20-Minute Call.',
-    h1: 'Google Maps optimization for the Business Profile people actually tap',
+    h1: 'Google Maps optimization for Business Profiles people tap.',
     dateModified: '2026-12-09',
     eyebrow: 'Your Google Listing',
     heroLede:
@@ -729,7 +729,7 @@ export const services: Service[] = [
     metaTitle: 'Conversion Optimization for Local Business',
     metaDescription:
       'Turn Santa Barbara site traffic into more calls and forms. Landing pages, mobile CTAs, and tests based on real behavior. Get started or schedule a call.',
-    h1: 'Conversion optimization for local sites that get visits and miss the call',
+    h1: 'Conversion optimization for local sites that miss the call',
     eyebrow: 'Convert & Grow',
     heroLede:
       'If Google Ads, Maps, and SEO are sending people to a page that hides the phone number, takes five seconds to paint, or asks a tourist for a mailing address before a reservation, you do not have a traffic problem. You have a conversion problem. Conversion rate optimization is the work of finding those leaks and fixing them with a mix of specialist judgment and tests, on the site you already have. It is not a redesign for its own sake. It is not a promise to double your rate. It is a disciplined look at what visitors do on phones along the 101 corridor, and a sequence of changes you can measure.',
@@ -863,7 +863,7 @@ export const services: Service[] = [
     metaTitle: 'Social Media Marketing in Santa Barbara County',
     metaDescription:
       'Social media for Santa Barbara businesses that need community and content, not a posting treadmill. Instagram, campaigns, and honest scope. Book a 20-Minute Call.',
-    h1: 'Social media marketing that matches how the 805 actually uses it',
+    h1: 'Social media marketing that matches how the 805 uses it.',
     eyebrow: 'Convert & Grow',
     heroLede:
       'Social can be how a Funk Zone tasting room fills a Thursday, how a Montecito shop stays in the neighborhood conversation, or how a Goleta clinic looks human before someone books. It can also be a treadmill of posts that never touch the phone. We plan and produce social media for 805 businesses when the channel matches the customer: visual hospitality, local retail, real estate, wellness, and brands that live on Instagram and, when it is useful, Facebook or short video. We will also tell you when paid search and Google Business Profile will hire faster than another Reel. Community is the point. Volume for its own sake is not.',
@@ -1002,7 +1002,7 @@ export const services: Service[] = [
     metaTitle: 'Marketing Automation & CRM for the 805',
     metaDescription:
       'CRM and follow-up for Santa Barbara businesses so leads get a reply before they hire someone else. Pipelines, reminders, reporting. Book a 20-Minute Call.',
-    h1: 'Marketing automation so 805 leads get a reply before they hire someone else',
+    h1: 'Marketing automation so 805 leads get a faster reply.',
     eyebrow: 'Follow-up Systems',
     heroLede:
       'The form that arrives at 8:12 p.m. from a phone on Coast Village Road, the missed call at lunch on Hollister, the estimate request that sat in a shared inbox until Thursday: that is where local businesses lose work they already paid to attract. Marketing automation is the CRM, the pipelines, the reminders, and the messages that make follow-up a system instead of a personality trait. We implement this for Santa Barbara, Goleta, Montecito, and Carpinteria operators who are tired of hunting in email. It is not a mystery platform pitch. It is faster replies, fewer dropped leads, and a pipeline you can actually look at on Monday.',
@@ -1412,7 +1412,7 @@ export const services: Service[] = [
     metaTitle: '90-Day Digital Marketing Strategy',
     metaDescription:
       'A 90-day marketing plan: what to run first, what to wait on, and how we will measure. Strategy work, not an SEO agency pitch. Book a 20-minute call.',
-    h1: 'Digital marketing strategy for the next 90 days, not a binder',
+    h1: 'Santa Barbara 90-day marketing strategy, not a binder.',
     dateModified: '2026-12-21',
     eyebrow: 'The Plan',
     heroLede:

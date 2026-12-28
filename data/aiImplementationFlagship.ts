@@ -8,7 +8,7 @@ export const aiImplementationMeta = {
   title: 'AI Implementation for Santa Barbara Businesses',
   description:
     'Done-for-you AI implementation for Santa Barbara businesses. Missed-call booking, instant lead follow-up, and ops agents. Schedule a free AI Roadmap Call.',
-  h1: 'AI implementation for Santa Barbara businesses that pays for itself in booked work.',
+  h1: 'AI implementation for Santa Barbara that books work.',
 } as const
 
 export function aiImplementationServiceSchema() {

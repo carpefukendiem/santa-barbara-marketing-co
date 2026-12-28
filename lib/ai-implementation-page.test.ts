@@ -97,7 +97,7 @@ describe('ai implementation flagship page', () => {
   it('keeps metadata, H1, book-a-call CTAs, NAP, and zero pricing on the page', () => {
     assert.equal(
       aiImplementationMeta.h1,
-      'AI implementation for Santa Barbara businesses that pays for itself in booked work.',
+      'AI implementation for Santa Barbara that books work.',
     )
     assert.ok(aiImplementationMeta.title.length <= 60)
     assert.ok(aiImplementationMeta.description.length >= 140)

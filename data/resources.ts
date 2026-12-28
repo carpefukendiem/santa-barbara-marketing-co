@@ -230,7 +230,7 @@ export const resources: Resource[] = [
   {
     slug: 'google-business-profile-optimization',
     title:
-      'Google Business Profile Optimization: A Practical Checklist for 805 Businesses',
+      'Google Business Profile Optimization Checklist for 805 Shops',
     metaTitle: 'Google Business Profile Checklist for the 805',
     metaDescription:
       'A practical Google Business Profile checklist for Santa Barbara County: categories, services, photos, reviews, hours, and the mistakes that waste a listing.',
@@ -405,7 +405,7 @@ export const resources: Resource[] = [
   },
   {
     slug: 'how-much-does-seo-cost-santa-barbara',
-    title: 'What SEO Actually Costs in Santa Barbara (and What Drives the Price)',
+    title: 'What SEO Costs in Santa Barbara and What Drives Price',
     metaTitle: 'What SEO Costs in Santa Barbara',
     metaDescription:
       'Planning ranges for SEO in Santa Barbara County, labeled as market patterns, not quotes. What drives price: competition, site, locations, and content.',
@@ -719,7 +719,7 @@ export const resources: Resource[] = [
   },
   {
     slug: 'google-ads-for-local-business',
-    title: 'Google Ads for Local Businesses: Where the Budget Actually Goes',
+    title: 'Google Ads for Local Businesses: Where the Budget Goes',
     metaTitle: 'Google Ads for Local Businesses',
     metaDescription:
       'Where a local Google Ads budget actually goes: media versus management, wasted queries, landing pages, tracking, and geo. Planning context for 805 businesses.',
@@ -873,7 +873,7 @@ export const resources: Resource[] = [
   },
   {
     slug: 'ai-search-visibility-local-business',
-    title: 'Showing Up in AI Search: What Local Businesses Should Actually Do',
+    title: 'Showing Up in AI Search: What Local Businesses Should Do',
     metaTitle: 'AI Search Visibility for Local Businesses',
     metaDescription:
       'What local businesses should actually do about AI search: treat it as SEO, publish substance, and ignore spam. Honest guidance for Santa Barbara County.',

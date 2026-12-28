@@ -4,7 +4,7 @@ import type { FaqItem } from './faqs';
 export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
   {
     slug: 'google-ads-cost-santa-barbara',
-    title: 'What Google Ads Cost in Santa Barbara (Planning Ranges, Not Quotes)',
+    title: 'What Google Ads Cost in Santa Barbara: Planning Ranges',
     metaTitle: 'Google Ads Cost in Santa Barbara',
     metaDescription:
       'Planning ranges for Google Ads media and management in Santa Barbara County. Market patterns labeled as not SBMC fees, plus the drivers that change spend.',
@@ -202,7 +202,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
   },
   {
     slug: 'social-media-management-cost',
-    title: 'What Social Media Management Costs (Planning Ranges for Local Business)',
+    title: 'What Social Media Management Costs for Local Businesses',
     metaTitle: 'Social Media Management Cost',
     metaDescription:
       'Planning ranges for social media management for local businesses: posting, community, creative, and ads. Market patterns labeled as not SBMC fees.',

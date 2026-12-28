@@ -522,7 +522,7 @@ export const batch2IndustriesB: Industry[] = [
     metaTitle: 'Marketing for Santa Barbara Pet Businesses',
     metaDescription:
       'Web design, Map Pack, and follow-up for Santa Barbara pet businesses. Marketing for groomers and sitters, not a pet-owner directory. Book a 20-minute call.',
-    h1: 'Marketing for Santa Barbara groomers, boarding, and pet sitters',
+    h1: 'Marketing for Santa Barbara groomers and pet sitters',
     heroLede:
       'A dog that needs a groom before a Montecito weekend, a boarding search before a Funk Zone trip, a Goleta pet sitter inquiry while the owner is stuck on the 101: those jobs start with dog groomer near me, pet boarding Santa Barbara, or pet sitter Goleta. Owners compare three Map Pack listings, glance at photos and recent reviews, and call. If you miss that call while a dog is on the table or a sitter is on a walk, the next listing gets the booking. Santa Barbara Marketing Co. helps pet service businesses in Santa Barbara, Goleta, Montecito, and Carpinteria show up for those searches and turn the inquiry into a scheduled visit. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent client counts, fabricated before-and-after galleries, or a guarantee that you own every boarding search in peak travel weeks. The work is an accurate Google Business Profile, pages that match grooming, boarding, daycare, and sitting you actually offer, ads with call tracking, and follow-up that does not wait until Tuesday. Peak travel weeks punish slow callbacks hardest, so the miss-call path and the boarding calendar have to agree before you buy more traffic. Contact info@sbmc.io or (805) 307-7600.',
     searchBehavior:

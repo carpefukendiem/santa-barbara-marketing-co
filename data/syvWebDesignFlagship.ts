@@ -6,7 +6,7 @@ export const syvWebDesignMeta = {
   title: 'Santa Ynez Valley Web Design | Solvang',
   description:
     'Santa Ynez Valley web design for Solvang, Santa Ynez, Los Olivos, Buellton, and Ballard. Custom sites that take the call. The Local Lead Plan is $297/mo.',
-  h1: 'Santa Ynez Valley web design for Solvang, Los Olivos, and wine country.',
+  h1: 'Santa Ynez Valley web design for Solvang and wine country.',
 } as const
 
 export type IndustryId = 'tasting-room' | 'boutique-hotel' | 'home-services'

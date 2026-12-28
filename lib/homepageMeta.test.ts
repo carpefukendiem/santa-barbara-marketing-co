@@ -13,7 +13,7 @@ describe('homepage metadata', () => {
     assert.deepEqual(homepageMetadata.title, { absolute: HOMEPAGE_TITLE })
     assert.equal(
       HOMEPAGE_TITLE,
-      'Santa Barbara Marketing Co. | SEO, Ads, Sites & AI Automation',
+      'Santa Barbara Marketing Co | SEO, Ads, Sites & AI Automation',
     )
     assert.equal(HOMEPAGE_TITLE.endsWith('| SBMC'), false)
   })

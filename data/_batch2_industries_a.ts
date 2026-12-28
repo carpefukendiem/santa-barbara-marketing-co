@@ -94,7 +94,7 @@ export const batch2IndustriesA: Industry[] = [
     metaTitle: 'Marketing for Santa Barbara Cleaning Companies',
     metaDescription:
       'Web design, Map Pack, and follow-up for Santa Barbara cleaning companies. Marketing for operators, not a same-day maid directory. Book a 20-minute call.',
-    h1: 'Marketing for Santa Barbara house cleaning and janitorial companies',
+    h1: 'Marketing for Santa Barbara cleaning and janitorial firms',
     heroLede:
       'A move-out clean near UCSB, a Friday deep clean in San Roque before guests arrive, a Carpinteria office that needs evening janitorial: those jobs start on a phone, usually with a search that includes house cleaning, move-out cleaning, or near me. Homeowners, landlords, and office managers compare three Map Pack listings, glance at hours and recent reviews, and call. If you miss that call while a team is on site, the next listing gets the booking. Santa Barbara Marketing Co. helps cleaning companies in Santa Barbara, Goleta, Montecito, and Carpinteria show up in those moments and turn the inquiry into a scheduled clean. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent booking counts, fabricated testimonials, or a guarantee that you own every move-out week in Isla Vista. We will not claim round-the-clock live answer if you do not staff it. The work is an accurate Google Business Profile, pages that match residential, move-out, and commercial work you want, ads with call tracking, and follow-up that does not wait until Tuesday. Contact info@sbmc.io or (805) 307-7600. Demand spikes around UCSB move-out and move-in weeks. Your profile hours, your ad budgets, and your booking calendar should move with that calendar instead of pretending every week looks the same.',
     searchBehavior:
@@ -524,7 +524,7 @@ export const batch2IndustriesA: Industry[] = [
     metaTitle: 'Marketing for Santa Barbara Property Managers',
     metaDescription:
       'Web design, local search, and lead follow-up for Santa Barbara property managers. Marketing for management firms, not a rental listing board. Book a call.',
-    h1: 'Marketing for Santa Barbara property managers and landlord services',
+    h1: 'Marketing for Santa Barbara property managers and landlords',
     heroLede:
       'A landlord in Goleta trying to place a unit before UCSB fall, an owner in San Roque who wants a manager after a bad tenant experience, a Carpinteria investor comparing fee structures: those relationships start with search, referrals, and a site that is not a thin copy of an MLS search widget. Property management is not a duplicate of homes-for-sale marketing. Owners want process, communication, and maintenance response. Prospective tenants want applications and clear criteria. Santa Barbara Marketing Co. helps property managers in Santa Barbara, Goleta, Montecito, and Carpinteria get found for owner-acquisition and rental queries without doorway neighborhood spam. We were founded in 2026. The Local Lead Plan is $297/mo or $2,970/yr. We will not invent door counts, occupancy claims, or a roster of celebrity owners. The work is useful pages for owners and renters, an accurate Google Business Profile, ads on terms portals do not fully own, and follow-up that does not leave an owner inquiry sitting until Thursday. Isla Vista turnover and Montecito discretion are different products, and the site should not pretend they are the same. Reach us at info@sbmc.io or (805) 307-7600.',
     searchBehavior:

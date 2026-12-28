@@ -254,7 +254,7 @@ export const batch3Locations: Location[] = [
     metaTitle: 'San Luis Obispo SEO',
     metaDescription:
       'San Luis Obispo SEO from a Santa Barbara agency. Separate county, separate Map Pack, honest radius. Local Lead Plan $297/mo. Book a 20-minute call.',
-    h1: 'San Luis Obispo SEO for a different county than Santa Barbara',
+    h1: 'San Luis Obispo SEO, a different county from Santa Barbara',
     answerFirst:
       'San Luis Obispo SEO is search work for businesses whose customers are in SLO County. Santa Barbara Marketing Co. is based in Santa Barbara and does not pretend to have a San Luis Obispo office. The Local Lead Plan is $297/mo or $2,970/yr. Santa Barbara SEO stays on its own page.',
     heroLede:
@@ -374,7 +374,7 @@ export const batch3Locations: Location[] = [
     metaTitle: 'Santa Barbara Advertising Agency',
     metaDescription:
       'Santa Barbara advertising agency for Google Ads and social ads. Google Ads management is $150/mo plus ad spend. Social ads are $200/mo plus ad spend, with custom graphics included.',
-    h1: 'Santa Barbara advertising agency for Google Ads, Meta, and retargeting',
+    h1: 'Santa Barbara advertising agency for Google Ads and Meta.',
     answerFirst:
       'This is the paid advertising page: Google Ads management at $150/mo plus the budget you pay Google, and social ads at $200/mo plus the budget you pay Meta, with custom graphics included. The Santa Barbara marketing agency page is the broader offer (website, local SEO, and follow-up). Book a call at (805) 307-7600.',
     heroLede:

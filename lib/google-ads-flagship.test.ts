@@ -87,7 +87,7 @@ describe('google ads flagship page', () => {
   it('keeps metadata, H1, CTAs, NAP, SEO terms, and pricing on the flagship copy', () => {
     assert.equal(
       googleAdsMeta.h1,
-      'Santa Barbara Google Ads built for phone calls, not wasted clicks.',
+      'Santa Barbara Google Ads for phone calls, not wasted clicks.',
     )
     assert.ok(googleAdsMeta.title.length <= 60)
     assert.ok(googleAdsMeta.description.length >= 140)
