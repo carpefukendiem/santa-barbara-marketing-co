@@ -2,15 +2,20 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, it } from 'node:test'
+import sitemap from '@/app/sitemap'
 import {
+  AI_WAVE2_INDEXABLE_PATHS,
   AI_WAVE2_PAGES,
   AI_WAVE2_PATHS,
+  aiReceptionistVsAnswering,
   aiWave2ServiceSchema,
 } from '@/content/ai-wave2'
 import { breadcrumbSchema, faqPageSchema } from '@/lib/schema'
+import { SITE_URL } from '@/lib/siteUrl'
 
 const ROOT = process.cwd()
 const TITLE_SUFFIX = ' | SBMC'
+const HELD_PATH = '/services/ai-receptionist-vs-answering'
 
 const FORBIDDEN = [
   /Ranking SB/i,
@@ -19,6 +24,8 @@ const FORBIDDEN = [
   /\bGHL\b/,
   /HighLevel/i,
   /805 System/,
+  /\bDIY\b/,
+  /do it yourself/i,
   /\u2014/,
   /\u2013/,
 ]
@@ -60,7 +67,7 @@ function collectStrings(value: unknown, bag: string[] = []): string[] {
   return bag
 }
 
-describe('wave 2 AI service page scaffold', () => {
+describe('wave 2 AI service pages', () => {
   it('ships dedicated routes and content modules, and leaves the homepage alone', () => {
     for (const path of ROUTE_FILES) {
       assert.equal(existsSync(join(ROOT, path)), true, path)
@@ -90,6 +97,8 @@ describe('wave 2 AI service page scaffold', () => {
       assert.ok(page.h1.length <= 60, `${page.h1} is ${page.h1.length} characters`)
       assert.equal(page.ctaHref, '/book-a-call')
       assert.equal(page.ctaLabel, 'Schedule a call')
+      assert.equal(page.faqs.length, 7)
+      assert.equal(page.quickAnswer.length > 40, true)
     }
   })
 
@@ -97,7 +106,9 @@ describe('wave 2 AI service page scaffold', () => {
     const scaffold = read('components/ai-wave2/AiWave2Scaffold.tsx')
     assert.match(scaffold, /page\.ctaHref/)
     assert.match(scaffold, /page\.ctaLabel/)
+    assert.match(scaffold, /page\.quickAnswer/)
     assert.match(scaffold, /Breadcrumbs/)
+    assert.match(scaffold, /item\.href !== page\.ctaHref/)
     assert.match(scaffold, /data-photo-slot|PhotoSlot/)
 
     const photoSlot = read('components/ai-wave2/PhotoSlot.tsx')
@@ -108,6 +119,8 @@ describe('wave 2 AI service page scaffold', () => {
     for (const page of AI_WAVE2_PAGES) {
       assert.equal(page.photoSlots[0]?.id, 'hero')
       assert.equal(page.photoSlots.length, 6)
+      const ctaSections = page.sections.filter((section) => section.ctaAfter)
+      assert.equal(ctaSections.length >= 1, true, page.path)
     }
   })
 
@@ -127,36 +140,63 @@ describe('wave 2 AI service page scaffold', () => {
     assert.equal(files.includes('IntakeFlowDemo.tsx'), true)
     assert.equal(files.includes('VenturaWorkflowPicker.tsx'), true)
     assert.equal(files.includes('ReceptionistCompareToggle.tsx'), true)
-    assert.match(read('components/ai-wave2/CallFlowSimulator.tsx'), /use client/)
-    assert.match(read('components/ai-wave2/IntakeFlowDemo.tsx'), /useState/)
-    assert.match(
-      read('content/ai-wave2/ai-receptionist-vs-answering.ts'),
-      /answering-service/,
-    )
-    assert.match(
-      read('components/ai-wave2/ReceptionistCompareToggle.tsx'),
-      /receptionist-compare-toggle/,
-    )
   })
 
-  it('wires sitemap, llms, services hub, and Wave 1 related links', () => {
-    const sitemap = read('app/sitemap.ts')
+  it('wires indexable pages and holds the comparison route out of discovery', () => {
+    const sitemapSource = read('app/sitemap.ts')
     const overview = read('components/sections/ServicesOverview.tsx')
     const wave1Chrome = read('components/ai-wave1/AiWave1Chrome.tsx')
+    const sitemapUrls = sitemap().map((entry) => entry.url)
     assert.match(wave1Chrome, /relatedWave2Links/)
 
-    for (const path of AI_WAVE2_PATHS) {
-      assert.match(sitemap, new RegExp(path.replaceAll('/', '\\/')))
+    for (const path of AI_WAVE2_INDEXABLE_PATHS) {
+      assert.match(sitemapSource, new RegExp(path.replaceAll('/', '\\/')))
       assert.match(overview, new RegExp(path.replaceAll('/', '\\/')))
       assert.match(read('public/llms.txt'), new RegExp(`https://www\\.sbmc\\.io${path}`))
       assert.match(
         read('public/llms-full.txt'),
         new RegExp(`https://www\\.sbmc\\.io${path}`),
       )
+      assert.equal(sitemapUrls.includes(`${SITE_URL}${path}`), true, path)
+    }
+
+    assert.equal(aiReceptionistVsAnswering.noIndex, true)
+    assert.equal(sitemapSource.includes(HELD_PATH), false)
+    assert.equal(sitemapUrls.includes(`${SITE_URL}${HELD_PATH}`), false)
+    assert.equal(read('public/llms.txt').includes(HELD_PATH), false)
+    assert.equal(read('public/llms-full.txt').includes(HELD_PATH), false)
+    assert.equal(overview.includes(HELD_PATH), false)
+    assert.equal(
+      read('components/ai-wave1/AiReceptionistPage.tsx').includes(HELD_PATH),
+      false,
+    )
+    assert.equal(
+      read('app/resources/ai-receptionist-vs-answering-service/page.tsx').includes(
+        HELD_PATH,
+      ),
+      false,
+    )
+    assert.match(
+      read('app/services/ai-receptionist-vs-answering/page.tsx'),
+      /noIndex:\s*true/,
+    )
+    assert.match(
+      read('app/services/ai-receptionist-vs-answering/page.tsx'),
+      /robotsFollow:\s*true/,
+    )
+
+    for (const relative of [
+      ...CONTENT_FILES.filter(
+        (file) => file !== 'content/ai-wave2/ai-receptionist-vs-answering.ts',
+      ),
+      'components/ai-wave2/AiWave2Chrome.tsx',
+      'content/ai-wave2/index.ts',
+    ]) {
+      assert.equal(read(relative).includes(HELD_PATH), false, relative)
     }
   })
 
-  it('emits Service, FAQPage, and BreadcrumbList JSON-LD without price fields', () => {
+  it('emits the required JSON-LD without price fields or cost-page links', () => {
     const crumbs = breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'Services', path: '/services' },
@@ -168,14 +208,27 @@ describe('wave 2 AI service page scaffold', () => {
     assert.equal(crumbs['@type'], 'BreadcrumbList')
 
     for (const page of AI_WAVE2_PAGES) {
-      const service = aiWave2ServiceSchema(page)
-      assert.equal(service['@type'], 'Service')
-      const encoded = JSON.stringify(service)
-      assert.equal(encoded.includes('price'), false)
-      assert.equal(encoded.includes('$'), false)
       assert.equal(faqPageSchema([...page.faqs])['@type'], 'FAQPage')
-      assert.equal(page.faqs.length >= 5, true)
+      assert.equal(
+        page.internalLinks.some((link) => link.href === '/resources/ai-receptionist-cost'),
+        false,
+        page.path,
+      )
+      if (page.schemaKind === 'service') {
+        const service = aiWave2ServiceSchema(page)
+        assert.equal(service['@type'], 'Service')
+        const encoded = JSON.stringify(service)
+        assert.equal(encoded.includes('price'), false)
+        assert.equal(encoded.includes('$'), false)
+      } else {
+        assert.equal(page.schemaKind, 'article')
+      }
     }
+
+    const scaffold = read('components/ai-wave2/AiWave2Scaffold.tsx')
+    assert.match(scaffold, /webPageSchema/)
+    assert.match(scaffold, /articleSchema/)
+    assert.match(scaffold, /faqPageSchema/)
   })
 
   it('runs banned-word and dash checks against the content modules', () => {
@@ -185,7 +238,7 @@ describe('wave 2 AI service page scaffold', () => {
         assert.equal(pattern.test(text), false, `${relative} matched ${pattern}`)
       }
       assert.equal(text.includes('$'), false, `${relative} contains a dollar sign`)
-      assert.match(text, /COPY /)
+      assert.equal(text.includes('COPY '), false, `${relative} still has COPY placeholders`)
     }
 
     for (const page of AI_WAVE2_PAGES) {

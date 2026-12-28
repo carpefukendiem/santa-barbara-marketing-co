@@ -14,12 +14,29 @@ export type AiWave2PhotoSlot = {
   note: string
 }
 
+export type AiWave2Subsection = {
+  heading: string
+  paragraphs: readonly string[]
+}
+
+export type AiWave2Step = {
+  lead: string
+  text: string
+}
+
+export type AiWave2Table = {
+  headers: readonly string[]
+  rows: readonly (readonly string[])[]
+}
+
 export type AiWave2Section = {
   id: string
-  eyebrow: string
   heading: string
-  body: string
-  photoSlot?: AiWave2PhotoSlotId
+  paragraphs: readonly string[]
+  subsections: readonly AiWave2Subsection[]
+  steps: readonly AiWave2Step[]
+  ctaAfter: boolean
+  table?: AiWave2Table
 }
 
 export type AiWave2CallScenario = {
@@ -99,19 +116,23 @@ export type AiWave2PageContent = {
   parentBreadcrumb?: { label: string; href: string }
   kicker: string
   lede: string
+  quickAnswerLabel: string
+  quickAnswer: string
   ctaLabel: string
   ctaHref: '/book-a-call'
-  trust: readonly string[]
   photoSlots: readonly AiWave2PhotoSlot[]
   sections: readonly AiWave2Section[]
   interactive: AiWave2Interactive
   faqs: readonly FaqItem[]
-  faqEyebrow: string
   faqHeading: string
   closeHeading: string
   closeCopy: string
+  contactLine: string
   relatedLabel: string
+  internalLinks: readonly { label: string; href: string }[]
   serviceName: string
   serviceType: string
   llmsBlurb: string
+  schemaKind: 'service' | 'article'
+  noIndex: boolean
 }

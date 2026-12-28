@@ -859,17 +859,6 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
       ],
     },
   ],
-  '/services/ai-receptionist-vs-answering': [
-    {
-      lead: 'The longer resource article on the same comparison is',
-      links: [
-        {
-          href: '/resources/ai-receptionist-vs-answering-service',
-          anchor: 'AI receptionist vs answering service',
-        },
-      ],
-    },
-  ],
   '/resources/ai-receptionist-vs-answering-service': [
     {
       lead: 'AI receptionist cost and virtual receptionist pricing are on',
@@ -881,15 +870,6 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
       lead: 'The commercial AI receptionist service is',
       links: [
         { href: '/services/ai-receptionist', anchor: 'AI receptionist' },
-      ],
-    },
-    {
-      lead: 'The call-first comparison page is',
-      links: [
-        {
-          href: '/services/ai-receptionist-vs-answering',
-          anchor: 'AI receptionist vs answering',
-        },
       ],
     },
   ],

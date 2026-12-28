@@ -21,7 +21,15 @@ export const AI_WAVE2_PAGES = [
 
 export const AI_WAVE2_PATHS = AI_WAVE2_PAGES.map((page) => page.path)
 
-export const relatedWave2Links = AI_WAVE2_PAGES.map((page) => ({
+export const AI_WAVE2_INDEXABLE_PAGES = AI_WAVE2_PAGES.filter(
+  (page) => page.noIndex === false,
+)
+
+export const AI_WAVE2_INDEXABLE_PATHS = AI_WAVE2_INDEXABLE_PAGES.map(
+  (page) => page.path,
+)
+
+export const relatedWave2Links = AI_WAVE2_INDEXABLE_PAGES.map((page) => ({
   href: page.path,
   label: page.relatedLabel,
 }))

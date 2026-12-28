@@ -6,6 +6,8 @@ export const metadata = buildMetadata({
   title: aiReceptionistVsAnswering.title,
   description: aiReceptionistVsAnswering.description,
   path: aiReceptionistVsAnswering.path,
+  noIndex: true,
+  robotsFollow: true,
 })
 
 export default function AiReceptionistVsAnsweringRoute() {

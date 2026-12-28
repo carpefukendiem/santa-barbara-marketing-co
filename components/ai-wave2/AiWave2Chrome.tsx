@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { relatedWave2Links } from '@/content/ai-wave2'
 import { relatedAiLinks } from '@/data/aiWave1Pages'
-import { officialNap } from '@/lib/pageNap'
 import styles from './ai-wave2.module.css'
 
 export function AiWave2Related({ currentPath }: { currentPath: string }) {
@@ -30,11 +29,13 @@ export function AiWave2Related({ currentPath }: { currentPath: string }) {
 export function AiWave2Close({
   heading,
   copy,
+  contactLine,
   ctaLabel,
   ctaHref,
 }: {
   heading: string
   copy: string
+  contactLine: string
   ctaLabel: string
   ctaHref: '/book-a-call'
 }) {
@@ -42,17 +43,13 @@ export function AiWave2Close({
     <section className={styles.close}>
       <div className={styles.wrap}>
         <h2>{heading}</h2>
-        <p className={styles.closeCopy}>
-          {copy} {officialNap.streetAddress}, {officialNap.addressLocality},{' '}
-          {officialNap.addressRegion} {officialNap.postalCode}. Phone{' '}
-          {officialNap.telephone}. Email {officialNap.email}. Hours{' '}
-          {officialNap.hours}.
-        </p>
+        <p className={styles.closeCopy}>{copy}</p>
+        <p className={styles.closeCopy}>{contactLine}</p>
         <div className={styles.ctaRow}>
           <Button href={ctaHref}>{ctaLabel}</Button>
         </div>
         <a className={styles.closePhone} href="tel:+18053077600">
-          {officialNap.telephone}
+          (805) 307-7600
         </a>
       </div>
     </section>

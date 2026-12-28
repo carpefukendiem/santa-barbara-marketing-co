@@ -284,11 +284,6 @@ export function ServicesOverview({
                           Ventura AI automation
                         </Button>
                       </li>
-                      <li>
-                        <Button variant="ghost" href="/services/ai-receptionist-vs-answering">
-                          AI receptionist vs answering
-                        </Button>
-                      </li>
                     </>
                   ) : null}
                   {groupServices.map((service) => (

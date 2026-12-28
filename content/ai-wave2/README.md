@@ -1,10 +1,10 @@
 # AI Services Wave 2 content modules
 
-One module per page. The copywriter replaces every `COPY` string in place.
+One module per page. Copy is from Word and should be replaced in place, not rewritten.
 
-Do not add photos here. Photo slots live in each module as `photoSlots` and render through `PhotoSlot`. Licensed files arrive with the art-direction pack.
+Photo slots stay empty until the art-direction pack arrives.
 
-CTA href stays `/book-a-call`. The owner brief locks the button label to `Schedule a call` unless Ruben changes that rule.
+Page 6 (`/services/ai-receptionist-vs-answering`) is held: the route builds, but it is noindex,follow and is not listed in the sitemap or llms files.
 
 | Module | Path |
 | --- | --- |
@@ -13,4 +13,4 @@ CTA href stays `/book-a-call`. The owner brief locks the button label to `Schedu
 | `ai-law-firm-intake.ts` | `/services/ai-law-firm-intake` |
 | `ai-auto-repair-shops.ts` | `/services/ai-auto-repair-shops` |
 | `ventura-ai-automation.ts` | `/ventura-ai-automation` |
-| `ai-receptionist-vs-answering.ts` | `/services/ai-receptionist-vs-answering` |
+| `ai-receptionist-vs-answering.ts` | `/services/ai-receptionist-vs-answering` (held) |

@@ -123,10 +123,6 @@ export function AiReceptionistPage() {
             <Link href="/services/ai-receptionist-home-services">
               AI receptionist for home services
             </Link>
-            . The call-first comparison lives on{' '}
-            <Link href="/services/ai-receptionist-vs-answering">
-              AI receptionist vs answering
-            </Link>
             . This page stays the service conversation.
           </p>
           <div className={styles.ctaRow}>

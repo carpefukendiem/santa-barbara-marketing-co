@@ -166,10 +166,6 @@ export default function AiReceptionistVsAnsweringPage() {
           <RelatedLinks
             links={[
               { href: '/services/ai-receptionist', label: 'AI receptionist' },
-              {
-                href: '/services/ai-receptionist-vs-answering',
-                label: 'AI receptionist vs answering',
-              },
               { href: '/services/ai-chat', label: 'Website chat' },
               {
                 href: '/services/missed-call-text-back',
