@@ -6,7 +6,9 @@ Never log emails, phone numbers, or messages in production. Provider API keys st
 
 ## GoHighLevel (primary)
 
-Set `GHL_PRIVATE_TOKEN` and `GHL_LOCATION_ID` in Vercel for CRM sync. The Santa Barbara Marketing Co. location id is `yDnbD2jIOGjslYuMeUok`. Booking uses that location’s Discovery Call calendar (`Zzp5TRRTwptdDEdra1wZ`), served on the agency widget host `link.rankingsb.com`. Override with `NEXT_PUBLIC_GHL_CALENDAR_ID` / `NEXT_PUBLIC_GHL_BOOKING_URL` if the calendar is replaced. If the iframe fails, the page links to the public scheduling URL and the contact email. Form submissions still use `LEAD_PROVIDER` when the GHL API is unset.
+Set `GHL_PRIVATE_TOKEN` and `GHL_LOCATION_ID` in the Worker/Vercel environment for CRM sync. The Santa Barbara Marketing Co. location id is `yDnbD2jIOGjslYuMeUok`. Booking uses the active calendar `https://link.sbmc.io/widget/booking/uWQ1f6dLxRJidjeDn7Cx`. Override with `NEXT_PUBLIC_GHL_CALENDAR_ID` / `NEXT_PUBLIC_GHL_BOOKING_URL` if the calendar is replaced. If the iframe fails, the page links to the public scheduling URL and the contact email.
+
+Every validated lead is written first to Supabase table `sbmc_lead_submissions` (apply `supabase/migrations/20261228_sbmc_lead_submissions.sql`; needs `SUPABASE_URL` and `SUPABASE_ANON_KEY`). If `GHL_PRIVATE_TOKEN` or `GHL_LOCATION_ID` is missing, `/api/lead` returns HTTP 503. If the CRM API call fails, it returns HTTP 502. The visitor is told to call (805) 307-7600 or email `info@sbmc.io`. Optional `FAILURE_ALERT_WEBHOOK_URL` and `FAILURE_ALERT_WEBHOOK_SECRET` receive a JSON alert for those failures.
 
 On submit, the API upserts a contact at `POST https://services.leadconnectorhq.com/contacts/upsert` (Version `2021-07-28`) and creates an opportunity on the pipeline.
 
@@ -23,9 +25,9 @@ Tags applied:
 
 Create a Print stage in the subaccount pipeline. Set `GHL_PRINT_STAGE_ID` so print-tagged leads (`interest-print` or `interest-both`) land on that stage. If unset, all opportunities use `GHL_PIPELINE_STAGE_ID`.
 
-If the GHL API errors, the lead is still acknowledged to the visitor (`{ ok: true }`) and sent to the fallback `LEAD_PROVIDER` (console, webhook, or resend).
+If the CRM API errors, `/api/lead` does not return `{ ok: true }`. The backup row is marked `failed` when the update RPC is available.
 
-Booking uses the GoHighLevel iframe on `/book-a-call` and in the desktop modal (`https://link.rankingsb.com/widget/booking/...` plus `form_embed.js` for height). Set calendar colors in GHL to navy `#0B1F33` and terracotta `#C4472E`.
+Booking uses the calendar iframe on `/book-a-call` and in the desktop modal (`https://link.sbmc.io/widget/booking/uWQ1f6dLxRJidjeDn7Cx` plus `form_embed.js` for height). Set calendar colors to navy `#0B1F33` and terracotta `#C4472E`.
 
 ## Stripe Checkout (The Local Lead Plan)
 

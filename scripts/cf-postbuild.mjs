@@ -8,7 +8,7 @@ const common = [
   '  X-Content-Type-Options: nosniff',
   '  Referrer-Policy: strict-origin-when-cross-origin',
   '  X-Frame-Options: DENY',
-  '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://link.rankingsb.com")',
+  '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://link.sbmc.io")',
 ]
 const immutable = '  Cache-Control: public, max-age=31536000, immutable'
 const out = [
