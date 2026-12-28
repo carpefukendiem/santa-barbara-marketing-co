@@ -486,7 +486,7 @@ export const callScenarios: ReadonlyArray<{
       'Is anyone without heat tonight, and what is the service address?',
       'I can hold a morning window or page the on-call tech if this cannot wait.',
     ],
-    outcome: 'Intake logged in Our CRM. Morning slot held. On-call paged only if the caller says it cannot wait.',
+    outcome: 'Intake logged in our CRM. Morning slot held. On-call paged only if the caller says it cannot wait.',
   },
   {
     id: 'busy-line',

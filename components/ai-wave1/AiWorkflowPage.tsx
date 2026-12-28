@@ -36,24 +36,31 @@ export function AiWorkflowPage() {
       />
 
       <section className={styles.hero}>
-        <div className={styles.wrap}>
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/' },
-              { label: 'Services', href: '/services' },
-              { label: 'AI Workflow Automation' },
-            ]}
-          />
-          <p className={styles.kicker}>CRM workflow automation</p>
-          <h1 className={styles.h1}>{aiWorkflowMeta.h1}</h1>
-          <p className={styles.lede}>
-            Automate business workflows with AI from the first web lead to the
-            review request. Click a stage to see the trigger, the action, and
-            who owns the step.
-          </p>
-          <div className={styles.ctaRow}>
-            <Button href="/book-a-call">Schedule a call</Button>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <div>
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                { label: 'Services', href: '/services' },
+                { label: 'AI Workflow Automation' },
+              ]}
+            />
+            <p className={styles.kicker}>CRM workflow automation</p>
+            <h1 className={styles.h1}>{aiWorkflowMeta.h1}</h1>
+            <p className={styles.lede}>
+              Automate business workflows with AI from the first web lead to the
+              review request. Click a stage to see the trigger, the action, and
+              who owns the step.
+            </p>
+            <div className={styles.ctaRow}>
+              <Button href="/book-a-call">Schedule a call</Button>
+            </div>
           </div>
+          <AiWave1Photo
+            photo={aiWave1Photos.scheduler}
+            caption="The next step is a booked slot, not a sticky note."
+            priority
+          />
         </div>
       </section>
 
@@ -86,7 +93,6 @@ export function AiWorkflowPage() {
           <AiWave1Photo
             photo={aiWave1Photos.owner}
             caption="A calendar on the wall is not a workflow."
-            priority
           />
         </div>
       </section>
@@ -94,7 +100,7 @@ export function AiWorkflowPage() {
       <section className={styles.sectionAlt}>
         <div className={`${styles.wrap} ${styles.photoRow}`}>
           <AiWave1Photo photo={aiWave1Photos.restaurant} />
-          <AiWave1Photo photo={aiWave1Photos.scheduler} />
+          <AiWave1Photo photo={aiWave1Photos.contractor} />
         </div>
       </section>
 

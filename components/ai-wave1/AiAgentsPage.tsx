@@ -36,24 +36,31 @@ export function AiAgentsPage() {
       />
 
       <section className={styles.hero}>
-        <div className={styles.wrap}>
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/' },
-              { label: 'Services', href: '/services' },
-              { label: 'Custom AI Agents' },
-            ]}
-          />
-          <p className={styles.kicker}>Custom AI agents for business</p>
-          <h1 className={styles.h1}>{aiAgentsMeta.h1}</h1>
-          <p className={styles.lede}>
-            An AI sales agent, an AI customer support agent, an appointment
-            coordinator, and an internal ops assistant. Each role has a
-            playbook, a stop rule, and a human handoff.
-          </p>
-          <div className={styles.ctaRow}>
-            <Button href="/book-a-call">Schedule a call</Button>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <div>
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                { label: 'Services', href: '/services' },
+                { label: 'Custom AI Agents' },
+              ]}
+            />
+            <p className={styles.kicker}>Custom AI agents for business</p>
+            <h1 className={styles.h1}>{aiAgentsMeta.h1}</h1>
+            <p className={styles.lede}>
+              An AI sales agent, an AI customer support agent, an appointment
+              coordinator, and an internal ops assistant. Each role has a
+              playbook, a stop rule, and a human handoff.
+            </p>
+            <div className={styles.ctaRow}>
+              <Button href="/book-a-call">Schedule a call</Button>
+            </div>
           </div>
+          <AiWave1Photo
+            photo={aiWave1Photos.team}
+            caption="Each agent role supports a person who still owns the exception."
+            priority
+          />
         </div>
       </section>
 
@@ -68,9 +75,8 @@ export function AiAgentsPage() {
       <section className={styles.section}>
         <div className={`${styles.wrap} ${styles.photoSplit}`}>
           <AiWave1Photo
-            photo={aiWave1Photos.team}
+            photo={aiWave1Photos.law}
             caption="Agents support the team. They do not replace judgment."
-            priority
           />
           <div>
             <p className={styles.eyebrow}>Why roles stay separate</p>
@@ -89,7 +95,7 @@ export function AiAgentsPage() {
 
       <section className={styles.sectionAlt}>
         <div className={`${styles.wrap} ${styles.photoRow}`}>
-          <AiWave1Photo photo={aiWave1Photos.law} />
+          <AiWave1Photo photo={aiWave1Photos.scheduler} />
           <AiWave1Photo photo={aiWave1Photos.clinic} />
         </div>
       </section>

@@ -196,6 +196,8 @@ describe('wave 1 AI service pages', () => {
       /customizable estimates, not/,
     )
     assert.match(read('components/ai-wave1/CallHandlingSimulator.tsx'), /after-hours/)
+    assert.match(read('data/aiWave1Pages.ts'), /Intake logged in our CRM/)
+    assert.equal(read('data/aiWave1Pages.ts').includes('Intake logged in Our CRM'), false)
     assert.match(read('data/aiWave1Pages.ts'), /Busy line/)
     assert.match(read('data/aiWave1Pages.ts'), /Booking request/)
     assert.match(read('data/aiWave1Pages.ts'), /Urgent dispatch/)
@@ -219,6 +221,16 @@ describe('wave 1 AI service pages', () => {
       const text = read(relative)
       const photos = text.match(/AiWave1Photo/g) ?? []
       assert.ok(photos.length >= 2, `${relative} needs multiple photos`)
+    }
+
+    for (const relative of [
+      'components/ai-wave1/AiWorkflowPage.tsx',
+      'components/ai-wave1/AiAgentsPage.tsx',
+    ]) {
+      const text = read(relative)
+      const hero = text.slice(text.indexOf('styles.hero'), text.indexOf('styles.sectionAlt'))
+      assert.match(hero, /styles\.split/)
+      assert.match(hero, /AiWave1Photo/)
     }
   })
 
