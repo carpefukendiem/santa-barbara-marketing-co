@@ -144,6 +144,12 @@ Santa Barbara County and the 101 corridor, including Santa Barbara, Goleta, Mont
 - https://www.sbmc.io/services/web-design
 - https://www.sbmc.io/services/ai-search-optimization
 - https://www.sbmc.io/services/ai-implementation
+- https://www.sbmc.io/services/ai-automation
+- https://www.sbmc.io/services/ai-receptionist
+- https://www.sbmc.io/services/ai-workflow-automation
+- https://www.sbmc.io/services/ai-agents
+- https://www.sbmc.io/services/ai-consulting
+- https://www.sbmc.io/santa-barbara-ai-automation
 
 ## Social
 - LinkedIn: https://www.linkedin.com/company/sbmcio/

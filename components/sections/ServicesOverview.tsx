@@ -233,11 +233,33 @@ export function ServicesOverview({
                 <p className="mt-3 max-w-[65ch] text-lg text-stone">{copy.lede}</p>
                 <ul className="mt-6 flex flex-wrap gap-3">
                   {groupId === 'systems' ? (
-                    <li>
-                      <Button variant="ghost" href="/services/ai-implementation">
-                        AI Implementation
-                      </Button>
-                    </li>
+                    <>
+                      <li>
+                        <Button variant="ghost" href="/services/ai-implementation">
+                          AI Implementation
+                        </Button>
+                      </li>
+                      <li>
+                        <Button variant="ghost" href="/services/ai-workflow-automation">
+                          AI Workflow Automation
+                        </Button>
+                      </li>
+                      <li>
+                        <Button variant="ghost" href="/services/ai-agents">
+                          Custom AI Agents
+                        </Button>
+                      </li>
+                      <li>
+                        <Button variant="ghost" href="/services/ai-consulting">
+                          AI Consulting
+                        </Button>
+                      </li>
+                      <li>
+                        <Button variant="ghost" href="/santa-barbara-ai-automation">
+                          Santa Barbara AI Automation
+                        </Button>
+                      </li>
+                    </>
                   ) : null}
                   {groupServices.map((service) => (
                     <li key={service.slug}>

@@ -14,7 +14,7 @@ export const batch7Resources: Resource[] = [
     datePublished: '2026-12-23',
     dateModified: '2026-12-23',
     status: 'published',
-    relatedServices: ['ai-automation', 'marketing-automation'],
+    relatedServices: ['ai-receptionist', 'ai-automation', 'marketing-automation'],
     relatedLocations: ['santa-barbara-digital-marketing'],
     relatedArticles: [
       'ai-receptionist-vs-answering-service',
