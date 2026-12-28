@@ -25,7 +25,7 @@ export function CancelBanner({ href, className }: { href: string; className?: st
         <p className="mt-2">
           <Link
             href={href}
-            className="inline-flex items-center justify-center rounded-full bg-tile px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] text-cream uppercase transition-colors hover:bg-[#a83b27]"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-tile px-4 py-2 text-xs font-medium tracking-[0.16em] text-cream uppercase transition-colors hover:bg-[#a83b27]"
           >
             Book a 15‑minute call
           </Link>

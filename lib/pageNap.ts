@@ -4,7 +4,7 @@ import { businessId, hours24x7, organizationId } from '@/lib/schema'
 
 export { hours24x7 }
 
-/** Official NAP used on new money pages. Sitewide schema stays city-level. */
+/** Official NAP used on money-page copy and llms files. Sitewide schema stays city-level. */
 export const officialNap = {
   streetAddress: '10 E Yanonali St Ste 150',
   addressLocality: 'Santa Barbara',
@@ -28,7 +28,10 @@ export function officialPostalAddress(): JsonLd {
   }
 }
 
-/** Page-level ProfessionalService node with the official street NAP. */
+/**
+ * Canonical ProfessionalService node. Reuses the sitewide @id so pages never
+ * emit a second LocalBusiness with a conflicting address.
+ */
 export function pageBusinessSchema(input: {
   url: string
   description: string
@@ -37,7 +40,7 @@ export function pageBusinessSchema(input: {
   return {
     '@context': 'https://schema.org',
     '@type': ['ProfessionalService', 'LocalBusiness'],
-    '@id': `${input.url}#localbusiness`,
+    '@id': businessId(),
     name: site.name,
     description: input.description,
     url: input.url,
@@ -51,7 +54,6 @@ export function pageBusinessSchema(input: {
       '@type': 'AdministrativeArea',
       name: 'Santa Barbara County, CA',
     },
-    provider: { '@id': businessId() },
     ...(input.inLanguage ? { inLanguage: input.inLanguage } : {}),
   }
 }

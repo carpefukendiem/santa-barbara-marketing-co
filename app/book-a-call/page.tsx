@@ -3,13 +3,16 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { BookingCalendarEmbed } from '@/components/booking/BookCallModal';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { breadcrumbSchema } from '@/lib/schema';
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
+const title = 'Book a 20-Minute Call | SBMC';
+const description =
+  'Book a free 20-minute call with a local marketing team. No contract, no pitch deck.';
+
 export const metadata: Metadata = buildMetadata({
-  title: 'Book a 20-Minute Call | SBMC',
-  description:
-    'A free 30-minute call with a local marketing team. No contract, no pitch deck.',
+  title,
+  description,
   path: '/book-a-call',
   absoluteTitle: true,
 });
@@ -33,16 +36,23 @@ export default function BookACallPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Book a 20-Minute Call', path: '/book-a-call' },
-        ])}
+        data={[
+          webPageSchema({
+            path: '/book-a-call',
+            name: title,
+            description,
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Book a 20-Minute Call', path: '/book-a-call' },
+          ]),
+        ]}
       />
       <PageHero
         variant="simple"
         title="Book a 20-Minute Call."
         accent="Call."
-        subhead="Thirty minutes. We look at your visibility before we talk and bring a short list of what we would do first."
+        subhead="Twenty minutes. We look at your visibility before we talk and bring a short list of what we would do first."
         breadcrumbs={[
           { href: '/', label: 'Home' },
           { label: 'Book a 20-Minute Call' },
@@ -56,7 +66,7 @@ export default function BookACallPage() {
             <ul className="space-y-8">
               {points.map((point) => (
                 <li key={point.label}>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ochre">
+                  <p className="font-mono text-xs uppercase tracking-[0.22em] text-ochre">
                     {point.label}
                   </p>
                   <p className="mt-3 text-lg text-white/80">{point.body}</p>

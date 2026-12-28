@@ -6,13 +6,16 @@ import { ContactForm } from '@/components/forms/ContactForm';
 import { NapBlock } from '@/components/layout/NapBlock';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { primaryCta } from '@/data/navigation';
-import { breadcrumbSchema } from '@/lib/schema';
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
+const title = 'Contact Us';
+const description =
+  'Contact Santa Barbara Marketing Co. for Local SEO, websites, and Google Ads in the 805. Email us or request a 20-minute call. No spam, no drip.';
+
 export const metadata = buildMetadata({
-  title: 'Contact Us',
-  description:
-    'Contact Santa Barbara Marketing Co. for Local SEO, websites, and Google Ads in the 805. Email us or request a 20-minute call. No spam, no drip.',
+  title,
+  description,
   path: '/contact',
 });
 
@@ -20,10 +23,17 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Contact', path: '/contact' },
-        ])}
+        data={[
+          webPageSchema({
+            path: '/contact',
+            name: title,
+            description,
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ]),
+        ]}
       />
       <PageHero
         variant="simple"

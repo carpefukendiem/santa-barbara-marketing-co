@@ -76,11 +76,11 @@ export function WorkflowSwitcher() {
 
       <div className={styles.anatomyGrid}>
         <div className={styles.anatomyPanel}>
-          <h3>
+          <p className={styles.anatomyTitle}>
             {state === 'before'
               ? 'What the scramble looks like'
               : 'What the assisted workflow looks like'}
-          </h3>
+          </p>
           <ul className={styles.metricList}>
             {rows.map((row) => (
               <li key={row.title}>
@@ -91,7 +91,7 @@ export function WorkflowSwitcher() {
           </ul>
         </div>
         <div className={styles.anatomyPanel}>
-          <h3>{state === 'before' ? 'Tonight, unmanaged' : 'Tonight, with a handoff'}</h3>
+          <p className={styles.anatomyTitle}>{state === 'before' ? 'Tonight, unmanaged' : 'Tonight, with a handoff'}</p>
           <ul className={styles.metricList}>
             {state === 'before' ? (
               <>

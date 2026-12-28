@@ -319,7 +319,8 @@
   color: var(--wd-ocean);
 }
 
-.siteHero h3 {
+.siteHero h3,
+.siteHero .siteHeadline {
   margin: 0.4rem 0 0;
   font-family: var(--font-display);
   font-size: 1.35rem;

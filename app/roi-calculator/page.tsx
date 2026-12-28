@@ -14,7 +14,6 @@ import { heroes } from '@/data/images'
 import { pricingPlan } from '@/data/pricing'
 import { ppcManagement } from '@/data/ppc-management'
 import { ADDONS } from '@/lib/addons'
-import { pageBusinessSchema } from '@/lib/pageNap'
 import {
   breadcrumbSchema,
   faqPageSchema,
@@ -22,7 +21,6 @@ import {
   webPageSchema,
 } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
-import { absoluteUrl } from '@/lib/utils'
 
 const path = '/roi-calculator'
 const title = 'Local Lead and Missed-Call ROI Calculator'
@@ -65,8 +63,6 @@ const faqs = [
 ]
 
 export default function RoiCalculatorPage() {
-  const url = absoluteUrl(path)
-
   return (
     <>
       <JsonLd
@@ -81,7 +77,6 @@ export default function RoiCalculatorPage() {
             { name: 'Home', path: '/' },
             { name: 'ROI calculator', path },
           ]),
-          pageBusinessSchema({ url, description }),
           faqPageSchema(faqs),
         ]}
       />

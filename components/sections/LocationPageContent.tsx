@@ -39,7 +39,6 @@ import {
   webPageSchema,
 } from '@/lib/schema';
 import { IntentNotes } from '@/components/seo/IntentNotes';
-import { pageBusinessSchema } from '@/lib/pageNap';
 import { buildMetadata, languageAlternates } from '@/lib/seo';
 import { accentWord, absoluteUrl } from '@/lib/utils';
 
@@ -295,14 +294,6 @@ export function LocationPageContent({ slug }: { slug: string }) {
           breadcrumbSchema(crumbSchema),
           pageSchema,
           faqPageSchema(location.faqs),
-          ...(NEW_CITY_SLUGS.has(location.slug)
-            ? [
-                pageBusinessSchema({
-                  url: pageUrl,
-                  description: location.metaDescription,
-                }),
-              ]
-            : []),
         ]}
       />
 

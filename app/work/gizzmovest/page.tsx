@@ -13,7 +13,6 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { heroes } from '@/data/images'
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
-import { pageBusinessSchema } from '@/lib/pageNap'
 import { buildMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/utils'
 
@@ -69,11 +68,6 @@ export default function GizzMoVestCaseStudyPage() {
             { name: 'Work', path: '/work' },
             { name: 'GizzMoVest', path },
           ]),
-          pageBusinessSchema({
-            url,
-            description:
-              'Santa Barbara Marketing Co case study for GizzMoVest LLC.',
-          }),
           faqPageSchema(faqs),
           {
             '@context': 'https://schema.org',

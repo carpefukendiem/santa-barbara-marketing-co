@@ -345,13 +345,13 @@ export function PricingCard({
                 variant="ghost"
                 tone="dark"
                 href={primaryCta.href}
-                className="max-w-full text-[13px] whitespace-normal sm:text-sm sm:whitespace-nowrap"
+                className="max-w-full text-sm whitespace-normal sm:whitespace-nowrap"
               >
                 Rather talk first? Book a call
               </Button>
               <div className="mt-4 space-y-2 text-center">
-                <p className="text-[11px] text-cream/70">Secure checkout by Stripe</p>
-                <div className="flex items-center justify-center gap-3 text-[10px] text-cream/60">
+                <p className="text-xs text-cream/70">Secure checkout by Stripe</p>
+                <div className="flex items-center justify-center gap-3 text-xs text-cream/60">
                   {/* simple brand marks */}
                   <span className="inline-flex items-center gap-1">
                     <svg width="16" height="10" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="2" fill="currentColor" className="opacity-20"/><circle cx="8" cy="7" r="3" fill="currentColor"/></svg>
@@ -403,7 +403,7 @@ export function PricingCard({
         <p className="mt-5 text-center">
           <Link
             href={checkoutCta.href}
-            className="inline-flex items-center justify-center rounded-full border border-navy/15 px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] text-stone uppercase transition-colors hover:border-navy/35 hover:text-ink"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-navy/15 px-4 py-2 text-xs font-medium tracking-[0.16em] text-stone uppercase transition-colors hover:border-navy/35 hover:text-ink"
           >
             Action Takers
           </Link>

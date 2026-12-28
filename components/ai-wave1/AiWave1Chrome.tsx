@@ -20,7 +20,10 @@ export function AiWave1Related({ currentPath }: { currentPath: string }) {
               <Link href={item.href}>{item.label}</Link>
             </span>
           ))}
-          .
+          . Local search:{' '}
+          <Link href="/services/local-seo">Local SEO</Link>,{' '}
+          <Link href="/santa-barbara-seo">Santa Barbara SEO</Link>,{' '}
+          <Link href="/industries">industries</Link>.
         </p>
       </div>
     </div>

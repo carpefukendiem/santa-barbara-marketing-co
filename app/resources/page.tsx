@@ -8,7 +8,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { publishedResources, type Resource } from '@/data/resources';
-import { breadcrumbSchema } from '@/lib/schema';
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { readingTimeLabel } from '@/lib/utils';
 
@@ -44,10 +44,18 @@ export default function ResourcesPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Resources', path: '/resources' },
-        ])}
+        data={[
+          webPageSchema({
+            path: '/resources',
+            name: 'Marketing Resources for 805 Businesses',
+            description:
+              'Practical marketing guides for Santa Barbara County businesses covering Local SEO, Google Ads, website costs, and AI search. Written for owners.',
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Resources', path: '/resources' },
+          ]),
+        ]}
       />
       <PageHero
         variant="simple"
@@ -62,7 +70,10 @@ export default function ResourcesPage() {
       <IntentNotes path="/resources" />
       <Section bg="white">
         <Reveal>
-          <ResourceFilter items={items} />
+          <h2 className="font-display text-3xl text-navy">Published guides</h2>
+          <div className="mt-6">
+            <ResourceFilter items={items} />
+          </div>
         </Reveal>
       </Section>
       <Section bg="sand">

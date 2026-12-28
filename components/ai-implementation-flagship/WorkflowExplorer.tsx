@@ -65,7 +65,7 @@ export function WorkflowExplorer() {
         </div>
         <article className={styles.handoffCard}>
           <p className={styles.handoffLabel}>Human handoff</p>
-          <h3>When it should stop, it stops</h3>
+          <p className={styles.handoffTitle}>When it should stop, it stops</p>
           <p>{workflow.crmNote}</p>
           <p>{workflow.handoff}</p>
           <div className={styles.chipRow}>

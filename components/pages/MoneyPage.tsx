@@ -22,7 +22,6 @@ import {
   webPageSchema,
   type JsonLd as JsonLdType,
 } from '@/lib/schema'
-import { pageBusinessSchema } from '@/lib/pageNap'
 import { absoluteUrl } from '@/lib/utils'
 
 export type MoneyCrumb = { label: string; href?: string }
@@ -109,7 +108,6 @@ export function MoneyPage({
             url,
             inLanguage,
           }),
-          pageBusinessSchema({ url, description, inLanguage }),
           faqPageSchema(faqs, inLanguage),
           ...extraSchema,
         ]}

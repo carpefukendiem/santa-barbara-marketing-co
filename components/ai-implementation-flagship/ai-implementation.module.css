@@ -267,7 +267,8 @@
   color: var(--ai-ocean);
 }
 
-.handoffCard h3 {
+.handoffCard h3,
+.handoffCard .handoffTitle {
   margin: 0.4rem 0 0;
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -594,7 +595,8 @@
   padding: 1.15rem;
 }
 
-.anatomyPanel h3 {
+.anatomyPanel h3,
+.anatomyPanel .anatomyTitle {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.45rem;

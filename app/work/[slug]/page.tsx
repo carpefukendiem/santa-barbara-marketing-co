@@ -26,7 +26,7 @@ import {
 } from '@/data/fredsUpholsteryCaseStudy';
 import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { serviceHref } from '@/data/services';
-import { breadcrumbSchema, personId } from '@/lib/schema';
+import { breadcrumbSchema, personId, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/utils';
 
@@ -82,6 +82,11 @@ export default async function CaseStudyPage({ params }: Props) {
     <>
       <JsonLd
         data={[
+          webPageSchema({
+            path: `/work/${study.slug}`,
+            name: `${study.client} | Work`,
+            description: `${study.client} in ${study.location}. ${study.summary}`.slice(0, 158),
+          }),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
             { name: 'Work', path: '/work' },

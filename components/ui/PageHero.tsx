@@ -257,7 +257,7 @@ export function PageHero({
           />
         </div>
       ) : (
-        <SealWatermark className="absolute top-10 right-0 h-[420px] w-[min(420px,100%)] max-w-full opacity-[0.06]" />
+        <SealWatermark className="absolute top-10 right-0 aspect-square h-auto w-[min(420px,100%)] max-w-full opacity-[0.06]" />
       )}
       <div
         className={cn(
