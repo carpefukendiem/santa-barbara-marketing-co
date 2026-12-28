@@ -43,6 +43,12 @@
 - [Custom AI Agents](https://www.sbmc.io/services/ai-agents): custom AI agents for business, including an AI sales agent and AI customer support agent. Schedule a call.
 - [AI Consulting](https://www.sbmc.io/services/ai-consulting): AI consulting for small business, AI readiness audit, and AI strategy consulting. Schedule a call.
 - [Santa Barbara AI Automation](https://www.sbmc.io/santa-barbara-ai-automation): AI automation agency Santa Barbara, AI consulting Santa Barbara, and Santa Barbara AI business automation. Schedule a call.
+- [Home services AI receptionist](https://www.sbmc.io/services/ai-receptionist-home-services): COPY llms blurb home services. Schedule a call.
+- [Dental and med spa AI](https://www.sbmc.io/services/ai-dental-med-spa): COPY llms blurb dental med spa. Schedule a call.
+- [Law firm AI intake](https://www.sbmc.io/services/ai-law-firm-intake): COPY llms blurb law firm intake. Schedule a call.
+- [Auto repair shop AI](https://www.sbmc.io/services/ai-auto-repair-shops): COPY llms blurb auto repair. Schedule a call.
+- [Ventura AI automation](https://www.sbmc.io/ventura-ai-automation): COPY llms blurb Ventura AI. Schedule a call.
+- [AI receptionist vs answering](https://www.sbmc.io/services/ai-receptionist-vs-answering): COPY llms blurb receptionist compare. Schedule a call.
 - [Industries](https://www.sbmc.io/industries)
 - [Resources](https://www.sbmc.io/resources)
 - [Pricing](https://www.sbmc.io/pricing)

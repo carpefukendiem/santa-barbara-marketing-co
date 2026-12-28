@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -100,7 +101,8 @@ export function SantaBarbaraAiPage() {
             <p className={styles.sectionCopy}>
               Discovery happens on a call. We learn the service area, the
               after-hours rule, and who takes an escalated thread. Then we
-              write the plan.
+              write the plan. Ventura shops have a separate city page at{' '}
+              <Link href="/ventura-ai-automation">Ventura AI automation</Link>.
             </p>
             <div className={styles.ctaRow}>
               <Button href="/book-a-call">Schedule a call</Button>

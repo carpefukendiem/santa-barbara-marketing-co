@@ -1,0 +1,125 @@
+import type { AiWave2PageContent } from './types'
+
+/** Copywriter owns every string in this module. Replace COPY markers in place. */
+export const aiReceptionistVsAnswering = {
+  id: 'compare',
+  slug: 'ai-receptionist-vs-answering',
+  path: '/services/ai-receptionist-vs-answering',
+  title: 'COPY title receptionist compare',
+  h1: 'COPY h1 receptionist vs answering',
+  description: 'COPY meta description receptionist compare',
+  breadcrumb: 'COPY crumb compare',
+  parentBreadcrumb: { label: 'Services', href: '/services' },
+  kicker: 'COPY kicker compare',
+  lede: 'COPY hero lead',
+  ctaLabel: 'Schedule a call',
+  ctaHref: '/book-a-call',
+  trust: ['COPY trust 1', 'COPY trust 2', 'COPY trust 3'],
+  photoSlots: [
+    { id: 'hero', note: 'PHOTO_SLOT hero. One visual above the fold. Art pack pending.' },
+    { id: 'body-1', note: 'PHOTO_SLOT body-1. Art pack pending.' },
+    { id: 'body-2', note: 'PHOTO_SLOT body-2. Art pack pending.' },
+    { id: 'body-3', note: 'PHOTO_SLOT body-3. Art pack pending.' },
+    { id: 'body-4', note: 'PHOTO_SLOT body-4. Art pack pending.' },
+    { id: 'body-5', note: 'PHOTO_SLOT body-5. Art pack pending.' },
+  ],
+  sections: [
+    {
+      id: 'job',
+      eyebrow: 'COPY eyebrow job',
+      heading: 'COPY heading job',
+      body: 'COPY body job',
+      photoSlot: 'body-1',
+    },
+    {
+      id: 'coverage',
+      eyebrow: 'COPY eyebrow coverage',
+      heading: 'COPY heading coverage',
+      body: 'COPY body coverage',
+      photoSlot: 'body-2',
+    },
+    {
+      id: 'judgment',
+      eyebrow: 'COPY eyebrow judgment',
+      heading: 'COPY heading judgment',
+      body: 'COPY body judgment',
+      photoSlot: 'body-3',
+    },
+    {
+      id: 'record',
+      eyebrow: 'COPY eyebrow record',
+      heading: 'COPY heading record',
+      body: 'COPY body record',
+      photoSlot: 'body-4',
+    },
+    {
+      id: 'choose',
+      eyebrow: 'COPY eyebrow choose',
+      heading: 'COPY heading choose',
+      body: 'COPY body choose',
+      photoSlot: 'body-5',
+    },
+  ],
+  interactive: {
+    kind: 'receptionist-compare-toggle',
+    title: 'COPY interactive title',
+    note: 'COPY interactive note',
+    sides: [
+      {
+        id: 'ai-receptionist',
+        label: 'COPY side AI receptionist',
+        points: [
+          { label: 'COPY point coverage', value: 'COPY value AI coverage' },
+          { label: 'COPY point judgment', value: 'COPY value AI judgment' },
+          { label: 'COPY point booking', value: 'COPY value AI booking' },
+          { label: 'COPY point record', value: 'COPY value AI record' },
+        ],
+      },
+      {
+        id: 'answering-service',
+        label: 'COPY side answering service',
+        points: [
+          { label: 'COPY point coverage', value: 'COPY value human coverage' },
+          { label: 'COPY point judgment', value: 'COPY value human judgment' },
+          { label: 'COPY point booking', value: 'COPY value human booking' },
+          { label: 'COPY point record', value: 'COPY value human record' },
+        ],
+      },
+    ],
+  },
+  faqs: [
+    {
+      category: 'working-together',
+      question: 'COPY faq 1 q',
+      answer: 'COPY faq 1 a',
+    },
+    {
+      category: 'working-together',
+      question: 'COPY faq 2 q',
+      answer: 'COPY faq 2 a',
+    },
+    {
+      category: 'working-together',
+      question: 'COPY faq 3 q',
+      answer: 'COPY faq 3 a',
+    },
+    {
+      category: 'working-together',
+      question: 'COPY faq 4 q',
+      answer: 'COPY faq 4 a',
+    },
+    {
+      category: 'working-together',
+      question: 'COPY faq 5 q',
+      answer: 'COPY faq 5 a',
+    },
+  ],
+  faqEyebrow: 'COPY faq eyebrow',
+  faqHeading: 'COPY faq heading',
+  closeHeading: 'COPY close heading',
+  closeCopy: 'COPY close copy',
+  relatedLabel: 'AI receptionist vs answering',
+  serviceName: 'AI Receptionist vs Answering Service',
+  serviceType: 'AI receptionist comparison',
+  llmsBlurb: 'COPY llms blurb receptionist compare',
+} as const satisfies AiWave2PageContent

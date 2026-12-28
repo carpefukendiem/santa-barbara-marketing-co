@@ -1,11 +1,14 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
+import { relatedWave2Links } from '@/content/ai-wave2'
 import { relatedAiLinks } from '@/data/aiWave1Pages'
 import { officialNap } from '@/lib/pageNap'
 import styles from './ai-wave1.module.css'
 
 export function AiWave1Related({ currentPath }: { currentPath: string }) {
-  const links = relatedAiLinks.filter((item) => item.href !== currentPath)
+  const links = [...relatedAiLinks, ...relatedWave2Links].filter(
+    (item) => item.href !== currentPath,
+  )
   return (
     <div className={styles.related}>
       <div className={styles.wrap}>

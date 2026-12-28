@@ -1,0 +1,128 @@
+import type { AiWave2PageContent } from './types'
+
+/** Copywriter owns every string in this module. Replace COPY markers in place. */
+export const venturaAiAutomation = {
+  id: 'ventura',
+  slug: 'ventura-ai-automation',
+  path: '/ventura-ai-automation',
+  title: 'COPY title Ventura AI',
+  h1: 'COPY h1 Ventura AI automation',
+  description: 'COPY meta description Ventura AI',
+  breadcrumb: 'COPY crumb Ventura',
+  kicker: 'COPY kicker Ventura',
+  lede: 'COPY hero lead',
+  ctaLabel: 'Schedule a call',
+  ctaHref: '/book-a-call',
+  trust: ['COPY trust 1', 'COPY trust 2', 'COPY trust 3'],
+  photoSlots: [
+    { id: 'hero', note: 'PHOTO_SLOT hero. One visual above the fold. Art pack pending.' },
+    { id: 'body-1', note: 'PHOTO_SLOT body-1. Art pack pending.' },
+    { id: 'body-2', note: 'PHOTO_SLOT body-2. Art pack pending.' },
+    { id: 'body-3', note: 'PHOTO_SLOT body-3. Art pack pending.' },
+    { id: 'body-4', note: 'PHOTO_SLOT body-4. Art pack pending.' },
+    { id: 'body-5', note: 'PHOTO_SLOT body-5. Art pack pending.' },
+  ],
+  sections: [
+    {
+      id: 'city',
+      eyebrow: 'COPY eyebrow city',
+      heading: 'COPY heading city',
+      body: 'COPY body city',
+      photoSlot: 'body-1',
+    },
+    {
+      id: 'phones',
+      eyebrow: 'COPY eyebrow phones',
+      heading: 'COPY heading phones',
+      body: 'COPY body phones',
+      photoSlot: 'body-2',
+    },
+    {
+      id: 'follow-up',
+      eyebrow: 'COPY eyebrow follow up',
+      heading: 'COPY heading follow up',
+      body: 'COPY body follow up',
+      photoSlot: 'body-3',
+    },
+    {
+      id: 'scope',
+      eyebrow: 'COPY eyebrow scope',
+      heading: 'COPY heading scope',
+      body: 'COPY body scope',
+      photoSlot: 'body-4',
+    },
+    {
+      id: 'office',
+      eyebrow: 'COPY eyebrow office',
+      heading: 'COPY heading office',
+      body: 'COPY body office',
+      photoSlot: 'body-5',
+    },
+  ],
+  interactive: {
+    kind: 'ventura-workflow-picker',
+    title: 'COPY interactive title',
+    note: 'COPY interactive note',
+    options: [
+      {
+        id: 'trades',
+        label: 'COPY option trades',
+        summary: 'COPY summary trades',
+        firstPath: 'COPY first path trades',
+      },
+      {
+        id: 'hospitality',
+        label: 'COPY option hospitality',
+        summary: 'COPY summary hospitality',
+        firstPath: 'COPY first path hospitality',
+      },
+      {
+        id: 'clinic',
+        label: 'COPY option clinic',
+        summary: 'COPY summary clinic',
+        firstPath: 'COPY first path clinic',
+      },
+      {
+        id: 'professional',
+        label: 'COPY option professional',
+        summary: 'COPY summary professional',
+        firstPath: 'COPY first path professional',
+      },
+    ],
+  },
+  faqs: [
+    {
+      category: 'working-together',
+      question: 'COPY faq 1 q',
+      answer: 'COPY faq 1 a',
+    },
+    {
+      category: 'working-together',
+      question: 'COPY faq 2 q',
+      answer: 'COPY faq 2 a',
+    },
+    {
+      category: 'working-together',
+      question: 'COPY faq 3 q',
+      answer: 'COPY faq 3 a',
+    },
+    {
+      category: 'working-together',
+      question: 'COPY faq 4 q',
+      answer: 'COPY faq 4 a',
+    },
+    {
+      category: 'working-together',
+      question: 'COPY faq 5 q',
+      answer: 'COPY faq 5 a',
+    },
+  ],
+  faqEyebrow: 'COPY faq eyebrow',
+  faqHeading: 'COPY faq heading',
+  closeHeading: 'COPY close heading',
+  closeCopy: 'COPY close copy',
+  relatedLabel: 'Ventura AI automation',
+  serviceName: 'Ventura AI Automation',
+  serviceType: 'AI automation for Ventura businesses',
+  llmsBlurb: 'COPY llms blurb Ventura AI',
+} as const satisfies AiWave2PageContent

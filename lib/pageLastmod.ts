@@ -128,7 +128,13 @@ export function pageLastModified(path: string): Date {
     path === '/services/ai-workflow-automation' ||
     path === '/services/ai-agents' ||
     path === '/services/ai-consulting' ||
-    path === '/santa-barbara-ai-automation'
+    path === '/santa-barbara-ai-automation' ||
+    path === '/services/ai-receptionist-home-services' ||
+    path === '/services/ai-dental-med-spa' ||
+    path === '/services/ai-law-firm-intake' ||
+    path === '/services/ai-auto-repair-shops' ||
+    path === '/ventura-ai-automation' ||
+    path === '/services/ai-receptionist-vs-answering'
   ) {
     return fromIsoDate('2026-12-28')
   }
