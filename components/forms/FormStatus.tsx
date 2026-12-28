@@ -38,16 +38,16 @@ export function FormStatus({
       role="alert"
       className="mb-4 border-t-2 border-tile py-4 text-sm text-ink"
     >
-      {error}{' '}
-      Call{' '}
-      <a className="underline" href={`tel:${site.phone}`}>
-        (805) 307-7600
-      </a>{' '}
-      or email{' '}
-      <a className="underline" href={`mailto:${site.email}`}>
-        {site.email}
-      </a>
-      .
+      <p>{error}</p>
+      <p className="mt-2">
+        <a className="underline" href={`tel:${site.phone}`}>
+          (805) 307-7600
+        </a>
+        {' · '}
+        <a className="underline" href={`mailto:${site.email}`}>
+          {site.email}
+        </a>
+      </p>
     </div>
   );
 }
