@@ -35,7 +35,13 @@ export function Header() {
     pathname === '/services/strategy' ||
     pathname === '/santa-ynez-valley-web-design' ||
     pathname === '/goleta-web-design' ||
-    pathname === '/services/ai-implementation';
+    pathname === '/services/ai-implementation' ||
+    pathname === '/services/ai-automation' ||
+    pathname === '/services/ai-receptionist' ||
+    pathname === '/services/ai-workflow-automation' ||
+    pathname === '/services/ai-agents' ||
+    pathname === '/services/ai-consulting' ||
+    pathname === '/santa-barbara-ai-automation';
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);

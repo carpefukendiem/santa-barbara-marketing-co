@@ -829,6 +829,20 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
         { href: '/resources/ai-receptionist-cost', anchor: 'AI receptionist cost' },
       ],
     },
+    {
+      lead: 'The commercial AI receptionist service is',
+      links: [
+        { href: '/services/ai-receptionist', anchor: 'AI receptionist' },
+      ],
+    },
+  ],
+  '/resources/ai-receptionist-cost': [
+    {
+      lead: 'The commercial AI receptionist service is',
+      links: [
+        { href: '/services/ai-receptionist', anchor: 'AI receptionist' },
+      ],
+    },
   ],
   '/santa-barbara-google-maps-seo': [
     {

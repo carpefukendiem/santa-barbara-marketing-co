@@ -1,0 +1,124 @@
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
+import { Button } from '@/components/ui/Button'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { AiWave1Close, AiWave1Related } from '@/components/ai-wave1/AiWave1Chrome'
+import { AiWave1Faq } from '@/components/ai-wave1/AiWave1Faq'
+import { AiWave1Photo } from '@/components/ai-wave1/AiWave1Photo'
+import { ReadinessRoadmapPreviewer } from '@/components/ai-wave1/ReadinessRoadmapPreviewer'
+import {
+  AI_WAVE1_PATHS,
+  aiConsultingFaqs,
+  aiConsultingMeta,
+  aiConsultingServiceSchema,
+  aiWave1Photos,
+} from '@/data/aiWave1Pages'
+import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
+import styles from './ai-wave1.module.css'
+
+export function AiConsultingPage() {
+  return (
+    <div className={styles.page} data-theme="consulting" data-ai-wave1="consulting">
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: AI_WAVE1_PATHS.consulting,
+            name: aiConsultingMeta.title,
+            description: aiConsultingMeta.description,
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Services', path: '/services' },
+            { name: 'AI Consulting', path: AI_WAVE1_PATHS.consulting },
+          ]),
+          aiConsultingServiceSchema(),
+          faqPageSchema(aiConsultingFaqs),
+        ]}
+      />
+
+      <section className={styles.hero}>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <div>
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                { label: 'Services', href: '/services' },
+                { label: 'AI Consulting' },
+              ]}
+            />
+            <p className={styles.kicker}>AI readiness audit · strategy</p>
+            <h1 className={styles.h1}>{aiConsultingMeta.h1}</h1>
+            <p className={styles.lede}>
+              AI consulting for small business starts with how work actually
+              moves: phones, forms, calendars, and the CRM. Strategy comes
+              after the audit, not before.
+            </p>
+            <div className={styles.ctaRow}>
+              <Button href="/book-a-call">Schedule a call</Button>
+            </div>
+          </div>
+          <AiWave1Photo
+            photo={aiWave1Photos.owner}
+            caption="The audit starts with the week you already run."
+            priority
+          />
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt}>
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}>30-60-90 preview</p>
+          <h2 className={styles.h2}>Change team size or bottleneck. Watch the plan shift.</h2>
+          <ReadinessRoadmapPreviewer />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={`${styles.wrap} ${styles.photoSplit}`}>
+          <div>
+            <p className={styles.eyebrow}>What the audit covers</p>
+            <h2 className={styles.h2}>Readiness is operational, not theoretical.</h2>
+            <div className={styles.jobList}>
+              <article className={styles.card}>
+                <h3 className={styles.h3}>Where hours leak</h3>
+                <p>Missed phones, slow follow-up, retyped intake, and dropped handoffs.</p>
+              </article>
+              <article className={styles.card}>
+                <h3 className={styles.h3}>What is already in place</h3>
+                <p>Phones, calendar, inbox, and whether Our CRM can hold the thread.</p>
+              </article>
+              <article className={styles.card}>
+                <h3 className={styles.h3}>What should wait</h3>
+                <p>If the pipes are missing, we say so. A model cannot repair a shared inbox by itself.</p>
+              </article>
+            </div>
+            <div className={styles.ctaRow}>
+              <Button href="/book-a-call">Schedule a call</Button>
+            </div>
+          </div>
+          <AiWave1Photo photo={aiWave1Photos.team} />
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt}>
+        <div className={`${styles.wrap} ${styles.photoRow}`}>
+          <AiWave1Photo photo={aiWave1Photos.contractor} />
+          <AiWave1Photo photo={aiWave1Photos.clinic} />
+        </div>
+      </section>
+
+      <section className={styles.section} id="faq">
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}>Questions</p>
+          <h2 className={styles.h2}>AI consulting, answered plainly</h2>
+          <AiWave1Faq items={aiConsultingFaqs} />
+        </div>
+      </section>
+
+      <AiWave1Related currentPath={AI_WAVE1_PATHS.consulting} />
+      <AiWave1Close
+        heading="Want a written AI plan before anyone builds?"
+        copy="Schedule a call for a custom-scoped discovery conversation."
+      />
+    </div>
+  )
+}

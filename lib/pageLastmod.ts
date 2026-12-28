@@ -123,6 +123,17 @@ export function pageLastModified(path: string): Date {
   }
 
   if (
+    path === '/services/ai-automation' ||
+    path === '/services/ai-receptionist' ||
+    path === '/services/ai-workflow-automation' ||
+    path === '/services/ai-agents' ||
+    path === '/services/ai-consulting' ||
+    path === '/santa-barbara-ai-automation'
+  ) {
+    return fromIsoDate('2026-12-28')
+  }
+
+  if (
     path === '/santa-barbara-ecommerce-web-design' ||
     path === '/santa-barbara-google-maps-seo' ||
     path === '/central-coast-google-ads' ||

@@ -23,7 +23,9 @@ export function generateStaticParams() {
           service.slug !== 'meta-ads' &&
           service.slug !== 'conversion-optimization' &&
           service.slug !== 'review-management' &&
-          service.slug !== 'spanish-language-marketing',
+          service.slug !== 'spanish-language-marketing' &&
+          service.slug !== 'ai-automation' &&
+          service.slug !== 'ai-receptionist',
       )
       .map((service) => ({ slug: service.slug })),
     ...printServices.map((service) => ({ slug: service.slug })),
