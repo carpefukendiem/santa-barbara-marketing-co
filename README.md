@@ -40,10 +40,12 @@ Import the GitHub repo. Canonical and Open Graph URLs use `https://www.sbmc.io` 
 | `NEXT_PUBLIC_PHONE` | No | If unset, no tel links render. `NEXT_PUBLIC_CONTACT_PHONE` is an alias. |
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | No | Loads GA4 when set. Unset loads nothing and event calls no-op. |
 | `NEXT_PUBLIC_GTM_ID` | No | Defaults to `GTM-5FK5H5BS` (installed on www.sbmc.io). Set only to swap containers. |
-| `GHL_PRIVATE_TOKEN` | For CRM sync | Private Integration token for contacts/opportunities |
-| `GHL_LOCATION_ID` | For CRM sync | GoHighLevel subaccount location ID |
-| `NEXT_PUBLIC_GHL_CALENDAR_ID` | No | Booking widget id; defaults to the Santa Barbara Marketing Co. Discovery Call calendar |
-| `NEXT_PUBLIC_GHL_BOOKING_URL` | No | Public scheduling URL; used as an iframe fallback |
+| `GHL_PRIVATE_TOKEN` | For lead capture | Private Integration token for contacts/opportunities |
+| `GHL_LOCATION_ID` | For lead capture | CRM subaccount location ID |
+| `NEXT_PUBLIC_GHL_CALENDAR_ID` | No | Booking widget id; defaults to `uWQ1f6dLxRJidjeDn7Cx` |
+| `NEXT_PUBLIC_GHL_BOOKING_URL` | No | Public scheduling URL; defaults to `https://link.sbmc.io/widget/booking/uWQ1f6dLxRJidjeDn7Cx` |
+| `FAILURE_ALERT_WEBHOOK_URL` | No | JSON POST target when lead, checkout, or Stripe webhook delivery fails |
+| `FAILURE_ALERT_WEBHOOK_SECRET` | No | Bearer token sent with failure alerts |
 | `GHL_PIPELINE_ID` | No | Opportunity pipeline |
 | `GHL_PIPELINE_STAGE_ID` | No | Default opportunity stage |
 | `GHL_PRINT_STAGE_ID` | No | Print-tagged leads use this stage when set |
@@ -57,7 +59,7 @@ Import the GitHub repo. Canonical and Open Graph URLs use `https://www.sbmc.io` 
 | `LEAD_WEBHOOK_URL` | If webhook | JSON POST destination |
 | `RESEND_API_KEY` / `LEAD_NOTIFY_EMAIL` | If resend | Stub until implemented |
 
-Create a custom field named `message` in the GoHighLevel subaccount if it does not exist. Booking uses the Santa Barbara Marketing Co. calendar (widget hosted on `link.rankingsb.com`). CRM sync stays optional until `GHL_PRIVATE_TOKEN` and `GHL_LOCATION_ID` are set in Vercel.
+Create a custom field named `message` in the CRM subaccount if it does not exist. Booking uses `https://link.sbmc.io/widget/booking/uWQ1f6dLxRJidjeDn7Cx`. `/api/lead` requires `GHL_PRIVATE_TOKEN` and `GHL_LOCATION_ID`; apply `supabase/migrations/20261228_sbmc_lead_submissions.sql` so validated leads are backed up before CRM delivery.
 
 See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) and [docs/ANALYTICS.md](docs/ANALYTICS.md).
 

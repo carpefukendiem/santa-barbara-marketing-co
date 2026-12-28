@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
 import { resolveAttribution } from '@/lib/attribution';
+import { sendFailureAlert } from '@/lib/failureAlert';
+import { submitWebsiteLead } from '@/lib/ghl';
+import { backupLeadSubmission, updateLeadCrmOutcome } from '@/lib/leadBackup';
+import { LEAD_UNDELIVERED_MESSAGE } from '@/lib/leadDelivery';
 import { contactSchema } from '@/lib/schemas';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
-import { submitWebsiteLead } from '@/lib/ghl';
 
 export const runtime = 'nodejs';
 
@@ -38,6 +41,36 @@ export async function POST(request: Request) {
   }
 
   const attribution = resolveAttribution(request.headers.get('cookie'), lead.attribution);
-  await submitWebsiteLead({ ...lead, attribution }, lead.pagePath || '/');
-  return NextResponse.json({ ok: true });
+  const sourcePage = lead.pagePath || '/';
+  const attributedLead = { ...lead, attribution };
+
+  const backupId = await backupLeadSubmission(attributedLead, sourcePage);
+  const delivery = await submitWebsiteLead(attributedLead, sourcePage);
+
+  if (delivery.ok) {
+    await updateLeadCrmOutcome(backupId, {
+      crmStatus: 'delivered',
+      crmContactId: delivery.contactId,
+    });
+    return NextResponse.json({ ok: true });
+  }
+
+  const missingConfig = delivery.reason === 'missing_config';
+  await updateLeadCrmOutcome(backupId, {
+    crmStatus: missingConfig ? 'missing_config' : 'failed',
+    crmError: delivery.error,
+  });
+  sendFailureAlert({
+    route: '/api/lead',
+    errorCode: missingConfig ? 'missing_config' : 'crm_failed',
+    summary: missingConfig
+      ? 'Lead CRM credentials are not configured.'
+      : 'Lead CRM request failed.',
+    leadBackupId: backupId,
+  });
+
+  return NextResponse.json(
+    { ok: false, error: LEAD_UNDELIVERED_MESSAGE },
+    { status: missingConfig ? 503 : 502 },
+  );
 }

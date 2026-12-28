@@ -3,6 +3,7 @@ import type Stripe from 'stripe';
 import { ensureSeparateAddonSubscription, addonIdsFromMetadata } from '@/lib/addonSubscription';
 import { attributionFromUnknown } from '@/lib/attribution';
 import { isALaCarteBundleMetadata } from '@/lib/a-la-carte-checkout';
+import { sendFailureAlert } from '@/lib/failureAlert';
 import { enrollPaidClient, syncALaCarteBuyer, type PaidEnrollment } from '@/lib/ghl';
 import { getStripe, type CheckoutInterval } from '@/lib/stripe';
 
@@ -212,6 +213,11 @@ export async function POST(request: Request) {
   const stripe = getStripe();
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!stripe || !secret) {
+    sendFailureAlert({
+      route: '/api/stripe/webhook',
+      errorCode: 'missing_config',
+      summary: 'Stripe webhook is not configured.',
+    });
     return NextResponse.json({ error: 'Webhook is not configured.' }, { status: 503 });
   }
 
@@ -387,6 +393,11 @@ export async function POST(request: Request) {
     }
   } catch (error) {
     console.error('[stripe] webhook handler failed', error);
+    sendFailureAlert({
+      route: '/api/stripe/webhook',
+      errorCode: 'handler_failed',
+      summary: 'Stripe webhook handler failed.',
+    });
     return NextResponse.json({ error: 'Handler failed.' }, { status: 500 });
   }
 

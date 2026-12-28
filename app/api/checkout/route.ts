@@ -10,6 +10,7 @@ import {
   parseAddonList,
 } from '@/lib/addons';
 import { attributionMetadata, resolveAttribution } from '@/lib/attribution';
+import { sendFailureAlert } from '@/lib/failureAlert';
 import { recordCheckoutStart } from '@/lib/ghl';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
 import { checkoutInterval, getOrCreatePriceId, getStripe } from '@/lib/stripe';
@@ -39,6 +40,11 @@ export async function POST(request: Request) {
 
   const stripe = getStripe();
   if (!stripe) {
+    sendFailureAlert({
+      route: '/api/checkout',
+      errorCode: 'missing_config',
+      summary: 'Stripe is not configured.',
+    });
     return NextResponse.json(
       {
         ok: false,
@@ -135,6 +141,11 @@ export async function POST(request: Request) {
     });
 
     if (!session.url) {
+      sendFailureAlert({
+        route: '/api/checkout',
+        errorCode: 'missing_session_url',
+        summary: 'Stripe checkout session returned no URL.',
+      });
       return NextResponse.json(
         { ok: false, error: 'Checkout could not start. Email us and we will send a link.' },
         { status: 502 },
@@ -150,6 +161,11 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error('[checkout] session create failed', error);
+    sendFailureAlert({
+      route: '/api/checkout',
+      errorCode: 'upstream_failed',
+      summary: 'Stripe checkout session create failed.',
+    });
     return NextResponse.json(
       { ok: false, error: 'Checkout could not start. Book a 20-minute call and we will enroll you from there.' },
       { status: 502 },

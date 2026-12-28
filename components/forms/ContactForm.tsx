@@ -11,6 +11,7 @@ import { contactSchema, type ContactInput } from '@/lib/schemas';
 import { track, trackGa4 } from '@/lib/analytics';
 import { recordMarketingEvent } from '@/lib/analytics/beacon';
 import { readClientAttribution } from '@/lib/attribution';
+import { LEAD_UNDELIVERED_MESSAGE } from '@/lib/leadDelivery';
 
 const INTEREST_OPTIONS: Array<{ value: ContactInput['interest']; label: string }> = [
   { value: 'digital', label: 'Digital marketing' },
@@ -50,9 +51,11 @@ export function ContactForm() {
           attribution: readClientAttribution(),
         }),
       });
-      const json = (await response.json()) as { ok: boolean; error?: string };
-      if (!response.ok || !json.ok) {
-        setError(json.error ?? 'Could not send.');
+      const json = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+      if (!response.ok || !json?.ok) {
+        setError(json?.error || LEAD_UNDELIVERED_MESSAGE);
         setStatus('error');
         return;
       }
@@ -63,7 +66,7 @@ export function ContactForm() {
         form_name: pathname === '/book-a-call' ? 'book_a_call' : 'contact',
       });
     } catch {
-      setError('Could not send.');
+      setError(LEAD_UNDELIVERED_MESSAGE);
       setStatus('error');
     }
   }

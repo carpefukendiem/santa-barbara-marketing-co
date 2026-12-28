@@ -4,7 +4,6 @@ import {
   emptyAttribution,
   type Attribution,
 } from '@/lib/attribution';
-import { getLeadProvider } from '@/lib/leads';
 import type { ContactInput } from '@/lib/schemas';
 
 const GHL_BASE = 'https://services.leadconnectorhq.com';
@@ -67,13 +66,6 @@ async function ghlFetch<T>(path: string, init: RequestInit): Promise<T> {
       path,
       status,
       method: (init.method || 'GET').toString(),
-      bodyPreview:
-        typeof init.body === 'string'
-          ? init.body.slice(0, 200)
-          : init.body
-          ? '[non-string body]'
-          : '',
-      response: json,
       attempt,
       willRetry: shouldRetry,
     });
@@ -260,26 +252,40 @@ export async function enrollPaidClient(enrollment: PaidEnrollment): Promise<void
   }
 }
 
+export type WebsiteLeadDelivery =
+  | { ok: true; contactId?: string }
+  | { ok: false; reason: 'missing_config' | 'crm_failed'; error: string };
+
 export async function submitWebsiteLead(
   lead: ContactInput,
   pagePath: string,
-): Promise<void> {
-  try {
-    if (process.env.GHL_PRIVATE_TOKEN && process.env.GHL_LOCATION_ID) {
-      const contactId = await upsertGhlContact(lead, pagePath);
-      if (contactId) {
-        await createGhlOpportunity(contactId, lead.businessName, lead.interest);
-      }
-      return;
-    }
-  } catch (error) {
-    console.error('[ghl] primary submit failed, falling back', error);
+): Promise<WebsiteLeadDelivery> {
+  if (!process.env.GHL_PRIVATE_TOKEN?.trim() || !process.env.GHL_LOCATION_ID?.trim()) {
+    console.error('[ghl] website lead blocked — CRM env not set');
+    return {
+      ok: false,
+      reason: 'missing_config',
+      error: 'CRM credentials are not configured.',
+    };
   }
 
   try {
-    await getLeadProvider().send({ type: 'contact', ...lead });
+    const contactId = await upsertGhlContact(lead, pagePath);
+    if (contactId) {
+      try {
+        await createGhlOpportunity(contactId, lead.businessName, lead.interest);
+      } catch (error) {
+        console.error('[ghl] opportunity create failed after contact upsert', {
+          contactId,
+          message: error instanceof Error ? error.message : 'unknown',
+        });
+      }
+    }
+    return { ok: true, contactId };
   } catch (error) {
-    console.error('[lead] fallback provider failed', error);
+    const message = error instanceof Error ? error.message : 'CRM request failed';
+    console.error('[ghl] website lead submit failed', { message });
+    return { ok: false, reason: 'crm_failed', error: message };
   }
 }
 

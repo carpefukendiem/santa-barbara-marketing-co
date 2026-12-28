@@ -4,7 +4,7 @@ import { classifyClick } from './classify'
 
 const base = {
   currentHost: 'www.sbmc.io',
-  bookingHosts: ['link.rankingsb.com'],
+  bookingHosts: ['link.sbmc.io'],
   inNav: false,
   isCta: false,
   text: '',
@@ -26,7 +26,7 @@ describe('classifyClick', () => {
       classifyClick({
         ...base,
         tag: 'a',
-        href: 'https://link.rankingsb.com/widget/bookings/discovery-call-8649',
+        href: 'https://link.sbmc.io/widget/booking/uWQ1f6dLxRJidjeDn7Cx',
         text: 'Book',
       })?.event,
       'booking_click',
