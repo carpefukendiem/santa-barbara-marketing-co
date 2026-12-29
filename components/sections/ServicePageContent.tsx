@@ -58,7 +58,7 @@ function paragraphs(text: string): string[] {
 
 function problemCopy(paragraph: string) {
   const match = paragraph.match(
-    /^(.*)\[([^\]]+)\]\((\/local-ai-search-statistics)\)(.*)$/,
+    /^(.*)\[([^\]]+)\]\((\/local-ai-search-statistics(?:#[a-z0-9-]+)?)\)(.*)$/,
   );
   if (!match || match[2] == null || match[3] == null) return paragraph;
   return (

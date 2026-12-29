@@ -103,7 +103,7 @@ export function AiReceptionistPage() {
               qualifying a web lead dropped 21 times when the first call came
               at 30 minutes instead of within 5 minutes. See the{' '}
               <Link
-                href="/local-ai-search-statistics"
+                href="/local-ai-search-statistics#ch-6"
                 style={{ display: 'inline', minHeight: 0, minWidth: 0 }}
               >
                 lead response statistics

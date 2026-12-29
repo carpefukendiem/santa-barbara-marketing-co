@@ -234,21 +234,25 @@ describe('local AI search statistics page', () => {
         file: 'components/a-la-carte/LocalCitationCampaignPage.tsx',
         anchor: 'local citation and AI search statistics',
         figure: '20%',
+        href: '/local-ai-search-statistics#ch-4',
       },
       {
         file: 'data/services.ts',
         anchor: 'Google Business Profile and review statistics',
         figure: '97%',
+        href: '/local-ai-search-statistics#ch-3',
       },
       {
         file: 'components/ai-wave1/AiReceptionistPage.tsx',
         anchor: 'lead response statistics',
         figure: '21 times',
+        href: '/local-ai-search-statistics#ch-6',
       },
       {
         file: 'components/ai-wave1/AiAutomationPage.tsx',
         anchor: 'local search speed statistics',
         figure: '75%',
+        href: '/local-ai-search-statistics#ch-1',
       },
     ]
     const figures = new Set([
@@ -261,6 +265,7 @@ describe('local AI search statistics page', () => {
       assert.equal(hits, 1, `${page.file} should link once`)
       assert.match(text, new RegExp(page.anchor))
       assert.match(text, new RegExp(page.figure.replace('%', '\\%')))
+      if ('href' in page) assert.match(text, new RegExp(page.href))
       assert.equal(
         [...figures].some((figure) => figure.includes(page.figure)),
         true,
@@ -269,7 +274,7 @@ describe('local AI search statistics page', () => {
     }
     assert.match(
       read('app/services/ai-search-optimization/page.tsx'),
-      /15% when no summary appeared/,
+      /In a 2025\s+Pew Research Center study/,
     )
   })
 
