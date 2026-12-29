@@ -59,7 +59,7 @@ export default function ConversionOptimizationPage() {
       path={path}
       title="Conversion Optimization for Local Business"
       description="Conversion optimization for local businesses that get visits and miss the call."
-      h1="Conversion optimization for local business websites"
+      h1="Conversion optimization"
       accent="optimization"
       lede="If Google Ads, Maps, and SEO send people to a page that hides the phone number, you do not have a traffic problem. You have a conversion problem."
       breadcrumbs={[

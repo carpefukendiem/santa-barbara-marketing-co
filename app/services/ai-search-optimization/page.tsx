@@ -69,7 +69,7 @@ export default function AiSearchOptimizationPage() {
       path={path}
       title="AI Search Optimization for Local Businesses in SB"
       description="AI search optimization and AI website optimization for Santa Barbara and Central Coast businesses."
-      h1="AI search optimization for local businesses in the 805"
+      h1="AI search optimization"
       accent="AI"
       lede="Answer engines cite businesses they can identify. Schema, NAP, and a page that answers the question do more than a paragraph of generated FAQs."
       breadcrumbs={[

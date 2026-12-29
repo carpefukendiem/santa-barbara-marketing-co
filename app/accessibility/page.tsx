@@ -25,7 +25,7 @@ export default function AccessibilityPage() {
       />
       <PageHero
         variant="simple"
-        title="Accessibility Statement for the SBMC Website Pages"
+        title="Accessibility"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Accessibility' },

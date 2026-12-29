@@ -8,7 +8,7 @@ export const batch7Industries: Industry[] = [
     metaTitle: 'Physical Therapy Marketing and PT Clinic SEO in SB',
     metaDescription:
       'Physical therapy marketing for PT clinics: local SEO, Map Pack, patient booking websites, reviews, and Google Ads in Santa Barbara, Goleta, and SLO.',
-    h1: 'Physical therapy marketing for Santa Barbara PT clinics',
+    h1: 'Physical therapy marketing',
     heroLede:
       'A PT search is a sore joint, an insurance question, and a clinic that can book the first visit.',
     searchBehavior:
@@ -104,7 +104,7 @@ export const batch7Industries: Industry[] = [
     metaTitle: 'Vacation Rental Marketing for Central Coast Hosts',
     metaDescription:
       'Vacation rental marketing for Santa Barbara and Central Coast hosts: direct-booking websites, local SEO, Google Ads, and CRM guest follow-up.',
-    h1: 'Vacation rental marketing for Central Coast hosts',
+    h1: 'Vacation rental marketing',
     heroLede:
       'A host who only lives inside an OTA pays commission on guests who already wanted the house.',
     searchBehavior:
@@ -200,7 +200,7 @@ export const batch7Industries: Industry[] = [
     metaTitle: 'Financial Advisor Marketing and RIA Marketing in SB',
     metaDescription:
       'Financial advisor marketing for Santa Barbara and Montecito RIAs: authority-first web design, schema, AI-search visibility, and compliant local SEO.',
-    h1: 'Financial advisor marketing for Santa Barbara firms',
+    h1: 'Financial advisor marketing',
     heroLede:
       'A wealth search is a trust decision. The site has to look like the firm, not a lead mill.',
     searchBehavior:

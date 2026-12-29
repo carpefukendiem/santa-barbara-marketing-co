@@ -55,7 +55,7 @@ export default function AiReceptionistCostPage() {
       path={path}
       title="AI Receptionist Cost: Answering Service vs Voice AI"
       description="Transparent AI receptionist and virtual receptionist pricing."
-      h1="AI receptionist cost compared with the alternatives"
+      h1="AI receptionist cost"
       accent="cost"
       lede="The useful pricing question is not the monthly sticker. It is what you pay to answer the call, send the summary, and get the lead into a system someone watches."
       breadcrumbs={[

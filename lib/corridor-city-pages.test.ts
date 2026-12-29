@@ -19,7 +19,7 @@ const PAGES = [
   },
   {
     slug: 'ventura-seo',
-    h1: 'Ventura SEO company for Map Pack and organic search',
+    h1: 'Ventura SEO company',
     ownerH2: 'Ventura SEO company',
     serviceName: 'Ventura SEO company',
     hero: heroes.venturaSeo,
@@ -27,7 +27,7 @@ const PAGES = [
   },
   {
     slug: 'ventura-web-design',
-    h1: 'Ventura web design for local businesses',
+    h1: 'Ventura web design',
     ownerH2: 'Ventura web design',
     serviceName: 'Ventura web design',
     hero: heroes.venturaWebDesign,
@@ -35,7 +35,7 @@ const PAGES = [
   },
   {
     slug: 'ojai-digital-marketing',
-    h1: 'Ojai digital marketing for local businesses',
+    h1: 'Ojai digital marketing',
     ownerH2: 'Ojai digital marketing',
     serviceName: 'Ojai digital marketing',
     hero: heroes.ojaiDigitalMarketing,
@@ -43,7 +43,7 @@ const PAGES = [
   },
   {
     slug: 'paso-robles-digital-marketing',
-    h1: 'Paso Robles digital marketing for local businesses',
+    h1: 'Paso Robles digital marketing',
     ownerH2: 'Paso Robles digital marketing',
     serviceName: 'Paso Robles digital marketing',
     hero: heroes.pasoRoblesDigitalMarketing,
@@ -51,7 +51,7 @@ const PAGES = [
   },
   {
     slug: 'solvang-digital-marketing',
-    h1: 'Solvang digital marketing for local businesses',
+    h1: 'Solvang digital marketing',
     ownerH2: 'Solvang digital marketing',
     serviceName: 'Solvang digital marketing',
     hero: heroes.solvangDigitalMarketing,

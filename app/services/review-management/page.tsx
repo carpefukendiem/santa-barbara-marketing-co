@@ -59,7 +59,7 @@ export default function ReviewManagementPage() {
       path={path}
       title="Review Management in Santa Barbara County"
       description="Reputation management and Google review management for Santa Barbara County businesses."
-      h1="Review management for Santa Barbara County businesses"
+      h1="Review management"
       accent="management"
       lede="Reviews are how a stranger on the South Coast decides you are safe to call. Recency and specificity matter more than a frozen five-star average from another decade."
       breadcrumbs={[

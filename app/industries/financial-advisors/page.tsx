@@ -53,7 +53,7 @@ export default function FinancialAdvisorsIndustryPage() {
       path={path}
       title="Financial Advisor Marketing and RIA Marketing in SB"
       description="Financial advisor marketing for authority sites, schema, and compliant local SEO."
-      h1="Financial advisor marketing for Santa Barbara firms"
+      h1="Financial advisor marketing"
       accent="marketing"
       lede="A prospect comparing wealth advisors reads the firm before they book. The site has to look like the practice, not a lead mill."
       breadcrumbs={[

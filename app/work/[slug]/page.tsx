@@ -126,7 +126,7 @@ export default async function CaseStudyPage({ params }: Props) {
           { label: 'Work', href: '/work' },
           { label: study.client },
         ]}
-        headline={study.h1 ?? study.client}
+        headline={study.client}
         headingId={`${study.slug}-title`}
         lead={study.summary}
         primaryCta={standardPrimaryCta}

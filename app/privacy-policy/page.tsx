@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
       />
       <PageHero
         variant="simple"
-        title="Privacy Policy for Santa Barbara Marketing Co Site"
+        title="Privacy Policy"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Privacy Policy' },

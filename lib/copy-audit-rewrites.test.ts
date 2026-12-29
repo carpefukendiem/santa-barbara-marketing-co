@@ -17,7 +17,7 @@ describe('copy audit rewrites', () => {
     const booking = read('app/book-a-call/page.tsx')
     assert.match(
       booking,
-      /Book a free 20-minute call with Santa Barbara Marketing Co, a local marketing team\. We review your visibility first\. No contract and no pitch deck\./,
+      /Book a free 20-minute call with a local marketing team\. No pitch deck\./,
     )
     assert.match(
       booking,
@@ -64,8 +64,10 @@ describe('copy audit rewrites', () => {
     const page = read('app/work/freds-upholstery/page.tsx')
     const data = read('data/fredsUpholsteryCaseStudy.ts')
     assert.match(page, /faqPageSchema\(fredsFaqs\)/)
-    assert.match(page, /About this graphic/)
-    assert.match(page, /How we measured/)
+    assert.match(page, /What does the boat upholstery rank grid show\?/)
+    assert.match(page, /How were these Google Maps ranks measured\?/)
+    assert.equal(page.includes('About this graphic'), false)
+    assert.equal(page.includes('How we measured'), false)
     assert.match(
       data,
       /How Fred's Upholstery ranks #1 on Google Maps for boat upholstery in Santa Barbara\. See the rank grid, the real numbers, and what runs behind it\./,
@@ -76,7 +78,7 @@ describe('copy audit rewrites', () => {
   it('keeps the AI receptionist cost image alt free of the Voice AI price', () => {
     const images = read('data/images.ts')
     assert.equal(images.includes('SBMC Voice AI at $99/mo'), false)
-    assert.match(images, /flat monthly setup scoped on a call/)
+    assert.match(images, /human answered answering service and a dedicated front desk/)
     assert.equal(images.includes('$300 to $800'), false)
     assert.equal(images.includes('$3,500'), false)
   })

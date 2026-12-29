@@ -9,7 +9,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     metaTitle: 'Goleta Google Ads Management for Local Businesses',
     metaDescription:
       'Google Ads for Goleta businesses on Hollister, Camino Real, near UCSB, and the industrial parks. Geo targeting, negatives, and tracking aimed at Goleta.',
-    h1: 'Goleta Google Ads management for local businesses',
+    h1: 'Goleta Google Ads',
     heroLede:
       'Goleta clicks are cheap to waste. A Santa Barbara radius, campus curiosity, and presence-or-interest settings will spend the budget on people who never meant to hire a Hollister business.',
     heroImage: heroes.goletaGoogleAds,
@@ -154,7 +154,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     metaTitle: 'Montecito SEO Company for Coast Village Road Firms',
     metaDescription:
       'Montecito SEO for Coast Village Road, the Upper Village, and estate-service firms. Low-volume, high-intent search and honest Map Pack rules. Get started.',
-    h1: 'Montecito SEO Company for local and estate services',
+    h1: 'Montecito SEO Company',
     heroLede:
       'Montecito SEO is not a traffic project. The searches are few, the jobs are expensive, and Maps will not pretend a Santa Barbara office sits on Coast Village Road.',
     heroImage: heroes.montecitoSeo,
@@ -437,7 +437,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     metaTitle: 'Santa Maria Web Design for Santa Maria and Orcutt',
     metaDescription:
       'Websites for Santa Maria and Orcutt businesses that say Santa Maria in the first screen. Fast on a phone, clear on Broadway and Betteravia. Get started.',
-    h1: 'Santa Maria web design for local businesses',
+    h1: 'Santa Maria Web Design',
     heroLede:
       'A Santa Maria site that opens with South Coast branding has already lost the resident who typed Santa Maria or Orcutt on purpose. The first screen has to name this city, load on a phone, and offer a tap.',
     heroImage: heroes.santaMariaWebDesign,
@@ -582,7 +582,7 @@ export const batch2Locations: Array<Location & { dateModified: string }> = [
     metaTitle: 'Santa Barbara Social Media Marketing for Local Shops',
     metaDescription:
       'Social media marketing for Santa Barbara businesses on State Street, the Funk Zone, and beyond. Instagram and community work when the channel fits.',
-    h1: 'Santa Barbara social media marketing for local shops',
+    h1: 'Santa Barbara Social Media Marketing',
     heroLede:
       'Social in Santa Barbara can fill a Thursday in the Funk Zone or confirm a State Street shop before someone walks in. It can also become a calendar of sunsets that never touch the phone.',
     heroImage: heroes.santaBarbaraSocialMedia,

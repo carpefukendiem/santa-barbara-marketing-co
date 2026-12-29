@@ -53,7 +53,7 @@ export default function AiChatPage() {
       path={path}
       title="Website Chat for Small Business: AI Chat That Texts"
       description="White-glove AI chat for website visitors, with instant SMS lead routing."
-      h1="Website chat for small business that texts the owner"
+      h1="Website chat for small business"
       accent="chat"
       lede="A visitor who cannot reach you on the first try will open the next listing. AI chat for a website answers, qualifies, and texts the owner before that happens."
       breadcrumbs={[

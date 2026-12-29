@@ -59,7 +59,7 @@ export default function SpanishLanguageMarketingPage() {
       path={path}
       title="Spanish Marketing in Santa Barbara County"
       description="Spanish-language marketing in Santa Barbara for businesses that need to be understood."
-      h1="Spanish-language marketing for Santa Barbara businesses"
+      h1="Spanish-language marketing"
       accent="marketing"
       lede="If your website, Google Business Profile, and ads only speak English, you are asking Spanish-preferring neighbors to do extra work before they hire you."
       breadcrumbs={[

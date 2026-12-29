@@ -192,7 +192,7 @@ export const batch5Locations: Location[] = [
     metaTitle: 'Lompoc Web Design for Old Town and Vandenberg',
     metaDescription:
       'Lompoc web design for Old Town, H Street, and Vandenberg-area businesses. Phone-first sites that say Lompoc and make it easy to call. Book a call.',
-    h1: 'Lompoc web design for local businesses',
+    h1: 'Lompoc web design',
     dateModified: '2026-12-22',
     heroLede:
       'A Lompoc site that reads like Santa Barbara wine country loses the person running errands on H Street. The page has to say Lompoc and the next step.',
@@ -272,7 +272,7 @@ export const batch5Locations: Location[] = [
     metaTitle: 'San Luis Obispo Web Design for SLO County Business',
     metaDescription:
       'San Luis Obispo web design from a Santa Barbara agency. A separate county, an honest radius, and phone-first sites built for local calls. Book a call.',
-    h1: 'San Luis Obispo web design for local businesses',
+    h1: 'San Luis Obispo web design',
     dateModified: '2026-12-22',
     heroLede:
       'San Luis Obispo is an hour up the 101 and a different map. Downtown Higuera, Cal Poly, and the Madonna corridor do not share a homepage with State Street.',
@@ -351,7 +351,7 @@ export const batch5Locations: Location[] = [
     metaTitle: 'San Luis Obispo Digital Marketing for SLO County',
     metaDescription:
       'San Luis Obispo digital marketing from Santa Barbara Marketing Co: websites, local SEO, and Google Ads for SLO County businesses. Book a call today.',
-    h1: 'San Luis Obispo digital marketing for SLO County',
+    h1: 'San Luis Obispo digital marketing',
     dateModified: '2026-12-22',
     heroLede:
       'SLO marketing is a county problem, not a Santa Barbara paragraph with the city swapped. Downtown, campus, and the coast towns next door search differently.',

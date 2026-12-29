@@ -174,7 +174,7 @@ export const batch8Locations: Location[] = [
     metaTitle: 'Ventura SEO Company for Map Pack and Organic Search',
     metaDescription:
       'Ventura SEO company for Midtown, the Pier, the Harbor, and the East End. Map Pack and organic work aimed at Ventura, not a borrowed Santa Barbara pin.',
-    h1: 'Ventura SEO company for Map Pack and organic search',
+    h1: 'Ventura SEO company',
     dateModified: '2026-12-25',
     heroLede:
       'Ventura SEO is a relevance fight against listings that only say the 805. Residents already type Ventura. Your categories, pages, and pin have to agree with that word.',
@@ -326,7 +326,7 @@ export const batch8Locations: Location[] = [
     metaTitle: 'Ventura Web Design for Midtown, Pier, and Harbor',
     metaDescription:
       'Ventura web design for Midtown, the Pier, the Harbor, and the East End. Phone-first sites that say Ventura and earn the call. Get started with SBMC today.',
-    h1: 'Ventura web design for local businesses',
+    h1: 'Ventura web design',
     dateModified: '2026-12-25',
     heroLede:
       'A Ventura site that reads like Santa Barbara with the city swapped loses the person already parked on Main Street. The page has to say Ventura and the next step.',
@@ -435,7 +435,7 @@ export const batch8Locations: Location[] = [
     metaTitle: 'Ojai Digital Marketing for Hospitality and Trades',
     metaDescription:
       'Ojai digital marketing for the Arcade, boutique hospitality, wellness, and local trades. Websites, local SEO, and follow-up from a local team. Get started.',
-    h1: 'Ojai digital marketing for local businesses',
+    h1: 'Ojai digital marketing',
     dateModified: '2026-12-25',
     heroLede:
       'Ojai is a valley town with an Arcade, a wellness calendar, and residents who still need a plumber in January. A Ventura or Santa Barbara template will miss all three.',
@@ -599,7 +599,7 @@ export const batch8Locations: Location[] = [
     metaTitle: 'Paso Robles Digital Marketing for Wineries and Trades',
     metaDescription:
       'Paso Robles digital marketing for Highway 46 wine country, downtown, and local trades. Websites, local SEO, and lead follow-up. Get started today.',
-    h1: 'Paso Robles digital marketing for local businesses',
+    h1: 'Paso Robles digital marketing',
     dateModified: '2026-12-25',
     heroLede:
       'Paso Robles is Highway 46 wine country and a working town. A tasting room, a downtown shop, and a local trade do not share a campaign.',
@@ -754,7 +754,7 @@ export const batch8Locations: Location[] = [
     metaTitle: 'Solvang Digital Marketing for Valley Tourism, Trades',
     metaDescription:
       'Solvang digital marketing for Santa Ynez Valley tourism and local services. Websites, local SEO, and follow-up for Mission Drive and local trades.',
-    h1: 'Solvang digital marketing for local businesses',
+    h1: 'Solvang digital marketing',
     dateModified: '2026-12-25',
     heroLede:
       'Solvang visitors decide on the sidewalk. Solvang residents still hire trades in January. A valley paragraph with the town swapped will miss both.',

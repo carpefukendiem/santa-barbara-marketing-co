@@ -53,7 +53,7 @@ export default function VacationRentalsIndustryPage() {
       path={path}
       title="Vacation Rental Marketing for Central Coast Hosts"
       description="Vacation rental marketing for direct booking, local SEO, ads, and guest follow-up."
-      h1="Vacation rental marketing for Central Coast hosts"
+      h1="Vacation rental marketing"
       accent="marketing"
       lede="A guest who already likes the house should not have to pay an OTA tax to book it. Direct booking starts with a site you own."
       breadcrumbs={[

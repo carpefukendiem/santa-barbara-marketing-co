@@ -55,7 +55,7 @@ export default function AdaWebsiteAccessibilityCaliforniaPage() {
       path={path}
       title="ADA Website Compliance in California: WCAG Basics"
       description="Educational California guide to website accessibility and WCAG 2.1 AA."
-      h1="ADA website compliance in California: what to know"
+      h1="ADA website compliance California"
       accent="California"
       lede="A California business website has to work for people who use a keyboard, a screen reader, or a phone in bright sun. This is educational web guidance, not legal advice."
       breadcrumbs={[

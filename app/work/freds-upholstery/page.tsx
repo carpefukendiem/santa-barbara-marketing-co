@@ -46,11 +46,11 @@ const study = fredsCaseStudy;
 
 const fredsFaqs = [
   {
-    question: 'About this graphic',
+    question: 'What does the boat upholstery rank grid show?',
     answer: study.hero.image.caption,
   },
   {
-    question: 'How we measured',
+    question: 'How were these Google Maps ranks measured?',
     answer: study.results.fullGrid.caption,
   },
 ];

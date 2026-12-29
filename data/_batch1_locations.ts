@@ -9,7 +9,7 @@ export const batch1Locations: Location[] = [
     metaTitle: 'Digital Marketing Agency Santa Maria',
     metaDescription:
       'Digital marketing for Santa Maria and Orcutt. Broadway, Main Street, Betteravia, and the valley search differently. Local SEO, websites, and ads.',
-    h1: 'Digital marketing in Santa Maria and Orcutt',
+    h1: 'Digital Marketing in Santa Maria',
     heroLede:
       'Santa Maria is the largest city in the county and the one most South Coast agencies skip. Broadway, Main Street, Orcutt, and the industrial belt along Betteravia are four different search jobs sharing one metro name.',
     heroImage: heroes.santaMariaDigitalMarketing,
@@ -448,7 +448,7 @@ export const batch1Locations: Location[] = [
     metaTitle: 'Goleta SEO Company for Map Pack and Organic Search',
     metaDescription:
       'Goleta SEO company for Old Town, Camino Real, searches near UCSB, and the industrial park. Map Pack and organic work aimed at Goleta, not a borrowed pin.',
-    h1: 'Goleta SEO Company for Map Pack and organic search',
+    h1: 'Goleta SEO Company',
     dateModified: '2026-12-23',
     heroLede:
       'Goleta SEO is a relevance fight against more famous Santa Barbara listings. Residents already type Goleta. Your categories, pages, and pin have to agree with that word before Maps will prefer you.',
@@ -777,7 +777,7 @@ export const batch1Locations: Location[] = [
     metaTitle: 'Montecito Web Design for Local Businesses in 93108',
     metaDescription:
       'Websites for Montecito businesses on Coast Village Road and beyond. Discreet, fast, and specific, built for referral confirmation and high-intent search.',
-    h1: 'Montecito web design for local businesses',
+    h1: 'Montecito Web Design',
     heroLede:
       'Montecito sites are often a second look after a referral. The page has to feel like it belongs in that conversation: fast, specific, and quiet enough that a household manager will trust the next tap.',
     heroImage: heroes.montecitoWebDesign,

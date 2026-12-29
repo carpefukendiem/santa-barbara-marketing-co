@@ -53,7 +53,7 @@ export default function ContentMarketingPage() {
       path={path}
       title="Content Marketing Santa Barbara: SEO Content Writing"
       description="White-glove SEO content writing and website copywriting for Santa Barbara businesses."
-      h1="Content marketing in Santa Barbara for local search"
+      h1="Content marketing Santa Barbara"
       accent="marketing"
       lede="Local search still rewards pages that answer the job. Content marketing here is SEO content writing, website copywriting, and topic clusters a Santa Barbara buyer can actually use."
       breadcrumbs={[

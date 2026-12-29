@@ -23,7 +23,7 @@ export const printServices: PrintService[] = [
     metaTitle: 'Screen Printing in Santa Barbara for Teams and Events',
     metaDescription:
       'Screen-printed shirts, hoodies, and workwear for Santa Barbara businesses, teams, and events, designed and managed by the same team that runs your marketing.',
-    h1: 'Screen printing for Santa Barbara businesses and teams',
+    h1: 'Screen Printing.',
     subhead:
       'Shirts, hoodies, and workwear printed for your team, your event, or your customers.',
     intro:
@@ -71,7 +71,7 @@ export const printServices: PrintService[] = [
     metaTitle: 'Custom Apparel & Uniforms in Santa Barbara',
     metaDescription:
       'Branded uniforms and custom apparel for Santa Barbara businesses, from a single crew to a full retail line, designed and managed by your marketing team.',
-    h1: 'Custom apparel and uniforms for Santa Barbara businesses',
+    h1: 'Custom Apparel & Uniforms.',
     subhead: 'Uniforms and branded apparel that match the rest of your marketing.',
     intro:
       'A uniform is a marketing asset your customers see before they see your website. We design and produce apparel that matches your brand, from polos for the front desk to a retail line for the register, and we order it in sizes that make sense for real staff.',

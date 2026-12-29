@@ -53,7 +53,7 @@ export default function PhysicalTherapyIndustryPage() {
       path={path}
       title="Physical Therapy Marketing and PT Clinic SEO in SB"
       description="Physical therapy marketing for Map Pack, booking websites, reviews, and Google Ads."
-      h1="Physical therapy marketing for Santa Barbara PT clinics"
+      h1="Physical therapy marketing"
       accent="marketing"
       lede="A patient comparing physical therapists wants a clinic that shows up, looks current, and can book the first visit without a scavenger hunt."
       breadcrumbs={[
