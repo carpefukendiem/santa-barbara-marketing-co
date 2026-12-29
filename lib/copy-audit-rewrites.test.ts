@@ -76,7 +76,9 @@ describe('copy audit rewrites', () => {
   it('keeps the AI receptionist cost image alt free of the Voice AI price', () => {
     const images = read('data/images.ts')
     assert.equal(images.includes('SBMC Voice AI at $99/mo'), false)
-    assert.match(images, /SBMC Voice AI, quoted on a call/)
+    assert.match(images, /flat monthly setup scoped on a call/)
+    assert.equal(images.includes('$300 to $800'), false)
+    assert.equal(images.includes('$3,500'), false)
   })
 
   it('keeps pricing and the answering-service comparison on their current copy', () => {
