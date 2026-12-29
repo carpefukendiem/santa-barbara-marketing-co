@@ -44,7 +44,7 @@ export type MoneyPageProps = {
   children: ReactNode
   inLanguage?: string
   primaryCta?: { href: string; label: string }
-  secondaryCta?: { href: string; label: string }
+  secondaryCta?: { href: string; label: string } | null
   faqHeading?: string
   ctaHeading?: string
   ctaSubline?: string
@@ -154,7 +154,10 @@ export function MoneyPage({
           <div className="mt-10">
             <DualCta
               primaryLabel={primaryCta.label}
-              secondaryLabel={secondaryCta.label}
+              primaryHref={primaryCta.href}
+              secondaryLabel={secondaryCta?.label}
+              secondaryHref={secondaryCta?.href}
+              showSecondary={secondaryCta !== null}
             />
           </div>
         </Reveal>

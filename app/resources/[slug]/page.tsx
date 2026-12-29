@@ -132,6 +132,14 @@ export default async function ResourceArticlePage({ params }: Props) {
           { label: 'Resources', href: '/resources' },
           { label: resource.title },
         ]}
+        primaryCta={
+          resource.slug === 'ai-search-visibility-local-business'
+            ? { href: '/book-a-call', label: 'Schedule a call' }
+            : undefined
+        }
+        secondaryCta={
+          resource.slug === 'ai-search-visibility-local-business' ? null : undefined
+        }
       />
       <IntentNotes path={`/resources/${resource.slug}`} />
       <Section bg="white" py="pb-20 lg:pb-28 pt-0">
@@ -144,7 +152,12 @@ export default async function ResourceArticlePage({ params }: Props) {
           </p>
           <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_16rem] xl:items-start">
             <article>
-              <ResourceBody blocks={resource.body} />
+              <ResourceBody
+                blocks={resource.body}
+                scheduleCallOnly={
+                  resource.slug === 'ai-search-visibility-local-business'
+                }
+              />
             </article>
             {toc.length > 0 ? (
               <aside className="top-28 hidden xl:sticky xl:block">
@@ -208,6 +221,16 @@ export default async function ResourceArticlePage({ params }: Props) {
       <CtaBand
         heading="Apply this to your business."
         subline="A written 90-day plan for your pin, your pages, and the searches you can win."
+        ctaLabel={
+          resource.slug === 'ai-search-visibility-local-business'
+            ? 'Schedule a call'
+            : undefined
+        }
+        ctaHref={
+          resource.slug === 'ai-search-visibility-local-business'
+            ? '/book-a-call'
+            : undefined
+        }
       />
     </>
   );

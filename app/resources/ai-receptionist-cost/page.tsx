@@ -12,7 +12,7 @@ import { absoluteUrl } from '@/lib/utils'
 const path = '/resources/ai-receptionist-cost'
 
 export const metadata = buildMetadata({
-  title: 'AI Receptionist Cost',
+  title: 'AI Receptionist Cost: Answering Service vs Voice AI',
   description:
     'AI receptionist cost, AI answering service cost, and virtual receptionist pricing compared: SBMC Voice AI versus answering services and front-desk staffing.',
   path,
@@ -45,7 +45,7 @@ const faqs = [
   {
     question: 'How do we start?',
     answer:
-      'Get started or schedule a call. Bring your hours, missed-call pattern, and who owns the callback. Office: 10 E Yanonali St Ste 150, Santa Barbara, CA 93101.',
+      'Schedule a call. Bring your hours, missed-call pattern, and who owns the callback. Office: 10 E Yanonali St Ste 150, Santa Barbara, CA 93101.',
   },
 ]
 
@@ -53,9 +53,9 @@ export default function AiReceptionistCostPage() {
   return (
     <MoneyPage
       path={path}
-      title="AI Receptionist Cost"
+      title="AI Receptionist Cost: Answering Service vs Voice AI"
       description="Transparent AI receptionist and virtual receptionist pricing."
-      h1="AI receptionist cost"
+      h1="AI receptionist cost compared with the alternatives"
       accent="cost"
       lede="The useful pricing question is not the monthly sticker. It is what you pay to answer the call, send the summary, and get the lead into a system someone watches."
       breadcrumbs={[
@@ -74,6 +74,10 @@ export default function AiReceptionistCostPage() {
       serviceName="AI receptionist cost"
       serviceType="AI answering service cost and virtual receptionist pricing"
       faqs={faqs}
+      primaryCta={{ href: '/book-a-call', label: 'Schedule a call' }}
+      secondaryCta={null}
+      ctaSubline="Schedule a call and we will scope Voice AI against your call volume."
+      ctaLabel="Schedule a call"
       extraSchema={[
         articleSchema({
           headline: 'AI receptionist cost',
@@ -169,7 +173,6 @@ export default function AiReceptionistCostPage() {
               },
               { href: '/services/ai-chat', label: 'Website chat' },
               { href: '/services/ai-receptionist', label: 'AI receptionist' },
-              { href: '/get-started', label: 'Get started' },
               { href: '/book-a-call', label: 'Schedule a call' },
             ]}
           />

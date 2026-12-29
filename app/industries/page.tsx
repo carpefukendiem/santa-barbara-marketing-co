@@ -11,9 +11,9 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Industries We Serve in SB County',
+  title: 'Industries We Serve in Santa Barbara County, by Trade',
   description:
-    'Marketing for home services, professional firms, restaurants, medical, real estate, and trade-specific verticals in Santa Barbara County. See how each vertical searches.',
+    'Marketing for home services, professional firms, restaurants, medical, real estate, and trade-specific verticals in Santa Barbara County. See each vertical.',
   path: '/industries',
 });
 

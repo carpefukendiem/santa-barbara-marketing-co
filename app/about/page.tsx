@@ -23,9 +23,9 @@ import { buildMetadata } from '@/lib/seo';
 import type { LucideIcon } from 'lucide-react';
 
 export const metadata = buildMetadata({
-  title: 'About Us',
+  title: 'About Santa Barbara Marketing Co, a Local Agency',
   description:
-    'Santa Barbara Marketing Co was founded in 2026 by Ruben Ruiz. Local by residence, proof over promises, one system. Book a 20-Minute Call.',
+    'Santa Barbara Marketing Co was founded in 2026 by Ruben Ruiz. Local by residence, proof over promises, and one system for local leads. Book a 20-Minute Call.',
   path: '/about',
 });
 
@@ -211,8 +211,7 @@ export default function AboutPage() {
               business that do not match a registration date. We will not
               compete that way. If we do not have a review we can permission,
               there is no review widget. The city, phone, and email you see in
-              the footer and on Contact are the ones we publish in schema. We are
-              a service-area business with no walk-in office. If a competitor is
+              the footer and on Contact are the ones we publish in schema. No walk-ins. Meetings are remote or on-site at your business. Our office is at 10 E Yanonali St Ste 150, Santa Barbara, CA 93101. If a competitor is
               beating you on review velocity, we will say that in a 20-minute
               call instead of dressing it up.
             </p>

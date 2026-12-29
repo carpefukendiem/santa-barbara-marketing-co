@@ -13,7 +13,7 @@ const path = '/services/conversion-optimization'
 export const metadata = buildMetadata({
   title: 'Conversion Optimization for Local Business',
   description:
-    'Conversion optimization for local businesses. Landing pages, mobile CTAs, and tests based on real behavior. Get started or schedule a call.',
+    'Conversion optimization for local businesses. Landing pages, mobile calls to action, and tests based on real visitor behavior. Get started today.',
   path,
   image: heroes.conversionOptimization.src,
   imageWidth: heroes.conversionOptimization.width,
@@ -59,7 +59,7 @@ export default function ConversionOptimizationPage() {
       path={path}
       title="Conversion Optimization for Local Business"
       description="Conversion optimization for local businesses that get visits and miss the call."
-      h1="Conversion optimization"
+      h1="Conversion optimization for local business websites"
       accent="optimization"
       lede="If Google Ads, Maps, and SEO send people to a page that hides the phone number, you do not have a traffic problem. You have a conversion problem."
       breadcrumbs={[

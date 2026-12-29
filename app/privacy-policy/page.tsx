@@ -8,9 +8,9 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Privacy Policy',
+  title: 'Privacy Policy for Santa Barbara Marketing Co Site',
   description:
-    'How Santa Barbara Marketing Co. handles form data, analytics, cookies, and California privacy rights. Starter policy, pending attorney review.',
+    'How Santa Barbara Marketing Co handles form data, analytics, cookies, and California privacy rights for visitors and clients who use the sbmc.io website.',
   path: '/privacy-policy',
 });
 
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
       />
       <PageHero
         variant="simple"
-        title="Privacy Policy"
+        title="Privacy Policy for Santa Barbara Marketing Co Site"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Privacy Policy' },

@@ -324,7 +324,7 @@ export const batch1Services: Array<Service & { dateModified: string }> = [
       'Bilingual websites, listings, and campaigns that speak clearly to Spanish-preferring customers.',
     metaTitle: 'Spanish Marketing in Santa Barbara County',
     metaDescription:
-      'Spanish-language marketing in Santa Barbara: bilingual pages, Google listing copy, and campaigns done with care. Get started or schedule a call.',
+      'Spanish-language marketing in Santa Barbara: bilingual pages, Google listing copy, and campaigns done with care. Get started or schedule a call today.',
     h1: 'Spanish-language marketing for Santa Barbara businesses',
     eyebrow: 'Get Found',
     heroLede:

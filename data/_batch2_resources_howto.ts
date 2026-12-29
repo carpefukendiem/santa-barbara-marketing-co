@@ -477,7 +477,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'How Long Does SEO Take? What Changes, and in What Order',
     metaTitle: 'How Long Does SEO Take for Local Business',
     metaDescription:
-      'What local SEO work changes first for Santa Barbara County businesses: listing hygiene, pages, reviews, then compounding visibility. No promised ranking dates.',
+      'What local SEO work changes first for Santa Barbara County businesses: listing hygiene, pages, reviews, then compounding visibility. No promised dates.',
     category: 'seo',
     excerpt:
       'An honest order of operations for local SEO in the 805. What you can fix now, what compounds later, and why calendar promises are marketing theater.',
@@ -717,7 +717,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Google Business Profile Suspended: What To Do Next',
     metaTitle: 'Google Business Profile Suspended: Fix Guide',
     metaDescription:
-      'What to do when your Google Business Profile is suspended in Santa Barbara County: common causes, reinstatement steps, evidence to gather, and what not to try.',
+      'What to do when your Google Business Profile is suspended in Santa Barbara County: common causes, reinstatement steps, evidence, and what not to try.',
     category: 'seo',
     excerpt:
       'A calm reinstatement playbook for suspended Google Business Profiles in the 805. Causes, evidence, appeals, and the shortcuts that make things worse.',
@@ -952,7 +952,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Why Your Website Is Not Getting Leads',
     metaTitle: 'Why Your Website Is Not Getting Leads',
     metaDescription:
-      'Why Santa Barbara County websites get visits and no calls: traffic quality, mobile friction, unclear offers, weak proof, and slow follow-up. A practical diagnosis.',
+      'Why Santa Barbara County websites get visits and no calls: traffic quality, mobile friction, unclear offers, weak proof, and slow follow-up. Diagnose it.',
     category: 'websites',
     excerpt:
       'A diagnosis for 805 sites that get traffic and silence. Traffic quality, phone friction, offer clarity, proof, and follow-up before you blame the homepage font.',
@@ -1180,7 +1180,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Speed-to-Lead Follow-Up Systems for Local Business',
     metaTitle: 'Speed-to-Lead Follow-Up for Local Business',
     metaDescription:
-      'How Santa Barbara County businesses answer leads faster: call routing, missed-call text-back, after-hours coverage, and a full CRM that keeps tasks from dying.',
+      'How Santa Barbara County businesses answer leads faster: call routing, missed-call text-back, after-hours coverage, and a full CRM that keeps tasks moving.',
     category: 'ai',
     excerpt:
       'Practical speed-to-lead systems for the 805: routing, missed-call texts, after-hours coverage, and a full CRM so leads do not die in a personal inbox.',
@@ -1417,7 +1417,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'How to Choose a Marketing Agency in Santa Barbara County',
     metaTitle: 'How to Choose a Marketing Agency (805)',
     metaDescription:
-      'Questions to ask a marketing agency in Santa Barbara County: proof, scope, reporting, red flags, pricing clarity, and when a freelancer or in-house hire fits better.',
+      'Questions to ask a marketing agency in Santa Barbara County: proof, scope, reporting, red flags, pricing clarity, and when a freelancer fits better.',
     category: 'strategy',
     excerpt:
       'A buyer\'s checklist for hiring marketing help in the 805. What to ask, which red flags matter, and how to compare proof over promises.',
@@ -1672,7 +1672,7 @@ export const batch2ResourcesHowto: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'How to Track Calls and Leads from Google',
     metaTitle: 'Track Calls and Leads from Google',
     metaDescription:
-      'How Santa Barbara County businesses track calls and leads from Google: Business Profile insights, call tracking, forms, ads, and reports that tie to booked jobs.',
+      'How Santa Barbara County businesses track calls and leads from Google: Business Profile insights, call tracking, forms, ads, and booked-job reports.',
     category: 'seo',
     excerpt:
       'A practical tracking setup for 805 businesses: profile insights, call tracking, forms, Google Ads, and reports that connect Google demand to booked jobs.',

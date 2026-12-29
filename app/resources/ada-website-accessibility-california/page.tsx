@@ -12,9 +12,9 @@ import { absoluteUrl } from '@/lib/utils'
 const path = '/resources/ada-website-accessibility-california'
 
 export const metadata = buildMetadata({
-  title: 'ADA Website Compliance California',
+  title: 'ADA Website Compliance in California: WCAG Basics',
   description:
-    'ADA website compliance California and website accessibility lawsuit California context: WCAG 2.1 AA fundamentals, why overlays are not enough, and semantic Next.js builds. Educational, not legal advice.',
+    'ADA website compliance in California: WCAG 2.1 AA fundamentals, why overlays are not enough, and accessible builds. Educational, not legal advice.',
   path,
   image: heroes.guideAdaAccessibilityCa.src,
   imageWidth: heroes.guideAdaAccessibilityCa.width,
@@ -53,9 +53,9 @@ export default function AdaWebsiteAccessibilityCaliforniaPage() {
   return (
     <MoneyPage
       path={path}
-      title="ADA Website Compliance California"
+      title="ADA Website Compliance in California: WCAG Basics"
       description="Educational California guide to website accessibility and WCAG 2.1 AA."
-      h1="ADA website compliance California"
+      h1="ADA website compliance in California: what to know"
       accent="California"
       lede="A California business website has to work for people who use a keyboard, a screen reader, or a phone in bright sun. This is educational web guidance, not legal advice."
       breadcrumbs={[

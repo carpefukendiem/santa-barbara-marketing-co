@@ -7,7 +7,9 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { NumberedList } from '@/components/ui/NumberedList';
 import { printHub, printServices } from '@/data/printServices';
 import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
-import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
+import { FAQAccordion } from '@/components/ui/Accordion';
+import { Heading } from '@/components/ui/Heading';
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { site } from '@/data/site';
 
@@ -33,6 +35,7 @@ export default function PrintAndApparelPage() {
             description: printHub.metaDescription,
             url: `${site.url}/services/print-and-apparel`,
           }),
+          faqPageSchema([...printHub.faqs]),
         ]}
       />
       <PageHero
@@ -64,6 +67,12 @@ export default function PrintAndApparelPage() {
               href: `/services/${service.slug}`,
             }))}
           />
+        </Reveal>
+      </Section>
+      <Section bg="sand">
+        <Reveal>
+          <Heading as="h2">Questions about print and apparel</Heading>
+          <FAQAccordion className="mt-10" items={[...printHub.faqs]} />
         </Reveal>
       </Section>
       <CtaBand />

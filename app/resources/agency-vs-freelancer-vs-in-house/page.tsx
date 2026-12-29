@@ -15,7 +15,7 @@ const path = '/resources/agency-vs-freelancer-vs-in-house'
 export const metadata = buildMetadata({
   title: 'Marketing Agency vs Freelancer vs In-House',
   description:
-    'Marketing agency vs freelancer, agency vs in house marketing, and whether to hire a marketing person or agency. Cost, turnaround, skill breadth, and continuity.',
+    'Marketing agency vs freelancer vs in-house marketing: compare cost, turnaround, skill breadth, and continuity when you decide who should do the work.',
   path,
   image: heroes.guideAgencyVsFreelancer.src,
   imageWidth: heroes.guideAgencyVsFreelancer.width,
@@ -154,7 +154,7 @@ export default function AgencyVsFreelancerVsInHousePage() {
                 body: 'When the site, Maps, reviews, and follow-up have to stay connected. White-glove means we do the work.',
               },
               {
-                title: 'The Local Lead Plan',
+                title: 'The Local Lead Plan: Website, Local SEO, and CRM',
                 body: `$${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr for the local lead system. Google Ads media is separate. See /local-lead-plan.`,
               },
             ]}

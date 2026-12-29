@@ -30,7 +30,7 @@ type PageHeroProps = {
   breadcrumbs: Crumb[];
   image?: SiteImage;
   primaryCta?: Cta | null;
-  secondaryCta?: Cta;
+  secondaryCta?: Cta | null;
   compact?: boolean;
   chips?: string[];
   icon?: unknown;
@@ -64,7 +64,7 @@ function HeroCopy({
   subhead?: string;
   breadcrumbs: Crumb[];
   resolvedCta: Cta | null;
-  secondaryCta?: Cta;
+  secondaryCta?: Cta | null;
   tightMobile: boolean;
   proof?: boolean;
   omitBreadcrumbs?: boolean;
@@ -141,7 +141,9 @@ export function PageHero({
 }: PageHeroProps) {
   const resolvedCta = primaryCta === undefined ? standardPrimaryCta : primaryCta;
   const resolvedSecondaryCta =
-    secondaryCta ?? (resolvedCta ? standardSecondaryCta : undefined);
+    secondaryCta === null
+      ? undefined
+      : (secondaryCta ?? (resolvedCta ? standardSecondaryCta : undefined));
   const showPhoto = Boolean(image) && (variant === 'photo' || variant === 'split');
   const lastWord = accent ?? title.trim().split(/\s+/).pop();
 

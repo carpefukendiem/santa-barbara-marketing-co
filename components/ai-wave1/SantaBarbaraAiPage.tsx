@@ -51,9 +51,10 @@ export function SantaBarbaraAiPage() {
             <p className={styles.kicker}>Santa Barbara and the Central Coast</p>
             <h1 className={styles.h1}>{santaBarbaraAiMeta.h1}</h1>
             <p className={styles.lede}>
-              AI consulting Santa Barbara operators can use, plus done-for-you
-              Santa Barbara AI business automation for the phones, bookings,
-              and follow-up that local shops actually run.
+              Done-for-you AI business automation for Santa Barbara shops,
+              covering the phones, bookings, and follow-up that local teams
+              actually run. A local team scopes the work with you and builds
+              it.
             </p>
             <div className={styles.ctaRow}>
               <Button href="/book-a-call">Schedule a call</Button>
@@ -69,6 +70,22 @@ export function SantaBarbaraAiPage() {
             caption="Local work, scoped in Santa Barbara."
             priority
           />
+        </div>
+      </section>
+
+      <section className={styles.answer}>
+        <div className={styles.wrap}>
+          <div className={styles.answerBox}>
+            <p className={styles.answerLabel}>Direct answer</p>
+            <p className={styles.answerText}>
+              Santa Barbara Marketing Co (SBMC) is a Santa Barbara AI
+              automation agency based at 10 E Yanonali St Ste 150, Santa
+              Barbara, CA 93101. We build done-for-you AI for local phones,
+              bookings, and follow-up, starting with one workflow such as an
+              AI receptionist or missed-call recovery, with a person handling
+              every exception.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -109,6 +126,33 @@ export function SantaBarbaraAiPage() {
             </div>
           </div>
           <AiWave1Photo photo={aiWave1Photos.goleta} caption="Goleta and the South Coast." />
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt}>
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}>A first project</p>
+          <h2 className={styles.h2}>What a first Santa Barbara AI project usually includes</h2>
+          <p className={styles.sectionCopy}>
+            Most local projects start with one narrow job. For a trade, that
+            is often the after-hours phone. For a clinic or professional
+            office, it is often intake and appointment reminders. For
+            hospitality, it is often answering the same booking questions
+            quickly.
+          </p>
+          <p className={styles.sectionCopy}>
+            We write the script with you, set the handoff rule, and connect
+            the result to our CRM so the owner sees every conversation. Once
+            the first workflow is reliable, we decide together whether a
+            second one is worth adding.
+          </p>
+          <p className={styles.sectionCopy}>
+            If you want the readiness audit before any build, that work lives
+            on our{' '}
+            <a href="/services/ai-consulting">AI consulting</a> page. The
+            general service overview is{' '}
+            <a href="/services/ai-automation">AI automation</a>.
+          </p>
         </div>
       </section>
 

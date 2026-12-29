@@ -52,7 +52,7 @@ export const batch6Industries: Industry[] = [
     slug: 'portable-restroom-rental',
     name: 'Portable Restroom Rental',
     navLabel: 'Portable Restroom Rental',
-    metaTitle: 'Portable Restroom Rental Marketing',
+    metaTitle: 'Portable Restroom Rental Marketing, Santa Ynez Valley',
     metaDescription:
       'Portable toilet rental marketing for Santa Ynez Valley operators. Proof: Mission Sanitation website, chat-to-SMS, citations, and Voice AI.',
     h1: 'Portable restroom rental marketing',

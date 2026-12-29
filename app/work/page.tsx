@@ -13,9 +13,9 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Our Work | SBMC',
+  title: 'Our Work: Websites and Local SEO Case Studies | SBMC',
   description:
-    'Websites, local SEO, and a full CRM for Santa Barbara, Goleta, Montecito, and Santa Ynez Valley businesses. Screenshots from the live sites. Numbers only when verified.',
+    'Websites, local SEO, and a full CRM for Santa Barbara, Goleta, Montecito, and Santa Ynez Valley businesses. Screenshots from live sites we built.',
   path: '/work',
   absoluteTitle: true,
 });

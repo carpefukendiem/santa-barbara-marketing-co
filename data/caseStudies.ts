@@ -21,6 +21,9 @@ export type CaseStudy = {
   city: string;
   servicesUsed: string[];
   summary: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  h1?: string;
   liveUrl?: string;
   status: 'active' | 'delivered';
   isPlaceholder?: boolean;
@@ -63,6 +66,10 @@ export const caseStudies: CaseStudy[] = [
     servicesUsed: [...coreServices],
     summary:
       'A Santa Barbara martial arts gym. We built the site, the local search foundation, and follow-up on a full CRM.',
+    seoTitle: 'Enso MMA Case Study: Website, Local SEO, and CRM',
+    seoDescription:
+      'Enso MMA in Santa Barbara, a local martial arts gym. Santa Barbara Marketing Co built the site, the local search foundation, and follow-up on a full CRM.',
+    h1: 'Enso MMA website and local SEO case study',
     liveUrl: 'https://ensomma.com',
     status: 'active',
   },
@@ -135,6 +142,10 @@ export const caseStudies: CaseStudy[] = [
     servicesUsed: [...coreServices],
     summary:
       'Junk removal in the Santa Barbara area. We built the site and run monthly local SEO with follow-up on a full CRM.',
+    seoTitle: 'Junk Dogs Case Study: Website, Local SEO, and CRM',
+    seoDescription:
+      'Junk Dogs in Santa Barbara, junk removal in the Santa Barbara area. We built the site and run monthly local SEO with follow-up on a full CRM. See the work.',
+    h1: 'Junk Dogs website and local SEO case study',
     liveUrl: 'https://www.junkdogss.com/',
     status: 'active',
   },
@@ -195,6 +206,10 @@ export const caseStudies: CaseStudy[] = [
     servicesUsed: [...coreServices],
     summary:
       'Vehicle window tinting on South Milpas Street in Santa Barbara.',
+    seoTitle: 'The Tint Factory Case Study: Window Tint Website',
+    seoDescription:
+      'The Tint Factory in Santa Barbara, vehicle window tinting on South Milpas Street. See the website Santa Barbara Marketing Co built for the shop. View it.',
+    h1: 'The Tint Factory window tint website case study',
     liveUrl: 'https://autotintfactory.com/',
     status: 'active',
   },
@@ -267,6 +282,10 @@ export const caseStudies: CaseStudy[] = [
     servicesUsed: [...coreServices],
     summary:
       'Notary, copies, shipping, mailboxes, and related business services at 1482 East Valley Road in Montecito.',
+    seoTitle: 'Montecito Executive Case Study: Business Services',
+    seoDescription:
+      'Montecito Executive in Montecito. Notary, copies, shipping, mailboxes, and related business services at 1482 East Valley Road in Montecito. See the site.',
+    h1: 'Montecito Executive website case study',
     liveUrl: 'https://montecitoexecutive.com/',
     status: 'active',
   },

@@ -565,7 +565,7 @@ export const resources: Resource[] = [
     title: 'What a Business Website Costs in Santa Barbara in 2026',
     metaTitle: 'Website Cost for Santa Barbara Businesses',
     metaDescription:
-      'What a Santa Barbara business website costs in 2026. Planning ranges from market patterns, not quotes, plus the drivers that change the price.',
+      'What a Santa Barbara business website costs in 2026. Planning ranges from market patterns, not quotes, plus the drivers that change the price. Read more.',
     category: 'websites',
     excerpt:
       'What local business websites actually cost in 2026, with planning ranges (not quotes) and the drivers: scope, features, content, photography, and who maintains it.',
@@ -874,7 +874,7 @@ export const resources: Resource[] = [
   {
     slug: 'ai-search-visibility-local-business',
     title: 'Showing Up in AI Search: What Local Businesses Should Do',
-    metaTitle: 'AI Search Visibility for Local Businesses',
+    metaTitle: 'AI Search Visibility for Local Businesses: Guide',
     metaDescription:
       'What local businesses should actually do about AI search: treat it as SEO, publish substance, and ignore spam. Honest guidance for Santa Barbara County.',
     category: 'ai',
@@ -1023,6 +1023,26 @@ export const resources: Resource[] = [
           'Keep NAP, categories, hours, and reviews accurate. Maps data already feeds local answers.',
           'Treat follow-up automation and search visibility as separate scopes. Both can matter. They are not the same purchase.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        category: 'seo',
+        question: 'Does AI search replace local SEO?',
+        answer:
+          'No. For a local business, AI search tools still rely on sources such as your Google Business Profile, website, reviews, and consistent business details. That is the same foundation as local SEO.',
+      },
+      {
+        category: 'seo',
+        question: 'Can an agency guarantee that ChatGPT recommends my business?',
+        answer:
+          'No. Santa Barbara Marketing Co does not promise placement in any AI answer. We work on the sources those tools can read and cite.',
+      },
+      {
+        category: 'seo',
+        question: 'What is the difference between AI search visibility and AI automation?',
+        answer:
+          'AI search visibility is about being found and cited when someone asks an assistant who to hire. AI automation is about answering and following up with the leads that already reach you.',
       },
     ],
   },

@@ -3,10 +3,10 @@ import type { Resource } from './resources';
 export const batch7Resources: Resource[] = [
   {
     slug: 'ai-receptionist-cost',
-    title: 'AI receptionist cost',
-    metaTitle: 'AI Receptionist Cost',
+    title: 'AI receptionist cost compared with the alternatives',
+    metaTitle: 'AI Receptionist Cost: Answering Service vs Voice AI',
     metaDescription:
-      'AI receptionist cost and virtual receptionist pricing: SBMC Voice AI scoped on a call versus answering services and front-desk staffing.',
+      'AI receptionist cost, AI answering service cost, and virtual receptionist pricing compared: SBMC Voice AI versus answering services and front-desk staffing.',
     category: 'ai',
     excerpt:
       'A transparent pricing breakdown of Voice AI, traditional answering services, and a staffed front desk.',
@@ -23,7 +23,7 @@ export const batch7Resources: Resource[] = [
     body: [
       {
         type: 'p',
-        html: 'AI receptionist cost at Santa Barbara Marketing Co is scoped on a call for Voice AI and the CRM handoff.',
+        html: 'AI receptionist cost at Santa Barbara Marketing Co depends on scope, and we confirm it on a call before any work starts.',
       },
     ],
   },
@@ -108,7 +108,7 @@ export const batch7Resources: Resource[] = [
   {
     slug: 'ada-website-accessibility-california',
     title: 'ADA website compliance in California',
-    metaTitle: 'ADA Website Compliance California',
+    metaTitle: 'ADA Website Compliance in California: WCAG Basics',
     metaDescription:
       'ADA website compliance California guide: Unruh Act context, WCAG 2.1 AA fundamentals, why overlays are not enough, and semantic Next.js builds. Educational, not legal advice.',
     category: 'websites',

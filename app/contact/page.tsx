@@ -9,9 +9,9 @@ import { primaryCta } from '@/data/navigation';
 import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
-const title = 'Contact Us';
+const title = 'Contact Santa Barbara Marketing Co, Local SEO and Ads';
 const description =
-  'Contact Santa Barbara Marketing Co. for Local SEO, websites, and Google Ads in the 805. Email us or request a 20-minute call. No spam, no drip.';
+  'Contact Santa Barbara Marketing Co for Local SEO, websites, and Google Ads in the 805. Email us or request a 20-minute call. No spam and no drip.';
 
 export const metadata = buildMetadata({
   title,

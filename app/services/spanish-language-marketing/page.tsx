@@ -12,7 +12,7 @@ const path = '/services/spanish-language-marketing'
 export const metadata = buildMetadata({
   title: 'Spanish Marketing in Santa Barbara County',
   description:
-    'Spanish-language marketing in Santa Barbara: bilingual pages, Google listing copy, and campaigns done with care. Get started or schedule a call.',
+    'Spanish-language marketing in Santa Barbara: bilingual pages, Google listing copy, and campaigns done with care. Get started or schedule a call today.',
   path,
   image: heroes.spanishLanguageMarketing.src,
   imageWidth: heroes.spanishLanguageMarketing.width,
@@ -59,7 +59,7 @@ export default function SpanishLanguageMarketingPage() {
       path={path}
       title="Spanish Marketing in Santa Barbara County"
       description="Spanish-language marketing in Santa Barbara for businesses that need to be understood."
-      h1="Spanish-language marketing"
+      h1="Spanish-language marketing for Santa Barbara businesses"
       accent="marketing"
       lede="If your website, Google Business Profile, and ads only speak English, you are asking Spanish-preferring neighbors to do extra work before they hire you."
       breadcrumbs={[

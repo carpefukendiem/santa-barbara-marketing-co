@@ -9,7 +9,13 @@ export function headingId(text: string): string {
   return slugify(text);
 }
 
-export function ResourceBody({ blocks }: { blocks: ResourceBlock[] }) {
+export function ResourceBody({
+  blocks,
+  scheduleCallOnly = false,
+}: {
+  blocks: ResourceBlock[];
+  scheduleCallOnly?: boolean;
+}) {
   let insertAt = Math.round(blocks.length * 0.6);
   const takeawaysIndex = blocks.findIndex((block) => block.type === 'takeaways');
   if (takeawaysIndex >= 0 && insertAt > takeawaysIndex) {
@@ -26,7 +32,7 @@ export function ResourceBody({ blocks }: { blocks: ResourceBlock[] }) {
       <Prose>
         <ResourceBlocks blocks={before} enableDropCap />
       </Prose>
-      <InlineArticleCta />
+      <InlineArticleCta scheduleCallOnly={scheduleCallOnly} />
       <Prose>
         <ResourceBlocks blocks={after} />
       </Prose>
@@ -119,7 +125,7 @@ function ResourceBlockView({
   }
 }
 
-function InlineArticleCta() {
+function InlineArticleCta({ scheduleCallOnly }: { scheduleCallOnly: boolean }) {
   return (
     <Card className="my-12 p-7">
       <p className="text-eyebrow text-ocean">Next step</p>
@@ -131,7 +137,15 @@ function InlineArticleCta() {
         priority list. A person writes it.
       </p>
       <div className="mt-5">
-        <DualCta />
+        {scheduleCallOnly ? (
+          <DualCta
+            primaryLabel="Schedule a call"
+            primaryHref="/book-a-call"
+            showSecondary={false}
+          />
+        ) : (
+          <DualCta />
+        )}
       </div>
     </Card>
   );

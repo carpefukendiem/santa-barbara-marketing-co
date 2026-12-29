@@ -12,7 +12,8 @@ import { NumberedList, type NumberedListItem } from '@/components/ui/NumberedLis
 import type { PrintService } from '@/data/printServices';
 import { printServices } from '@/data/printServices';
 import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
-import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
+import { FAQAccordion } from '@/components/ui/Accordion';
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from '@/lib/schema';
 import { site } from '@/data/site';
 
 export function PrintServicePageContent({
@@ -44,6 +45,7 @@ export function PrintServicePageContent({
             description: service.metaDescription,
             url: `${site.url}/services/${service.slug}`,
           }),
+          faqPageSchema(service.faqs),
         ]}
       />
       <PageHero
@@ -96,6 +98,12 @@ export function PrintServicePageContent({
           <Eyebrow>What&apos;s included</Eyebrow>
           <Heading className="mt-4">The work</Heading>
           <NumberedList className="mt-10" items={items} />
+        </Reveal>
+      </Section>
+      <Section bg="sand">
+        <Reveal>
+          <Heading as="h2">Questions about this print service</Heading>
+          <FAQAccordion className="mt-10" items={service.faqs} />
         </Reveal>
       </Section>
       <CtaBand />

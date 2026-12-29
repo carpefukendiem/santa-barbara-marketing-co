@@ -25,9 +25,9 @@ type GetStartedPageProps = {
 };
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Get Started',
+  title: 'Get Started with the Local Lead Plan at $297/mo',
   description:
-    'Enroll in the Local Lead Plan. $297/mo, or $2,970/yr with 2 months free. Optional Voice AI, Chat AI, and PPC stay separate.',
+    'Enroll in the Local Lead Plan from this page. $297/mo, or $2,970/yr with 2 months free. Optional Voice AI, Chat AI, and PPC Management are separate.',
   path: '/get-started',
 });
 

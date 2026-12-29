@@ -11,9 +11,9 @@ import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Frequently Asked Questions',
+  title: 'Frequently Asked Questions About Local Marketing',
   description:
-    'Clear answers on Local SEO, Google Ads, websites, pricing, and how we work with Santa Barbara County businesses. Book a 20-Minute Call.',
+    'Clear answers on Local SEO, Google Ads, websites, pricing, and how Santa Barbara Marketing Co works with Santa Barbara County businesses. Book a call.',
   path: '/faq',
 });
 

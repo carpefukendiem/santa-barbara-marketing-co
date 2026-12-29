@@ -10,9 +10,9 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/services/content-marketing'
 
 export const metadata = buildMetadata({
-  title: 'Content Marketing Santa Barbara',
+  title: 'Content Marketing Santa Barbara: SEO Content Writing',
   description:
-    'Content marketing Santa Barbara: SEO content writing, website copywriting, service and city topic clusters, and AI-search-ready pages. White-glove and done for you.',
+    'Content marketing in Santa Barbara: SEO content writing, website copywriting, service and city topic clusters, and AI search ready pages. Done for you.',
   path,
   image: heroes.contentMarketing.src,
   imageWidth: heroes.contentMarketing.width,
@@ -51,9 +51,9 @@ export default function ContentMarketingPage() {
   return (
     <MoneyPage
       path={path}
-      title="Content Marketing Santa Barbara"
+      title="Content Marketing Santa Barbara: SEO Content Writing"
       description="White-glove SEO content writing and website copywriting for Santa Barbara businesses."
-      h1="Content marketing Santa Barbara"
+      h1="Content marketing in Santa Barbara for local search"
       accent="marketing"
       lede="Local search still rewards pages that answer the job. Content marketing here is SEO content writing, website copywriting, and topic clusters a Santa Barbara buyer can actually use."
       breadcrumbs={[

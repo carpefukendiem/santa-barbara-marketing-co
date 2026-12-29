@@ -12,41 +12,47 @@ const PAGES = [
   {
     slug: 'ventura-digital-marketing',
     h1: 'Ventura digital marketing',
+    ownerH2: 'Ventura digital marketing',
     serviceName: 'Ventura digital marketing',
     hero: heroes.venturaDigitalMarketing,
     heroFile: 'hero-ventura-digital-marketing.webp',
   },
   {
     slug: 'ventura-seo',
-    h1: 'Ventura SEO company',
+    h1: 'Ventura SEO company for Map Pack and organic search',
+    ownerH2: 'Ventura SEO company',
     serviceName: 'Ventura SEO company',
     hero: heroes.venturaSeo,
     heroFile: 'hero-ventura-seo.webp',
   },
   {
     slug: 'ventura-web-design',
-    h1: 'Ventura web design',
+    h1: 'Ventura web design for local businesses',
+    ownerH2: 'Ventura web design',
     serviceName: 'Ventura web design',
     hero: heroes.venturaWebDesign,
     heroFile: 'hero-ventura-web-design.webp',
   },
   {
     slug: 'ojai-digital-marketing',
-    h1: 'Ojai digital marketing',
+    h1: 'Ojai digital marketing for local businesses',
+    ownerH2: 'Ojai digital marketing',
     serviceName: 'Ojai digital marketing',
     hero: heroes.ojaiDigitalMarketing,
     heroFile: 'hero-ojai-digital-marketing.webp',
   },
   {
     slug: 'paso-robles-digital-marketing',
-    h1: 'Paso Robles digital marketing',
+    h1: 'Paso Robles digital marketing for local businesses',
+    ownerH2: 'Paso Robles digital marketing',
     serviceName: 'Paso Robles digital marketing',
     hero: heroes.pasoRoblesDigitalMarketing,
     heroFile: 'hero-paso-robles-digital-marketing.webp',
   },
   {
     slug: 'solvang-digital-marketing',
-    h1: 'Solvang digital marketing',
+    h1: 'Solvang digital marketing for local businesses',
+    ownerH2: 'Solvang digital marketing',
     serviceName: 'Solvang digital marketing',
     hero: heroes.solvangDigitalMarketing,
     heroFile: 'hero-solvang-digital-marketing.webp',
@@ -78,7 +84,7 @@ describe('101 corridor city money pages', () => {
       const location = getLocation(page.slug)
       assert.ok(location, page.slug)
       assert.equal(location.h1, page.h1)
-      assert.equal(location.ownerH2, page.h1)
+      assert.equal(location.ownerH2, page.ownerH2)
       assert.ok(location.answerFirst)
       assert.ok(location.comparison)
       assert.ok(location.pricingTitle)

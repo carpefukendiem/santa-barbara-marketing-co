@@ -124,6 +124,12 @@
   color: var(--w-muted);
 }
 
+.sectionCopy a {
+  color: var(--w-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .ctaRow {
   display: flex;
   flex-wrap: wrap;

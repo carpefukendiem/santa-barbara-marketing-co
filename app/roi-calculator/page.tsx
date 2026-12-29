@@ -25,7 +25,7 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/roi-calculator'
 const title = 'Local Lead and Missed-Call ROI Calculator'
 const description =
-  'Interactive local marketing ROI calculator for Santa Barbara businesses. Estimate missed-call revenue, break-even jobs for The Local Lead Plan at $297/mo, and annual upside from your own numbers.'
+  'Local marketing ROI calculator for Santa Barbara businesses. Estimate missed-call revenue and break-even jobs for The Local Lead Plan at $297/mo.'
 
 export const metadata: Metadata = buildMetadata({
   title,

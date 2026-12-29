@@ -23,6 +23,7 @@ import { SearchClicksChart } from '@/components/case-studies/SearchClicksChart';
 import { StatsTable } from '@/components/case-studies/StatsTable';
 import { WorkPhotoGrid } from '@/components/case-studies/WorkPhotoGrid';
 import { Container } from '@/components/ui/Container';
+import { FAQAccordion } from '@/components/ui/Accordion';
 import { Heading } from '@/components/ui/Heading';
 import { Prose } from '@/components/ui/Prose';
 import { Section } from '@/components/ui/Section';
@@ -35,12 +36,24 @@ import {
 import {
   articleSchema,
   breadcrumbSchema,
+  faqPageSchema,
   organizationId,
   type JsonLd as JsonLdType,
 } from '@/lib/schema';
 import { absoluteUrl } from '@/lib/utils';
 
 const study = fredsCaseStudy;
+
+const fredsFaqs = [
+  {
+    question: 'About this graphic',
+    answer: study.hero.image.caption,
+  },
+  {
+    question: 'How we measured',
+    answer: study.results.fullGrid.caption,
+  },
+];
 
 export function generateMetadata(): Metadata {
   const robots = study.published
@@ -134,6 +147,8 @@ function buildSchemas(): JsonLdType[] {
       reviewBody: study.quote.fullReview,
     });
   }
+
+  schemas.push(faqPageSchema(fredsFaqs));
 
   return schemas;
 }
@@ -426,6 +441,17 @@ export default function FredsUpholsteryCaseStudyPage() {
               planLine={study.cta.planLine}
               disclaimer={study.cta.disclaimer}
             />
+          </Container>
+        </Section>
+
+        <Section className="bg-cream" aria-labelledby="freds-faq-heading">
+          <Container>
+            <Heading as="h2" size="lg">
+              <span id="freds-faq-heading">Questions about this case study</span>
+            </Heading>
+            <div className="mt-8">
+              <FAQAccordion items={fredsFaqs} />
+            </div>
           </Container>
         </Section>
 

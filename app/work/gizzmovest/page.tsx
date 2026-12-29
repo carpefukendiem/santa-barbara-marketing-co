@@ -21,7 +21,7 @@ const path = '/work/gizzmovest'
 export const metadata = buildMetadata({
   title: 'GizzMoVest Case Study',
   description:
-    'GizzMoVest LLC in Goleta: custom Next.js and Cloudflare site, ecommerce and B2B inquiry flow, local SEO, schema, speed, and full CRM. Scope only, no invented metrics.',
+    'GizzMoVest LLC in Goleta: custom Next.js and Cloudflare site, ecommerce and B2B inquiry flow, local SEO, schema, speed, and a full CRM. Scope only.',
   path,
   image: heroes.workGizzmovest.src,
   imageWidth: heroes.workGizzmovest.width,

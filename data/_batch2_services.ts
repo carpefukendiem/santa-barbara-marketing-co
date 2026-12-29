@@ -28,7 +28,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
       'Ecommerce website design. Phone checkout, pickup, and shipping you will actually honor.',
     metaTitle: 'Ecommerce Website Design and Store Builds',
     metaDescription:
-      'Ecommerce website design for stores that have to sell on a phone. Product pages, checkout, and pickup rules. Santa Barbara ecommerce web design lives on its own page.',
+      'Ecommerce website design for stores that have to sell on a phone. Product pages, checkout, and pickup rules, built by Santa Barbara Marketing Co.',
     h1: 'Ecommerce website design for stores that sell on a phone',
     eyebrow: 'Convert & Grow',
     heroLede:
@@ -457,7 +457,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
       'Email and text campaigns with consent, brand registration, and offers locals open.',
     metaTitle: 'Email & SMS Marketing in Santa Barbara County',
     metaDescription:
-      'Email and SMS marketing for Santa Barbara County. Consent-first texts, A2P brand registration, campaigns that sell. Book a 20-Minute Call.',
+      'Email and SMS marketing for Santa Barbara County. Consent-first texts, A2P brand registration, and campaigns that sell. Book a 20-Minute Call today.',
     h1: 'Santa Barbara email and SMS marketing for opted-in lists.',
     eyebrow: 'Follow-up Systems',
     heroLede:
@@ -761,7 +761,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
       'Ongoing website maintenance, updates, and security for sites that have to keep working.',
     metaTitle: 'Website Maintenance, Updates, and Security',
     metaDescription:
-      'Ongoing website maintenance, content updates, and security for Santa Barbara County sites. Forms, SSL checks, and edits that keep the phone ringing. Book a call.',
+      'Ongoing website maintenance, content updates, and security for Santa Barbara County sites. Forms, SSL checks, and edits that keep the phone ringing.',
     h1: 'Website maintenance, updates, and security for live sites.',
     eyebrow: 'Convert & Grow',
     heroLede:
@@ -904,7 +904,7 @@ export const batch2Services: Array<Service & { dateModified: string }> = [
       'Rebuild an aging site without throwing away the SEO equity worth keeping.',
     metaTitle: 'Website Redesign in Santa Barbara County',
     metaDescription:
-      'Website redesign for Santa Barbara County. Preserve useful URLs, fix speed and conversion, ship phone-first. Book a 20-Minute Call.',
+      'Website redesign for Santa Barbara County. Preserve useful URLs, fix speed and conversion, and ship a phone-first site. Book a 20-Minute Call today.',
     h1: 'Website redesign for Santa Barbara sites that feel dated.',
     eyebrow: 'Convert & Grow',
     heroLede:

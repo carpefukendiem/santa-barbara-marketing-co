@@ -180,8 +180,7 @@ export default function RubenRuizPage() {
               location pages. Awards that cannot be found. Years in business that
               do not match a registration date. Santa Barbara Marketing Co will
               not compete that way. The city, phone, and email in the footer and
-              on Contact are the ones published in schema. The business is a
-              service-area business with no walk-in office. If a competitor is
+              on Contact are the ones published in schema. No walk-ins. Meetings are remote or on-site at your business. Our office is at 10 E Yanonali St Ste 150, Santa Barbara, CA 93101. If a competitor is
               beating you on review velocity, that belongs in a 20-minute call,
               not in a dressed-up homepage claim.
             </p>

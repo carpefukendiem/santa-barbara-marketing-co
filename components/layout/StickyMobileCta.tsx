@@ -47,11 +47,23 @@ export function StickyMobileCta() {
   if (ready && summary.services.length > 0) return null;
 
   const spanish = pathname === '/es' || pathname.startsWith('/es/');
+  const scheduleCallOnly =
+    pathname === '/services/ai-chat' ||
+    pathname === '/services/ai-search-optimization' ||
+    pathname === '/resources/ai-receptionist-cost' ||
+    pathname === '/resources/ai-search-visibility-local-business';
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
-      <Button href={standardPrimaryCta.href} className="w-full">
-        {spanish ? 'Comenzar ahora' : standardPrimaryCta.label}
+      <Button
+        href={scheduleCallOnly ? '/book-a-call' : standardPrimaryCta.href}
+        className="w-full"
+      >
+        {scheduleCallOnly
+          ? 'Schedule a call'
+          : spanish
+            ? 'Comenzar ahora'
+            : standardPrimaryCta.label}
       </Button>
     </div>
   );

@@ -146,7 +146,7 @@ export default function WebsiteMaintenanceCostPage() {
                 body: 'Hours, photos, forms, and security. A care ticket is not a redesign.',
               },
               {
-                title: 'The Local Lead Plan',
+                title: 'The Local Lead Plan: Website, Local SEO, and CRM',
                 body: `$${pricingPlan.monthlyAmount}/mo is the care plan for sites we build and support: hosting with the marketing site, local SEO, reviews, and follow-up.`,
               },
               {

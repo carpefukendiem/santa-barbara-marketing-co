@@ -5,7 +5,7 @@ export const WEB_DESIGN_PATH = '/santa-barbara-web-design' as const
 export const webDesignMeta = {
   title: 'Santa Barbara Web Design | Local Business Sites',
   description:
-    'Santa Barbara web design for custom mobile-first sites, local SEO, and CRM lead routing. The Local Lead Plan is $297 a month. Get started today.',
+    'Santa Barbara web design for custom mobile-first sites, local SEO, and CRM lead routing. The Local Lead Plan is $297 a month. Get started with SBMC today.',
   h1: 'Santa Barbara web design built to turn searches into calls.',
 } as const
 

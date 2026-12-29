@@ -64,6 +64,22 @@ export function AiAgentsPage() {
         </div>
       </section>
 
+      <section className={styles.answer}>
+        <div className={styles.wrap}>
+          <div className={styles.answerBox}>
+            <p className={styles.answerLabel}>Direct answer</p>
+            <p className={styles.answerText}>
+              Custom AI agents are role-scoped assistants, such as a sales
+              qualifier, a customer support desk, an appointment coordinator,
+              or an internal ops assistant. Each one follows its own playbook
+              and stop rules and hands exceptions to a person. Santa Barbara
+              Marketing Co (SBMC) writes the playbooks with you and launches
+              one role at a time.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.sectionAlt}>
         <div className={styles.wrap}>
           <p className={styles.eyebrow}>Role playbooks</p>

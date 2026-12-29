@@ -66,6 +66,21 @@ export function AiReceptionistPage() {
         </div>
       </section>
 
+      <section className={styles.answer}>
+        <div className={styles.wrap}>
+          <div className={styles.answerBox}>
+            <p className={styles.answerLabel}>Direct answer</p>
+            <p className={styles.answerText}>
+              An AI receptionist is a 24/7 AI voice agent that answers your
+              business phone when staff cannot, collects the caller&apos;s
+              details, books or routes the call, and hands exceptions to a
+              person. Santa Barbara Marketing Co (SBMC) sets up and runs this
+              done for you, with scripts and handoff rules you approve.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.section}>
         <div className={`${styles.wrap} ${styles.photoSplit}`}>
           <AiWave1Photo

@@ -51,9 +51,11 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study || study.isPlaceholder) return {};
-  const description = `${study.client} in ${study.location}. ${study.summary}`.slice(0, 158);
+  const description =
+    study.seoDescription ??
+    `${study.client} in ${study.location}. ${study.summary}`.slice(0, 158);
   return buildMetadata({
-    title: `${study.client} | Work`,
+    title: study.seoTitle ?? `${study.client} | Work`,
     description,
     path: `/work/${study.slug}`,
   });
@@ -124,7 +126,7 @@ export default async function CaseStudyPage({ params }: Props) {
           { label: 'Work', href: '/work' },
           { label: study.client },
         ]}
-        headline={study.client}
+        headline={study.h1 ?? study.client}
         headingId={`${study.slug}-title`}
         lead={study.summary}
         primaryCta={standardPrimaryCta}
