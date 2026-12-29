@@ -32,6 +32,9 @@ export function Header() {
   const isHome = isHomepagePath(pathname);
   const solidNavyRoute =
     pathname === '/services/local-seo' ||
+    pathname === '/services/ecommerce-websites' ||
+    pathname === '/services/google-business-profile' ||
+    pathname === '/services/local-citation-campaign' ||
     pathname === '/santa-barbara-web-design' ||
     pathname === '/santa-barbara-google-ads' ||
     pathname === '/services/strategy' ||

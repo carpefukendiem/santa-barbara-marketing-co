@@ -7,6 +7,11 @@ import { Prose } from '@/components/ui/Prose';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { MarketSketch } from '@/components/graphics/MarketSketch';
+import {
+  Batch3Photo,
+  EcommerceBody3Credit,
+} from '@/components/site-audit/Batch3Photos';
+import { MoneyPhotoHero, PhotoSplit } from '@/components/site-audit/MoneyPhotoHero';
 import { DualCta } from '@/components/pages/DualCta';
 import { ThemedPage } from '@/components/pages/ThemedPage';
 import { CtaBand } from '@/components/sections/CtaBand';
@@ -87,6 +92,14 @@ export function ServicePageContent({ service }: { service: Service }) {
     { label: service.shortName },
   ];
   const wave1 = wave1ServicePage(service.slug);
+  const ecommercePhotos = service.slug === 'ecommerce-websites';
+  const gbpPhotos = service.slug === 'google-business-profile';
+  const photoPage = ecommercePhotos || gbpPhotos;
+  const includedItems = service.whatsIncluded.map((item, index) => ({
+    index: index + 1,
+    name: item.title,
+    description: item.body,
+  }));
 
   return (
     <ThemedPage theme={wave1?.theme}>
@@ -112,21 +125,32 @@ export function ServicePageContent({ service }: { service: Service }) {
         ]}
       />
 
-      <PageHero
-        variant={wave1 ? 'photo' : 'simple'}
-        eyebrow={service.eyebrow}
-        title={service.h1}
-        accent={accentWord(service.h1)}
-        subhead={service.heroLede}
-        breadcrumbs={crumbs}
-        image={wave1?.image}
-        proof={Boolean(wave1)}
-        theme={wave1?.theme}
-        primaryCta={standardPrimaryCta}
-        secondaryCta={standardSecondaryCta}
-      />
+      {photoPage ? (
+        <MoneyPhotoHero
+          slot={ecommercePhotos ? 'ecommerceHero' : 'gbpHero'}
+          title={service.h1}
+          lede={service.heroLede}
+          breadcrumbs={crumbs}
+          credit={gbpPhotos}
+        />
+      ) : (
+        <PageHero
+          variant={wave1 ? 'photo' : 'simple'}
+          eyebrow={service.eyebrow}
+          title={service.h1}
+          accent={accentWord(service.h1)}
+          subhead={service.heroLede}
+          breadcrumbs={crumbs}
+          image={wave1?.image}
+          proof={Boolean(wave1)}
+          theme={wave1?.theme}
+          primaryCta={standardPrimaryCta}
+          secondaryCta={standardSecondaryCta}
+        />
+      )}
 
       <AnswerFirst
+        comfortable={photoPage}
         answer={`${service.shortName} from Santa Barbara Marketing Co for businesses across Santa Barbara County. Part of The Local Lead Plan at $${pricingPlan.monthlyAmount}/mo, or scoped on its own after a 20-Minute Call.`}
       />
       <IntentNotes path={`/services/${service.slug}`} />
@@ -167,14 +191,16 @@ export function ServicePageContent({ service }: { service: Service }) {
         <Reveal>
           <Eyebrow>What you get</Eyebrow>
           <Heading className="mt-4">What&apos;s included</Heading>
-          <NumberedList
-            className="mt-10"
-            items={service.whatsIncluded.map((item, index) => ({
-              index: index + 1,
-              name: item.title,
-              description: item.body,
-            }))}
-          />
+          {ecommercePhotos ? (
+            <>
+              <PhotoSplit photoFirst photo={<Batch3Photo slot="ecommerceBody1" />}>
+                <NumberedList className="mt-10" items={includedItems.slice(0, 1)} />
+              </PhotoSplit>
+              <NumberedList className="mt-2" items={includedItems.slice(1)} />
+            </>
+          ) : (
+            <NumberedList className="mt-10" items={includedItems} />
+          )}
         </Reveal>
       </Section>
 
@@ -183,17 +209,46 @@ export function ServicePageContent({ service }: { service: Service }) {
           <Reveal>
             <Eyebrow dark>How it works</Eyebrow>
             <Heading className="mt-4 !text-cream">Four steps, then we measure</Heading>
-            <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-              {service.process.map((step, index) => (
-                <div key={step.title} className="border-l border-cream/30 pl-6">
-                  <p className="font-display text-8xl font-light text-cream/75">
-                    {String(index + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className="mt-2 font-display text-3xl text-cream">{step.title}</h3>
-                  <p className="mt-3 leading-[1.6] text-cream">{step.body}</p>
+            {gbpPhotos ? (
+              <>
+                <PhotoSplit photoFirst photo={<Batch3Photo slot="gbpBody1" />}>
+                  <div className="mt-12 grid gap-10">
+                    {service.process.slice(0, 1).map((step, index) => (
+                      <div key={step.title} className="border-l border-cream/30 pl-6">
+                        <p className="font-display text-8xl font-light text-cream/75">
+                          {String(index + 1).padStart(2, '0')}
+                        </p>
+                        <h3 className="mt-2 font-display text-3xl text-cream">{step.title}</h3>
+                        <p className="mt-3 text-[17px] leading-[1.6] text-cream">{step.body}</p>
+                      </div>
+                    ))}
+                  </div>
+                </PhotoSplit>
+                <div className="mt-12 grid gap-10 md:grid-cols-2">
+                  {service.process.slice(1).map((step, index) => (
+                    <div key={step.title} className="border-l border-cream/30 pl-6">
+                      <p className="font-display text-8xl font-light text-cream/75">
+                        {String(index + 2).padStart(2, '0')}
+                      </p>
+                      <h3 className="mt-2 font-display text-3xl text-cream">{step.title}</h3>
+                      <p className="mt-3 text-[17px] leading-[1.6] text-cream">{step.body}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            ) : (
+              <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+                {service.process.map((step, index) => (
+                  <div key={step.title} className="border-l border-cream/30 pl-6">
+                    <p className="font-display text-8xl font-light text-cream/75">
+                      {String(index + 1).padStart(2, '0')}
+                    </p>
+                    <h3 className="mt-2 font-display text-3xl text-cream">{step.title}</h3>
+                    <p className="mt-3 leading-[1.6] text-cream">{step.body}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </Reveal>
         </Section>
       ) : null}
@@ -208,6 +263,18 @@ export function ServicePageContent({ service }: { service: Service }) {
               {problemParagraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 48)}>{paragraph}</p>
               ))}
+            </Prose>
+            {ecommercePhotos ? (
+              <div className="mt-8">
+                <Batch3Photo slot="ecommerceBody2" />
+              </div>
+            ) : null}
+            {gbpPhotos ? (
+              <div className="mt-8 lg:hidden">
+                <Batch3Photo slot="gbpBody2" />
+              </div>
+            ) : null}
+            <Prose className="mt-4">
               <h2>What you can expect</h2>
               <ul>
                 {service.outcomes.map((outcome) => (
@@ -229,7 +296,7 @@ export function ServicePageContent({ service }: { service: Service }) {
                 </>
               ) : null}
             </Prose>
-            {serviceSketch[service.slug] ? (
+            {serviceSketch[service.slug] && !photoPage ? (
               <div className="mt-10">
                 <MarketSketch
                   variant={serviceSketch[service.slug] as MarketSketchVariant}
@@ -241,6 +308,11 @@ export function ServicePageContent({ service }: { service: Service }) {
             </div>
             <aside className="lg:col-span-4 lg:col-start-9">
               <div className="lg:sticky lg:top-28">
+                {gbpPhotos ? (
+                  <div className="mb-8 hidden lg:block">
+                    <Batch3Photo slot="gbpBody2" />
+                  </div>
+                ) : null}
                 {relatedServices.length > 0 ? (
                   <>
                     <p className="border-t-2 border-tile pt-4 font-mono text-[13px] uppercase tracking-[0.12em] text-stone">
@@ -255,7 +327,9 @@ export function ServicePageContent({ service }: { service: Service }) {
                           >
                             {related.shortName}
                           </Link>
-                          <p className="mt-1 text-sm text-stone">{related.cardBlurb}</p>
+                          <p className={photoPage ? 'mt-1 text-[17px] text-stone' : 'mt-1 text-sm text-stone'}>
+                            {related.cardBlurb}
+                          </p>
                         </li>
                       ))}
                     </ul>
@@ -277,11 +351,55 @@ export function ServicePageContent({ service }: { service: Service }) {
             <Heading className="mt-4">
               Santa Barbara County, named as it actually is
             </Heading>
+            {gbpPhotos ? (
+              <div className="mt-10">
+                <Batch3Photo slot="gbpBody3" />
+              </div>
+            ) : null}
+            {ecommercePhotos ? (
+              <>
+              <PhotoSplit
+                photo={
+                  <div>
+                    <Batch3Photo slot="ecommerceBody3" />
+                    <EcommerceBody3Credit />
+                  </div>
+                }
+              >
+                <div className="mt-12 grid gap-8">
+                  {locationItems.slice(0, 2).map(({ location, why }) => (
+                    <div key={location.slug} className="border-t-2 border-tile pt-6">
+                      <h3 className="font-display text-3xl">{location.city}</h3>
+                      <p className="mt-3 text-[17px] text-stone">{why}</p>
+                      <div className="mt-5">
+                        <Button variant="ghost" href={`/${location.slug}`}>
+                          {location.h1}
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </PhotoSplit>
+              <div className="mt-12 grid gap-8 sm:grid-cols-2">
+                {locationItems.slice(2).map(({ location, why }) => (
+                  <div key={location.slug} className="border-t-2 border-tile pt-6">
+                    <h3 className="font-display text-3xl">{location.city}</h3>
+                    <p className="mt-3 text-[17px] text-stone">{why}</p>
+                    <div className="mt-5">
+                      <Button variant="ghost" href={`/${location.slug}`}>
+                        {location.h1}
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              </>
+            ) : (
             <div className="mt-12 grid gap-8 sm:grid-cols-2">
               {locationItems.map(({ location, why }) => (
                 <div key={location.slug} className="border-t-2 border-tile pt-6">
                   <h3 className="font-display text-3xl">{location.city}</h3>
-                  <p className="mt-3 text-stone">{why}</p>
+                  <p className={photoPage ? 'mt-3 text-[17px] text-stone' : 'mt-3 text-stone'}>{why}</p>
                   <div className="mt-5">
                     <Button variant="ghost" href={`/${location.slug}`}>
                       {location.h1}
@@ -290,6 +408,7 @@ export function ServicePageContent({ service }: { service: Service }) {
                 </div>
               ))}
             </div>
+            )}
           </Reveal>
         </Section>
       ) : null}
@@ -321,7 +440,12 @@ export function ServicePageContent({ service }: { service: Service }) {
                     {resourceCategoryLabels[resource.category]}
                   </p>
                   <h3 className="mt-3 font-display text-3xl">
-                    <Link href={`/resources/${resource.slug}`}>{resource.title}</Link>
+                    <Link
+                      href={`/resources/${resource.slug}`}
+                      className={photoPage ? 'inline-flex min-h-[44px] items-center' : undefined}
+                    >
+                      {resource.title}
+                    </Link>
                   </h3>
                   <p className="mt-3 text-stone">{resource.excerpt}</p>
                 </div>
