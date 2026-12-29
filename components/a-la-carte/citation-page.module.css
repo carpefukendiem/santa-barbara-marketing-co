@@ -392,7 +392,7 @@
 
 @media (min-width: 980px) {
   div.handmadeSplit {
-    align-items: end;
+    align-items: center;
   }
 }
 
@@ -402,6 +402,10 @@
   list-style: none;
   display: grid;
   gap: 0.75rem;
+}
+
+.pointList + .subhead {
+  margin-top: 3rem;
 }
 
 .pointList li {
