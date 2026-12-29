@@ -681,3 +681,174 @@
     animation: none;
   }
 }
+
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.photoImage {
+  object-fit: cover;
+}
+
+.receptionistHero {
+  aspect-ratio: 16 / 10;
+}
+
+.receptionistHeroImage {
+  object-position: 48% 35%;
+}
+
+.receptionistBody1 {
+  aspect-ratio: 1600 / 1654;
+}
+
+.receptionistBody1Image {
+  object-position: 55% 35%;
+}
+
+.receptionistBody2,
+.receptionistBody3 {
+  aspect-ratio: 4 / 3;
+}
+
+.receptionistBody2Image {
+  object-position: 60% 48%;
+}
+
+.receptionistBody3Image {
+  object-position: 50% 45%;
+}
+
+.consultingHero {
+  aspect-ratio: 4 / 3;
+}
+
+.consultingHeroImage {
+  object-position: 73% 60%;
+}
+
+.consultingBody1 {
+  aspect-ratio: 1600 / 2064;
+}
+
+.consultingBody1Image {
+  object-position: 50% 40%;
+}
+
+.consultingBody2 {
+  aspect-ratio: 4 / 3;
+}
+
+.consultingBody2Image {
+  object-position: 65% 50%;
+}
+
+.consultingBody3 {
+  aspect-ratio: 3 / 2;
+}
+
+.consultingBody3Image {
+  object-position: 58% 55%;
+}
+
+.auditPair {
+  margin-top: 1.75rem;
+}
+
+.page[data-ai-wave1='receptionist'] .photoRow,
+.page[data-ai-wave1='consulting'] .photoRow {
+  margin-top: 2rem;
+}
+
+@media (min-width: 980px) {
+  .heroGrid:has(.heroPhotoCol),
+  .split:has(.heroPhotoCol) {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-areas:
+      'intro photo'
+      'rest photo';
+    align-items: start;
+  }
+
+  .heroIntro {
+    grid-area: intro;
+  }
+
+  .heroPhotoCol {
+    grid-area: photo;
+  }
+
+  .heroRest {
+    grid-area: rest;
+  }
+
+  .receptionistHero,
+  .consultingHero {
+    aspect-ratio: 3 / 2;
+  }
+
+  .receptionistHeroImage {
+    object-position: 50% 35%;
+  }
+
+  .consultingHeroImage {
+    object-position: 70% 55%;
+  }
+
+  .receptionistBody2,
+  .receptionistBody3,
+  .consultingBody2,
+  .consultingBody3 {
+    aspect-ratio: 3 / 2;
+  }
+
+  .receptionistBody2Image {
+    object-position: 57% 45%;
+  }
+
+  .consultingBody2Image {
+    object-position: 60% 50%;
+  }
+
+  .consultingBody3Image {
+    object-position: 55% 55%;
+  }
+}
+
+.page[data-ai-wave1='receptionist'] :global(nav[aria-label='Breadcrumb'] a),
+.page[data-ai-wave1='consulting'] :global(nav[aria-label='Breadcrumb'] a),
+.page[data-ai-wave1='receptionist'] .related a,
+.page[data-ai-wave1='consulting'] .related a,
+.page[data-ai-wave1='receptionist'] .closePhone,
+.page[data-ai-wave1='consulting'] .closePhone,
+.page[data-ai-wave1='receptionist'] .sectionCopy a,
+.page[data-ai-wave1='consulting'] .sectionCopy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.page[data-ai-wave1='receptionist'] .trust li,
+.page[data-ai-wave1='consulting'] .trust li,
+.page[data-ai-wave1='receptionist'] .tab,
+.page[data-ai-wave1='consulting'] .tab,
+.page[data-ai-wave1='receptionist'] .metric span,
+.page[data-ai-wave1='consulting'] .metric span,
+.page[data-ai-wave1='receptionist'] .disclaimer,
+.page[data-ai-wave1='consulting'] .disclaimer,
+.page[data-ai-wave1='receptionist'] .transcript li,
+.page[data-ai-wave1='consulting'] .dayCard p,
+.page[data-ai-wave1='receptionist'] .faqItem button,
+.page[data-ai-wave1='consulting'] .faqItem button {
+  font-size: 1.0625rem;
+}
+
+.page[data-ai-wave1='receptionist'] .tab,
+.page[data-ai-wave1='consulting'] .tab,
+.page[data-ai-wave1='receptionist'] .faqItem button,
+.page[data-ai-wave1='consulting'] .faqItem button {
+  min-height: 44px;
+}

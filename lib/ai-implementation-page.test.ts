@@ -38,6 +38,8 @@ const PAGE_FILES = [
   'components/ai-implementation-flagship/RoadmapRail.tsx',
   'components/ai-implementation-flagship/AiImplementationFaq.tsx',
   'components/ai-implementation-flagship/ai-implementation.module.css',
+  'components/ai-implementation-flagship/AiImplementationPhotos.tsx',
+  'components/site-audit/SiteAuditPhoto.tsx',
 ]
 
 const TOUCHED = [
@@ -198,6 +200,28 @@ describe('ai implementation flagship page', () => {
     )
     assert.equal(flagship.includes('<figure'), false)
     assert.equal(flagship.includes('<img'), false)
+    assert.match(flagship, /AiImplementationHeroPhoto/)
+    assert.match(flagship, /slot="body1"/)
+    assert.match(flagship, /slot="body2"/)
+    assert.match(flagship, /slot="body3"/)
+    const hero = flagship.slice(
+      flagship.indexOf('styles.hero'),
+      flagship.indexOf('<WorkflowExplorer'),
+    )
+    assert.match(hero, /AiImplementationHeroPhoto/)
+    assert.equal(hero.includes('WorkflowExplorer'), false)
+
+    const photos = read(
+      'components/ai-implementation-flagship/AiImplementationPhotos.tsx',
+    )
+    assert.match(photos, /\/images\/site-audit\/ai-implementation\/hero\.webp/)
+    assert.match(
+      photos,
+      /Two people packing orders into a cardboard box at a wooden worktable, with a laptop and stacked shipping boxes nearby\./,
+    )
+    assert.match(photos, /priority/)
+    assert.match(read('components/site-audit/SiteAuditPhoto.tsx'), /loading=\{priority \? undefined : 'lazy'\}/)
+    assert.equal(photos.includes('Photo:'), false)
 
     const switcher = read(
       'components/ai-implementation-flagship/WorkflowSwitcher.tsx',

@@ -20,6 +20,10 @@ import {
   SopAssistantCard,
   VoiceTranscriptCard,
 } from '@/components/ai-implementation-flagship/SystemShowcases'
+import {
+  AiImplementationBodyPhoto,
+  AiImplementationHeroPhoto,
+} from '@/components/ai-implementation-flagship/AiImplementationPhotos'
 import { WorkflowExplorer } from '@/components/ai-implementation-flagship/WorkflowExplorer'
 import { WorkflowSwitcher } from '@/components/ai-implementation-flagship/WorkflowSwitcher'
 import {
@@ -120,7 +124,7 @@ export function AiImplementationFlagshipPage() {
           <div className={styles.dots} />
         </div>
         <div className={`${styles.wrap} ${styles.heroGrid}`}>
-          <div>
+          <div className={styles.heroIntro}>
             <Breadcrumbs
               items={[
                 { label: 'Home', href: '/' },
@@ -130,6 +134,11 @@ export function AiImplementationFlagshipPage() {
             />
             <p className={styles.kicker}>AI Implementation · Santa Barbara</p>
             <h1 className={styles.h1}>{aiImplementationMeta.h1}</h1>
+          </div>
+          <div className={styles.heroPhotoCol}>
+            <AiImplementationHeroPhoto />
+          </div>
+          <div className={styles.heroRest}>
             <p className={styles.lede}>
               It is 9 p.m. A customer calls, or a quote sits unanswered until
               morning. The job goes to whoever replies first. We build
@@ -146,6 +155,11 @@ export function AiImplementationFlagshipPage() {
               <li>You own everything we build</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
           <WorkflowExplorer />
         </div>
       </section>
@@ -197,7 +211,7 @@ export function AiImplementationFlagshipPage() {
       </section>
 
       <section className={styles.anatomy} id="before-after">
-        <div className={styles.wrap}>
+        <div className={`${styles.wrap} ${styles.photoSplit}`}>
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>The difference</p>
             <h2 className={styles.h2}>Manual scramble versus an AI-assisted workflow</h2>
@@ -207,12 +221,16 @@ export function AiImplementationFlagshipPage() {
               before morning.
             </p>
           </div>
+          <AiImplementationBodyPhoto slot="body1" />
+        </div>
+        <div className={styles.wrap}>
           <WorkflowSwitcher />
         </div>
       </section>
 
       <section className={styles.section} id="control">
-        <div className={styles.wrap}>
+        <div className={`${styles.wrap} ${styles.photoSplit} ${styles.photoLeft}`}>
+          <AiImplementationBodyPhoto slot="body2" />
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>Control and ownership</p>
             <h2 className={styles.h2}>Humans stay in the loop. You own the work.</h2>
@@ -222,6 +240,8 @@ export function AiImplementationFlagshipPage() {
               is unusual, it escalates. If it happened, it is logged.
             </p>
           </div>
+        </div>
+        <div className={styles.wrap}>
           <div className={styles.controlGrid}>
             <article className={styles.card}>
               <h3>Humans approve sensitive outbound actions</h3>
@@ -277,7 +297,7 @@ export function AiImplementationFlagshipPage() {
       </section>
 
       <section className={styles.section} id="pilot">
-        <div className={styles.wrap}>
+        <div className={`${styles.wrap} ${styles.photoSplit}`}>
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>14-day pilot</p>
             <h2 className={styles.h2}>A working pilot in about 14 days</h2>
@@ -287,6 +307,9 @@ export function AiImplementationFlagshipPage() {
               the handoff is reliable.
             </p>
           </div>
+          <AiImplementationBodyPhoto slot="body3" />
+        </div>
+        <div className={styles.wrap}>
           <PilotRail />
         </div>
       </section>
