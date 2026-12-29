@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { IntentNotes } from '@/components/seo/IntentNotes'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { Button } from '@/components/ui/Button'
 import {
   aiWave2ServiceSchema,
   type AiWave2PageContent,
@@ -16,9 +14,8 @@ import {
 import { absoluteUrl } from '@/lib/utils'
 import { AiWave2Close, AiWave2Related } from './AiWave2Chrome'
 import { AiWave2Faq } from './AiWave2Faq'
-import { AiWave2Interactive } from './AiWave2Interactive'
-import { PhotoSlot } from './PhotoSlot'
-import styles from './ai-wave2.module.css'
+import { Wave2Body, Wave2Hero, Wave2QuickAnswer } from './Wave2Layouts'
+import styles from './wave2-layouts.module.css'
 
 function schemaFor(page: AiWave2PageContent) {
   const crumbs = [
@@ -63,127 +60,12 @@ function schemaFor(page: AiWave2PageContent) {
 }
 
 export function AiWave2Scaffold({ page }: { page: AiWave2PageContent }) {
-  const heroSlot = page.photoSlots.find((slot) => slot.id === 'hero')
-  let bodyPhotoIndex = 0
-
   return (
     <div className={styles.page} data-ai-wave2={page.id}>
       <JsonLd data={schemaFor(page)} />
-
-      <section className={styles.hero}>
-        <div className={`${styles.wrap} ${styles.heroGrid}`}>
-          <div>
-            <Breadcrumbs
-              items={[
-                { label: 'Home', href: '/' },
-                ...(page.parentBreadcrumb
-                  ? [
-                      {
-                        label: page.parentBreadcrumb.label,
-                        href: page.parentBreadcrumb.href,
-                      },
-                    ]
-                  : []),
-                { label: page.breadcrumb },
-              ]}
-            />
-            <p className={styles.kicker}>{page.kicker}</p>
-            <h1 className={styles.h1}>{page.h1}</h1>
-            <p className={styles.lede}>{page.lede}</p>
-            <div className={styles.ctaRow}>
-              <Button href={page.ctaHref}>{page.ctaLabel}</Button>
-            </div>
-          </div>
-          {heroSlot ? <PhotoSlot slot={heroSlot} /> : null}
-        </div>
-      </section>
-
-      <section className={styles.quickAnswer}>
-        <div className={styles.wrap}>
-          <aside className={styles.callout}>
-            <p className={styles.calloutLabel}>{page.quickAnswerLabel}</p>
-            <p className={styles.sectionCopy}>{page.quickAnswer}</p>
-          </aside>
-        </div>
-      </section>
-
-      {page.interactive ? (
-        <section className={styles.interactive}>
-          <div className={styles.wrap}>
-            <AiWave2Interactive interactive={page.interactive} />
-          </div>
-        </section>
-      ) : null}
-
-      {page.sections.map((section, index) => {
-        const slotId = `body-${(bodyPhotoIndex % 5) + 1}` as const
-        const slot = page.photoSlots.find((item) => item.id === slotId)
-        bodyPhotoIndex += 1
-        return (
-          <section
-            key={section.id}
-            className={index % 2 === 0 ? styles.section : styles.sectionAlt}
-          >
-            <div className={`${styles.wrap} ${styles.sectionGrid}`}>
-              <div>
-                <h2 className={styles.h2}>{section.heading}</h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className={styles.sectionCopy}>
-                    {paragraph}
-                  </p>
-                ))}
-                {section.subsections.map((subsection) => (
-                  <div key={subsection.heading} className={styles.subsection}>
-                    <h3 className={styles.h3}>{subsection.heading}</h3>
-                    {subsection.paragraphs.map((paragraph) => (
-                      <p key={paragraph} className={styles.sectionCopy}>
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                ))}
-                {section.steps.length > 0 ? (
-                  <ol className={styles.steps}>
-                    {section.steps.map((step) => (
-                      <li key={step.lead}>
-                        <strong>{step.lead}</strong> {step.text}
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {section.table ? (
-                  <div className={styles.tableWrap}>
-                    <table className={styles.table}>
-                      <thead>
-                        <tr>
-                          {section.table.headers.map((header) => (
-                            <th key={header}>{header}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {section.table.rows.map((row) => (
-                          <tr key={row[0]}>
-                            {row.map((cell) => (
-                              <td key={cell}>{cell}</td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : null}
-                {section.ctaAfter ? (
-                  <div className={styles.ctaRow}>
-                    <Button href={page.ctaHref}>{page.ctaLabel}</Button>
-                  </div>
-                ) : null}
-              </div>
-              {slot ? <PhotoSlot slot={slot} /> : null}
-            </div>
-          </section>
-        )
-      })}
+      <Wave2Hero page={page} />
+      <Wave2QuickAnswer page={page} />
+      <Wave2Body page={page} />
 
       <section className={styles.section} id="faq">
         <div className={styles.wrap}>
@@ -193,9 +75,9 @@ export function AiWave2Scaffold({ page }: { page: AiWave2PageContent }) {
       </section>
 
       {page.internalLinks.some((item) => item.href !== page.ctaHref) ? (
-        <section className={styles.sectionAlt}>
+        <section className={styles.section}>
           <div className={styles.wrap}>
-            <p className={styles.sectionCopy}>
+            <p className={styles.body}>
               {page.internalLinks
                 .filter((item) => item.href !== page.ctaHref)
                 .map((item, index) => (

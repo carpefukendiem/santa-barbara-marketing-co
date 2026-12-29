@@ -103,25 +103,58 @@ describe('wave 2 AI service pages', () => {
     }
   })
 
-  it('keeps CTAs on book-a-call and withholds photos until the art pack', () => {
+  it('keeps CTAs on book-a-call and ships the art-pack photos', () => {
     const scaffold = read('components/ai-wave2/AiWave2Scaffold.tsx')
-    assert.match(scaffold, /page\.ctaHref/)
-    assert.match(scaffold, /page\.ctaLabel/)
-    assert.match(scaffold, /page\.quickAnswer/)
-    assert.match(scaffold, /Breadcrumbs/)
+    const layouts = read('components/ai-wave2/Wave2Layouts.tsx')
+    const layoutCss = read('components/ai-wave2/wave2-layouts.module.css')
+    assert.match(scaffold, /Wave2Hero/)
+    for (const page of [...AI_WAVE2_PAGES, aiReceptionistVsAnsweringService]) {
+      assert.match(layouts, new RegExp(`case '${page.id}'`))
+      assert.match(layoutCss, new RegExp(`data-ai-wave2='${page.id}'`))
+    }
+    assert.match(layouts, /page\.ctaHref/)
+    assert.match(layouts, /page\.ctaLabel/)
+    assert.match(layouts, /page\.quickAnswer/)
+    assert.match(layouts, /Breadcrumbs/)
     assert.match(scaffold, /item\.href !== page\.ctaHref/)
-    assert.match(scaffold, /data-photo-slot|PhotoSlot/)
+    assert.match(layouts, /data-photo-slot|Wave2Photo/)
 
-    const photoSlot = read('components/ai-wave2/PhotoSlot.tsx')
-    assert.match(photoSlot, /PHOTO_SLOT/)
-    assert.equal(photoSlot.includes('Illustrative layout'), false)
-    assert.equal(existsSync(join(ROOT, 'public/images/ai-wave2')), false)
+    const photo = read('components/ai-wave2/Wave2Photo.tsx')
+    assert.match(photo, /next\/image/)
+    assert.match(photo, /priority/)
+    assert.equal(photo.includes('Illustrative layout'), false)
+    assert.equal(existsSync(join(ROOT, 'public/images/ai-wave2')), true)
+    assert.equal(
+      read('content/ai-wave2/photos.ts').includes(
+        'Attorney in a gray blazer and glasses talking with two clients holding folders in a wood-paneled office with bookshelves',
+      ),
+      true,
+    )
+    assert.equal(
+      read('content/ai-wave2/photos.ts').includes('August de Richelieu'),
+      true,
+    )
+    assert.equal(
+      layouts.includes(
+        'Ventura photos: Tuxyso, Cbl62, Mountain Mike Johans, Ken Lund via Wikimedia Commons, CC BY / CC BY-SA',
+      ) || read('content/ai-wave2/photos.ts').includes(
+        'Ventura photos: Tuxyso, Cbl62, Mountain Mike Johans, Ken Lund via Wikimedia Commons, CC BY / CC BY-SA',
+      ),
+      true,
+    )
 
     for (const page of AI_WAVE2_PAGES) {
       assert.equal(page.photoSlots[0]?.id, 'hero')
       assert.equal(page.photoSlots.length, 6)
       const ctaSections = page.sections.filter((section) => section.ctaAfter)
       assert.equal(ctaSections.length >= 1, true, page.path)
+      for (const slot of page.photoSlots) {
+        assert.equal(
+          existsSync(join(ROOT, `public/images/ai-wave2/${page.slug}/${slot.id}.webp`)),
+          true,
+          `${page.slug}/${slot.id}`,
+        )
+      }
     }
   })
 

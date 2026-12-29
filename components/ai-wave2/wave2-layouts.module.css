@@ -1,0 +1,684 @@
+.page {
+  --ink: #0b1f33;
+  --paper: #f7f6f3;
+  --accent: #0b1f33;
+  --muted: #3e4652;
+  --line: #e3e0da;
+  --card: #fff;
+  --dark: #0b1f33;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  font-size: 17.5px;
+  line-height: 1.6;
+}
+
+.page[data-ai-wave2='home-services'] {
+  --paper: #f6f1e8;
+  --accent: #c2703e;
+  --muted: #5c6b73;
+  --line: #e2d8c9;
+  --dark: #13293d;
+}
+
+.page[data-ai-wave2='dental-med-spa'] {
+  --paper: #fbf9f6;
+  --accent: #8fa99b;
+  --muted: #4d5c56;
+  --line: #e3e0da;
+  --card: #e7efea;
+  --blush: #d9b8ae;
+}
+
+.page[data-ai-wave2='law-firm'] {
+  --ink: #0e1a2b;
+  --paper: #f7f4ee;
+  --accent: #a88a52;
+  --muted: #6b4f3a;
+  --line: #ddd6c8;
+  --dark: #14233a;
+}
+
+.page[data-ai-wave2='auto-repair'] {
+  --paper: #f1f2f3;
+  --accent: #e0a100;
+  --muted: #3a4148;
+  --line: #d9dcdf;
+  --card: #e9ebed;
+  --dark: #3a4148;
+}
+
+.page[data-ai-wave2='ventura'] {
+  --paper: #f8f4ec;
+  --accent: #2f6f7e;
+  --muted: #3d5558;
+  --line: #e1dacb;
+  --card: #dce9ea;
+  --terra: #b5613f;
+}
+
+.page[data-ai-wave2='compare-resource'] {
+  --paper: #f7f6f3;
+  --ai: #e4eaf0;
+  --human: #efe7da;
+  --line: #ddd9d2;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.kicker,
+.calloutLabel {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.body,
+.lede {
+  margin: 0 0 0.9rem;
+  max-width: 68ch;
+  font-size: 1.09375rem;
+  color: var(--muted);
+}
+
+.caption,
+.credit,
+.locationLabel {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.chip {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.section {
+  padding: 3.25rem 0;
+}
+
+.callout {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: #fff;
+}
+
+.photo {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.frame_landscape img,
+.frame_hero img {
+  aspect-ratio: 3 / 2;
+}
+
+.frame_portrait img {
+  aspect-ratio: 4 / 5;
+}
+
+.frame_wide img {
+  aspect-ratio: 16 / 9;
+}
+
+.frame_banner img {
+  aspect-ratio: 21 / 9;
+}
+
+.frame_ventura img {
+  aspect-ratio: 21 / 9;
+  object-position: center;
+}
+
+.frame_arch {
+  border-radius: 240px 240px 12px 12px;
+}
+
+.frame_arch img {
+  aspect-ratio: 3 / 4;
+  object-position: 35% center;
+}
+
+.caption {
+  margin: 0;
+  padding: 0.7rem 0.85rem 0.85rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+}
+
+.revealIn {
+  opacity: 1;
+  transform: none;
+}
+
+.hero {
+  padding: calc(var(--header-height, 4.5rem) + 1.75rem) 0 2.5rem;
+}
+
+.heroAuto {
+  padding-top: var(--header-height, 4.5rem);
+}
+
+.heroSplit,
+.heroDental,
+.heroLaw,
+.heroAuto,
+.twoCol,
+.tradeGrid,
+.cardGrid4,
+.cardGrid5,
+.equalCards,
+.fitCards,
+.recordSplit,
+.handles {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.heroPhotoWrap,
+.overlayHost {
+  position: relative;
+}
+
+.overlayCard {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.scenarioStack,
+.tileGrid,
+.stepRail,
+.timeline,
+.neighborhoodStrip,
+.iconRow {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.tile,
+.scenario,
+.card,
+.crm,
+.callCard,
+.slip,
+.checkItem {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+}
+
+.tile p,
+.scenario p,
+.card p {
+  margin: 0.35rem 0 0;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+
+.darkBand {
+  background: var(--dark);
+  color: #f7f4ee;
+  padding: 3.25rem 0;
+}
+
+.darkBand .h2,
+.darkBand .body,
+.darkBand .h3 {
+  color: #f7f4ee;
+}
+
+.darkBand .card .h3,
+.darkBand .card p {
+  color: var(--ink);
+}
+
+.flow {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.flowNode {
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 12px;
+  font-size: 1.0625rem;
+}
+
+.stepRail {
+  counter-reset: step;
+}
+
+.stepItem {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-top: 2px solid var(--line);
+}
+
+.stepNum {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.crm {
+  max-width: 28rem;
+  margin-top: 1.25rem;
+}
+
+.crm dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.crm dd {
+  margin: 0 0 0.55rem;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.connector {
+  height: 2px;
+  background: var(--accent);
+  align-self: center;
+}
+
+.checklist {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.checklist li {
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.0625rem;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 0.85rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 1.0625rem;
+}
+
+.dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: 0.35rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.ticket {
+  background: var(--card);
+  border: 1px dashed var(--muted);
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.workOrder {
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 0 12px, transparent 7px, #fff 8px) left / 14px 24px repeat-y,
+    #fff;
+  padding: 1rem 1rem 1rem 1.4rem;
+}
+
+.neighborhoodStrip {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+}
+
+.neighborhoodStrip > * {
+  scroll-snap-align: start;
+}
+
+.typeCard {
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  background: #fff;
+  border-radius: 12px;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.credit {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+}
+
+.locationLabel {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  margin: 0;
+  padding: 0.35rem 0.55rem;
+  background: rgb(248 244 236 / 0.92);
+  color: var(--ink);
+}
+
+.compareTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.compareTable th,
+.compareTable td {
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  font-size: 1.0625rem;
+}
+
+.compareTable th:nth-child(2),
+.compareTable td:nth-child(2) {
+  background: var(--ai);
+}
+
+.compareTable th:nth-child(3),
+.compareTable td:nth-child(3) {
+  background: var(--human);
+}
+
+.stackRows {
+  display: none;
+}
+
+.aiCard {
+  background: var(--ai);
+}
+
+.humanCard {
+  background: var(--human);
+}
+
+.plainSteps {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.plainSteps li {
+  margin: 0 0 0.7rem;
+  font-size: 1.0625rem;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  font-size: 1rem;
+}
+
+.subsection {
+  margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .heroSplit,
+  .heroDental,
+  .twoCol,
+  .recordSplit,
+  .handles,
+  .equalCards,
+  .fitCards {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .heroLaw {
+    grid-template-columns: 0.9fr 1.4fr;
+    align-items: center;
+  }
+
+  .heroLaw .lawPanel {
+    position: relative;
+    z-index: 1;
+    margin-right: -48px;
+    padding: 1.5rem 1.4rem;
+    background: var(--paper);
+    border-top: 4px solid var(--accent);
+  }
+
+  .heroAuto {
+    grid-template-columns: 42% 58%;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .autoPanel {
+    padding: 2.5rem 2rem 2.5rem max(1.25rem, calc((100vw - 1120px) / 2));
+    background: #3a4148;
+    color: #f1f2f3;
+  }
+
+  .autoPanel .h1,
+  .autoPanel .lede,
+  .autoPanel .kicker {
+    color: #f1f2f3;
+  }
+
+  .heroAuto .photo,
+  .heroAuto .photo img {
+    border-radius: 0;
+    border: 0;
+    height: 100%;
+  }
+
+  .cardGrid4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cardGrid5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .tradeGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stepRail.horizontal {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .overlayCard.float {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    max-width: min(18rem, calc(100% - 2rem));
+    margin: 0;
+  }
+
+  .heroLaw .overlayCard.float {
+    left: auto;
+    right: 1rem;
+  }
+
+  .chip.float {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    margin: 0;
+    padding: 0.55rem 0.7rem;
+    background: rgb(251 249 246 / 0.94);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 899px) {
+  .frame_arch {
+    border-radius: 48px 48px 12px 12px;
+  }
+
+  .frame_banner img,
+  .frame_ventura img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .compareTable {
+    display: none;
+  }
+
+  .stackRows {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .stackRow {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .stackRow h3,
+  .stackRow p {
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    font-size: 1.0625rem;
+  }
+
+  .stackRow .aiCell {
+    background: var(--ai);
+  }
+
+  .stackRow .humanCell {
+    background: var(--human);
+  }
+
+  .autoPanel {
+    padding: calc(var(--header-height, 4.5rem) + 1.5rem) 1.25rem 1.5rem;
+    background: #3a4148;
+  }
+
+  .autoPanel .h1,
+  .autoPanel .lede,
+  .autoPanel .kicker {
+    color: #f1f2f3;
+  }
+
+  .cardGrid4,
+  .cardGrid5 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

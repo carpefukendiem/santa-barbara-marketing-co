@@ -2,7 +2,7 @@
 
 One module per page. Copy is from Word and should be replaced in place, not rewritten.
 
-Photo slots stay empty until the art-direction pack arrives.
+Photos live in `public/images/ai-wave2/<slug>/` and use the alt text from the art-direction photo log. Each page has its own layout. Ventura landmark photos carry the Wikimedia credit line. Neighborhood cards on the Ventura page are type-only so strip photos are not repeated.
 
 The comparison guide lives on the existing resource URL `/resources/ai-receptionist-vs-answering-service`. The Wave 2 slug `/services/ai-receptionist-vs-answering` is not built.
 

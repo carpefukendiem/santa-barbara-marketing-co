@@ -93,8 +93,16 @@ export type AiWave2Interactive =
       }[]
     }
 
+export type AiWave2PageId =
+  | 'home-services'
+  | 'dental-med-spa'
+  | 'law-firm'
+  | 'auto-repair'
+  | 'ventura'
+  | 'compare-resource'
+
 export type AiWave2PageContent = {
-  id: string
+  id: AiWave2PageId
   slug: string
   path: string
   title: string
