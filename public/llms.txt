@@ -48,6 +48,7 @@
 - [AI for law firms](https://www.sbmc.io/services/ai-law-firm-intake): AI for law firms from SBMC: answer prospective client calls, collect intake details, book consultations, and follow up by text or email. No legal advice. Schedule a call.
 - [AI for auto repair and collision shops](https://www.sbmc.io/services/ai-auto-repair-shops): AI for auto repair and collision shops from SBMC. Answer calls from the bay, capture estimate requests, book drop-offs, and follow up with drivers by text. Schedule a call.
 - [Ventura AI automation](https://www.sbmc.io/ventura-ai-automation): Ventura AI automation from Santa Barbara Marketing Co: AI call answering, missed-call text back, booking, and CRM follow-up for Ventura businesses. Schedule a call.
+- [AI receptionist vs answering service](https://www.sbmc.io/resources/ai-receptionist-vs-answering-service): AI receptionist vs. answering service: a fair buyer's guide from SBMC comparing coverage, intake, booking, handoffs, and records, and when a human desk fits. Schedule a call.
 - [Industries](https://www.sbmc.io/industries)
 - [Resources](https://www.sbmc.io/resources)
 - [Pricing](https://www.sbmc.io/pricing)
