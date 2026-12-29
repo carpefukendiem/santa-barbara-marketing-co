@@ -138,6 +138,10 @@ export function pageLastModified(path: string): Date {
     return fromIsoDate('2026-12-28')
   }
 
+  if (path === '/local-ai-search-statistics') {
+    return fromIsoDate('2026-12-29')
+  }
+
   if (
     path === '/santa-barbara-ecommerce-web-design' ||
     path === '/santa-barbara-google-maps-seo' ||

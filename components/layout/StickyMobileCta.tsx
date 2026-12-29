@@ -33,6 +33,7 @@ const HIDDEN_ON = [
   '/services/ai-auto-repair-shops',
   '/ventura-ai-automation',
   '/resources/ai-receptionist-vs-answering-service',
+  '/local-ai-search-statistics',
   '/services/local-seo-technical-optimization',
   '/services/website-hosting',
   '/services/technical-setup',
