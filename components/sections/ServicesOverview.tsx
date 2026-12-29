@@ -259,6 +259,31 @@ export function ServicesOverview({
                           Santa Barbara AI Automation
                         </Button>
                       </li>
+                      <li>
+                        <Button variant="ghost" href="/services/ai-receptionist-home-services">
+                          Home services AI receptionist
+                        </Button>
+                      </li>
+                      <li>
+                        <Button variant="ghost" href="/services/ai-dental-med-spa">
+                          Dental and med spa AI
+                        </Button>
+                      </li>
+                      <li>
+                        <Button variant="ghost" href="/services/ai-law-firm-intake">
+                          Law firm AI intake
+                        </Button>
+                      </li>
+                      <li>
+                        <Button variant="ghost" href="/services/ai-auto-repair-shops">
+                          Auto repair shop AI
+                        </Button>
+                      </li>
+                      <li>
+                        <Button variant="ghost" href="/ventura-ai-automation">
+                          Ventura AI automation
+                        </Button>
+                      </li>
                     </>
                   ) : null}
                   {groupServices.map((service) => (

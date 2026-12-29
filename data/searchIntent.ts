@@ -822,13 +822,44 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
       ],
     },
   ],
-  '/resources/ai-receptionist-vs-answering-service': [
+  '/services/ai-receptionist-home-services': [
     {
-      lead: 'AI receptionist cost and virtual receptionist pricing are on',
+      lead: 'The general AI receptionist service is',
+      links: [{ href: '/services/ai-receptionist', anchor: 'AI receptionist' }],
+    },
+  ],
+  '/services/ai-dental-med-spa': [
+    {
+      lead: 'Done-for-you AI automation across industries is',
+      links: [{ href: '/services/ai-automation', anchor: 'AI automation' }],
+    },
+  ],
+  '/services/ai-law-firm-intake': [
+    {
+      lead: 'AI workflow automation for follow-up is',
       links: [
-        { href: '/resources/ai-receptionist-cost', anchor: 'AI receptionist cost' },
+        { href: '/services/ai-workflow-automation', anchor: 'AI workflow automation' },
       ],
     },
+  ],
+  '/services/ai-auto-repair-shops': [
+    {
+      lead: 'The general AI receptionist service is',
+      links: [{ href: '/services/ai-receptionist', anchor: 'AI receptionist' }],
+    },
+  ],
+  '/ventura-ai-automation': [
+    {
+      lead: 'Santa Barbara AI automation, separate from the Ventura city page, is',
+      links: [
+        {
+          href: '/santa-barbara-ai-automation',
+          anchor: 'Santa Barbara AI automation',
+        },
+      ],
+    },
+  ],
+  '/resources/ai-receptionist-vs-answering-service': [
     {
       lead: 'The commercial AI receptionist service is',
       links: [

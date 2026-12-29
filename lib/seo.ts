@@ -14,6 +14,7 @@ export type BuildMetadataInput = {
   imageWidth?: number;
   imageHeight?: number;
   noIndex?: boolean;
+  robotsFollow?: boolean;
   absoluteTitle?: boolean;
   locale?: 'en_US' | 'es_US';
   languages?: LanguageAlternates;
@@ -42,6 +43,7 @@ export function buildMetadata({
   imageWidth,
   imageHeight,
   noIndex,
+  robotsFollow,
   absoluteTitle,
   locale,
   languages,
@@ -88,7 +90,7 @@ export function buildMetadata({
       images: [ogImage],
     },
     robots: noIndex
-      ? { index: false, follow: false }
+      ? { index: false, follow: robotsFollow === true }
       : { index: true, follow: true },
   };
 }

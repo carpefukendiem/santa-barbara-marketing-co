@@ -119,6 +119,10 @@ export function AiReceptionistPage() {
             <Link href="/resources/ai-receptionist-vs-answering-service">
               AI receptionist vs answering service
             </Link>
+            . Home services coverage is on{' '}
+            <Link href="/services/ai-receptionist-home-services">
+              AI receptionist for home services
+            </Link>
             . This page stays the service conversation.
           </p>
           <div className={styles.ctaRow}>
