@@ -1,0 +1,242 @@
+.hero {
+  background: #0b1f33;
+  color: #f7f1e6;
+  padding: calc(var(--header-height, 88px) + 1.5rem) 0 3.5rem;
+}
+
+.heroGrid {
+  width: min(1180px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero h1 {
+  margin: 1rem 0 0;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #f7f1e6;
+}
+
+.lede {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: rgb(247 241 230 / 0.92);
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.photoImage {
+  object-fit: cover;
+}
+
+.ecommerceHero {
+  aspect-ratio: 4 / 3;
+}
+
+.ecommerceHeroImage {
+  object-position: 45% 50%;
+}
+
+.gbpHero {
+  aspect-ratio: 4 / 3;
+}
+
+.gbpHeroImage {
+  object-position: 55% 55%;
+}
+
+.citationHero {
+  aspect-ratio: 4 / 3;
+}
+
+.citationHeroImage {
+  object-position: 72% 50%;
+}
+
+.split {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.ecommerceBody1,
+.ecommerceBody3,
+.citationBody1 {
+  aspect-ratio: 4 / 3;
+}
+
+.ecommerceBody1Image {
+  object-position: 62% 50%;
+}
+
+.ecommerceBody2 {
+  aspect-ratio: 3 / 2;
+}
+
+.ecommerceBody2Image {
+  object-position: 55% 55%;
+}
+
+.ecommerceBody3Image {
+  object-position: 55% 50%;
+}
+
+.gbpBody1 {
+  aspect-ratio: 16 / 9;
+}
+
+.gbpBody1Image {
+  object-position: 50% 50%;
+}
+
+.gbpBody2 {
+  aspect-ratio: 4 / 5;
+}
+
+.gbpBody2Image {
+  object-position: 50% 50%;
+}
+
+.gbpBody3 {
+  aspect-ratio: 4 / 3;
+}
+
+.gbpBody3Image {
+  object-position: 60% 45%;
+}
+
+.citationBody1Image {
+  object-position: 50% 55%;
+}
+
+.citationBody2 {
+  aspect-ratio: 4 / 3;
+}
+
+.citationBody2Image {
+  object-position: 50% 40%;
+}
+
+.citationBody3 {
+  aspect-ratio: 1600 / 760;
+}
+
+.citationBody3Image {
+  object-position: 40% 50%;
+}
+
+@media (min-width: 980px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-areas:
+      'intro photo'
+      'rest photo';
+    align-items: start;
+    gap: 2.5rem 3rem;
+  }
+
+  .heroIntro {
+    grid-area: intro;
+  }
+
+  .heroPhotoCol {
+    grid-area: photo;
+  }
+
+  .heroRest {
+    grid-area: rest;
+  }
+
+  .lede {
+    font-size: 1.125rem;
+  }
+
+  .ecommerceHero,
+  .gbpHero,
+  .citationHero,
+  .ecommerceBody1,
+  .ecommerceBody3,
+  .citationBody1 {
+    aspect-ratio: 3 / 2;
+  }
+
+  .ecommerceHeroImage {
+    object-position: 45% 45%;
+  }
+
+  .gbpHeroImage {
+    object-position: 50% 55%;
+  }
+
+  .citationHeroImage {
+    object-position: 65% 45%;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .ecommerceBody1Image {
+    object-position: 60% 50%;
+  }
+
+  .ecommerceBody2 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .ecommerceBody2Image {
+    object-position: 50% 55%;
+  }
+
+  .ecommerceBody3Image {
+    object-position: 50% 50%;
+  }
+
+  .gbpBody2 {
+    aspect-ratio: 4 / 5;
+  }
+
+  .gbpBody2Image {
+    object-position: 65% 55%;
+  }
+
+  .gbpBody3 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .gbpBody3Image {
+    object-position: 50% 40%;
+  }
+
+  .citationBody1Image {
+    object-position: 55% 50%;
+  }
+
+  .citationBody3 {
+    aspect-ratio: 1600 / 760;
+  }
+
+  .citationBody3Image {
+    object-position: 50% 50%;
+  }
+}

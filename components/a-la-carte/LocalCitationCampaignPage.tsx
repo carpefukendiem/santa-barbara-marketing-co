@@ -1,14 +1,17 @@
-import { ALaCarteVisualShowcase } from '@/components/a-la-carte/ALaCarteVisualShowcase';
 import { AddToBundleButton } from '@/components/a-la-carte/AddToBundleButton';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { CheckoutCta } from '@/components/a-la-carte/CheckoutCta';
 import {
-  CitationProofReport,
   CitationTimeline,
   HeroAmbient,
   OwnershipCompare,
 } from '@/components/a-la-carte/CitationGraphics';
 import Link from 'next/link';
+import {
+  Batch3Photo,
+  CitationBody3Credit,
+  batch3PhotoStyles,
+} from '@/components/site-audit/Batch3Photos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { Reveal } from '@/components/ui/Reveal';
@@ -135,10 +138,10 @@ export function LocalCitationCampaignPage() {
         ]}
       />
 
-      <section className={styles.hero} aria-labelledby="citation-title">
+      <section className={styles.hero} data-sticky-hero="" aria-labelledby="citation-title">
         <HeroAmbient />
-        <div className={styles.heroInner}>
-          <div>
+        <div className={`${styles.heroInner} ${styles.heroPhotoLayout}`}>
+          <div className={styles.heroIntro}>
             <Breadcrumbs
               light
               className="!text-[14px] sm:!text-[14px]"
@@ -149,6 +152,11 @@ export function LocalCitationCampaignPage() {
               ]}
             />
             <h1 id="citation-title">{localCitationCampaign.h1}</h1>
+          </div>
+          <div className={styles.heroPhoto}>
+            <Batch3Photo slot="citationHero" priority />
+          </div>
+          <div className={styles.heroRest}>
             <p className={styles.lede}>{localCitationCampaign.heroLede}</p>
             <div className={styles.priceRow}>
               <div className={styles.priceBlock}>
@@ -180,11 +188,8 @@ export function LocalCitationCampaignPage() {
               </a>
             </div>
           </div>
-          <CitationProofReport />
         </div>
       </section>
-
-      <ALaCarteVisualShowcase service={localCitationCampaign} />
 
       <section className={styles.section} aria-labelledby="pain-title">
         <div className={styles.wrap}>
@@ -232,13 +237,18 @@ export function LocalCitationCampaignPage() {
       >
         <div className={styles.wrap}>
           <Reveal>
-            <h2 id="handmade-title">Built by people, one listing at a time.</h2>
-            <p className={styles.sectionLead}>
-              Automated listing tools push the same feed to a fixed set of big
-              sites. Our team logs in, checks what is already there, and fills
-              out each listing by hand, including the local Santa Barbara County
-              directories and the niche sites for your trade.
-            </p>
+            <div className={`${batch3PhotoStyles.split} ${styles.handmadeSplit}`}>
+              <Batch3Photo slot="citationBody1" />
+              <div>
+                <h2 id="handmade-title">Built by people, one listing at a time.</h2>
+                <p className={styles.sectionLead}>
+                  Automated listing tools push the same feed to a fixed set of big
+                  sites. Our team logs in, checks what is already there, and fills
+                  out each listing by hand, including the local Santa Barbara County
+                  directories and the niche sites for your trade.
+                </p>
+              </div>
+            </div>
             <ul className={styles.pointList}>
               {handmade.map((item) => (
                 <li key={item}>{item}</li>
@@ -275,6 +285,10 @@ export function LocalCitationCampaignPage() {
         <div className={styles.wrap}>
           <Reveal>
             <h2 id="own-title">Own your listings. Never rent them.</h2>
+            <div className="mt-8">
+              <Batch3Photo slot="citationBody3" />
+              <CitationBody3Credit />
+            </div>
             <p className={styles.sectionLead}>
               Some listing platforms sync your details from their own system.
               That can be convenient, but the listings depend on staying
@@ -290,6 +304,8 @@ export function LocalCitationCampaignPage() {
       <section className={styles.section} aria-labelledby="maintain-title">
         <div className={styles.wrap}>
           <Reveal>
+            <div className={batch3PhotoStyles.split}>
+              <div>
             <h2 id="maintain-title">
               The build locks it in. Maintenance keeps it locked.
             </h2>
@@ -308,6 +324,9 @@ export function LocalCitationCampaignPage() {
               monthly citation health report. If you ever cancel, your listings
               and logins stay yours.
             </p>
+              </div>
+              <Batch3Photo slot="citationBody2" />
+            </div>
             <div className={styles.includeGrid}>
               {maintenance.map((item) => (
                 <article key={item.title} className={styles.includeCard}>
