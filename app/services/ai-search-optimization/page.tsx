@@ -89,7 +89,6 @@ export default function AiSearchOptimizationPage() {
       comfortableSummary
       largeFacts
       controlClassName="min-h-[44px] min-w-[44px]"
-      ctaSubline="Get started, or schedule a call and we will write the next 90 days."
       hero={
         <AiSearchHero
           title="AI search optimization"
