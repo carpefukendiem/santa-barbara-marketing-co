@@ -100,6 +100,12 @@ describe('wave 1 AI service pages', () => {
     const header = read('components/layout/Header.tsx')
     assert.match(header, /const isHome = isHomepagePath\(pathname\)/)
     assert.match(header, /const solidNavy = !isHome/)
+    assert.match(header, /pathname === '\/services\/ai-automation'/)
+    assert.match(header, /pathname === '\/services\/ai-receptionist'/)
+    assert.match(header, /pathname === '\/services\/ai-workflow-automation'/)
+    assert.match(header, /pathname === '\/services\/ai-agents'/)
+    assert.match(header, /pathname === '\/services\/ai-consulting'/)
+    assert.match(header, /pathname === '\/santa-barbara-ai-automation'/)
     assert.match(header, /solidNavy \|\| !scrolled/)
     assert.match(header, /bg-navy text-cream/)
 
