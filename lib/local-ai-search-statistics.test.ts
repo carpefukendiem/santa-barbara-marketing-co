@@ -207,21 +207,70 @@ describe('local AI search statistics page', () => {
     assert.equal(read('public/llms-full.txt').includes(PAGE_URL), true)
   })
 
-  it('does not add inbound links from service pages or nav', () => {
-    const serviceFiles = [
-      ...walk(join(ROOT, 'app/services')),
-      join(ROOT, 'data/services.ts'),
-      join(ROOT, 'data/navigation.ts'),
-      join(ROOT, 'app/page.tsx'),
-    ]
-    for (const file of serviceFiles) {
-      const text = readFileSync(file, 'utf8')
+  it('does not add inbound links from the homepage or nav', () => {
+    for (const file of ['data/navigation.ts', 'app/page.tsx']) {
+      const text = read(file)
       assert.equal(
         text.includes('/local-ai-search-statistics'),
         false,
-        `${file.slice(ROOT.length + 1)} links to the statistics page`,
+        `${file} links to the statistics page`,
       )
     }
+  })
+
+  it('adds one in-body statistics link on each requested service page', () => {
+    const pages = [
+      {
+        file: 'components/local-seo/LocalSeoFlagshipPage.tsx',
+        anchor: 'local business AI search statistics',
+        figure: '84%',
+      },
+      {
+        file: 'app/services/ai-search-optimization/page.tsx',
+        anchor: 'local AI search statistics',
+        figure: '8%',
+      },
+      {
+        file: 'components/a-la-carte/LocalCitationCampaignPage.tsx',
+        anchor: 'local citation and AI search statistics',
+        figure: '20%',
+      },
+      {
+        file: 'data/services.ts',
+        anchor: 'Google Business Profile and review statistics',
+        figure: '97%',
+      },
+      {
+        file: 'components/ai-wave1/AiReceptionistPage.tsx',
+        anchor: 'lead response statistics',
+        figure: '21 times',
+      },
+      {
+        file: 'components/ai-wave1/AiAutomationPage.tsx',
+        anchor: 'local search speed statistics',
+        figure: '75%',
+      },
+    ]
+    const figures = new Set([
+      ...studies.map((row) => row.figure),
+      ...firstPartyRows.map((row) => row.figure),
+    ])
+    for (const page of pages) {
+      const text = read(page.file)
+      const hits = text.split('/local-ai-search-statistics').length - 1
+      assert.equal(hits, 1, `${page.file} should link once`)
+      assert.match(text, new RegExp(page.anchor))
+      assert.match(text, new RegExp(page.figure.replace('%', '\\%')))
+      assert.equal(
+        [...figures].some((figure) => figure.includes(page.figure)),
+        true,
+        `${page.figure} is not on the statistics page`,
+      )
+    }
+    assert.match(
+      read('app/services/ai-search-optimization/page.tsx'),
+      /15% when no summary appeared/,
+    )
   })
 
   it('keeps FAQ schema identical to Word and the visible FAQ copy', () => {

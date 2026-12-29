@@ -227,6 +227,15 @@ export function LocalSeoFlagshipPage() {
             <p className={styles.sectionCopy}>
               Flip the switch. The difference is not a prettier listing. It is
               whether Call, Directions, and Website sit on the first screen.
+              In a 2026 survey, 84% of consumers had searched online for a local
+              business in the last three months. See the{' '}
+              <Link
+                href="/local-ai-search-statistics"
+                style={{ color: '#f7f1e6', textDecoration: 'underline', textUnderlineOffset: '0.2em' }}
+              >
+                local business AI search statistics
+              </Link>
+              .
             </p>
           </div>
           <SearchAnatomySwitcher />

@@ -8,6 +8,7 @@ import {
   HeroAmbient,
   OwnershipCompare,
 } from '@/components/a-la-carte/CitationGraphics';
+import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { Reveal } from '@/components/ui/Reveal';
@@ -194,7 +195,16 @@ export function LocalCitationCampaignPage() {
               listings for the same business does not stop to figure out which
               one is right. They call the next business on the list. Search
               engines and AI assistants have the same problem: conflicting
-              details make them less sure who you are.
+              details make them less sure who you are. In one 2026 survey, 20%
+              of people said missing or wrong details were a reason they looked
+              at a local business and did not contact it. Our{' '}
+              <Link
+                href="/local-ai-search-statistics"
+                style={{ color: '#0b1f33', textDecoration: 'underline', textUnderlineOffset: '0.2em' }}
+              >
+                local citation and AI search statistics
+              </Link>{' '}
+              collect that figure with the source.
             </p>
             <div className={styles.painGrid}>
               {pains.map((item) => (

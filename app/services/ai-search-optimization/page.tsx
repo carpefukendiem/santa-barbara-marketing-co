@@ -103,7 +103,16 @@ export default function AiSearchOptimizationPage() {
                 clear name, a consistent address, hours, services, and a page
                 that answers the question in the first screen. AI website
                 optimization is that source work on the URLs you already own.
-                We do not sell a bolt-on paragraph of generated FAQs.
+                We do not sell a bolt-on paragraph of generated FAQs. When an
+                AI summary appeared, people clicked a regular search result on
+                8% of visits, compared with 15% when no summary appeared. The{' '}
+                <Link
+                  href="/local-ai-search-statistics"
+                  className="text-ocean underline underline-offset-4"
+                >
+                  local AI search statistics
+                </Link>{' '}
+                page lists that click study and the other sources.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-stone">
                 In Santa Barbara the citation has to survive a tourist overlay

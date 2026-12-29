@@ -51,6 +51,20 @@ function paragraphs(text: string): string[] {
     .filter((part) => part.length > 0);
 }
 
+function problemCopy(paragraph: string) {
+  const match = paragraph.match(
+    /^(.*)\[([^\]]+)\]\((\/local-ai-search-statistics)\)(.*)$/,
+  );
+  if (!match || match[2] == null || match[3] == null) return paragraph;
+  return (
+    <>
+      {match[1] ?? ''}
+      <Link href={match[3]}>{match[2]}</Link>
+      {match[4] ?? ''}
+    </>
+  );
+}
+
 export function ServicePageContent({ service }: { service: Service }) {
   const problemParagraphs = paragraphs(service.problemFraming);
   const relatedServices = service.relatedServices
@@ -206,7 +220,7 @@ export function ServicePageContent({ service }: { service: Service }) {
               <Prose className="mt-4">
               <h2>What this work is actually for</h2>
               {problemParagraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                <p key={paragraph.slice(0, 48)}>{problemCopy(paragraph)}</p>
               ))}
               <h2>What you can expect</h2>
               <ul>
