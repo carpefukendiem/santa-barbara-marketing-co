@@ -18,7 +18,7 @@ import { buildMetadata, languageAlternates } from '@/lib/seo'
 const path = '/es/seo-local-santa-barbara'
 
 export const metadata = buildMetadata({
-  title: 'SEO Local en Santa Barbara y Google Maps para Negocios| SBMC',
+  title: 'SEO Local en Santa Barbara y Google Maps',
   description:
     'SEO local y posicionamiento en Google Maps en Santa Barbara y la Costa Central: ficha de Google, citaciones, reseñas y páginas locales. Desde $297/mes.',
   path,
@@ -33,7 +33,7 @@ export default function SpanishLocalSeoPage() {
   return (
     <MoneyPage
       path={path}
-      title="SEO Local en Santa Barbara y Google Maps para Negocios| SBMC"
+      title="SEO Local en Santa Barbara y Google Maps"
       description="SEO local y Google Maps en Santa Barbara y la Costa Central."
       h1="SEO local en Santa Barbara"
       accent="Santa Barbara"
