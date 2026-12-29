@@ -14,10 +14,12 @@ export function FAQAccordion({
   items,
   className,
   revealItems = false,
+  buttonClassName,
 }: {
   items: AccordionItem[];
   className?: string;
   revealItems?: boolean;
+  buttonClassName?: string;
 }) {
   const baseId = useId();
   const [open, setOpen] = useState<number | null>(0);
@@ -55,6 +57,7 @@ export function FAQAccordion({
                 className={cn(
                   'flex w-full items-center justify-between gap-4 text-left font-display text-2xl font-normal',
                   isOpen ? 'text-tile' : 'text-ink',
+                  buttonClassName,
                 )}
                 onClick={() => setOpen(isOpen ? null : index)}
               >

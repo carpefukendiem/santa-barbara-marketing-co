@@ -51,8 +51,13 @@ export type MoneyPageProps = {
   ctaLabel?: string
   summaryLabel?: string
   comfortableSummary?: boolean
+  largeFacts?: boolean
   showIntentNotes?: boolean
   languageSwitch?: { href: string; label: string }
+  /** Replaces the default proof-board hero. Other money pages keep PageHero. */
+  hero?: ReactNode
+  /** Page-local tap-target class for FAQ and CTA controls. */
+  controlClassName?: string
 }
 
 export function MoneyPage({
@@ -80,8 +85,11 @@ export function MoneyPage({
   ctaLabel,
   summaryLabel,
   comfortableSummary = false,
+  largeFacts = false,
   showIntentNotes = true,
   languageSwitch,
+  hero,
+  controlClassName,
 }: MoneyPageProps) {
   const url = absoluteUrl(path)
   const crumbSchema = breadcrumbs.map((crumb, index) => ({
@@ -113,17 +121,19 @@ export function MoneyPage({
         ]}
       />
       <div className={cityPageStyles.cityPage}>
-      <PageHero
-        variant="photo"
-        title={h1}
-        accent={accent}
-        subhead={lede}
-        breadcrumbs={breadcrumbs}
-        image={image}
-        proof
-        primaryCta={primaryCta}
-        secondaryCta={secondaryCta}
-      />
+      {hero ?? (
+        <PageHero
+          variant="photo"
+          title={h1}
+          accent={accent}
+          subhead={lede}
+          breadcrumbs={breadcrumbs}
+          image={image}
+          proof
+          primaryCta={primaryCta}
+          secondaryCta={secondaryCta}
+        />
+      )}
       {languageSwitch ? (
         <div className="border-b border-rule bg-white">
           <div className="mx-auto flex max-w-[1440px] px-6 py-4 lg:px-14">
@@ -143,6 +153,7 @@ export function MoneyPage({
           facts={facts}
           label={summaryLabel}
           comfortable={comfortableSummary}
+          largeFacts={largeFacts}
         />
       </Reveal>
       {showIntentNotes ? <IntentNotes path={path} /> : null}
@@ -150,7 +161,12 @@ export function MoneyPage({
       <Section bg="sand">
         <Reveal>
           <Heading as="h2">{faqHeading}</Heading>
-          <FAQAccordion className="mt-10" items={faqs} revealItems />
+          <FAQAccordion
+            className="mt-10"
+            items={faqs}
+            revealItems
+            buttonClassName={controlClassName}
+          />
           <div className="mt-10">
             <DualCta
               primaryLabel={primaryCta.label}
@@ -158,6 +174,7 @@ export function MoneyPage({
               secondaryLabel={secondaryCta?.label}
               secondaryHref={secondaryCta?.href}
               showSecondary={secondaryCta !== null}
+              buttonClassName={controlClassName}
             />
           </div>
         </Reveal>
@@ -196,11 +213,16 @@ export function RelatedLinks({
 
 export function ScopeCards({
   items,
+  className,
 }: {
   items: Array<{ title: string; body: string }>
+  className?: string
 }) {
   return (
-    <StaggerReveal as="ul" className="mt-10 grid gap-5 md:grid-cols-2">
+    <StaggerReveal
+      as="ul"
+      className={className ?? 'mt-10 grid gap-5 md:grid-cols-2'}
+    >
       {items.map((item) => (
         <li key={item.title}>
           <Card className="h-full p-6">

@@ -2,12 +2,17 @@ export function ComparisonTable({
   caption,
   columns,
   rows,
+  comfortable = false,
 }: {
   caption: string
   columns: readonly string[]
   rows: ReadonlyArray<readonly string[]>
+  comfortable?: boolean
 }) {
   const wide = columns.length > 3
+  const cellText = comfortable
+    ? 'text-[17px] md:text-lg'
+    : 'text-[15px] md:text-base'
   return (
     <div className="overflow-x-auto border border-rule bg-white">
       <table
@@ -22,7 +27,7 @@ export function ComparisonTable({
               <th
                 key={column}
                 scope="col"
-                className="break-words px-2 py-3 text-[15px] font-medium leading-snug md:px-5 md:text-base"
+                className={`break-words px-2 py-3 font-medium leading-snug md:px-5 ${cellText}`}
               >
                 {column}
               </th>
@@ -37,14 +42,14 @@ export function ComparisonTable({
                   <th
                     key={`${row[0]}-${index}`}
                     scope="row"
-                    className="break-words px-2 py-3 text-[15px] font-medium leading-snug text-navy md:px-5 md:py-4 md:text-base"
+                    className={`break-words px-2 py-3 font-medium leading-snug text-navy md:px-5 md:py-4 ${cellText}`}
                   >
                     {cell}
                   </th>
                 ) : (
                   <td
                     key={`${row[0]}-${index}`}
-                    className="break-words px-2 py-3 text-[15px] leading-relaxed text-ink md:px-5 md:py-4 md:text-base"
+                    className={`break-words px-2 py-3 leading-relaxed text-ink md:px-5 md:py-4 ${cellText}`}
                   >
                     {cell}
                   </td>

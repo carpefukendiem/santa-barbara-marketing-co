@@ -1,4 +1,10 @@
 import Link from 'next/link'
+import {
+  AiSearchBodyPhoto,
+  AiSearchBodyTwoCredit,
+  AiSearchHero,
+  aiSearchBodyPhotos,
+} from '@/components/ai-search/AiSearchPhotos'
 import { SchemaStackVisual } from '@/components/graphics/SchemaStackVisual'
 import { ComparisonTable } from '@/components/pages/ComparisonTable'
 import { MoneyPage, RelatedLinks, ScopeCards } from '@/components/pages/MoneyPage'
@@ -64,6 +70,12 @@ const faqs = [
 ]
 
 export default function AiSearchOptimizationPage() {
+  const breadcrumbs = [
+    { label: 'Home', href: '/' },
+    { label: 'Services', href: '/services' },
+    { label: 'AI Search Optimization' },
+  ]
+
   return (
     <MoneyPage
       path={path}
@@ -72,12 +84,19 @@ export default function AiSearchOptimizationPage() {
       h1="AI search optimization"
       accent="AI"
       lede="Answer engines cite businesses they can identify. Schema, NAP, and a page that answers the question do more than a paragraph of generated FAQs."
-      breadcrumbs={[
-        { label: 'Home', href: '/' },
-        { label: 'Services', href: '/services' },
-        { label: 'AI Search Optimization' },
-      ]}
+      breadcrumbs={breadcrumbs}
       image={heroes.aiSearchOptimization}
+      comfortableSummary
+      largeFacts
+      controlClassName="min-h-[44px] min-w-[44px]"
+      hero={
+        <AiSearchHero
+          title="AI search optimization"
+          accent="AI"
+          lede="Answer engines cite businesses they can identify. Schema, NAP, and a page that answers the question do more than a paragraph of generated FAQs."
+          breadcrumbs={breadcrumbs}
+        />
+      }
       answer="Santa Barbara Marketing Co offers AI search optimization and AI website optimization for Santa Barbara and Central Coast businesses: structured JSON-LD schema, entity clarity, NAP citations, and pages ChatGPT, Perplexity, and Google AI Overviews can cite. Schedule a call to scope the work."
       facts={[
         { label: 'Also called', value: 'Answer engine optimization' },
@@ -121,7 +140,7 @@ export default function AiSearchOptimizationPage() {
                 slogan. The{' '}
                 <Link
                   href="/central-coast-marketing"
-                  className="text-ocean underline underline-offset-4"
+                  className="inline-flex min-h-[44px] items-center text-[17px] text-ocean underline underline-offset-4 sm:text-lg"
                 >
                   Central Coast marketing
                 </Link>{' '}
@@ -136,26 +155,40 @@ export default function AiSearchOptimizationPage() {
       <Section bg="sand">
         <Reveal>
           <Heading as="h2">What the service includes</Heading>
-          <ScopeCards
-            items={[
-              {
-                title: 'JSON-LD schema',
-                body: 'LocalBusiness or ProfessionalService, Service, FAQPage, and BreadcrumbList that match the visible page. No fake ratings.',
-              },
-              {
-                title: 'Entity clarity',
-                body: 'One official name, one founder, one service list. Alternate names only when they are real.',
-              },
-              {
-                title: 'NAP citations',
-                body: 'Name, address, and phone that agree. For this agency that is 10 E Yanonali St Ste 150, Santa Barbara, CA 93101, (805) 307-7600, info@sbmc.io. Hours are 24/7.',
-              },
-              {
-                title: 'Authoritative local content',
-                body: 'Pages that name the city, the service, and the next step. Direct-answer summaries and FAQs an owner would actually say out loud.',
-              },
-            ]}
-          />
+          <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+            <p className="text-lg leading-relaxed text-stone">
+              Schema, entity clarity, NAP citations, and pages a person would
+              finish. The markup has to match the visible page.
+            </p>
+            <AiSearchBodyPhoto
+              photo={aiSearchBodyPhotos.body1}
+              frameClassName="aspect-square w-full"
+              imageClassName="object-[40%_50%]"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+            />
+          </div>
+          <div className="mt-10">
+            <ScopeCards
+              items={[
+                {
+                  title: 'JSON-LD schema',
+                  body: 'LocalBusiness or ProfessionalService, Service, FAQPage, and BreadcrumbList that match the visible page. No fake ratings.',
+                },
+                {
+                  title: 'Entity clarity',
+                  body: 'One official name, one founder, one service list. Alternate names only when they are real.',
+                },
+                {
+                  title: 'NAP citations',
+                  body: 'Name, address, and phone that agree. For this agency that is 10 E Yanonali St Ste 150, Santa Barbara, CA 93101, (805) 307-7600, info@sbmc.io. Hours are 24/7.',
+                },
+                {
+                  title: 'Authoritative local content',
+                  body: 'Pages that name the city, the service, and the next step. Direct-answer summaries and FAQs an owner would actually say out loud.',
+                },
+              ]}
+            />
+          </div>
         </Reveal>
       </Section>
 
@@ -197,33 +230,70 @@ export default function AiSearchOptimizationPage() {
 
       <Section bg="sand">
         <Reveal>
-          <Heading as="h2">Traditional SEO versus AI search optimization</Heading>
-          <div className="mt-10">
-            <ComparisonTable
-              caption="SEO and GEO work together"
-              columns={['Layer', 'Traditional SEO', 'AI search / GEO optimization']}
-              rows={[
-                [
-                  'Goal',
-                  'Rank in Maps and organic results',
-                  'Be cited in AI Overviews and chat answers',
-                ],
-                [
-                  'On-page',
-                  'Titles, speed, internal links, local relevance',
-                  'Direct answers, entity clarity, quotable FAQs',
-                ],
-                [
-                  'Markup',
-                  'Helpful, matching the visible page',
-                  'The same markup, written so a model can identify the business',
-                ],
-                [
-                  'Proof',
-                  'Search Console and calls',
-                  'No invented citation counts. We show the source we shipped.',
-                ],
-              ]}
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <div>
+              <AiSearchBodyPhoto
+                photo={aiSearchBodyPhotos.body2}
+                frameClassName="aspect-[5/4] w-full"
+                imageClassName="object-[55%_55%] lg:object-[50%_55%]"
+                sizes="(min-width: 1024px) 42vw, 100vw"
+              />
+              <AiSearchBodyTwoCredit />
+            </div>
+            <div>
+              <Heading as="h2">Traditional SEO versus AI search optimization</Heading>
+              <div className="mt-8">
+                <ComparisonTable
+                  comfortable
+                  caption="SEO and GEO work together"
+                  columns={['Layer', 'Traditional SEO', 'AI search / GEO optimization']}
+                  rows={[
+                    [
+                      'Goal',
+                      'Rank in Maps and organic results',
+                      'Be cited in AI Overviews and chat answers',
+                    ],
+                    [
+                      'On-page',
+                      'Titles, speed, internal links, local relevance',
+                      'Direct answers, entity clarity, quotable FAQs',
+                    ],
+                    [
+                      'Markup',
+                      'Helpful, matching the visible page',
+                      'The same markup, written so a model can identify the business',
+                    ],
+                    [
+                      'Proof',
+                      'Search Console and calls',
+                      'No invented citation counts. We show the source we shipped.',
+                    ],
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+
+      <Section bg="white">
+        <Reveal>
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div>
+              <Heading as="h2">How this work is scoped</Heading>
+              <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone">
+                The work covers the website, local SEO, and the technical stack
+                when that is the fit. Standalone AI website optimization is
+                scoped after we see the live pages and the listing. Cancel
+                anytime with 30-day written notice. Get started or schedule a
+                call.
+              </p>
+            </div>
+            <AiSearchBodyPhoto
+              photo={aiSearchBodyPhotos.body3}
+              frameClassName="aspect-[4/3] w-full lg:aspect-[3/2]"
+              imageClassName="object-[48%_50%]"
+              sizes="(min-width: 1024px) 40vw, 100vw"
             />
           </div>
           <Heading as="h2" className="mt-12">

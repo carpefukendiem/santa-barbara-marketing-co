@@ -18,7 +18,6 @@ const HIDDEN_ON = [
   '/pricing',
   '/services/google-ads',
   '/services/social-ads',
-  '/services/local-seo',
   '/santa-barbara-web-design',
   '/santa-barbara-google-ads',
   '/services/strategy',
@@ -38,6 +37,8 @@ const HIDDEN_ON = [
   '/ventura-ai-automation',
   '/resources/ai-receptionist-vs-answering-service',
   '/local-ai-search-statistics',
+  '/services/ai-chat',
+  '/services/ai-search-optimization',
   '/services/local-seo-technical-optimization',
   '/services/website-hosting',
   '/services/technical-setup',
@@ -48,6 +49,7 @@ const DEFER_HERO_PATHS = [
   '/services/ecommerce-websites',
   '/services/google-business-profile',
   '/services/local-citation-campaign',
+  '/services/local-seo',
 ];
 
 function heroIsFullyOutOfView(hero: Element) {
@@ -128,6 +130,7 @@ export function StickyMobileCta() {
 
   const spanish = pathname === '/es' || pathname.startsWith('/es/');
   const scheduleCallOnly =
+    pathname === '/services/local-seo' ||
     pathname === '/services/ai-chat' ||
     pathname === '/services/ai-search-optimization' ||
     pathname === '/resources/ai-receptionist-cost' ||
