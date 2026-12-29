@@ -250,6 +250,9 @@ describe('wave 1 AI service pages', () => {
     assert.equal(consulting.includes('AiWave1Photo'), false)
     assert.equal(consulting.includes('owner-desk.webp'), false)
     assert.equal(consulting.includes('team-workshop.webp'), false)
+    const waveCss = read('components/ai-wave1/ai-wave1.module.css')
+    assert.match(waveCss, /\.panelNote \{\n  margin: 0\.65rem 0 0;\n  font-size: 1\.0625rem;/)
+    assert.match(waveCss, /\.outcome \{\n  margin: 1rem 0 0;\n  font-size: 1\.0625rem;/)
 
     assert.match(
       batchPhotos,

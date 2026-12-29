@@ -512,6 +512,12 @@ header.site-header[data-solid-navy] .header-phone {
   white-space: nowrap;
 }
 
+header.site-header[data-solid-navy] .nav-link,
+header.site-header[data-solid-navy] .header-phone {
+  min-width: 44px;
+  min-height: 44px;
+}
+
 header.site-header[data-solid-navy] .header-mark-ink {
   display: none;
 }
@@ -553,6 +559,12 @@ body:has(header.site-header[data-solid-navy]) div:has(> h3 > button[aria-expande
 
 header.site-header[data-scrolled] .header-logo {
   width: 120px;
+}
+
+header.site-header[data-solid-navy][data-scrolled] .header-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 header.site-header .nav-link {
