@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -88,7 +89,13 @@ export function AiAutomationPage() {
             <p className={styles.sectionCopy}>
               A plumber under a sink cannot take the next call. A contractor
               finishing a job cannot rewrite the same follow-up. AI business
-              automation covers those gaps with rules you approve.
+              automation covers those gaps with rules you approve. In a 2026
+              survey, 75% of consumers took less than 30 minutes to decide which
+              local business to use. See the{' '}
+              <Link href="/local-ai-search-statistics#ch-1">
+                local search speed statistics
+              </Link>
+              .
             </p>
           </div>
           <AiWave1Photo
