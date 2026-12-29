@@ -14,6 +14,7 @@ import {
   primaryCta,
   primaryNav,
 } from '@/data/navigation';
+import { isHomepagePath } from '@/lib/homepagePath';
 import { cn, formatPhone, telHref } from '@/lib/utils';
 
 export function Header() {
@@ -28,7 +29,7 @@ export function Header() {
   const locationsPanelId = useId();
   const mobilePanelId = useId();
   const isMinimal = pathname === '/book-a-call';
-  const isHome = pathname === '/';
+  const isHome = isHomepagePath(pathname);
   const solidNavyRoute =
     pathname === '/services/local-seo' ||
     pathname === '/santa-barbara-web-design' ||
@@ -85,7 +86,6 @@ export function Header() {
       data-scrolled={scrolled ? '' : undefined}
       data-over-dark={overDark ? '' : undefined}
       data-solid-navy={solidNavy ? '' : undefined}
-      data-home={isHome ? '' : undefined}
     >
       <div className="relative mx-auto flex h-full w-full max-w-[1440px] items-center px-5 min-[1100px]:pr-14 min-[1100px]:pl-20">
         <Link

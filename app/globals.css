@@ -516,18 +516,18 @@ header.site-header[data-solid-navy] .header-mark-on-dark {
   display: block;
 }
 
-body:has(header.site-header:not([data-home])) .tap-link {
+body:has(header.site-header[data-solid-navy]) .tap-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   min-width: 44px;
 }
 
-body:has(header.site-header:not([data-home])) .faq-toggle {
+body:has(header.site-header[data-solid-navy]) .faq-toggle {
   min-height: 44px;
 }
 
-body:has(header.site-header:not([data-home])) .faq-row {
+body:has(header.site-header[data-solid-navy]) .faq-row {
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
 }

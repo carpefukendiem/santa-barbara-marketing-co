@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
+import '@/components/case-studies/case-study.css';
 import { Breadcrumbs, type Crumb } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -174,11 +175,11 @@ function PhotoHero({
             <Breadcrumbs
               items={breadcrumbs}
               light
-              className="case-study-photo-crumbs"
+              className="case-study-photo-crumbs pt-[calc(var(--header-height)+1rem)]"
             />
           </Container>
         </div>
-        <Container className="case-study-photo-copy relative z-[1]">
+        <Container className="case-study-photo-copy relative z-[1] pt-[calc(var(--header-height)+1.75rem)] lg:pt-[calc(var(--header-height)+4rem)]">
           <Breadcrumbs items={breadcrumbs} light className="hidden lg:block" />
           <div className="max-w-4xl lg:mt-8">
             <Heading as="h1" size="lg" className="!text-cream">

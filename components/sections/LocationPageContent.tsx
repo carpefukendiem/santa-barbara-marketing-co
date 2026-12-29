@@ -182,8 +182,8 @@ function SantaBarbaraSubnav({ currentSlug }: { currentSlug: string }) {
               aria-current={current ? 'page' : undefined}
               className={
                 current
-                  ? 'inline-flex rounded-full bg-navy px-4 py-2 text-sm text-white'
-                  : 'inline-flex rounded-full border border-navy/15 px-4 py-2 text-sm text-navy hover:bg-navy hover:text-white'
+                  ? 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-navy px-4 py-2 text-sm text-white'
+                  : 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-navy/15 px-4 py-2 text-sm text-navy hover:bg-navy hover:text-white'
               }
             >
               {item.label}
@@ -362,7 +362,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
                     <li key={service.slug}>
                       <Link
                         href={serviceHref(service.slug)}
-                        className="font-medium text-navy hover:text-ocean"
+                        className="tap-link font-medium text-navy hover:text-ocean"
                       >
                         {service.shortName}
                       </Link>

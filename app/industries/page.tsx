@@ -50,7 +50,7 @@ export default function IndustriesPage() {
                   <h2 className="mt-3 text-h3 text-navy">
                     <Link
                       href={`/industries/${industry.slug}`}
-                      className="hover:text-ocean"
+                      className="tap-link hover:text-ocean"
                     >
                       {industry.name}
                     </Link>
@@ -67,7 +67,7 @@ export default function IndustriesPage() {
                         <li key={child.slug}>
                           <Link
                             href={`/industries/${child.slug}`}
-                            className="text-ocean underline-offset-4 hover:underline"
+                            className="tap-link text-ocean underline-offset-4 hover:underline"
                           >
                             {child.name}
                           </Link>
@@ -109,7 +109,7 @@ export default function IndustriesPage() {
                   >
                     <Link
                       href={`/industries/${industry.slug}`}
-                      className="text-navy underline-offset-4 hover:underline"
+                      className="tap-link text-navy underline-offset-4 hover:underline"
                     >
                       {industry.name}
                     </Link>

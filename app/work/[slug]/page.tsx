@@ -149,7 +149,7 @@ export default async function CaseStudyPage({ params }: Props) {
               href={study.liveUrl}
               target="_blank"
               rel="noopener"
-              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-tile"
+              className="tap-link text-sm font-medium text-ink underline underline-offset-4 hover:text-tile"
             >
               Visit the live site
             </a>
@@ -159,7 +159,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className="mt-4">
             <Link
               href={FREDS_CASE_STUDY_PATH}
-              className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
+              className="tap-link text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
             >
               Read the full case study
             </Link>

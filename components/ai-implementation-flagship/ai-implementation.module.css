@@ -520,7 +520,8 @@
   border: 1px solid var(--ai-line);
   background: var(--ai-paper);
   color: var(--ai-navy);
-  min-height: 2.35rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.35rem 0.7rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -567,7 +568,8 @@
   border: 0;
   background: transparent;
   color: var(--ai-cream);
-  min-height: 2.6rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.45rem 0.9rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -753,7 +755,10 @@
 }
 
 .closePhone {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 1.1rem;
   color: var(--ai-cream);
   font-size: 1.125rem;

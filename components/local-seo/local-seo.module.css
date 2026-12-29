@@ -517,7 +517,8 @@
   border: 1px solid var(--ls-line);
   background: var(--ls-cream);
   color: var(--ls-navy);
-  min-height: 2.35rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.35rem 0.7rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -634,7 +635,10 @@
 }
 
 .cardLink {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 0.9rem;
   font-size: 1rem;
   color: var(--ls-tile);
@@ -675,7 +679,8 @@
   border: 0;
   background: transparent;
   color: var(--ls-cream);
-  min-height: 2.6rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.45rem 0.9rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -903,7 +908,10 @@
 }
 
 .closePhone {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 1.1rem;
   color: var(--ls-cream);
   font-size: 1.125rem;

@@ -100,6 +100,7 @@ export default async function GetStartedPage({ searchParams }: GetStartedPagePro
         overlay={
           checkout !== 'cancelled' && !showAlaCarteBanner
         }
+        hideSeal
         rightSlot={
           <div className="lg:sticky lg:top-8 space-y-4">
             <PricingCard

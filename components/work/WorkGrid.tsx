@@ -87,7 +87,7 @@ export function WorkGrid({
             type="button"
             onClick={() => setFilter(item.id)}
             className={cn(
-              'inline-flex items-center rounded-full px-4 py-2 text-sm transition-colors duration-200',
+              'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-4 py-2 text-sm transition-colors duration-200',
               filter === item.id
                 ? 'bg-navy text-cream'
                 : 'border border-navy/15 text-navy hover:bg-navy hover:text-white',

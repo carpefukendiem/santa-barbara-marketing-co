@@ -99,7 +99,7 @@ export default function ServiceAreasPage() {
                   <li key={location.slug}>
                     <Link
                       href={`/${location.slug}`}
-                      className="text-lg text-navy underline-offset-4 hover:underline"
+                      className="tap-link text-lg text-navy underline-offset-4 hover:underline"
                     >
                       {location.city}
                     </Link>
@@ -114,7 +114,7 @@ export default function ServiceAreasPage() {
                   <li key={location.slug}>
                     <Link
                       href={`/${location.slug}`}
-                      className="text-navy underline-offset-4 hover:underline"
+                      className="tap-link text-navy underline-offset-4 hover:underline"
                     >
                       {location.h1}
                     </Link>
@@ -136,7 +136,7 @@ export default function ServiceAreasPage() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="text-navy underline-offset-4 hover:underline"
+                      className="tap-link text-navy underline-offset-4 hover:underline"
                     >
                       {label}
                     </Link>
@@ -199,7 +199,7 @@ export default function ServiceAreasPage() {
                         {hub || corridorHref ? (
                           <Link
                             href={corridorHref ?? `/${hub?.slug}`}
-                            className="text-navy underline-offset-4 hover:underline"
+                            className="tap-link text-navy underline-offset-4 hover:underline"
                           >
                             {place.name.replace(', CA', '')}
                           </Link>

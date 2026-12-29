@@ -13,7 +13,7 @@ export function Chip({
   dark?: boolean;
 }) {
   const classes = cn(
-    'inline-flex items-center rounded-full px-4 py-2 text-sm transition-colors duration-200',
+    'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-4 py-2 text-sm transition-colors duration-200',
     dark
       ? 'border border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/16'
       : 'border border-navy/15 text-navy hover:bg-navy hover:text-white',

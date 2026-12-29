@@ -44,6 +44,8 @@ type PageHeroProps = {
   proof?: boolean;
   /** Optional vertical theme. Pages without a theme keep the default navy hero. */
   theme?: PageTheme;
+  /** Hide the desktop seal when a pricing panel sits in the hero. */
+  hideSeal?: boolean;
 };
 
 function HeroCopy({
@@ -135,6 +137,7 @@ export function PageHero({
   overlay = true,
   proof = false,
   theme,
+  hideSeal = false,
 }: PageHeroProps) {
   const resolvedCta = primaryCta === undefined ? standardPrimaryCta : primaryCta;
   const resolvedSecondaryCta =
@@ -257,7 +260,9 @@ export function PageHero({
           />
         </div>
       ) : (
-        <SealWatermark className="absolute top-10 right-0 hidden aspect-square h-auto w-[min(420px,42%)] max-w-full opacity-[0.06] md:block" />
+        {hideSeal ? null : (
+          <SealWatermark className="absolute top-10 right-0 hidden aspect-square h-auto w-[min(420px,42%)] max-w-full opacity-[0.06] md:block" />
+        )}
       )}
       <div
         className={cn(

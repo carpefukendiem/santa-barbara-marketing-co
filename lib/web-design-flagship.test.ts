@@ -65,7 +65,7 @@ describe('santa barbara web design flagship page', () => {
     assert.match(sticky, /'\/santa-barbara-web-design'/)
 
     const header = read('components/layout/Header.tsx')
-    assert.match(header, /const isHome = pathname === '\/'/)
+    assert.match(header, /const isHome = isHomepagePath\(pathname\)/)
     assert.match(header, /const solidNavy = !isHome/)
     assert.match(header, /solidNavy \|\| !scrolled/)
     assert.match(header, /bg-navy text-cream/)

@@ -8,7 +8,7 @@ export function SpanishNap() {
       <p>
         <a
           href="tel:+18053077600"
-          className="text-ocean underline underline-offset-4"
+          className="tap-link text-ocean underline underline-offset-4"
         >
           {esNap.phone}
         </a>
@@ -16,7 +16,7 @@ export function SpanishNap() {
       <p>
         <a
           href={`mailto:${esNap.email}`}
-          className="text-ocean underline underline-offset-4"
+          className="tap-link text-ocean underline underline-offset-4"
         >
           {esNap.email}
         </a>
