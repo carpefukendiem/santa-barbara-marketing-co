@@ -92,11 +92,11 @@ export const heroes = {
     needsHighRes: false,
   },
   aiSearchOptimization: {
-    src: '/images/heroes/hero-ai-search-optimization.webp',
-    alt: 'AI search optimization proof board with a Google AI Overview citation, a ChatGPT local recommendation, and LocalBusiness JSON-LD.',
-    width: 1200,
-    height: 900,
-    focalPoint: '50% 50%',
+    src: '/images/site-audit/ai-search-optimization/hero.webp',
+    alt: 'A smiling shop owner in an apron standing in the open blue doorway of her shop.',
+    width: 2400,
+    height: 1600,
+    focalPoint: '58% 45%',
     needsHighRes: false,
   },
   santaYnezValleySeo: {

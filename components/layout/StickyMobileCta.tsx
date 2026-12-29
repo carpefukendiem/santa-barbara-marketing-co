@@ -39,6 +39,7 @@ const HIDDEN_ON = [
   '/resources/ai-receptionist-vs-answering-service',
   '/local-ai-search-statistics',
   '/services/ai-chat',
+  '/services/ai-search-optimization',
   '/services/local-seo-technical-optimization',
   '/services/website-hosting',
   '/services/technical-setup',

@@ -6,6 +6,11 @@ import { IntentNotes } from '@/components/seo/IntentNotes'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ExecutionTimeline } from '@/components/local-seo/ExecutionTimeline'
 import { LocalSeoFaq } from '@/components/local-seo/LocalSeoFaq'
+import {
+  LocalSeoBodyPhoto,
+  LocalSeoHeroPhoto,
+  localSeoPhotos,
+} from '@/components/local-seo/LocalSeoPhotos'
 import { NapLockPills } from '@/components/local-seo/NapLockPills'
 import { RankGridExplorer } from '@/components/local-seo/RankGridExplorer'
 import { ReviewVelocityCard } from '@/components/local-seo/ReviewVelocityCard'
@@ -30,7 +35,7 @@ import styles from './local-seo.module.css'
 
 export function LocalSeoFlagshipPage() {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} photo-slot-page`}>
       <JsonLd
         data={[
           webPageSchema({
@@ -59,7 +64,7 @@ export function LocalSeoFlagshipPage() {
           <div className={styles.dots} />
         </div>
         <div className={`${styles.wrap} ${styles.heroGrid}`}>
-          <div>
+          <div className={styles.heroIntro}>
             <Breadcrumbs
               items={[
                 { label: 'Home', href: '/' },
@@ -69,6 +74,11 @@ export function LocalSeoFlagshipPage() {
             />
             <p className={styles.kicker}>Santa Barbara and the Central Coast</p>
             <h1 className={styles.h1}>{localSeoMeta.h1}</h1>
+          </div>
+          <div className={styles.heroPhotoCol}>
+            <LocalSeoHeroPhoto />
+          </div>
+          <div className={styles.heroRest}>
             <p className={styles.lede}>
               When someone nearby searches for the work you do, the Map Pack
               usually decides who gets the call. We do the white-glove local SEO
@@ -76,8 +86,14 @@ export function LocalSeoFlagshipPage() {
               same story.
             </p>
             <div className={styles.ctaRow}>
-              <Button href="/get-started">Get started</Button>
-              <Button href="/book-a-call" variant="secondary">
+              <Button href="/get-started" className="min-h-[44px] min-w-[44px]">
+                Get started
+              </Button>
+              <Button
+                href="/book-a-call"
+                variant="secondary"
+                className="min-h-[44px] min-w-[44px]"
+              >
                 Schedule a call
               </Button>
             </div>
@@ -87,7 +103,6 @@ export function LocalSeoFlagshipPage() {
               <li>Cancel anytime with 30-day written notice</li>
             </ul>
           </div>
-          <RankGridExplorer />
         </div>
       </section>
 
@@ -100,16 +115,30 @@ export function LocalSeoFlagshipPage() {
         </div>
       </section>
 
+      <section className={styles.section} id="rank-grid">
+        <div className={styles.wrap}>
+          <RankGridExplorer />
+        </div>
+      </section>
+
       <section className={styles.section} id="what-moves-rank">
         <div className={styles.wrap}>
-          <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>The work</p>
-            <h2 className={styles.h2}>What actually moves you toward the top 3</h2>
-            <p className={styles.sectionCopy}>
-              Local SEO is not a stack of blog posts. It is the listing, the
-              citations, the site, the reviews, and the entity graph, kept in
-              agreement.
-            </p>
+          <div className={styles.splitRight}>
+            <div className={styles.sectionHead}>
+              <p className={styles.eyebrow}>The work</p>
+              <h2 className={styles.h2}>What actually moves you toward the top 3</h2>
+              <p className={styles.sectionCopy}>
+                Local SEO is not a stack of blog posts. It is the listing, the
+                citations, the site, the reviews, and the entity graph, kept in
+                agreement.
+              </p>
+            </div>
+            <LocalSeoBodyPhoto
+              photo={localSeoPhotos.body1}
+              frameClassName={styles.bodyPhotoWide}
+              imageClassName={styles.body1Image}
+              sizes="(min-width: 1100px) 46vw, 100vw"
+            />
           </div>
 
           <div className={styles.bento}>
@@ -243,7 +272,15 @@ export function LocalSeoFlagshipPage() {
               90 days set the foundation. Later months keep the listing alive.
             </p>
           </div>
-          <ExecutionTimeline />
+          <div className={styles.splitLeft}>
+            <LocalSeoBodyPhoto
+              photo={localSeoPhotos.body2}
+              frameClassName={styles.bodyPhotoWide}
+              imageClassName={styles.body2Image}
+              sizes="(min-width: 1100px) 46vw, 100vw"
+            />
+            <ExecutionTimeline />
+          </div>
         </div>
       </section>
 
@@ -314,6 +351,17 @@ export function LocalSeoFlagshipPage() {
         </div>
       </section>
 
+      <section className={styles.section} id="market-stand">
+        <div className={styles.wrap}>
+          <LocalSeoBodyPhoto
+            photo={localSeoPhotos.body3}
+            frameClassName={styles.bodyPhotoBand}
+            imageClassName={styles.body3Image}
+            sizes="(min-width: 1100px) 90vw, 100vw"
+          />
+        </div>
+      </section>
+
       <section className={styles.section} id="faq">
         <div className={styles.wrap}>
           <div className={styles.sectionHead}>
@@ -340,8 +388,15 @@ export function LocalSeoFlagshipPage() {
             {officialNap.hours}.
           </p>
           <div className={styles.ctaRow}>
-            <Button href="/get-started">Get started</Button>
-            <Button href="/book-a-call" variant="ghost" tone="dark">
+            <Button href="/get-started" className="min-h-[44px] min-w-[44px]">
+              Get started
+            </Button>
+            <Button
+              href="/book-a-call"
+              variant="ghost"
+              tone="dark"
+              className="min-h-[44px] min-w-[44px]"
+            >
               Schedule a call
             </Button>
           </div>

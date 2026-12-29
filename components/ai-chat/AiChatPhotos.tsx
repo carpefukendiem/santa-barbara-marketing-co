@@ -39,7 +39,7 @@ export function AiChatHero({
 }) {
   const image = heroes.aiChat
   return (
-    <section className="ai-chat-page hero-pad hero-overlay relative overflow-hidden bg-navy [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:min-w-[44px] [&_a]:items-center">
+    <section className="ai-chat-page photo-slot-page hero-pad hero-overlay relative overflow-hidden bg-navy [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:min-w-[44px] [&_a]:items-center">
       <div className="relative z-[1] mx-auto grid max-w-[1440px] items-start gap-6 px-6 pb-16 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-center lg:gap-x-10 lg:px-14 xl:gap-x-14">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <Breadcrumbs items={breadcrumbs} light className="pt-4" />
