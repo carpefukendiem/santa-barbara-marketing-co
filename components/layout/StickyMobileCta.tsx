@@ -18,7 +18,6 @@ const HIDDEN_ON = [
   '/pricing',
   '/services/google-ads',
   '/services/social-ads',
-  '/services/local-seo',
   '/santa-barbara-web-design',
   '/santa-barbara-google-ads',
   '/services/strategy',
@@ -50,6 +49,7 @@ const DEFER_HERO_PATHS = [
   '/services/ecommerce-websites',
   '/services/google-business-profile',
   '/services/local-citation-campaign',
+  '/services/local-seo',
 ];
 
 function heroIsFullyOutOfView(hero: Element) {

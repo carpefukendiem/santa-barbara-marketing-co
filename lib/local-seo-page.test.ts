@@ -60,7 +60,13 @@ describe('local seo flagship page', () => {
     assert.equal(homepage.includes('RankGridExplorer'), false)
 
     const sticky = read('components/layout/StickyMobileCta.tsx')
+    const hero = read('components/local-seo/LocalSeoFlagshipPage.tsx')
+    assert.match(sticky, /DEFER_HERO_PATHS/)
     assert.match(sticky, /'\/services\/local-seo'/)
+    assert.match(sticky, /data-sticky-hero/)
+    assert.match(hero, /data-sticky-hero/)
+    assert.equal(sticky.includes('data-local-seo-hero'), false)
+    assert.equal(hero.includes('data-local-seo-hero'), false)
 
     const header = read('components/layout/Header.tsx')
     assert.match(header, /const isHome = isHomepagePath\(pathname\)/)

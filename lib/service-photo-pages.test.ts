@@ -119,12 +119,16 @@ describe('local seo and ai search photo pages', () => {
     assert.match(flagship, /Transparent pricing/)
   })
 
-  it('hides the sticky bar on the photo pages and records ai-chat licenses', () => {
+  it('hides the sticky bar on the AI photo pages and records ai-chat licenses', () => {
     const sticky = read('components/layout/StickyMobileCta.tsx')
     const log = read('docs/photo-packs/photo-log.csv')
     assert.match(sticky, /'\/services\/ai-chat'/)
-    assert.match(sticky, /'\/services\/local-seo'/)
     assert.match(sticky, /'\/services\/ai-search-optimization'/)
+    assert.match(sticky, /'\/services\/local-seo'/)
+    assert.match(sticky, /data-sticky-hero/)
+    assert.match(sticky, /IntersectionObserver/)
+    assert.match(sticky, /prefers-reduced-motion/)
+    assert.equal(sticky.includes('data-local-seo-hero'), false)
     for (const file of [
       'ai-chat/hero.webp',
       'ai-chat/body-1.webp',

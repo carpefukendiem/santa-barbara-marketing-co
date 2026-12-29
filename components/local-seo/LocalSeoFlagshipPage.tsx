@@ -58,7 +58,7 @@ export function LocalSeoFlagshipPage() {
         ]}
       />
 
-      <section className={styles.hero}>
+      <section className={styles.hero} data-sticky-hero="">
         <div className={styles.ambient} aria-hidden="true">
           <div className={styles.mesh} />
           <div className={styles.dots} />
