@@ -10,7 +10,7 @@ import styles from './ai-stats.module.css'
 
 export function MethodologyBox() {
   return (
-    <section className={styles.section} aria-labelledby="methodology-heading">
+    <section id="methodology" className={styles.section} aria-labelledby="methodology-heading">
       <div className={styles.shell}>
         <div className={styles.methodBox}>
           <h2 id="methodology-heading">{AI_STATS_COPY.methodologyHeading}</h2>

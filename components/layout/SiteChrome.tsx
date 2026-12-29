@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { PublicTags } from '@/components/analytics/PublicTags';
 import { BookCallProvider } from '@/components/booking/BookCallModal';
 import { BundleRoot } from '@/components/a-la-carte/BundleRoot';
-import { PastClientsStrip } from '@/components/sections/PastClientsStrip';
+import { PastClientsGate } from '@/components/layout/PastClientsGate';
 import { DeferredChatWidget } from '@/components/seo/DeferredChatWidget';
 import { SiteTrackers } from '@/components/analytics/SiteTrackers';
 import { sitewideGraph } from '@/lib/schema';
@@ -25,7 +25,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             <SkipLink />
             <Header />
             <main id="main">{children}</main>
-            <PastClientsStrip />
+            <PastClientsGate />
             <FooterGate full={<Footer />} minimal={<Footer minimal />} />
             <StickyMobileCta />
             <SiteTrackers />

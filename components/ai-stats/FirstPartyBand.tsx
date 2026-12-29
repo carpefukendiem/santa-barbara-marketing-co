@@ -31,7 +31,7 @@ export function FirstPartyBand() {
   if (firstPartySampleTooThin) return null
 
   return (
-    <section className={styles.firstParty} aria-labelledby="first-party-heading">
+    <section id="sbmc-data" className={styles.firstParty} aria-labelledby="first-party-heading">
       <div className={styles.shell}>
         <p className={styles.originalLabel}>Original Research</p>
         <h2 id="first-party-heading">{AI_STATS_COPY.firstPartyHeading}</h2>

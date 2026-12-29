@@ -12,12 +12,8 @@ function filledPercent(figure: string): number | null {
 
 export function ChapterStripChart({ stats }: { stats: readonly StatCard[] }) {
   return (
-    <div>
-      <div
-        className={styles.strip}
-        role="img"
-        aria-label="Local discovery channel comparison from verified sources."
-      >
+    <figure className={styles.stripFigure}>
+      <div className={styles.strip}>
         {stats.map((stat) => {
           const percent = filledPercent(stat.figure)
           return (
@@ -32,17 +28,47 @@ export function ChapterStripChart({ stats }: { stats: readonly StatCard[] }) {
                 </div>
               </div>
               <p className={styles.statLabel}>{stat.label}</p>
+              <div className={styles.caption}>
+                <StatSources sources={stat.sources} />
+                {stat.sampleSize ? <p>Sample: {stat.sampleSize}</p> : null}
+                {stat.country ? <p>Country: {stat.country}</p> : null}
+              </div>
             </div>
           )
         })}
       </div>
-      {stats.map((stat) => (
-        <div key={`${stat.id}-cite`} className={styles.caption}>
-          <StatSources sources={stat.sources} />
-          {stat.sampleSize ? <p>Sample: {stat.sampleSize}</p> : null}
-          {stat.country ? <p>Country: {stat.country}</p> : null}
-        </div>
-      ))}
-    </div>
+      <figcaption className={styles.caption}>
+        Local discovery channels, side by side. Each bar is a share of consumers; sources and
+        years are listed under each bar.
+      </figcaption>
+      <details className={styles.chartTable}>
+        <summary>View as table</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Figure</th>
+              <th scope="col">What it measures</th>
+              <th scope="col">Source</th>
+              <th scope="col">Year</th>
+              <th scope="col">Sample</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stats.map((stat) => {
+              const source = stat.sources[0]
+              return (
+                <tr key={`${stat.id}-table`}>
+                  <td>{stat.figure}</td>
+                  <td>{stat.label}</td>
+                  <td>{source?.name}</td>
+                  <td>{source?.year}</td>
+                  <td>{stat.sampleSize}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </details>
+    </figure>
   )
 }

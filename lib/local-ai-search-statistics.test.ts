@@ -8,11 +8,13 @@ import {
   AI_STATS_PATH,
   buildAiStatsDatasetSchema,
   datasetDateModified,
+  firstPartyDisplay,
   firstPartyRows,
   studies,
   topSixStats,
   visibleFaqs,
 } from '@/content/ai-stats/data'
+import { sourceYearSuffix } from '@/components/ai-stats/sourceYear'
 import { faqPageSchema } from '@/lib/schema'
 import sitemap from '@/app/sitemap'
 
@@ -74,8 +76,10 @@ const TOUCHED = [
   'content/ai-stats/data.ts',
   'components/ai-stats/AiStatsPage.tsx',
   'components/ai-stats/AiStatsFaq.tsx',
+  'components/ai-stats/ChapterRail.tsx',
   'components/ai-stats/ChapterStatCards.tsx',
   'components/ai-stats/ChapterStripChart.tsx',
+  'components/ai-stats/HeroWaffle.tsx',
   'components/ai-stats/CtaLink.tsx',
   'components/ai-stats/FirstPartyBand.tsx',
   'components/ai-stats/MethodologyBox.tsx',
@@ -87,7 +91,10 @@ const TOUCHED = [
   'components/ai-stats/SourceLink.tsx',
   'components/ai-stats/StatCardGrid.tsx',
   'components/ai-stats/StatSources.tsx',
+  'components/ai-stats/sourceYear.ts',
   'components/ai-stats/ai-stats.module.css',
+  'components/layout/PastClientsGate.tsx',
+  'components/layout/SiteChrome.tsx',
   'app/sitemap.ts',
   'public/llms.txt',
   'public/llms-full.txt',
@@ -353,5 +360,73 @@ describe('local AI search statistics page', () => {
     assert.match(read('content/ai-stats/data.ts'), /\(2017 study\)/)
     assert.match(read('components/ai-stats/MethodologyBox.tsx'), /methodologyRejectedCount/)
     assert.equal(AI_STATS_PATH, '/local-ai-search-statistics')
+  })
+
+  it('builds the hero waffle from the first-party address finding', () => {
+    const item = firstPartyDisplay.citationAudit[0]
+    assert.ok(item)
+    assert.equal(item.row.figure, '93.4% (85 of 91)')
+    assert.equal(item.pageCases, '4 local client businesses; 91 listing records')
+    assert.equal(item.pageRange, '2026-12-22 to 2026-12-28')
+    assert.equal(item.pageSource, 'Santa Barbara Marketing Co client audits')
+    const waffle = read('components/ai-stats/HeroWaffle.tsx')
+    assert.match(waffle, /firstPartyDisplay\.citationAudit/)
+    assert.match(waffle, /View as table/)
+    assert.match(waffle, /Selected sample; should not be generalized to all local businesses/)
+    const view = read('components/ai-stats/AiStatsPage.tsx')
+    assert.match(view, /HeroWaffle compact/)
+    assert.match(view, /<HeroWaffle \/>/)
+  })
+
+  it('keeps chapter 1 citations with each bar and drops the image role', () => {
+    const chart = read('components/ai-stats/ChapterStripChart.tsx')
+    assert.equal(chart.includes('role="img"'), false)
+    assert.match(chart, /<figure/)
+    assert.match(chart, /<figcaption/)
+    assert.match(chart, /View as table/)
+    assert.match(chart, /<StatSources sources=\{stat\.sources\} \/>/)
+  })
+
+  it('does not repeat a source year that is already in the source name', () => {
+    assert.equal(
+      sourceYearSuffix('BrightLocal, Local Consumer Review Survey 2026', '2026'),
+      '',
+    )
+    assert.equal(
+      sourceYearSuffix(
+        'InsideSales.com / MIT (James Oldroyd), Lead Response Management study',
+        '(2007 study)',
+      ),
+      ', (2007 study)',
+    )
+    assert.equal(
+      sourceYearSuffix(
+        'Google / Think with Google, Find Out How You Stack Up to New Industry Benchmarks for Mobile Page Speed',
+        '(2017 study)',
+      ),
+      ', (2017 study)',
+    )
+    assert.equal(
+      sourceYearSuffix(
+        'Pew Research Center, Google users are less likely to click on links when an AI summary appears in the results',
+        '2025',
+      ),
+      ', 2025',
+    )
+  })
+
+  it('hides the past-clients strip on this route and adds chapter navigation', () => {
+    assert.match(read('components/layout/PastClientsGate.tsx'), /local-ai-search-statistics/)
+    assert.match(read('components/layout/SiteChrome.tsx'), /PastClientsGate/)
+    const view = read('components/ai-stats/AiStatsPage.tsx')
+    assert.match(view, /id="quick-answer"/)
+    assert.match(view, /id="ch-1"/)
+    assert.match(view, /id="faq"/)
+    assert.match(read('components/ai-stats/FirstPartyBand.tsx'), /id="sbmc-data"/)
+    assert.match(read('components/ai-stats/MethodologyBox.tsx'), /id="methodology"/)
+    assert.match(read('components/ai-stats/ChapterRail.tsx'), /On this page/)
+    assert.match(read('components/ai-stats/AiStatsFaq.tsx'), /aria-expanded/)
+    assert.match(read('components/ai-stats/ResponseTimeCallout.tsx'), /calloutLead/)
+    assert.match(read('components/ai-stats/ChapterStatCards.tsx'), /when an AI summary appeared/)
   })
 })

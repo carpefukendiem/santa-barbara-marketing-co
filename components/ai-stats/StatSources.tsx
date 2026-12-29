@@ -1,5 +1,6 @@
 import type { SourceLink as SourceLinkData } from '@/content/ai-stats/data'
 import { SourceLink } from './SourceLink'
+import { sourceYearSuffix } from './sourceYear'
 import styles from './ai-stats.module.css'
 
 export function StatSources({ sources }: { sources: readonly SourceLinkData[] }) {
@@ -9,7 +10,7 @@ export function StatSources({ sources }: { sources: readonly SourceLinkData[] })
         <span key={`${source.originUrl}-${index}`}>
           {index > 0 ? '; ' : null}
           <SourceLink href={source.originUrl}>{source.name}</SourceLink>
-          {`, ${source.year}`}
+          {sourceYearSuffix(source.name, source.year)}
         </span>
       ))}
     </p>
