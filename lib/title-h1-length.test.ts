@@ -158,9 +158,9 @@ describe('public title and H1 length ceiling', () => {
       if (study.slug === 'gizzmovest') continue
       assertLen(
         `/work/${study.slug} title`,
-        renderedTitle(`${study.client} | Work`),
+        renderedTitle(study.seoTitle ?? `${study.client} | Work`),
       )
-      assertLen(`/work/${study.slug} H1`, study.client)
+      assertLen(`/work/${study.slug} H1`, study.h1 ?? study.client)
     }
   })
 

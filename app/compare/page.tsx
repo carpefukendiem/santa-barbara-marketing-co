@@ -18,9 +18,9 @@ import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 const path = '/compare'
-const title = 'SBMC vs Agencies vs DIY Website Builders'
+const title = 'SBMC vs Agencies vs DIY Website Builders Compared'
 const description =
-  'Santa Barbara marketing agency comparison: The Local Lead Plan at $297/mo versus typical agency retainers and DIY builders such as Wix, Squarespace, and GoDaddy. White-glove a la carte options included.'
+  'Compare Santa Barbara Marketing Co with typical agencies and DIY website builders. The Local Lead Plan is $297/mo, white-glove and done for you. See how.'
 
 export const metadata: Metadata = buildMetadata({
   title,

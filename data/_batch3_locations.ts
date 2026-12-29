@@ -133,9 +133,9 @@ export const batch3Locations: Location[] = [
     city: 'Lompoc',
     pageType: 'seo',
     sketch: 'lompoc',
-    metaTitle: 'Lompoc SEO Agency',
+    metaTitle: 'Lompoc SEO Agency for Old Town and Vandenberg',
     metaDescription:
-      'Lompoc SEO for Old Town, H Street, and Vandenberg-area businesses. Map Pack, service pages, and a listing that matches the shop. Book a call.',
+      'Lompoc SEO for Old Town, H Street, and Vandenberg-area businesses. Map Pack visibility, service pages, and a listing that matches the shop. Book a call.',
     h1: 'Lompoc SEO for Old Town, H Street, and Vandenberg',
     answerFirst:
       'Lompoc SEO at Santa Barbara Marketing Co. is local search for businesses in Lompoc: the Google Business Profile, service pages, and the calls those pages should produce. The Local Lead Plan is $297/mo or $2,970/yr. The primary Santa Barbara SEO offer stays on the Santa Barbara SEO page. This page is Lompoc only.',
@@ -371,9 +371,9 @@ export const batch3Locations: Location[] = [
     pageType: 'advertising',
     sketch: 'ads',
     workSlugs: ['101-jiu-jitsu-kickboxing'],
-    metaTitle: 'Santa Barbara Advertising Agency',
+    metaTitle: 'Santa Barbara Advertising Agency for Google Ads, Meta',
     metaDescription:
-      'Santa Barbara advertising agency for Google Ads and social ads. Google Ads management is $150/mo plus ad spend. Social ads are $200/mo plus ad spend, with custom graphics included.',
+      'Santa Barbara advertising agency for Google Ads and social ads. Google Ads management is $150/mo and social ads are $200/mo, each plus the ad spend.',
     h1: 'Santa Barbara advertising agency for Google Ads and Meta.',
     answerFirst:
       'This is the paid advertising page: Google Ads management at $150/mo plus the budget you pay Google, and social ads at $200/mo plus the budget you pay Meta, with custom graphics included. The Santa Barbara marketing agency page is the broader offer (website, local SEO, and follow-up). Book a call at (805) 307-7600.',

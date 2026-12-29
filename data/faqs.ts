@@ -48,7 +48,7 @@ export const faqs: FaqItem[] = [
     category: 'getting-started',
     question: 'What happens on the 20-minute call?',
     answer:
-      'We look at your current visibility before we talk, then spend about thirty minutes on where you show up today, what nearby competitors are doing, and what we would fix first. If it makes sense to work together, we send a proposal. If not, you leave with the list.',
+      'We look at your current visibility before we talk, then spend about twenty minutes on where you show up today, what nearby competitors are doing, and what we would fix first. If it makes sense to work together, we send a proposal. If not, you leave with the list.',
   },
   {
     category: 'getting-started',

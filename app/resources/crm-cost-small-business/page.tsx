@@ -15,7 +15,7 @@ const path = '/resources/crm-cost-small-business'
 export const metadata = buildMetadata({
   title: 'CRM Cost for Small Business',
   description:
-    'How much does a CRM cost for small business, small business CRM pricing, and CRM for contractors cost: stacked tools versus a full CRM in The Local Lead Plan at $297/mo.',
+    'How much does a CRM cost for a small business? Compare stacked tools with the full CRM included in The Local Lead Plan at $297/mo from SBMC. Read the guide.',
   path,
   image: heroes.guideCrmCost.src,
   imageWidth: heroes.guideCrmCost.width,
@@ -143,7 +143,7 @@ export default function CrmCostSmallBusinessPage() {
                 body: 'Calls, forms, and Google messages have to land in one board. A CRM that only stores website forms still leaks the phone.',
               },
               {
-                title: 'The Local Lead Plan',
+                title: 'The Local Lead Plan: Website, Local SEO, and CRM',
                 body: `$${pricingPlan.monthlyAmount}/mo or $${pricingPlan.annualAmount}/yr includes a full CRM with the site and follow-up. See /local-lead-plan and /pricing.`,
               },
             ]}

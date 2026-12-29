@@ -14,7 +14,7 @@ const path = '/resources/website-redesign-without-losing-seo'
 export const metadata = buildMetadata({
   title: 'Redesign Website Without Losing SEO',
   description:
-    'How to redesign a website without losing SEO: migration checklist, 301 redirects, and URL mapping. References the GizzMoVest Next.js migration.',
+    'How to redesign a website without losing SEO: a migration checklist, 301 redirects, and URL mapping, with notes from the GizzMoVest Next.js migration.',
   path,
   image: heroes.guideWebsiteRedesignSeo.src,
   imageWidth: heroes.guideWebsiteRedesignSeo.width,

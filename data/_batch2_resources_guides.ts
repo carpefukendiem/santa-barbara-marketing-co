@@ -7,7 +7,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'SEO vs Google Ads for Santa Barbara Businesses',
     metaTitle: 'SEO vs Google Ads: Which Should You Buy First?',
     metaDescription:
-      'SEO versus Google Ads for Santa Barbara County businesses. What each channel buys, when to start with Maps and organic, when paid search is the honest first move.',
+      'SEO versus Google Ads for Santa Barbara County businesses. What each channel buys, when to start with Maps and organic, and when paid search fits.',
     category: 'strategy',
     excerpt:
       'A straight comparison of local SEO and Google Ads for 805 businesses: speed, cost shape, Map Pack versus paid search, and when running both makes sense.',
@@ -242,7 +242,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Local Services Ads vs Google Ads for Trades',
     metaTitle: 'Local Services Ads vs Google Ads',
     metaDescription:
-      'Local Services Ads versus Google Ads for California trades. Google Guaranteed screening, lead fees versus clicks, and which fit plumbers, HVAC, and contractors in the 805.',
+      'Local Services Ads versus Google Ads for California trades. Google Guaranteed screening, lead fees versus clicks, and which fits plumbers and HVAC.',
     category: 'ads',
     excerpt:
       'A practical comparison of Google Local Services Ads and standard Google Ads for home-service businesses: screening, pricing model, coverage, and when to run both.',
@@ -476,7 +476,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Facebook Ads vs Google Ads for Local Business',
     metaTitle: 'Facebook Ads vs Google Ads for Local Business',
     metaDescription:
-      'Meta (Facebook and Instagram) ads versus Google Ads for Santa Barbara County businesses. Intent versus interruption, and which channel fits retail, restaurants, and services.',
+      'Meta ads versus Google Ads for Santa Barbara County businesses. Intent versus interruption, and which channel fits retail, restaurants, and services.',
     category: 'ads',
     excerpt:
       'How Meta ads and Google Ads differ for 805 businesses: search intent versus social discovery, creative needs, tracking, and when each channel deserves budget.',
@@ -1204,7 +1204,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Bilingual Marketing Guide for the Central Coast',
     metaTitle: 'Bilingual Marketing on the Central Coast',
     metaDescription:
-      'Practical bilingual marketing for Central Coast businesses: Spanish web pages, Google Business Profile, ads, and staffing limits. No invented census percentages.',
+      'Practical bilingual marketing for Central Coast businesses: Spanish web pages, Google Business Profile, ads, and the staffing limits to plan around.',
     category: 'strategy',
     excerpt:
       'How Santa Barbara County and nearby Central Coast businesses add Spanish-language marketing without fake stats or machine-translated liability.',
@@ -1466,7 +1466,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Marketing a Restaurant in Santa Barbara',
     metaTitle: 'Restaurant Marketing Guide for SB Kitchens',
     metaDescription:
-      'Restaurant marketing in Santa Barbara: Google Maps, menus, seasonality, tourist versus local demand, ads, and reviews. Practical playbook for South Coast kitchens.',
+      'Restaurant marketing in Santa Barbara: Google Maps, menus, seasonality, tourist versus local demand, ads, and reviews. A playbook for local kitchens.',
     category: 'strategy',
     excerpt:
       'A working playbook for Santa Barbara restaurants: Maps, menus, seasonal demand, paid channels, and proof that fills seats without gimmicks.',
@@ -1729,7 +1729,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Winery and Wine Club Marketing on the Central Coast',
     metaTitle: 'Winery and Wine Club Marketing Guide',
     metaDescription:
-      'Wine club and tasting room marketing for Santa Barbara County and Santa Ynez Valley wineries: DTC email, Maps, events, and high-level compliance notes. Not legal advice.',
+      'Wine club and tasting room marketing for Santa Barbara County and Santa Ynez Valley wineries: DTC email, Maps, events, and compliance notes. Read the guide.',
     category: 'strategy',
     excerpt:
       'A practical DTC playbook for wineries: tasting room discovery, wine club retention, email and SMS, and high-level California advertising caution. Not legal advice.',
@@ -1992,7 +1992,7 @@ export const batch2ResourcesGuides: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'Contractor License Advertising Rules in California',
     metaTitle: 'CSLB License Number Advertising Rules',
     metaDescription:
-      'California contractor advertising basics: CSLB license numbers under B&P Code 7030.5, websites, trucks, and ads. Link to CSLB. Not legal advice.',
+      'California contractor advertising basics: CSLB license numbers under B&P Code 7030.5 on websites, trucks, and ads. Links to CSLB. Not legal advice.',
     category: 'strategy',
     excerpt:
       'What California contractors need to know about putting a CSLB license number on ads, sites, and trucks, with links to official sources. Not legal advice.',

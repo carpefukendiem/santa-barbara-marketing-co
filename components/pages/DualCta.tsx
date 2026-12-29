@@ -6,24 +6,32 @@ export function DualCta({
   tone = 'light',
   primaryLabel,
   secondaryLabel,
+  primaryHref,
+  secondaryHref,
+  showSecondary = true,
 }: {
   className?: string
   tone?: 'light' | 'dark'
   primaryLabel?: string
   secondaryLabel?: string
+  primaryHref?: string
+  secondaryHref?: string
+  showSecondary?: boolean
 }) {
   return (
     <div className={className ?? 'flex flex-col items-start gap-4 sm:flex-row sm:items-center'}>
-      <Button href={standardPrimaryCta.href}>
+      <Button href={primaryHref ?? standardPrimaryCta.href}>
         {primaryLabel ?? standardPrimaryCta.label}
       </Button>
-      <Button
-        variant="ghost"
-        tone={tone === 'dark' ? 'dark' : 'light'}
-        href={standardSecondaryCta.href}
-      >
-        {secondaryLabel ?? standardSecondaryCta.label}
-      </Button>
+      {showSecondary ? (
+        <Button
+          variant="ghost"
+          tone={tone === 'dark' ? 'dark' : 'light'}
+          href={secondaryHref ?? standardSecondaryCta.href}
+        >
+          {secondaryLabel ?? standardSecondaryCta.label}
+        </Button>
+      ) : null}
     </div>
   )
 }

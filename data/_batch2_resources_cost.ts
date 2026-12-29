@@ -410,7 +410,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'What Facebook and Meta Ads Cost for Local Businesses',
     metaTitle: 'Facebook Ads Cost for Local Business',
     metaDescription:
-      'Planning ranges for Facebook and Instagram ads for local businesses: media, management, and creative. Market patterns labeled as not SBMC fees.',
+      'Planning ranges for Facebook and Instagram ads for local businesses: media, management, and creative costs. Market patterns, labeled as not SBMC fees.',
     category: 'ads',
     excerpt:
       'What local businesses commonly budget for Meta ads in 2026: media floors, management bands, and creative costs. Planning ranges, not our fee schedule.',
@@ -1009,7 +1009,7 @@ export const batch2ResourcesCost: Array<Resource & { faqs: FaqItem[] }> = [
     title: 'The Cost of a Missed Call (Use Your Own Numbers)',
     metaTitle: 'Cost of a Missed Call for Small Business',
     metaDescription:
-      'A practical worksheet for the cost of a missed call. Plug in your own job value, answer rate, and close rate. No invented industry percentages.',
+      'A practical worksheet for the cost of a missed call. Plug in your own job value, answer rate, and close rate. No invented industry percentages here.',
     category: 'ai',
     excerpt:
       'Run the math on missed calls with your own figures: job value, contacts, close rate, and recovery. Ties directly to missed-call text back and AI receptionist options.',

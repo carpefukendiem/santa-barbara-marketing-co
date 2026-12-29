@@ -189,9 +189,9 @@ export const batch5Locations: Location[] = [
     pageType: 'web-design',
     sketch: 'lompoc',
     workSlugs: ['mastercraft-motors'],
-    metaTitle: 'Lompoc Web Design',
+    metaTitle: 'Lompoc Web Design for Old Town and Vandenberg',
     metaDescription:
-      'Lompoc web design for Old Town, H Street, and Vandenberg-area businesses. Phone-first sites that say Lompoc. Book a call.',
+      'Lompoc web design for Old Town, H Street, and Vandenberg-area businesses. Phone-first sites that say Lompoc and make it easy to call. Book a call.',
     h1: 'Lompoc web design',
     dateModified: '2026-12-22',
     heroLede:
@@ -269,9 +269,9 @@ export const batch5Locations: Location[] = [
     pageType: 'web-design',
     sketch: 'slo',
     workSlugs: ['gizzmovest', 'cushion-foamz'],
-    metaTitle: 'San Luis Obispo Web Design',
+    metaTitle: 'San Luis Obispo Web Design for SLO County Business',
     metaDescription:
-      'San Luis Obispo web design from a Santa Barbara agency. Separate county, honest radius, phone-first sites. Book a call.',
+      'San Luis Obispo web design from a Santa Barbara agency. A separate county, an honest radius, and phone-first sites built for local calls. Book a call.',
     h1: 'San Luis Obispo web design',
     dateModified: '2026-12-22',
     heroLede:
@@ -348,9 +348,9 @@ export const batch5Locations: Location[] = [
     pageType: 'overview',
     sketch: 'slo',
     workSlugs: ['gizzmovest', 'freds-upholstery'],
-    metaTitle: 'San Luis Obispo Digital Marketing',
+    metaTitle: 'San Luis Obispo Digital Marketing for SLO County',
     metaDescription:
-      'San Luis Obispo digital marketing from Santa Barbara: websites, local SEO, and Google Ads for SLO County businesses. Book a call.',
+      'San Luis Obispo digital marketing from Santa Barbara Marketing Co: websites, local SEO, and Google Ads for SLO County businesses. Book a call today.',
     h1: 'San Luis Obispo digital marketing',
     dateModified: '2026-12-22',
     heroLede:

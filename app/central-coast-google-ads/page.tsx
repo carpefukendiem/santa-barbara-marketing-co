@@ -12,9 +12,9 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/central-coast-google-ads'
 
 export const metadata = buildMetadata({
-  title: 'Central Coast Google Ads Agency',
+  title: 'Central Coast Google Ads Agency and PPC Management',
   description:
-    'Central Coast Google Ads and AdWords management from Santa Barbara. $150/mo plus ad spend. $300/mo minimum budget, $500+ for competitive trades.',
+    'Central Coast Google Ads and AdWords management from Santa Barbara. $150/mo plus ad spend, with a $300/mo minimum ad budget. Get started with SBMC.',
   path,
   image: heroes.centralCoastGoogleAds.src,
   imageWidth: heroes.centralCoastGoogleAds.width,
@@ -52,7 +52,7 @@ export default function CentralCoastGoogleAdsPage() {
   return (
     <MoneyPage
       path={path}
-      title="Central Coast Google Ads Agency"
+      title="Central Coast Google Ads Agency and PPC Management"
       description="Central Coast Google Ads management from Santa Barbara."
       h1="Central Coast Google Ads and AdWords management"
       accent="Ads"

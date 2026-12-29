@@ -93,7 +93,7 @@ export function CitationTimeline() {
     {
       day: 'Days 1 to 90',
       title: 'Audit and submissions',
-      body: 'Existing listings and duplicates get cleaned. Optimized submissions go out across the Big 4 plus 25 to 40 directories.',
+      body: 'Existing listings and duplicates get cleaned. Optimized submissions go out across the Big 4 plus 40+ directories.',
     },
     {
       day: 'Day 90',

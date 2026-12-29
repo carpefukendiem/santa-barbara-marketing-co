@@ -862,7 +862,7 @@ export const services: Service[] = [
       'Content and campaigns that build your brand and community.',
     metaTitle: 'Social Media Marketing in Santa Barbara County',
     metaDescription:
-      'Social media for Santa Barbara businesses that need community and content, not a posting treadmill. Instagram, campaigns, and honest scope. Book a 20-Minute Call.',
+      'Social media for Santa Barbara businesses that need community and content, not a posting treadmill. Instagram, campaigns, and honest scope. Get started.',
     h1: 'Social media marketing that matches how the 805 uses it.',
     eyebrow: 'Convert & Grow',
     heroLede:

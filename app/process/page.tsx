@@ -23,7 +23,7 @@ import { formatPhone, formatUsd } from '@/lib/utils';
 export const metadata = buildMetadata({
   title: 'Our Process: Live in 30 Days',
   description:
-    'How Santa Barbara Marketing Co launches a Local Lead Plan site in 30 days counted from logins, photos and content. Week-by-week timeline for Santa Barbara County businesses.',
+    'How Santa Barbara Marketing Co launches a Local Lead Plan site in 30 days, counted from logins, photos, and content. See the week-by-week timeline.',
   path: '/process',
 });
 

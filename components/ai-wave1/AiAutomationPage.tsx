@@ -70,10 +70,11 @@ export function AiAutomationPage() {
           <div className={styles.answerBox}>
             <p className={styles.answerLabel}>Direct answer</p>
             <p className={styles.answerText}>
-              An AI automation agency builds the practical jobs: recover a missed
-              call, reply while the lead is still warm, log the thread in Our
-              CRM, and hand exceptions to a person. This page is the
-              done-for-you service. There is no public price list here.
+              Santa Barbara Marketing Co (SBMC) is a done-for-you AI automation
+              agency. We build the practical jobs: recover a missed call, reply
+              while the lead is still warm, log the thread in our CRM, and hand
+              exceptions to a person. Every build is white-glove and scoped on a
+              discovery call.
             </p>
           </div>
         </div>
@@ -120,7 +121,7 @@ export function AiAutomationPage() {
             <article className={styles.card}>
               <h3 className={styles.h3}>CRM follow-up</h3>
               <p>
-                The thread, the owner, and the next step live in Our CRM, not
+                The thread, the owner, and the next step live in our CRM, not
                 in a personal phone.
               </p>
             </article>

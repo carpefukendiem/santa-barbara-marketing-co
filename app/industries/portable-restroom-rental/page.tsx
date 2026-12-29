@@ -10,9 +10,9 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/industries/portable-restroom-rental'
 
 export const metadata = buildMetadata({
-  title: 'Portable Restroom Rental Marketing',
+  title: 'Portable Restroom Rental Marketing, Santa Ynez Valley',
   description:
-    'Portable toilet rental marketing and portable restroom rental marketing for Santa Ynez Valley operators. Proof: Mission Sanitation website, chat-to-SMS, citations, and Voice AI.',
+    'Portable restroom rental marketing for Santa Ynez Valley operators, with proof from the Mission Sanitation website, chat-to-SMS alerts, and citations.',
   path,
   image: heroes.industriesPortableRestroomRental.src,
   imageWidth: heroes.industriesPortableRestroomRental.width,
@@ -51,7 +51,7 @@ export default function PortableRestroomRentalIndustryPage() {
   return (
     <MoneyPage
       path={path}
-      title="Portable Restroom Rental Marketing"
+      title="Portable Restroom Rental Marketing, Santa Ynez Valley"
       description="Portable toilet and restroom rental marketing with website, chat-to-SMS, and citations."
       h1="Portable restroom rental marketing"
       accent="marketing"

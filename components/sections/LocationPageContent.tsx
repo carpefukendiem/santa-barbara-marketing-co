@@ -376,7 +376,7 @@ export function LocationPageContent({ slug }: { slug: string }) {
             <div className="mt-12">
               <MarketSketch
                 variant={location.sketch}
-                caption={`How ${placeLabel} breaks apart for this offer. The office is still 10 E Yanonali St, Santa Barbara.`}
+                caption={`How ${placeLabel} breaks apart for this offer. The office is still 10 E Yanonali St Ste 150, Santa Barbara, CA 93101.`}
               />
             </div>
           ) : null}

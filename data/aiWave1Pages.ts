@@ -169,44 +169,44 @@ function serviceSchema(input: {
 }
 
 export const aiAutomationMeta = {
-  title: 'Done-for-You AI Automation Agency for Teams',
+  title: 'Done-for-You AI Automation Agency for Local Business',
   description:
-    'Done-for-you AI automation for local teams: missed-call recovery, faster replies, and CRM follow-up. Schedule a call for custom-scoped discovery.',
+    'Done-for-you AI automation from Santa Barbara Marketing Co: missed-call recovery, faster replies, and CRM follow-up. Schedule a call for a scoped discovery.',
   h1: 'AI automation agency: done-for-you business systems.',
 } as const
 
 export const aiReceptionistMeta = {
-  title: 'AI Receptionist: Voice Agent for 24/7 Calls',
+  title: 'AI Receptionist for Small Business: 24/7 Voice Agent',
   description:
-    'AI receptionist for small business phones. A 24/7 AI voice agent answers, qualifies, and books, then hands off to a person. Schedule a call to scope it.',
+    'AI receptionist from Santa Barbara Marketing Co. A 24/7 AI voice agent answers, qualifies, and books calls, then hands exceptions to a person. Call us.',
   h1: 'AI receptionist for small business, with a 24/7 voice agent.',
 } as const
 
 export const aiWorkflowMeta = {
-  title: 'AI Workflow Automation Across CRM Follow-Up',
+  title: 'AI Workflow Automation for CRM Follow-Up and Booking',
   description:
-    'AI workflow automation that logs leads in Our CRM, follows up by SMS or email, books the calendar, and asks for a review. Schedule a call to map yours.',
+    'AI workflow automation from Santa Barbara Marketing Co logs leads in our CRM, follows up by SMS or email, books the calendar, and asks for a review. Call us.',
   h1: 'AI workflow automation for CRM follow-up that actually runs.',
 } as const
 
 export const aiAgentsMeta = {
-  title: 'Custom AI Sales and Customer Support Agents',
+  title: 'Custom AI Agents for Business Sales, Support, Booking',
   description:
-    'Custom AI agents for business: sales qualifier, support desk, appointment coordinator, and internal ops assistant. Schedule a call to scope the first role.',
+    'Custom AI agents for business from Santa Barbara Marketing Co: sales qualifier, support desk, appointment coordinator, and ops assistant. Schedule a call.',
   h1: 'Custom AI agents for business sales, support, and booking.',
 } as const
 
 export const aiConsultingMeta = {
-  title: 'AI Consulting and Readiness Audit for Teams',
+  title: 'AI Consulting for Small Business: AI Readiness Audit',
   description:
-    'AI consulting for small business: a readiness audit, a 30-60-90 day plan, and strategy that ships. Schedule a call for a custom-scoped discovery conversation.',
+    'AI consulting for small business from Santa Barbara Marketing Co: a readiness audit, a 30-60-90 day plan, and strategy that ships. Schedule a call to scope.',
   h1: 'AI consulting for small business: audit, then a 90-day plan.',
 } as const
 
 export const santaBarbaraAiMeta = {
-  title: 'Santa Barbara AI Automation Agency Services',
+  title: 'Santa Barbara AI Automation Agency for Local Business',
   description:
-    'AI automation agency Santa Barbara operators can call. Local consulting for home services, hospitality, clinics, legal, and real estate. Schedule a call.',
+    'Santa Barbara AI automation agency for local shops. Santa Barbara Marketing Co builds done-for-you AI for phones, bookings, and follow-up. Schedule a call.',
   h1: 'AI automation agency Santa Barbara: consulting that ships.',
 } as const
 
@@ -287,13 +287,13 @@ export const aiAutomationFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'Do we have to replace our current tools?',
     answer:
-      'Usually no. We work inside the phones, calendar, inbox, and CRM you already run, plus Our CRM when that is the system of record.',
+      'Usually no. Santa Barbara Marketing Co works inside the phones, calendar, inbox, and CRM you already run, plus our CRM when that is the system of record.',
   },
   {
     category: 'working-together',
     question: 'How do we start?',
     answer:
-      'Schedule a call. We look at where hours and leads leak, then send a written scope. There is no public price list on this page because every shop is different.',
+      'Schedule a call. Santa Barbara Marketing Co looks at where hours and leads leak, then sends a written scope built around your shop.',
   },
 ]
 
@@ -302,7 +302,7 @@ export const aiReceptionistFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'What is an AI receptionist for a small business?',
     answer:
-      'It is a 24/7 AI answering service that picks up when staff cannot, gathers the basics, and books or escalates. It is a voice agent with rules, not a personality that pretends to run the shop.',
+      'It is a 24/7 AI answering service that picks up when staff cannot, gathers the basics, and books or escalates. Santa Barbara Marketing Co sets it up as a voice agent with rules, not a personality that pretends to run the shop.',
   },
   {
     category: 'working-together',
@@ -314,7 +314,7 @@ export const aiReceptionistFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'Can it recover a missed call when the line is busy?',
     answer:
-      'Yes. The simulator on this page shows a busy-line path: the caller is answered or texted back, the thread lands in Our CRM, and a person follows up.',
+      'Yes. The simulator on this page shows a busy-line path: the caller is answered or texted back, the thread lands in our CRM, and a person follows up.',
   },
   {
     category: 'working-together',
@@ -335,7 +335,7 @@ export const aiWorkflowFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'What is AI workflow automation?',
     answer:
-      'It is a trigger-to-action path: a web lead arrives, Our CRM logs it, SMS or email follows up, the calendar books, and a review request goes out after the job. AI helps classify and draft. Rules stay visible.',
+      'It is a trigger-to-action path: a web lead arrives, our CRM logs it, SMS or email follows up, the calendar books, and a review request goes out after the job. AI helps classify and draft. Rules stay visible.',
   },
   {
     category: 'working-together',
@@ -359,7 +359,7 @@ export const aiWorkflowFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'How do we scope the build?',
     answer:
-      'Schedule a call. We map the current trigger, the owner of each step, and the handoff. Then we send a written plan.',
+      'Schedule a call. Santa Barbara Marketing Co maps the current trigger, the owner of each step, and the handoff. Then we send a written plan.',
   },
 ]
 
@@ -368,7 +368,7 @@ export const aiAgentsFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'What are custom AI agents for business?',
     answer:
-      'They are role-scoped assistants: an AI sales agent that qualifies inbound interest, an AI customer support agent that answers approved questions, an appointment coordinator, and an internal ops assistant trained on your SOPs.',
+      'They are role-scoped assistants that Santa Barbara Marketing Co builds for one job each: an AI sales agent that qualifies inbound interest, an AI customer support agent that answers approved questions, an appointment coordinator, and an internal ops assistant trained on your SOPs.',
   },
   {
     category: 'working-together',
@@ -401,7 +401,7 @@ export const aiConsultingFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'What is AI consulting for a small business?',
     answer:
-      'It is a readiness audit and a strategy: where hours leak, which data and tools you already have, and which workflow is safe to automate first. The output is a plan, not a software demo.',
+      'It is a readiness audit and a strategy from Santa Barbara Marketing Co: where hours leak, which data and tools you already have, and which workflow is safe to automate first. The output is a plan, not a software demo.',
   },
   {
     category: 'working-together',
@@ -440,7 +440,7 @@ export const santaBarbaraAiFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'Do you offer AI consulting in Santa Barbara?',
     answer:
-      'Yes. AI consulting Santa Barbara teams use starts with a discovery call: phones, forms, calendars, and the CRM. Then we write a local plan, not a generic software tour.',
+      'Yes. Santa Barbara Marketing Co starts with a discovery call about your phones, forms, calendars, and CRM. Then we write a local plan, not a generic software tour.',
   },
   {
     category: 'working-together',
@@ -600,7 +600,7 @@ export const agentRoles: ReadonlyArray<{
       'Invents a price you did not publish.',
       'Promises a start date the calendar cannot support.',
     ],
-    handoff: 'A qualified brief lands in Our CRM for the owner or estimator.',
+    handoff: 'A qualified brief lands in our CRM for the owner or estimator.',
   },
   {
     id: 'support',
@@ -630,7 +630,7 @@ export const agentRoles: ReadonlyArray<{
       'Double-books a provider.',
       'Moves a same-day emergency without a human.',
     ],
-    handoff: 'The calendar and Our CRM stay in sync. Exceptions ping the coordinator.',
+    handoff: 'The calendar and our CRM stay in sync. Exceptions ping the coordinator.',
   },
   {
     id: 'ops',

@@ -223,7 +223,7 @@ export const aiImplementationFaqs: FaqItem[] = [
     category: 'working-together',
     question: 'Do I need new software?',
     answer:
-      'Usually no. We work inside the phones, calendar, inbox, and CRM you already run, plus Our CRM when that is the system of record. Nothing asks your team to switch software just to get a missed call answered.',
+      'Usually no. Santa Barbara Marketing Co works inside the phones, calendar, inbox, and CRM you already run, plus our CRM when that is the system of record. Nothing asks your team to switch software just to get a missed call answered.',
   },
   {
     category: 'working-together',

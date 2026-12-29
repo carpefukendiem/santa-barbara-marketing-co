@@ -10,7 +10,7 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/services/ai-chat'
 
 export const metadata = buildMetadata({
-  title: 'Website Chat for Small Business',
+  title: 'Website Chat for Small Business: AI Chat That Texts',
   description:
     'AI chat for website visitors from Santa Barbara Marketing Co. White-glove setup and instant SMS lead alerts to the owner. See Mission Sanitation in action.',
   path,
@@ -43,7 +43,7 @@ const faqs = [
   {
     question: 'How do we start?',
     answer:
-      'Get started or schedule a call. Bring the website, the questions customers already ask, and the phone that should receive the SMS. Office: 10 E Yanonali St Ste 150, Santa Barbara, CA 93101. Phone (805) 307-7600.',
+      'Schedule a call. Bring the website, the questions customers already ask, and the phone that should receive the SMS. Office: 10 E Yanonali St Ste 150, Santa Barbara, CA 93101. Phone (805) 307-7600.',
   },
 ]
 
@@ -51,7 +51,7 @@ export default function AiChatPage() {
   return (
     <MoneyPage
       path={path}
-      title="Website Chat for Small Business"
+      title="Website Chat for Small Business: AI Chat That Texts"
       description="White-glove AI chat for website visitors, with instant SMS lead routing."
       h1="Website chat for small business"
       accent="chat"
@@ -72,6 +72,10 @@ export default function AiChatPage() {
       serviceName="Website chat and Chat AI"
       serviceType="AI chat for website lead capture"
       faqs={faqs}
+      primaryCta={{ href: '/book-a-call', label: 'Schedule a call' }}
+      secondaryCta={null}
+      ctaSubline="Schedule a call and we will scope website chat for your shop."
+      ctaLabel="Schedule a call"
     >
       <Section bg="white">
         <Reveal>
@@ -155,7 +159,6 @@ export default function AiChatPage() {
           <RelatedLinks
             links={[
               { href: '/services', label: 'All services' },
-              { href: '/get-started', label: 'Get started' },
               { href: '/book-a-call', label: 'Schedule a call' },
               {
                 href: '/industries/portable-restroom-rental',

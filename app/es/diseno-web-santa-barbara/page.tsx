@@ -18,9 +18,9 @@ import { buildMetadata, languageAlternates } from '@/lib/seo'
 const path = '/es/diseno-web-santa-barbara'
 
 export const metadata = buildMetadata({
-  title: 'Diseño web en Santa Barbara',
+  title: 'Diseño Web en Santa Barbara para Negocios Locales',
   description:
-    'Diseño web en Santa Barbara y la Costa Central: sitios claros para el teléfono, con llamada, cotización y contactos en nuestro CRM. The Local Lead Plan es $297/mes o $2,970/año.',
+    'Diseño web en Santa Barbara y la Costa Central: sitios claros para el teléfono, con llamada, cotización y contactos en nuestro CRM. Plan desde $297/mes.',
   path,
   image: heroes.esDisenoWeb.src,
   imageWidth: heroes.esDisenoWeb.width,
@@ -33,7 +33,7 @@ export default function SpanishWebDesignPage() {
   return (
     <MoneyPage
       path={path}
-      title="Diseño web en Santa Barbara"
+      title="Diseño Web en Santa Barbara para Negocios Locales"
       description="Diseño web en Santa Barbara y la Costa Central para negocios locales."
       h1="Diseño web en Santa Barbara"
       accent="Santa Barbara"

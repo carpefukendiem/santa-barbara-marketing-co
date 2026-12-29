@@ -8,9 +8,9 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Accessibility',
+  title: 'Accessibility Statement for the SBMC Website Pages',
   description:
-    'Santa Barbara Marketing Co. aims for WCAG 2.1 AA. How to report an accessibility issue, and our commitment to usable pages. Starter statement.',
+    'Santa Barbara Marketing Co aims for WCAG 2.1 AA. Learn how to report an accessibility issue on sbmc.io and read our commitment to usable, accessible pages.',
   path: '/accessibility',
 });
 

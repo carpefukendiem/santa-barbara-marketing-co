@@ -171,9 +171,9 @@ export const batch8Locations: Location[] = [
     pageType: 'seo',
     sketch: 'maps',
     workSlugs: ['101-jiu-jitsu-kickboxing', 'mastercraft-motors'],
-    metaTitle: 'Ventura SEO Company',
+    metaTitle: 'Ventura SEO Company for Map Pack and Organic Search',
     metaDescription:
-      'Ventura SEO company for Midtown, the Pier, the Harbor, and the East End. Map Pack and organic work aimed at Ventura, not a borrowed Santa Barbara pin. Get started.',
+      'Ventura SEO company for Midtown, the Pier, the Harbor, and the East End. Map Pack and organic work aimed at Ventura, not a borrowed Santa Barbara pin.',
     h1: 'Ventura SEO company',
     dateModified: '2026-12-25',
     heroLede:
@@ -323,9 +323,9 @@ export const batch8Locations: Location[] = [
     pageType: 'web-design',
     sketch: 'website',
     workSlugs: ['freds-upholstery', 'gizzmovest'],
-    metaTitle: 'Ventura Web Design',
+    metaTitle: 'Ventura Web Design for Midtown, Pier, and Harbor',
     metaDescription:
-      'Ventura web design for Midtown, the Pier, the Harbor, and the East End. Phone-first sites that say Ventura and earn the call. Get started.',
+      'Ventura web design for Midtown, the Pier, the Harbor, and the East End. Phone-first sites that say Ventura and earn the call. Get started with SBMC today.',
     h1: 'Ventura web design',
     dateModified: '2026-12-25',
     heroLede:
@@ -432,9 +432,9 @@ export const batch8Locations: Location[] = [
     pageType: 'overview',
     sketch: 'valley',
     workSlugs: ['montecito-electric', 'freds-upholstery'],
-    metaTitle: 'Ojai Digital Marketing',
+    metaTitle: 'Ojai Digital Marketing for Hospitality and Trades',
     metaDescription:
-      'Ojai digital marketing for the Arcade, boutique hospitality, wellness, and local trades. Websites, local SEO, and follow-up. Get started.',
+      'Ojai digital marketing for the Arcade, boutique hospitality, wellness, and local trades. Websites, local SEO, and follow-up from a local team. Get started.',
     h1: 'Ojai digital marketing',
     dateModified: '2026-12-25',
     heroLede:
@@ -596,9 +596,9 @@ export const batch8Locations: Location[] = [
     pageType: 'overview',
     sketch: 'winery',
     workSlugs: ['mission-sanitation', 'gizzmovest'],
-    metaTitle: 'Paso Robles Digital Marketing',
+    metaTitle: 'Paso Robles Digital Marketing for Wineries and Trades',
     metaDescription:
-      'Paso Robles digital marketing for Highway 46 wine country, downtown, and local trades. Websites, local SEO, and follow-up. Get started.',
+      'Paso Robles digital marketing for Highway 46 wine country, downtown, and local trades. Websites, local SEO, and lead follow-up. Get started today.',
     h1: 'Paso Robles digital marketing',
     dateModified: '2026-12-25',
     heroLede:
@@ -751,9 +751,9 @@ export const batch8Locations: Location[] = [
     pageType: 'overview',
     sketch: 'valley',
     workSlugs: ['mission-sanitation'],
-    metaTitle: 'Solvang Digital Marketing',
+    metaTitle: 'Solvang Digital Marketing for Valley Tourism, Trades',
     metaDescription:
-      'Solvang digital marketing for Santa Ynez Valley tourism and local services. Websites, local SEO, and follow-up for Mission Drive and resident trades. Get started.',
+      'Solvang digital marketing for Santa Ynez Valley tourism and local services. Websites, local SEO, and follow-up for Mission Drive and local trades.',
     h1: 'Solvang digital marketing',
     dateModified: '2026-12-25',
     heroLede:

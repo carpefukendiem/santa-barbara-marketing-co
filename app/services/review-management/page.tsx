@@ -13,7 +13,7 @@ const path = '/services/review-management'
 export const metadata = buildMetadata({
   title: 'Review Management in Santa Barbara County',
   description:
-    'Reputation management and Google review management for Santa Barbara County. Policy-safe requests and replies. Get started or schedule a call.',
+    'Reputation management and Google review management for Santa Barbara County. Policy-safe review requests and owner replies. Get started with SBMC today.',
   path,
   image: heroes.reviewManagement.src,
   imageWidth: heroes.reviewManagement.width,

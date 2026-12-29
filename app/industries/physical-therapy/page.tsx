@@ -10,9 +10,9 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/industries/physical-therapy'
 
 export const metadata = buildMetadata({
-  title: 'Physical Therapy Marketing',
+  title: 'Physical Therapy Marketing and PT Clinic SEO in SB',
   description:
-    'Physical therapy marketing and physical therapist SEO for PT clinics: local SEO, Map Pack, patient booking websites, reviews, and Google Ads in Santa Barbara, Goleta, and SLO.',
+    'Physical therapy marketing and physical therapist SEO for PT clinics: local SEO, Map Pack, patient booking websites, reviews, and Google Ads in the 805.',
   path,
   image: heroes.industriesPhysicalTherapy.src,
   imageWidth: heroes.industriesPhysicalTherapy.width,
@@ -51,7 +51,7 @@ export default function PhysicalTherapyIndustryPage() {
   return (
     <MoneyPage
       path={path}
-      title="Physical Therapy Marketing"
+      title="Physical Therapy Marketing and PT Clinic SEO in SB"
       description="Physical therapy marketing for Map Pack, booking websites, reviews, and Google Ads."
       h1="Physical therapy marketing"
       accent="marketing"

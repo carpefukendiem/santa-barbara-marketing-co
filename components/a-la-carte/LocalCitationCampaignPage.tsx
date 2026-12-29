@@ -38,7 +38,7 @@ const included = [
   },
   {
     title: 'Optimized directory submissions',
-    body: '100% optimized submissions across the Tier 1 Big 4 plus 25 to 40 high-authority, local, and niche directories.',
+    body: '100% optimized submissions across the Tier 1 Big 4 plus 40+ high-authority, local, and niche directories.',
   },
   {
     title: '100% client-owned logins',

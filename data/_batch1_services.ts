@@ -324,8 +324,8 @@ export const batch1Services: Array<Service & { dateModified: string }> = [
       'Bilingual websites, listings, and campaigns that speak clearly to Spanish-preferring customers.',
     metaTitle: 'Spanish Marketing in Santa Barbara County',
     metaDescription:
-      'Spanish-language marketing in Santa Barbara: bilingual pages, Google listing copy, and campaigns done with care. Get started or schedule a call.',
-    h1: 'Spanish-language marketing for Santa Barbara businesses',
+      'Spanish-language marketing in Santa Barbara: bilingual pages, Google listing copy, and campaigns done with care. Get started or schedule a call today.',
+    h1: 'Spanish-language marketing',
     eyebrow: 'Get Found',
     heroLede:
       'A large share of Santa Barbara County customers prefer to read, call, or text in Spanish. If your website, Google Business Profile, and ads only speak English, you are asking those neighbors to do extra work before they hire you. We plan and produce Spanish-language marketing that is bilingual on purpose: pages, listing fields, review replies, and campaign copy written for real local use, not a machine-translated afterthought. We will not invent census percentages, community sizes, or "guaranteed reach" into any language group. We will tell you where Spanish belongs first (often the listing and the phone path), and where a full bilingual site or campaign is worth the build.',

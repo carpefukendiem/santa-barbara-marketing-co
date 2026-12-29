@@ -13,7 +13,7 @@ const path = '/services/conversion-optimization'
 export const metadata = buildMetadata({
   title: 'Conversion Optimization for Local Business',
   description:
-    'Conversion optimization for local businesses. Landing pages, mobile CTAs, and tests based on real behavior. Get started or schedule a call.',
+    'Conversion optimization for local businesses. Landing pages, mobile calls to action, and tests based on real visitor behavior. Get started today.',
   path,
   image: heroes.conversionOptimization.src,
   imageWidth: heroes.conversionOptimization.width,

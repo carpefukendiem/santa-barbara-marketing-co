@@ -64,6 +64,22 @@ export function AiWorkflowPage() {
         </div>
       </section>
 
+      <section className={styles.answer}>
+        <div className={styles.wrap}>
+          <div className={styles.answerBox}>
+            <p className={styles.answerLabel}>Direct answer</p>
+            <p className={styles.answerText}>
+              AI workflow automation connects the steps after a lead arrives:
+              the lead is logged in your CRM, an SMS or email follow-up goes
+              out, the calendar books the appointment, and a review request
+              follows the job. Santa Barbara Marketing Co (SBMC) maps, builds,
+              and runs these workflows for you, and your team keeps approval
+              over sensitive messages.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.sectionAlt}>
         <div className={styles.wrap}>
           <p className={styles.eyebrow}>Trigger to action</p>

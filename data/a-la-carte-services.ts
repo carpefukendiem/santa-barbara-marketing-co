@@ -114,10 +114,10 @@ export const localCitationCampaign: ALaCarteService = {
   metaTitle:
     'Local Citation Campaign for Santa Barbara Firms',
   metaDescription:
-    'White-glove citation building for Santa Barbara County. We lock your NAP, clean duplicates, and hand-build listings on the Big 4 plus 25 to 40 directories. $300 for 3 months, then $49/mo. You own the logins.',
+    'White-glove citation building for Santa Barbara County. We lock your NAP, clean duplicates, and hand-build listings on the Big 4 plus 40+ directories.',
   h1: 'Get found with the same name, address, and phone everywhere.',
   heroLede:
-    'We lock your exact business name, address, phone, and hours, clean up old and duplicate listings, and hand-build fully optimized listings on Google, Apple, Bing, Yelp, and 25 to 40 high-authority, local, and niche directories. Every login is created in your name. $300 covers the full 3-month build, then $49/month keeps it that way from Day 91. Cancel anytime and keep everything.',
+    'We lock your exact business name, address, phone, and hours, clean up old and duplicate listings, and hand-build fully optimized listings on Google, Apple, Bing, Yelp, and 40+ high-authority, local, and niche directories. Every login is created in your name. $300 covers the full 3-month build, then $49/month keeps it that way from Day 91. Cancel anytime and keep everything.',
   dateModified: '2026-12-21',
   checkoutEnvKey: 'NEXT_PUBLIC_CITATION_CHECKOUT_URL',
   checkoutFallback: LOCAL_CITATION_CHECKOUT_URL,
@@ -156,7 +156,7 @@ export const localCitationCampaign: ALaCarteService = {
     {
       question: 'What is included in the $300 build?',
       answer:
-        'The first 90 days cover the master NAP lock, the Master Optimization Kit, an existing listing and duplicate audit, 100% optimized submissions across the Tier 1 Big 4 plus 25 to 40 high-authority, local, and niche directories, 100% client-owned logins, and a branded SBMC Citation Proof Report.',
+        'The first 90 days cover the master NAP lock, the Master Optimization Kit, an existing listing and duplicate audit, 100% optimized submissions across the Tier 1 Big 4 plus 40+ high-authority, local, and niche directories, 100% client-owned logins, and a branded SBMC Citation Proof Report.',
     },
     {
       question: 'Why does the build take 3 months?',
@@ -322,7 +322,7 @@ export const socialAdsManagement: ALaCarteService = {
   ctaLabel: 'Start social ads',
   metaTitle: 'Facebook and Instagram Ads for $200/mo',
   metaDescription:
-    'White-glove Facebook and Instagram ads for $200/mo plus ad spend paid to Meta. Custom ad graphics are included. Local targeting, retargeting, and lead capture.',
+    'White-glove Facebook and Instagram ads for $200/mo plus ad spend paid to Meta. Custom ad graphics included, with local targeting and retargeting.',
   h1: 'Facebook and Instagram ads with custom graphics included.',
   heroLede:
     'Our team manages Facebook and Instagram ads for $200/mo. Ad spend is paid directly to Meta. Custom ad graphics designed in-house are included, with no separate design fee. We set local audience and retargeting, write scroll-stopping copy, refresh creative, and route leads into your CRM or inbox.',
@@ -506,7 +506,7 @@ export const websiteHosting: ALaCarteService = {
   ctaLabel: 'Start website hosting',
   metaTitle: 'Managed Website Hosting for $40/mo',
   metaDescription:
-    'White-glove managed website hosting for $40/mo. Fast global edge delivery, SSL, automated backups, uptime monitoring, DNS care, and local Santa Barbara support.',
+    'White-glove managed website hosting for $40/mo. Fast global edge delivery, SSL, automated backups, uptime monitoring, DNS care, and local support.',
   h1: 'Managed hosting with a local team behind it.',
   heroLede:
     'Website Hosting is $40/mo white-glove managed care. You get fast global edge delivery, SSL security, automated backups, uptime monitoring, DNS care, and a real local Santa Barbara team to reach if you ever need help.',
@@ -599,7 +599,7 @@ export const technicalSetup: ALaCarteService = {
   ctaLabel: 'Start technical setup',
   metaTitle: 'GA4, Pixel, and Conversion Tracking for $400',
   metaDescription:
-    'One-time $400 white-glove Technical Setup. GA4, Google Search Console, Meta Pixel, Google Ads tags, phone and form tracking, and Tag Manager in accounts you own.',
+    'One-time $400 white-glove Technical Setup. GA4, Google Search Console, Meta Pixel, Google Ads tags, phone and form tracking, and Tag Manager setup.',
   h1: 'The Works: tracking verified in accounts you own.',
   heroLede:
     'Technical Setup (The Works) is $400 one-time. Our team installs and verifies Google Analytics 4, Google Search Console, Meta Pixel, Google Ads conversion tags, phone click and form submission tracking, and Tag Manager. Everything is set up inside accounts you own so you never fly blind on marketing spend again.',
@@ -690,7 +690,7 @@ export const socialPosting: ALaCarteService = {
   ctaLabel: 'Start social posting',
   metaTitle: 'Social Posting Service for $300/mo',
   metaDescription:
-    'White-glove social posting for $300/mo. Custom branded graphics, human-written local captions, and weekly publishing on Facebook, Instagram, and Google Business Profile.',
+    'White-glove social posting for $300/mo. Custom branded graphics, human-written local captions, and weekly publishing on Facebook, Instagram, and Google.',
   h1: 'A monthly social calendar that sounds like your business.',
   heroLede:
     'Social Posting is $300/mo white-glove publishing. You get custom-designed branded graphics, human-written local captions that sound like your business, and consistent weekly publishing so every prospect who checks your profiles sees an active, credible local brand.',

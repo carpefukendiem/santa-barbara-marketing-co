@@ -64,6 +64,21 @@ export function AiConsultingPage() {
         </div>
       </section>
 
+      <section className={styles.answer}>
+        <div className={styles.wrap}>
+          <div className={styles.answerBox}>
+            <p className={styles.answerLabel}>Direct answer</p>
+            <p className={styles.answerText}>
+              AI consulting for a small business is a readiness audit plus a
+              written plan: where hours and leads leak, which tools and data
+              you already have, and which workflow is safe to automate first.
+              Santa Barbara Marketing Co (SBMC) delivers it as a 30-60-90 day
+              roadmap, and you decide separately whether we implement it.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.sectionAlt}>
         <div className={styles.wrap}>
           <p className={styles.eyebrow}>30-60-90 preview</p>
@@ -84,7 +99,7 @@ export function AiConsultingPage() {
               </article>
               <article className={styles.card}>
                 <h3 className={styles.h3}>What is already in place</h3>
-                <p>Phones, calendar, inbox, and whether Our CRM can hold the thread.</p>
+                <p>Phones, calendar, inbox, and whether our CRM can hold the thread.</p>
               </article>
               <article className={styles.card}>
                 <h3 className={styles.h3}>What should wait</h3>

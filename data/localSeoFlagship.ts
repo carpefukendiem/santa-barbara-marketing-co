@@ -3,9 +3,9 @@ import type { FaqItem } from '@/data/faqs'
 export const LOCAL_SEO_PATH = '/services/local-seo' as const
 
 export const localSeoMeta = {
-  title: 'Local SEO in Santa Barbara for the Map Pack',
+  title: 'Local SEO Services in Santa Barbara for the Map Pack',
   description:
-    'Local SEO for Santa Barbara and the Central Coast. Map Pack visibility, Google Business Profile, citations, reviews, and schema. Get started today.',
+    'Local SEO services from Santa Barbara Marketing Co for Santa Barbara and the Central Coast: Map Pack, Google Business Profile, citations, reviews, schema.',
   h1: 'Local SEO in Santa Barbara that puts you in the Map Pack.',
 } as const
 

@@ -134,7 +134,7 @@ export const batch4Resources: Resource[] = [
     title: 'How to choose an SEO company in Santa Barbara',
     metaTitle: 'How to Choose an SEO Company in Santa Barbara',
     metaDescription:
-      'A buyer checklist for the search "best SEO company Santa Barbara." Questions on ownership, reporting, and promises. Not a ranked agency list.',
+      'A buyer checklist for the search "best SEO company Santa Barbara." Questions on ownership, reporting, and promises. Not a ranked list of agencies.',
     category: 'seo',
     excerpt:
       'People type best SEO company in Santa Barbara when they are comparing. Use the checklist. Skip the trophy lists.',
@@ -354,7 +354,7 @@ export const batch4Resources: Resource[] = [
     title: 'Winery website guide for the Santa Ynez Valley',
     metaTitle: 'Winery Website Guide for Santa Ynez Valley',
     metaDescription:
-      'What a Santa Ynez Valley winery website has to answer: hours, reservations, wine club, and a second pin if you also pour in the Funk Zone.',
+      'What a Santa Ynez Valley winery website has to answer: hours, reservations, wine club, and a second listing if you also pour in the Funk Zone. Read the guide.',
     category: 'websites',
     excerpt:
       'A website guide for valley tasting rooms. Visit rules, club join, photos, and two locations when both are real.',

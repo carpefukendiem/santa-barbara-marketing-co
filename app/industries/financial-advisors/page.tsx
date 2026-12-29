@@ -10,9 +10,9 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/industries/financial-advisors'
 
 export const metadata = buildMetadata({
-  title: 'Financial Advisor Marketing',
+  title: 'Financial Advisor Marketing and RIA Marketing in SB',
   description:
-    'Financial advisor marketing and RIA marketing Santa Barbara: authority-first web design, structured schema, AI-search visibility, and compliant local SEO for Montecito and Santa Barbara firms.',
+    'Financial advisor marketing and RIA marketing in Santa Barbara: authority-first web design, structured schema, AI search visibility, and compliant local SEO.',
   path,
   image: heroes.industriesFinancialAdvisors.src,
   imageWidth: heroes.industriesFinancialAdvisors.width,
@@ -51,7 +51,7 @@ export default function FinancialAdvisorsIndustryPage() {
   return (
     <MoneyPage
       path={path}
-      title="Financial Advisor Marketing"
+      title="Financial Advisor Marketing and RIA Marketing in SB"
       description="Financial advisor marketing for authority sites, schema, and compliant local SEO."
       h1="Financial advisor marketing"
       accent="marketing"

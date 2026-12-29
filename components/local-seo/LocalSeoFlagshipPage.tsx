@@ -261,7 +261,7 @@ export function LocalSeoFlagshipPage() {
             <article className={`${styles.priceCard} ${styles.priceCardFeatured}`}>
               <h3>{pricingPlan.name}</h3>
               <p className={styles.price}>
-                ${pricingPlan.monthlyAmount}/mo or ${pricingPlan.annualAmount}/yr
+                ${pricingPlan.monthlyAmount}/mo or ${pricingPlan.annualAmount.toLocaleString('en-US')}/yr
               </p>
               <p>
                 Full white-glove custom website, local SEO, Google Business

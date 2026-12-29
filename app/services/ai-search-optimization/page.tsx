@@ -11,7 +11,7 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/services/ai-search-optimization'
 
 export const metadata = buildMetadata({
-  title: 'AI Search Optimization for Local Business',
+  title: 'AI Search Optimization for Local Businesses in SB',
   description:
     'AI website optimization and AI search work for Santa Barbara and Central Coast businesses: schema, NAP, and pages ChatGPT and Google AI Overviews can cite.',
   path,
@@ -59,7 +59,7 @@ const faqs = [
   {
     question: 'How do we start?',
     answer:
-      'Get started or schedule a call. Bring the website, the Google Business Profile, and the cities you serve. Phone (805) 307-7600. Email info@sbmc.io.',
+      'Schedule a call. Bring the website, the Google Business Profile, and the cities you serve. Phone (805) 307-7600. Email info@sbmc.io.',
   },
 ]
 
@@ -67,7 +67,7 @@ export default function AiSearchOptimizationPage() {
   return (
     <MoneyPage
       path={path}
-      title="AI Search Optimization for Local Business"
+      title="AI Search Optimization for Local Businesses in SB"
       description="AI search optimization and AI website optimization for Santa Barbara and Central Coast businesses."
       h1="AI search optimization"
       accent="AI"
@@ -88,6 +88,10 @@ export default function AiSearchOptimizationPage() {
       serviceName="AI search optimization"
       serviceType="AI search optimization and answer engine optimization"
       faqs={faqs}
+      primaryCta={{ href: '/book-a-call', label: 'Schedule a call' }}
+      secondaryCta={null}
+      ctaSubline="Schedule a call and we will scope AI search optimization for your pages."
+      ctaLabel="Schedule a call"
     >
       <Section bg="white">
         <Reveal>
@@ -214,12 +218,13 @@ export default function AiSearchOptimizationPage() {
             />
           </div>
           <Heading as="h2" className="mt-12">
-            AI search optimization pricing
+            How AI search optimization is scoped
           </Heading>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone">
-            Standalone AI website optimization is scoped after we see the
-            live pages and the listing. Schedule a call and we will say what
-            the work includes. Cancel anytime with 30-day written notice.
+            Every business is different, so we scope AI search optimization on
+            a call and send a written plan. Standalone AI website optimization
+            is scoped after we see the live pages and the listing. Cancel
+            anytime with 30-day written notice.
           </p>
           <RelatedLinks
             links={[
@@ -228,7 +233,6 @@ export default function AiSearchOptimizationPage() {
               { href: '/services/local-seo', label: 'Local SEO services' },
               { href: '/santa-barbara-seo', label: 'Santa Barbara SEO' },
               { href: '/goleta-seo', label: 'Goleta SEO company' },
-              { href: '/get-started', label: 'Get started' },
               { href: '/book-a-call', label: 'Schedule a call' },
             ]}
           />

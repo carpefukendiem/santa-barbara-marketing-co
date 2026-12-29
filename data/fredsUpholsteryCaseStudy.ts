@@ -207,7 +207,7 @@ export const fredsCaseStudy = {
     title:
       "Fred's Upholstery Case Study: #1 for Boat Upholstery | SBMC",
     description:
-      "How Fred's Upholstery ranks #1 on Google Maps for boat upholstery in Santa Barbara. See the rank grid, the real numbers and what runs behind it.",
+      "How Fred's Upholstery ranks #1 on Google Maps for boat upholstery in Santa Barbara. See the rank grid, the real numbers, and what runs behind it.",
     ogTitle:
       "Fred's Upholstery: #1 on Google Maps for boat upholstery in Santa Barbara",
     ogDescription:
@@ -218,7 +218,7 @@ export const fredsCaseStudy = {
     headline:
       "Fred's Upholstery case study: #1 on Google Maps for boat upholstery in Santa Barbara",
     description:
-      "How Fred's Upholstery ranks #1 on Google Maps for boat upholstery in Santa Barbara. See the rank grid, the real numbers and what runs behind it.",
+      "How Fred's Upholstery ranks #1 on Google Maps for boat upholstery in Santa Barbara. See the rank grid, the real numbers, and what runs behind it.",
     datePublishedPlaceholder: 'PUBLISH_DATE_ISO',
     about: {
       name: "Fred's Upholstery",

@@ -14,9 +14,9 @@ import { ADDONS } from '@/lib/addons';
 import { formatUsd } from '@/lib/utils';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'The Local Lead Plan',
+  title: 'The Local Lead Plan: Website, Local SEO, and CRM',
   description:
-    'The Local Lead Plan is $297/mo, or $2,970/yr with 2 months free. Website, Local SEO, review requests, and follow-up for Santa Barbara businesses. Optional add-ons are separate.',
+    'The Local Lead Plan is $297/mo, or $2,970/yr with 2 months free: website, Local SEO, review requests, and follow-up for Santa Barbara businesses.',
   path: '/local-lead-plan',
 });
 

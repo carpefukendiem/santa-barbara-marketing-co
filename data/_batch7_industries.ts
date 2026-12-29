@@ -5,7 +5,7 @@ export const batch7Industries: Industry[] = [
     slug: 'physical-therapy',
     name: 'Physical Therapy',
     navLabel: 'Physical Therapy',
-    metaTitle: 'Physical Therapy Marketing',
+    metaTitle: 'Physical Therapy Marketing and PT Clinic SEO in SB',
     metaDescription:
       'Physical therapy marketing for PT clinics: local SEO, Map Pack, patient booking websites, reviews, and Google Ads in Santa Barbara, Goleta, and SLO.',
     h1: 'Physical therapy marketing',
@@ -101,7 +101,7 @@ export const batch7Industries: Industry[] = [
     slug: 'vacation-rentals',
     name: 'Vacation Rentals',
     navLabel: 'Vacation Rentals',
-    metaTitle: 'Vacation Rental Marketing',
+    metaTitle: 'Vacation Rental Marketing for Central Coast Hosts',
     metaDescription:
       'Vacation rental marketing for Santa Barbara and Central Coast hosts: direct-booking websites, local SEO, Google Ads, and CRM guest follow-up.',
     h1: 'Vacation rental marketing',
@@ -197,7 +197,7 @@ export const batch7Industries: Industry[] = [
     slug: 'financial-advisors',
     name: 'Financial Advisors',
     navLabel: 'Financial Advisors',
-    metaTitle: 'Financial Advisor Marketing',
+    metaTitle: 'Financial Advisor Marketing and RIA Marketing in SB',
     metaDescription:
       'Financial advisor marketing for Santa Barbara and Montecito RIAs: authority-first web design, schema, AI-search visibility, and compliant local SEO.',
     h1: 'Financial advisor marketing',

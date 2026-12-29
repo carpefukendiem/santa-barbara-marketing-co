@@ -5,6 +5,8 @@ import { Section } from '@/components/ui/Section'
 import { AnswerFirst } from '@/components/seo/AnswerFirst'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { CtaBand } from '@/components/sections/CtaBand'
+import { FAQAccordion } from '@/components/ui/Accordion'
+import { Heading } from '@/components/ui/Heading'
 import { overviewLocations, locations } from '@/data/locations'
 import { site } from '@/data/site'
 import {
@@ -17,9 +19,9 @@ import { buildMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/utils'
 
 export const metadata = buildMetadata({
-  title: 'Service Areas in Santa Barbara County',
+  title: 'Service Areas Across Santa Barbara County and the 805',
   description:
-    'Santa Barbara Marketing Co serves Santa Barbara County, plus Ventura, Ojai, Paso Robles, and San Luis Obispo along the 101. Hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, Solvang, and the Santa Ynez Valley.',
+    'Santa Barbara Marketing Co serves Santa Barbara County, including Goleta, Santa Maria, Lompoc, and the Santa Ynez Valley, plus Ventura and SLO County.',
   path: '/service-areas',
 })
 
@@ -32,7 +34,7 @@ const faqs = [
   {
     question: 'Do you have a walk-in office?',
     answer:
-      'No. We are a service-area business. Reach us by phone at (805) 307-7600 or email info@sbmc.io, or book a 20-Minute Call.',
+      'No walk-ins. Meetings are remote or on-site at your business. Our office is at 10 E Yanonali St Ste 150, Santa Barbara, CA 93101.',
   },
 ]
 
@@ -77,7 +79,7 @@ export default function ServiceAreasPage() {
         ]}
       />
       <AnswerFirst
-        answer="Santa Barbara Marketing Co is based at 10 E Yanonali St in Santa Barbara and serves businesses across Santa Barbara County. City hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, Solvang, and the Santa Ynez Valley. Ventura, Ojai, Paso Robles, and San Luis Obispo have their own 101 corridor pages. The Local Lead Plan is $297/mo."
+        answer="Santa Barbara Marketing Co is based at 10 E Yanonali St Ste 150, Santa Barbara, CA 93101, and serves businesses across Santa Barbara County. City hubs cover Santa Barbara, Goleta, Montecito, Carpinteria, Santa Maria, Lompoc, Solvang, and the Santa Ynez Valley. Ventura, Ojai, Paso Robles, and San Luis Obispo have their own 101 corridor pages. The Local Lead Plan is $297/mo."
         facts={[
           { label: 'Base', value: 'Santa Barbara, CA' },
           { label: 'Coverage', value: 'Santa Barbara County' },
@@ -212,6 +214,12 @@ export default function ServiceAreasPage() {
               </ul>
             </div>
           </div>
+        </Reveal>
+      </Section>
+      <Section bg="sand">
+        <Reveal>
+          <Heading as="h2">Questions about where we work</Heading>
+          <FAQAccordion className="mt-10" items={faqs} />
         </Reveal>
       </Section>
       <CtaBand

@@ -10,9 +10,9 @@ import { buildMetadata } from '@/lib/seo'
 const path = '/industries/vacation-rentals'
 
 export const metadata = buildMetadata({
-  title: 'Vacation Rental Marketing',
+  title: 'Vacation Rental Marketing for Central Coast Hosts',
   description:
-    'Vacation rental marketing and short term rental marketing Santa Barbara: direct-booking websites, local SEO, Google Ads, and CRM guest follow-up for Central Coast hosts.',
+    'Vacation rental marketing and short term rental marketing in Santa Barbara: direct booking websites, local SEO, Google Ads, and CRM guest follow-up.',
   path,
   image: heroes.industriesVacationRentals.src,
   imageWidth: heroes.industriesVacationRentals.width,
@@ -51,7 +51,7 @@ export default function VacationRentalsIndustryPage() {
   return (
     <MoneyPage
       path={path}
-      title="Vacation Rental Marketing"
+      title="Vacation Rental Marketing for Central Coast Hosts"
       description="Vacation rental marketing for direct booking, local SEO, ads, and guest follow-up."
       h1="Vacation rental marketing"
       accent="marketing"

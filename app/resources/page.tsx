@@ -15,7 +15,7 @@ import { readingTimeLabel } from '@/lib/utils';
 export const metadata = buildMetadata({
   title: 'Marketing Resources for 805 Businesses',
   description:
-    'Practical marketing guides for Santa Barbara County businesses covering Local SEO, Google Ads, website costs, and AI search. Written for owners.',
+    'Practical marketing guides for Santa Barbara County businesses covering Local SEO, Google Ads, website costs, and AI search. Written for local owners.',
   path: '/resources',
 });
 
