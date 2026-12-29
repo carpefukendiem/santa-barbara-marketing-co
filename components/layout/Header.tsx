@@ -49,7 +49,8 @@ export function Header() {
     pathname === '/services/ai-law-firm-intake' ||
     pathname === '/services/ai-auto-repair-shops' ||
     pathname === '/ventura-ai-automation' ||
-    pathname === '/resources/ai-receptionist-vs-answering-service';
+    pathname === '/resources/ai-receptionist-vs-answering-service' ||
+    pathname === '/local-ai-search-statistics';
   const solidNavy = !isHome || solidNavyRoute;
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {

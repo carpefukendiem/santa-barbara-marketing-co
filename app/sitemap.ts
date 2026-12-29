@@ -64,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/services/ai-law-firm-intake', 0.8, 'monthly'),
     entry('/services/ai-auto-repair-shops', 0.8, 'monthly'),
     entry('/ventura-ai-automation', 0.8, 'monthly'),
+    entry('/local-ai-search-statistics', 0.7, 'monthly'),
     entry('/services/ai-chat', 0.8, 'monthly'),
     entry('/services/content-marketing', 0.8, 'monthly'),
     entry('/walk-in-websites', 0.8, 'monthly'),

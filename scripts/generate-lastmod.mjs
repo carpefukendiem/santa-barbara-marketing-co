@@ -50,6 +50,11 @@ const ROUTE_SOURCES = {
     'app/es/seo-local-santa-barbara/page.tsx',
     'data/es-pages.ts',
   ],
+  '/local-ai-search-statistics': [
+    'app/local-ai-search-statistics/page.tsx',
+    'content/ai-stats/data.ts',
+    'components/ai-stats/AiStatsPage.tsx',
+  ],
 }
 
 function gitDate(files) {
