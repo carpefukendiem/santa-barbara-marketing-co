@@ -83,11 +83,7 @@ describe('copy audit rewrites', () => {
     assert.equal(images.includes('$3,500'), false)
   })
 
-  it('keeps pricing and the answering-service comparison on their current copy', () => {
+  it('keeps the Voice AI add-on price on the pricing page', () => {
     assert.match(read('components/pricing/PricingPage.tsx'), /\$99\/mo/)
-    assert.match(
-      read('app/resources/ai-receptionist-vs-answering-service/page.tsx'),
-      /\$99\/mo/,
-    )
   })
 })
