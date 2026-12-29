@@ -69,15 +69,7 @@ export function AiSearchHero({
             {lede}
           </p>
           <div className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4">
-            <Button href="/get-started" className="min-h-[44px] min-w-[44px]">
-              Get started
-            </Button>
-            <Button
-              variant="ghost"
-              tone="dark"
-              href="/book-a-call"
-              className="min-h-[44px] min-w-[44px]"
-            >
+            <Button href="/book-a-call" className="min-h-[44px] min-w-[44px]">
               Schedule a call
             </Button>
           </div>
