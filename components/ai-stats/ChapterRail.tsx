@@ -17,6 +17,26 @@ export const CHAPTER_NAV = [
   { id: 'faq', label: 'FAQ' },
 ] as const
 
+function headerOffset(): number {
+  return window.innerWidth >= 1100 ? 136 : 88
+}
+
+function sectionAtOffset(): string {
+  const last = CHAPTER_NAV[CHAPTER_NAV.length - 1]
+  const scrolledToBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+  if (scrolledToBottom && last) return last.id
+
+  const offset = headerOffset()
+  let current: string = CHAPTER_NAV[0].id
+  for (const item of CHAPTER_NAV) {
+    const node = document.getElementById(item.id)
+    if (!node) continue
+    if (node.getBoundingClientRect().top <= offset) current = item.id
+  }
+  return current
+}
+
 function NavList({ current }: { current: string }) {
   return (
     <ol>
@@ -39,22 +59,23 @@ export function ChapterRail() {
   const [current, setCurrent] = useState<string>(CHAPTER_NAV[0].id)
 
   useEffect(() => {
-    const nodes = CHAPTER_NAV.map((item) => document.getElementById(item.id)).filter(
-      (node): node is HTMLElement => node !== null,
-    )
-    if (nodes.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target.id) setCurrent(visible.target.id)
-      },
-      { rootMargin: '-20% 0px -60% 0px', threshold: [0.1, 0.25, 0.5] },
-    )
-    nodes.forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
+    let frame = 0
+    const update = () => {
+      frame = 0
+      setCurrent(sectionAtOffset())
+    }
+    const onScroll = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   return (

@@ -373,6 +373,7 @@ describe('local AI search statistics page', () => {
     assert.match(waffle, /firstPartyDisplay\.citationAudit/)
     assert.match(waffle, /View as table/)
     assert.match(waffle, /Selected sample; should not be generalized to all local businesses/)
+    assert.match(waffle, /Source: SBMC client audits, December 2026\./)
     const view = read('components/ai-stats/AiStatsPage.tsx')
     assert.match(view, /HeroWaffle compact/)
     assert.match(view, /<HeroWaffle \/>/)
@@ -385,6 +386,9 @@ describe('local AI search statistics page', () => {
     assert.match(chart, /<figcaption/)
     assert.match(chart, /View as table/)
     assert.match(chart, /<StatSources sources=\{stat\.sources\} \/>/)
+    assert.match(chart, /data-label="Sample"/)
+    assert.match(read('components/ai-stats/ChapterRail.tsx'), /requestAnimationFrame/)
+    assert.equal(read('components/ai-stats/ChapterRail.tsx').includes('IntersectionObserver'), false)
   })
 
   it('does not repeat a source year that is already in the source name', () => {

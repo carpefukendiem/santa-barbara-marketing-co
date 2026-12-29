@@ -79,9 +79,7 @@ export function HeroWaffle({ compact = false }: { compact?: boolean }) {
         Our own data. Cases: {item.pageCases}. Date range: {item.pageRange}. Source:{' '}
         {item.pageSource}. Selected sample; should not be generalized to all local businesses.
       </figcaption>
-      <p className={styles.waffleSourceCue}>
-        Source: {item.pageSource}, {item.pageRange}.
-      </p>
+      <p className={styles.waffleSourceCue}>Source: SBMC client audits, December 2026.</p>
       <details className={styles.waffleTable}>
         <summary>View as table</summary>
         <table>

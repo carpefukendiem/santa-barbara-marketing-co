@@ -857,6 +857,7 @@
 }
 
 .chartTable {
+  position: relative;
   margin-top: 0.85rem;
   font-size: 0.9375rem;
 }
@@ -957,6 +958,52 @@
 }
 
 @media (max-width: 1099px) and (max-height: 760px) {
+  .waffleCompact {
+    padding: 12px 16px;
+    column-gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 110px;
+  }
+
+  .waffleCompact .waffleHead {
+    display: contents;
+  }
+
+  .waffleCompact .waffleKicker {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0 0 4px;
+  }
+
+  .waffleCompact .waffleFigure,
+  .waffleCompact .waffleCount {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .waffleCompact .waffleFigure {
+    font-size: 38px;
+  }
+
+  .waffleCompact .waffleCount {
+    justify-self: end;
+    align-self: center;
+  }
+
+  .waffleCompact .waffleLegend {
+    grid-row: 3;
+    grid-column: 1;
+    margin: 6px 0 0;
+    line-height: 1.35;
+    gap: 4px;
+  }
+
+  .waffleCompact svg {
+    grid-row: 3;
+    grid-column: 2;
+    align-self: center;
+    margin: 6px 0 0;
+  }
+
   .waffleCompact .waffleCaption,
   .waffleCompact .waffleTable {
     display: none;
@@ -964,7 +1011,77 @@
 
   .waffleCompact .waffleSourceCue {
     display: block;
+    grid-row: 4;
     grid-column: 1 / -1;
+    white-space: nowrap;
+    line-height: 20px;
+    margin: 8px 0 0;
+  }
+}
+
+@media (max-width: 1099px) and (max-height: 700px) {
+  .hero {
+    padding-top: 8px;
+  }
+
+  .kickerRow {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .badge,
+  .datePill {
+    min-height: 24px;
+    padding: 1px 8px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    line-height: 1.08;
+    margin-bottom: 8px;
+  }
+
+  .subhead {
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 639px) {
+  .chartTable table,
+  .chartTable tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .chartTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .chartTable tbody tr {
+    display: block;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid var(--as-rule);
+    background: var(--as-sheet);
+  }
+
+  .chartTable td {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 8px;
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .chartTable td::before {
+    content: attr(data-label);
+    font-weight: 650;
   }
 }
 

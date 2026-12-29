@@ -43,26 +43,26 @@ export function ChapterStripChart({ stats }: { stats: readonly StatCard[] }) {
       </figcaption>
       <details className={styles.chartTable}>
         <summary>View as table</summary>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Figure</th>
-              <th scope="col">What it measures</th>
-              <th scope="col">Source</th>
-              <th scope="col">Year</th>
-              <th scope="col">Sample</th>
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Figure</th>
+              <th scope="col" role="columnheader">What it measures</th>
+              <th scope="col" role="columnheader">Source</th>
+              <th scope="col" role="columnheader">Year</th>
+              <th scope="col" role="columnheader">Sample</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {stats.map((stat) => {
               const source = stat.sources[0]
               return (
-                <tr key={`${stat.id}-table`}>
-                  <td>{stat.figure}</td>
-                  <td>{stat.label}</td>
-                  <td>{source?.name}</td>
-                  <td>{source?.year}</td>
-                  <td>{stat.sampleSize}</td>
+                <tr key={`${stat.id}-table`} role="row">
+                  <td role="cell" data-label="Figure">{stat.figure}</td>
+                  <td role="cell" data-label="What it measures">{stat.label}</td>
+                  <td role="cell" data-label="Source">{source?.name}</td>
+                  <td role="cell" data-label="Year">{source?.year}</td>
+                  <td role="cell" data-label="Sample">{stat.sampleSize}</td>
                 </tr>
               )
             })}
