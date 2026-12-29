@@ -47,7 +47,7 @@ export default function LocalLeadPlanPage() {
         <ul className="mt-10 max-w-2xl divide-y divide-rule">
           {pricingPlan.included.map((item) => (
             <li key={item.title} className="py-6">
-              <Link href={item.href} className="font-display text-2xl text-ink hover:text-tile">
+              <Link href={item.href} className="tap-link font-display text-2xl text-ink hover:text-tile">
                 {item.title}
               </Link>
               <p className="mt-2 text-stone">{item.body}</p>
@@ -82,7 +82,7 @@ export default function LocalLeadPlanPage() {
           <li className="py-6">
             <Link
               href={ppcManagement.href}
-              className="font-display text-2xl text-ink hover:text-tile"
+              className="tap-link font-display text-2xl text-ink hover:text-tile"
             >
               {ppcManagement.name} · {formatUsd(ppcManagement.monthlyAmount)}/mo
             </Link>

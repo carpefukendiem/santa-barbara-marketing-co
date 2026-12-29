@@ -646,7 +646,7 @@
   appearance: none;
   border: 1px solid var(--ga-line);
   background: var(--ga-paper);
-  min-height: 2.35rem;
+  min-height: 44px;
   padding: 0.35rem 0.7rem;
   font-size: 0.875rem;
   cursor: pointer;

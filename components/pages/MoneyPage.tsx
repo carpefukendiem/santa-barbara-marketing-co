@@ -130,7 +130,7 @@ export function MoneyPage({
             <Link
               href={languageSwitch.href}
               hrefLang="en-US"
-              className="text-base text-ocean underline underline-offset-4"
+              className="tap-link text-base text-ocean underline underline-offset-4"
             >
               {languageSwitch.label}
             </Link>

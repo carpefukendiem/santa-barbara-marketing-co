@@ -123,7 +123,7 @@ export function WorkGrid({
                 <div className="px-5 pb-5">
                   <Link
                     href={FREDS_CASE_STUDY_PATH}
-                    className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
+                    className="tap-link text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
                   >
                     Read the full case study
                   </Link>

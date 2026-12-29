@@ -33,7 +33,7 @@ export function ClientProof({ slugs }: { slugs: string[] }) {
             <p className="mt-4 text-lg">
               <Link
                 href={`/work/${study.slug}`}
-                className="font-medium text-ocean underline underline-offset-4"
+                className="tap-link font-medium text-ocean underline underline-offset-4"
               >
                 See the {study.client} project
               </Link>
@@ -42,7 +42,7 @@ export function ClientProof({ slugs }: { slugs: string[] }) {
                   {' · '}
                   <Link
                     href={FREDS_CASE_STUDY_PATH}
-                    className="font-medium text-ocean underline underline-offset-4"
+                    className="tap-link font-medium text-ocean underline underline-offset-4"
                   >
                     Boat upholstery Maps case study
                   </Link>

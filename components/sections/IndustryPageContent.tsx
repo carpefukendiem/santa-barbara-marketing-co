@@ -181,7 +181,7 @@ export function IndustryPageContent({ industry }: { industry: Industry }) {
                 <li key={child.slug}>
                   <Link
                     href={`/industries/${child.slug}`}
-                    className="text-lg font-medium text-ocean underline underline-offset-4 hover:text-navy"
+                    className="tap-link text-lg font-medium text-ocean underline underline-offset-4 hover:text-navy"
                   >
                     {child.name}
                   </Link>
