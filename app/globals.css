@@ -708,28 +708,6 @@ header.site-header a.header-book:hover {
   }
 }
 
-/* AI chat preview: keep shared chrome tap targets at 44px on this route only. */
-body:has(.photo-slot-page) header .header-phone,
-body:has(.photo-slot-page) header .nav-link,
-body:has(.photo-slot-page) footer a,
-body:has(.photo-slot-page) aside[aria-label="Businesses we've worked with"] a {
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-}
-
-body:has(.photo-slot-page) footer a,
-body:has(.photo-slot-page) aside[aria-label="Businesses we've worked with"] a {
-  display: inline-flex;
-}
-
-@media (min-width: 768px) {
-  body:has(.photo-slot-page) header .header-phone {
-    display: inline-flex;
-    white-space: nowrap;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   header.site-header,
   .header-wordmark {

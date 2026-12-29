@@ -51,7 +51,7 @@ export function AiChatHero({
             {title}
           </Heading>
         </div>
-        <div className="relative aspect-[4/5] overflow-hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:aspect-[3/2]">
+        <div className="relative aspect-[16/10] overflow-hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:aspect-[3/2]">
           <Image
             src={image.src}
             alt={image.alt}
@@ -60,7 +60,7 @@ export function AiChatHero({
             fetchPriority="high"
             quality={HERO_IMAGE_QUALITY}
             sizes="(min-width: 1024px) 48vw, 100vw"
-            className="object-cover object-[42%_45%] lg:object-[45%_48%]"
+            className="object-cover object-[38%_50%] lg:object-[45%_48%]"
           />
         </div>
         <div className="min-w-0 lg:col-start-1 lg:row-start-2">

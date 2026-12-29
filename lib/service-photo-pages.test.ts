@@ -126,6 +126,15 @@ describe('local seo and ai search photo pages', () => {
     assert.match(sticky, /'\/services\/ai-search-optimization'/)
     assert.match(sticky, /'\/services\/local-seo'/)
     assert.match(sticky, /data-sticky-hero/)
+    const header = read('components/layout/Header.tsx')
+    assert.match(header, /pathname === '\/services\/ai-chat'/)
+    assert.match(header, /pathname === '\/services\/ai-search-optimization'/)
+    assert.match(header, /text-\[14px\]/)
+    const css = read('app/globals.css')
+    assert.match(
+      css,
+      /header\.site-header\[data-solid-navy\]\[data-scrolled\] \.header-logo \{\n  display: flex;\n  align-items: center;\n  min-height: 44px;\n\}/,
+    )
     assert.match(sticky, /IntersectionObserver/)
     assert.match(sticky, /prefers-reduced-motion/)
     assert.equal(sticky.includes('data-local-seo-hero'), false)

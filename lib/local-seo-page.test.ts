@@ -70,9 +70,13 @@ describe('local seo flagship page', () => {
 
     const header = read('components/layout/Header.tsx')
     assert.match(header, /const isHome = isHomepagePath\(pathname\)/)
+    assert.match(header, /pathname === '\/services\/local-seo'/)
     assert.match(header, /const solidNavy = !isHome/)
     assert.match(header, /solidNavy \|\| !scrolled/)
     assert.match(header, /bg-navy text-cream/)
+
+    const css = read('components/local-seo/local-seo.module.css')
+    assert.match(css, /\.splitLeft \.timeline \{\n    grid-template-columns: 1fr;\n  \}/)
   })
 
   it('keeps metadata, H1, CTAs, NAP, and pricing on the flagship copy', () => {

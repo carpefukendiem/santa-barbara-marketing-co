@@ -853,6 +853,12 @@
   }
 }
 
+@media (min-width: 1100px) {
+  .splitLeft .timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
 .stage {
   appearance: none;
   width: 100%;
