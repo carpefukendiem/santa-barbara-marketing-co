@@ -63,4 +63,15 @@ describe('batch 3 money-page photos', () => {
       /header\.site-header\[data-solid-navy\] \.nav-link,\nheader\.site-header\[data-solid-navy\] \.header-phone \{\n  min-width: 44px;\n  min-height: 44px;/,
     )
   })
+
+  it('keeps the carpenter crop and the enlarged citation and resource targets', () => {
+    const css = read('components/site-audit/batch3-photos.module.css')
+    const citation = read('components/a-la-carte/citation-page.module.css')
+    const services = read('components/sections/ServicePageContent.tsx')
+    assert.match(css, /\.gbpBody2 \{\n  aspect-ratio: 4 \/ 5;\n\}/)
+    assert.match(css, /\.gbpBody2Image \{\n  object-position: 50% 50%;\n\}/)
+    assert.match(citation, /\.contact a \{[\s\S]*min-height: 44px;/)
+    assert.match(services, /min-h-\[44px\]/)
+    assert.match(services, /What this work is actually for/)
+  })
 })

@@ -95,6 +95,11 @@ export function ServicePageContent({ service }: { service: Service }) {
   const ecommercePhotos = service.slug === 'ecommerce-websites';
   const gbpPhotos = service.slug === 'google-business-profile';
   const photoPage = ecommercePhotos || gbpPhotos;
+  const includedItems = service.whatsIncluded.map((item, index) => ({
+    index: index + 1,
+    name: item.title,
+    description: item.body,
+  }));
 
   return (
     <ThemedPage theme={wave1?.theme}>
@@ -187,25 +192,14 @@ export function ServicePageContent({ service }: { service: Service }) {
           <Eyebrow>What you get</Eyebrow>
           <Heading className="mt-4">What&apos;s included</Heading>
           {ecommercePhotos ? (
-            <PhotoSplit photoFirst photo={<Batch3Photo slot="ecommerceBody1" />}>
-              <NumberedList
-                className="mt-10"
-                items={service.whatsIncluded.map((item, index) => ({
-                  index: index + 1,
-                  name: item.title,
-                  description: item.body,
-                }))}
-              />
-            </PhotoSplit>
+            <>
+              <PhotoSplit photoFirst photo={<Batch3Photo slot="ecommerceBody1" />}>
+                <NumberedList className="mt-10" items={includedItems.slice(0, 2)} />
+              </PhotoSplit>
+              <NumberedList className="mt-2" items={includedItems.slice(2)} />
+            </>
           ) : (
-            <NumberedList
-              className="mt-10"
-              items={service.whatsIncluded.map((item, index) => ({
-                index: index + 1,
-                name: item.title,
-                description: item.body,
-              }))}
-            />
+            <NumberedList className="mt-10" items={includedItems} />
           )}
         </Reveal>
       </Section>
@@ -216,19 +210,32 @@ export function ServicePageContent({ service }: { service: Service }) {
             <Eyebrow dark>How it works</Eyebrow>
             <Heading className="mt-4 !text-cream">Four steps, then we measure</Heading>
             {gbpPhotos ? (
-              <PhotoSplit photoFirst photo={<Batch3Photo slot="gbpBody1" />}>
-                <div className="mt-12 grid gap-10">
-                  {service.process.map((step, index) => (
+              <>
+                <PhotoSplit photoFirst photo={<Batch3Photo slot="gbpBody1" />}>
+                  <div className="mt-12 grid gap-10">
+                    {service.process.slice(0, 2).map((step, index) => (
+                      <div key={step.title} className="border-l border-cream/30 pl-6">
+                        <p className="font-display text-8xl font-light text-cream/75">
+                          {String(index + 1).padStart(2, '0')}
+                        </p>
+                        <h3 className="mt-2 font-display text-3xl text-cream">{step.title}</h3>
+                        <p className="mt-3 text-[17px] leading-[1.6] text-cream">{step.body}</p>
+                      </div>
+                    ))}
+                  </div>
+                </PhotoSplit>
+                <div className="mt-12 grid gap-10 md:grid-cols-2">
+                  {service.process.slice(2).map((step, index) => (
                     <div key={step.title} className="border-l border-cream/30 pl-6">
                       <p className="font-display text-8xl font-light text-cream/75">
-                        {String(index + 1).padStart(2, '0')}
+                        {String(index + 3).padStart(2, '0')}
                       </p>
                       <h3 className="mt-2 font-display text-3xl text-cream">{step.title}</h3>
                       <p className="mt-3 text-[17px] leading-[1.6] text-cream">{step.body}</p>
                     </div>
                   ))}
                 </div>
-              </PhotoSplit>
+              </>
             ) : (
               <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
                 {service.process.map((step, index) => (
@@ -256,6 +263,18 @@ export function ServicePageContent({ service }: { service: Service }) {
               {problemParagraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 48)}>{paragraph}</p>
               ))}
+            </Prose>
+            {ecommercePhotos ? (
+              <div className="mt-8">
+                <Batch3Photo slot="ecommerceBody2" />
+              </div>
+            ) : null}
+            {gbpPhotos ? (
+              <div className="mt-8 lg:hidden">
+                <Batch3Photo slot="gbpBody2" />
+              </div>
+            ) : null}
+            <Prose className="mt-4">
               <h2>What you can expect</h2>
               <ul>
                 {service.outcomes.map((outcome) => (
@@ -277,11 +296,7 @@ export function ServicePageContent({ service }: { service: Service }) {
                 </>
               ) : null}
             </Prose>
-            {ecommercePhotos ? (
-              <div className="mt-10">
-                <Batch3Photo slot="ecommerceBody2" />
-              </div>
-            ) : serviceSketch[service.slug] && !gbpPhotos ? (
+            {serviceSketch[service.slug] && !photoPage ? (
               <div className="mt-10">
                 <MarketSketch
                   variant={serviceSketch[service.slug] as MarketSketchVariant}
@@ -294,7 +309,7 @@ export function ServicePageContent({ service }: { service: Service }) {
             <aside className="lg:col-span-4 lg:col-start-9">
               <div className="lg:sticky lg:top-28">
                 {gbpPhotos ? (
-                  <div className="mb-8">
+                  <div className="mb-8 hidden lg:block">
                     <Batch3Photo slot="gbpBody2" />
                   </div>
                 ) : null}
@@ -342,6 +357,7 @@ export function ServicePageContent({ service }: { service: Service }) {
               </div>
             ) : null}
             {ecommercePhotos ? (
+              <>
               <PhotoSplit
                 photo={
                   <div>
@@ -351,7 +367,7 @@ export function ServicePageContent({ service }: { service: Service }) {
                 }
               >
                 <div className="mt-12 grid gap-8">
-                  {locationItems.map(({ location, why }) => (
+                  {locationItems.slice(0, 2).map(({ location, why }) => (
                     <div key={location.slug} className="border-t-2 border-tile pt-6">
                       <h3 className="font-display text-3xl">{location.city}</h3>
                       <p className="mt-3 text-[17px] text-stone">{why}</p>
@@ -364,6 +380,20 @@ export function ServicePageContent({ service }: { service: Service }) {
                   ))}
                 </div>
               </PhotoSplit>
+              <div className="mt-12 grid gap-8 sm:grid-cols-2">
+                {locationItems.slice(2).map(({ location, why }) => (
+                  <div key={location.slug} className="border-t-2 border-tile pt-6">
+                    <h3 className="font-display text-3xl">{location.city}</h3>
+                    <p className="mt-3 text-[17px] text-stone">{why}</p>
+                    <div className="mt-5">
+                      <Button variant="ghost" href={`/${location.slug}`}>
+                        {location.h1}
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              </>
             ) : (
             <div className="mt-12 grid gap-8 sm:grid-cols-2">
               {locationItems.map(({ location, why }) => (
@@ -410,7 +440,12 @@ export function ServicePageContent({ service }: { service: Service }) {
                     {resourceCategoryLabels[resource.category]}
                   </p>
                   <h3 className="mt-3 font-display text-3xl">
-                    <Link href={`/resources/${resource.slug}`}>{resource.title}</Link>
+                    <Link
+                      href={`/resources/${resource.slug}`}
+                      className={photoPage ? 'inline-flex min-h-[44px] items-center' : undefined}
+                    >
+                      {resource.title}
+                    </Link>
                   </h3>
                   <p className="mt-3 text-stone">{resource.excerpt}</p>
                 </div>
