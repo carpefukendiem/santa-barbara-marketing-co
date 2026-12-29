@@ -108,7 +108,7 @@ export default async function GetStartedPage({ searchParams }: GetStartedPagePro
               addons={checkoutAddons}
             />
             {!ppcSelectable ? (
-              <div className="rounded-xl border border-cream/20 bg-navy/80 px-4 py-4 text-left text-sm text-cream/80">
+              <div className="rounded-xl border border-cream/20 bg-navy/80 px-4 py-4 text-left text-[17px] text-cream/80">
                 <p className="font-medium text-cream">
                   {ppcManagement.name} · {formatUsd(ppcManagement.monthlyAmount)}/mo
                 </p>

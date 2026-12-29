@@ -156,7 +156,7 @@ export const faqs: FaqItem[] = [
     category: 'free-call',
     question: 'Is the call really free?',
     answer:
-      'Yes. Thirty minutes, no credit card, no contract. If we work together afterward, that is a separate agreement.',
+      'Yes. Twenty minutes and no credit card needed. If we work together afterward, that is a separate agreement.',
   },
   {
     category: 'free-call',

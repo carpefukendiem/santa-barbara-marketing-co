@@ -15,14 +15,18 @@ export function CtaBand({
   ctaLabel?: string;
   ctaHref?: string;
 }) {
+  const sealClear = heading.length <= 28;
+
   return (
     <section className="relative overflow-hidden bg-tile py-24 lg:py-36">
-      <SealWatermark
-        size={600}
-        className="absolute top-1/2 right-0 aspect-square h-auto w-[min(600px,100%)] max-w-full -translate-y-1/2 opacity-[0.08]"
-      />
+      {sealClear ? (
+        <SealWatermark
+          size={600}
+          className="absolute top-1/2 right-0 hidden aspect-square h-auto w-[min(420px,32%)] max-w-full -translate-y-1/2 opacity-[0.08] md:block"
+        />
+      ) : null}
       <div className="relative mx-auto max-w-[1440px] px-6 lg:px-14">
-        <Reveal>
+        <Reveal className={sealClear ? 'md:max-w-[62%]' : undefined}>
           <Heading as="h2" className="text-7xl !text-cream">
             {heading}
           </Heading>

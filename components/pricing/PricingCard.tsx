@@ -142,7 +142,7 @@ export function PricingCard({
           aria-label="Pay annually"
           onClick={() => setAnnual((value) => !value)}
           className={cn(
-            'relative h-7 w-12 rounded-full transition-colors',
+            'relative h-7 w-12 rounded-full transition-colors before:absolute before:top-1/2 before:left-1/2 before:h-11 before:w-11 before:-translate-x-1/2 before:-translate-y-1/2 before:content-[\'\']',
             annual ? 'bg-tile' : checkout ? 'bg-cream/35' : 'bg-navy/20',
           )}
         >
@@ -295,7 +295,7 @@ export function PricingCard({
                     autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="mt-1 w-full min-w-0 rounded-md border border-cream/20 bg-transparent px-3 py-2 text-sm text-cream placeholder:text-cream/40 focus:border-ochre/60 focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full min-w-0 rounded-md border border-cream/20 bg-transparent px-3 py-2 text-sm text-cream placeholder:text-cream/40 focus:border-ochre/60 focus:outline-none"
                     placeholder="Jane Smith"
                     required
                   />
@@ -310,7 +310,7 @@ export function PricingCard({
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 w-full min-w-0 rounded-md border border-cream/20 bg-transparent px-3 py-2 text-sm text-cream placeholder:text-cream/40 focus:border-ochre/60 focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full min-w-0 rounded-md border border-cream/20 bg-transparent px-3 py-2 text-sm text-cream placeholder:text-cream/40 focus:border-ochre/60 focus:outline-none"
                     placeholder="you@example.com"
                     required
                   />
@@ -325,7 +325,7 @@ export function PricingCard({
                     autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="mt-1 w-full min-w-0 rounded-md border border-cream/20 bg-transparent px-3 py-2 text-sm text-cream placeholder:text-cream/40 focus:border-ochre/60 focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full min-w-0 rounded-md border border-cream/20 bg-transparent px-3 py-2 text-sm text-cream placeholder:text-cream/40 focus:border-ochre/60 focus:outline-none"
                     placeholder="(805) 555‑1234"
                   />
                 </label>

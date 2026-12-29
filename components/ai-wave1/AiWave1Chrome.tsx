@@ -12,19 +12,26 @@ export function AiWave1Related({ currentPath }: { currentPath: string }) {
   return (
     <div className={styles.related}>
       <div className={styles.wrap}>
-        <p>
-          Related AI work:{' '}
-          {links.map((item, index) => (
-            <span key={item.href}>
-              {index > 0 ? ', ' : ''}
+        <p className={styles.relatedLabel}>Related AI work</p>
+        <ul className={styles.relatedList}>
+          {links.map((item) => (
+            <li key={item.href}>
               <Link href={item.href}>{item.label}</Link>
-            </span>
+            </li>
           ))}
-          . Local search:{' '}
-          <Link href="/services/local-seo">Local SEO</Link>,{' '}
-          <Link href="/santa-barbara-seo">Santa Barbara SEO</Link>,{' '}
-          <Link href="/industries">industries</Link>.
-        </p>
+        </ul>
+        <p className={styles.relatedLabel}>Local search</p>
+        <ul className={styles.relatedList}>
+          <li>
+            <Link href="/services/local-seo">Local SEO</Link>
+          </li>
+          <li>
+            <Link href="/santa-barbara-seo">Santa Barbara SEO</Link>
+          </li>
+          <li>
+            <Link href="/industries">industries</Link>
+          </li>
+        </ul>
       </div>
     </div>
   )

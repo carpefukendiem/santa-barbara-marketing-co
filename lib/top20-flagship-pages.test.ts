@@ -118,10 +118,8 @@ describe('top 20 flagship rebuild pages', () => {
     assert.match(sticky, /'\/goleta-web-design'/)
 
     const header = read('components/layout/Header.tsx')
-    assert.match(header, /pathname === '\/services\/strategy'/)
-    assert.match(header, /pathname === '\/santa-ynez-valley-web-design'/)
-    assert.match(header, /pathname === '\/goleta-web-design'/)
-    assert.match(header, /pathname === '\/services\/local-seo'/)
+    assert.match(header, /const isHome = pathname === '\/'/)
+    assert.match(header, /const solidNavy = !isHome/)
     assert.match(header, /solidNavy \|\| !scrolled/)
     assert.match(header, /bg-navy text-cream/)
     assert.match(header, /data-solid-navy/)

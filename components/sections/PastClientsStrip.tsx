@@ -21,7 +21,7 @@ export function PastClientsStrip() {
               {client.workSlug ? (
                 <Link
                   href={`/work/${client.workSlug}`}
-                  className="hover:text-cream"
+                  className="tap-link hover:text-cream"
                 >
                   {client.name}
                 </Link>

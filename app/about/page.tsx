@@ -237,7 +237,7 @@ export default function AboutPage() {
               . We look at your current visibility before we talk and come with
               a short list of what we would do first. If it makes sense to work
               together, we send a proposal. If not, you leave with the list. No
-              contract, no pressure.
+              pressure.
             </p>
           </Prose>
           <div className="mt-8">

@@ -251,7 +251,7 @@ export function ServicePageContent({ service }: { service: Service }) {
                         <li key={related.slug}>
                           <Link
                             href={serviceHref(related.slug)}
-                            className="font-display text-xl text-ink"
+                            className="tap-link font-display text-xl text-ink"
                           >
                             {related.shortName}
                           </Link>
@@ -306,7 +306,7 @@ export function ServicePageContent({ service }: { service: Service }) {
 
       <CtaBand
         heading={`Ready to talk about ${service.shortName.toLowerCase()}?`}
-        subline="Get started, or schedule a call. A person looks at your visibility first. No contract attached."
+        subline="Get started, or schedule a call. A person looks at your visibility first."
       />
 
       {relatedResources.length > 0 ? (

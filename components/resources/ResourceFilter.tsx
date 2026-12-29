@@ -106,8 +106,8 @@ function FilterButton({
       aria-pressed={active}
       className={
         active
-          ? 'rounded-full bg-navy px-4 py-2 text-sm font-medium text-white'
-          : 'rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-medium text-navy hover:bg-navy hover:text-white'
+          ? 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-navy px-4 py-2 text-sm font-medium text-white'
+          : 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-medium text-navy hover:bg-navy hover:text-white'
       }
     >
       {label}

@@ -78,11 +78,11 @@ export default function AiSearchOptimizationPage() {
         { label: 'AI Search Optimization' },
       ]}
       image={heroes.aiSearchOptimization}
-      answer="Santa Barbara Marketing Co offers AI search optimization and AI website optimization for Santa Barbara and Central Coast businesses: structured JSON-LD schema, entity clarity, NAP citations, and pages ChatGPT, Perplexity, and Google AI Overviews can cite. The Local Lead Plan is $297/mo or $2,970/yr. Get started or schedule a call."
+      answer="Santa Barbara Marketing Co offers AI search optimization and AI website optimization for Santa Barbara and Central Coast businesses: structured JSON-LD schema, entity clarity, NAP citations, and pages ChatGPT, Perplexity, and Google AI Overviews can cite. Schedule a call to scope the work."
       facts={[
         { label: 'Also called', value: 'Answer engine optimization' },
         { label: 'Core work', value: 'Schema, NAP, entities, pages' },
-        { label: 'Plan', value: '$297/mo or $2,970/yr' },
+        { label: 'Scope', value: 'Custom, scoped on a call' },
         { label: 'Phone', value: '(805) 307-7600' },
       ]}
       serviceName="AI search optimization"
@@ -217,12 +217,9 @@ export default function AiSearchOptimizationPage() {
             AI search optimization pricing
           </Heading>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone">
-            The Local Lead Plan is $297/mo or $2,970/yr and includes the
-            website, local SEO, and the technical stack when that plan is the
-            fit. Standalone AI website optimization is scoped after we see the
-            live pages and the listing. There is no setup fee on the plan.
-            Cancel anytime with 30-day written notice. Get started or schedule
-            a call.
+            Standalone AI website optimization is scoped after we see the
+            live pages and the listing. Schedule a call and we will say what
+            the work includes. Cancel anytime with 30-day written notice.
           </p>
           <RelatedLinks
             links={[

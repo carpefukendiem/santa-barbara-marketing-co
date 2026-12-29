@@ -8,7 +8,7 @@ import { buildMetadata } from '@/lib/seo';
 
 const title = 'Book a 20-Minute Call | SBMC';
 const description =
-  'Book a free 20-minute call with a local marketing team. No contract, no pitch deck.';
+  'Book a free 20-minute call with a local marketing team. No pitch deck.';
 
 export const metadata: Metadata = buildMetadata({
   title,

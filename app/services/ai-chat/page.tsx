@@ -5,7 +5,6 @@ import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { heroes } from '@/data/images'
-import { ADDONS } from '@/lib/addons'
 import { buildMetadata } from '@/lib/seo'
 
 const path = '/services/ai-chat'
@@ -13,7 +12,7 @@ const path = '/services/ai-chat'
 export const metadata = buildMetadata({
   title: 'Website Chat for Small Business',
   description:
-    'AI chat for website visitors, white-glove, at $29/mo. Instant SMS lead routing to the owner. Real proof from Mission Sanitation. Get started or schedule a call.',
+    'AI chat for website visitors from Santa Barbara Marketing Co. White-glove setup and instant SMS lead alerts to the owner. See Mission Sanitation in action.',
   path,
   image: heroes.aiChat.src,
   imageWidth: heroes.aiChat.width,
@@ -24,7 +23,7 @@ const faqs = [
   {
     question: 'What is website chat for a small business?',
     answer:
-      'It is a chat window on the site that answers common questions and captures the lead when the owner cannot sit on the inbox. At Santa Barbara Marketing Co this is Chat AI, a white-glove add-on at $29/mo, with instant SMS lead routing to the owner.',
+      'It is a chat window on the site that answers common questions and captures the lead when the owner cannot sit on the inbox. At Santa Barbara Marketing Co this is Chat AI, a white-glove add-on, with instant SMS lead routing to the owner.',
   },
   {
     question: 'How is AI chat for a website different from a contact form?',
@@ -39,7 +38,7 @@ const faqs = [
   {
     question: 'Is Chat AI the same as Voice AI?',
     answer:
-      'No. Chat AI handles website chats at $29/mo. Voice AI answers phone calls at $99/mo. Some shops need one. Some need both. Website chat is the gap this page covers.',
+      'No. Chat AI handles website chats. Voice AI answers phone calls. Some shops need one. Some need both. Website chat is the gap this page covers.',
   },
   {
     question: 'How do we start?',
@@ -63,9 +62,9 @@ export default function AiChatPage() {
         { label: 'AI Chat' },
       ]}
       image={heroes.aiChat}
-      answer={`Santa Barbara Marketing Co offers website chat for small business as a white-glove Chat AI add-on at $${ADDONS.chat_ai.monthlyAmount}/mo. The chat answers common questions and sends an instant SMS lead alert to the owner. Mission Sanitation in Solvang is a live example. Voice AI for phone calls is a separate $99/mo add-on.`}
+      answer="Santa Barbara Marketing Co offers website chat for small business as a white-glove Chat AI add-on. The chat answers common questions and sends an instant SMS lead alert to the owner. Mission Sanitation in Solvang is a live example. Voice AI for phone calls is a separate add-on."
       facts={[
-        { label: 'Chat AI', value: `$${ADDONS.chat_ai.monthlyAmount}/mo` },
+        { label: 'Chat AI', value: 'White-glove add-on' },
         { label: 'Lead alert', value: 'Instant SMS to the owner' },
         { label: 'Proof', value: 'Mission Sanitation' },
         { label: 'Phone', value: '(805) 307-7600' },
@@ -96,7 +95,7 @@ export default function AiChatPage() {
               },
               {
                 title: 'White-glove setup',
-                body: 'We install, train, and watch the first conversations. Chat AI is $29/mo on top of the site and follow-up system that already hold the contact.',
+                body: 'We install, train, and watch the first conversations. Chat AI sits on top of the site and follow-up system that already hold the contact.',
               },
               {
                 title: 'Honest limits',
