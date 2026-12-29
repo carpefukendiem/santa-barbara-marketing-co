@@ -24,7 +24,7 @@ export function Footer({ minimal = false }: { minimal?: boolean }) {
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-cream/80">
             {legalLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="tap-link hover:text-cream">
+                <Link href={link.href} className="hover:text-cream">
                   {link.label}
                 </Link>
               </li>
@@ -68,7 +68,7 @@ export function Footer({ minimal = false }: { minimal?: boolean }) {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="tap-link text-sm text-cream/80 underline-offset-4 hover:text-cream hover:underline"
+                      className="text-sm text-cream/80 underline-offset-4 hover:text-cream hover:underline"
                     >
                       {social.label}
                     </a>
@@ -118,7 +118,7 @@ export function Footer({ minimal = false }: { minimal?: boolean }) {
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legalLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="tap-link hover:text-cream">
+                <Link href={link.href} className="hover:text-cream">
                   {link.label}
                 </Link>
               </li>
@@ -162,8 +162,8 @@ function FooterLinkList({
             href={link.href}
             className={
               link.hub
-                ? 'tap-link inline-flex py-1.5 text-base font-medium text-cream underline-offset-4 hover:underline'
-                : 'tap-link inline-flex py-1.5 text-base text-cream/85 hover:text-cream'
+                ? 'inline-flex py-1.5 text-base font-medium text-cream underline-offset-4 hover:underline'
+                : 'inline-flex py-1.5 text-base text-cream/85 hover:text-cream'
             }
           >
             {link.label}

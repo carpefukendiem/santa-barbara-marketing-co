@@ -37,7 +37,7 @@ export function FAQAccordion({
           <div
             key={item.question}
             className={cn(
-              'faq-row border-t border-rule py-7 last:border-b',
+              'border-t border-rule py-7 last:border-b',
               revealItems && styles.staggerItem,
             )}
             style={
@@ -53,7 +53,7 @@ export function FAQAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 className={cn(
-                  'faq-toggle flex w-full items-center justify-between gap-4 text-left font-display text-2xl font-normal',
+                  'flex w-full items-center justify-between gap-4 text-left font-display text-2xl font-normal',
                   isOpen ? 'text-tile' : 'text-ink',
                 )}
                 onClick={() => setOpen(isOpen ? null : index)}

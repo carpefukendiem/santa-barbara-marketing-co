@@ -35,4 +35,22 @@ describe('homepage path detection', () => {
     )
     assert.equal(css.includes('header.site-header .header-phone {\n  white-space: nowrap;'), false)
   })
+
+  it('keeps homepage chrome markup free of inner-page tap classes', () => {
+    const footer = readFileSync(join(ROOT, 'components/layout/Footer.tsx'), 'utf8')
+    const strip = readFileSync(join(ROOT, 'components/sections/PastClientsStrip.tsx'), 'utf8')
+    const nap = readFileSync(join(ROOT, 'components/layout/NapBlock.tsx'), 'utf8')
+    const accordion = readFileSync(join(ROOT, 'components/ui/Accordion.tsx'), 'utf8')
+    const css = readFileSync(join(ROOT, 'app/globals.css'), 'utf8')
+    assert.equal(footer.includes('tap-link'), false)
+    assert.equal(strip.includes('tap-link'), false)
+    assert.equal(nap.includes('tap-link'), false)
+    assert.equal(accordion.includes('faq-toggle'), false)
+    assert.equal(accordion.includes('faq-row'), false)
+    assert.match(css, /body:has\(header\.site-header\[data-solid-navy\]\) footer ul a/)
+    assert.match(
+      css,
+      /body:has\(header\.site-header\[data-solid-navy\]\) aside\[aria-label="Businesses we've worked with"\] a/,
+    )
+  })
 })

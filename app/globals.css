@@ -520,18 +520,21 @@ header.site-header[data-solid-navy] .header-mark-on-dark {
   display: block;
 }
 
-body:has(header.site-header[data-solid-navy]) .tap-link {
+body:has(header.site-header[data-solid-navy]) .tap-link,
+body:has(header.site-header[data-solid-navy]) footer ul a,
+body:has(header.site-header[data-solid-navy]) footer address a,
+body:has(header.site-header[data-solid-navy]) aside[aria-label="Businesses we've worked with"] a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   min-width: 44px;
 }
 
-body:has(header.site-header[data-solid-navy]) .faq-toggle {
+body:has(header.site-header[data-solid-navy]) h3 > button[aria-expanded][aria-controls] {
   min-height: 44px;
 }
 
-body:has(header.site-header[data-solid-navy]) .faq-row {
+body:has(header.site-header[data-solid-navy]) div:has(> h3 > button[aria-expanded][aria-controls]) {
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
 }

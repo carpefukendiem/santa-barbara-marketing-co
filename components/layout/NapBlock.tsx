@@ -48,9 +48,7 @@ export function NapBlock({
             className={cn(
               'break-words',
               link,
-              isFooter
-                ? 'tap-link'
-                : 'inline-flex min-h-[44px] min-w-[44px] items-center',
+              !isFooter && 'inline-flex min-h-[44px] min-w-[44px] items-center',
             )}
           >
             {formatPhone(phone)}
@@ -63,9 +61,7 @@ export function NapBlock({
           className={cn(
             'break-words',
             link,
-            isFooter
-              ? 'tap-link'
-              : 'inline-flex min-h-[44px] min-w-[44px] items-center',
+            !isFooter && 'inline-flex min-h-[44px] min-w-[44px] items-center',
           )}
         >
           {site.email}
