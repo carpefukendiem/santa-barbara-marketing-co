@@ -156,11 +156,11 @@ export const heroes = {
     needsHighRes: false,
   },
   aiChat: {
-    src: '/images/heroes/hero-ai-chat.webp',
-    alt: 'Website chat proof board showing an AI chat conversation on a local business site and an instant SMS lead alert to the owner.',
-    width: 1200,
-    height: 900,
-    focalPoint: '50% 50%',
+    src: '/images/site-audit/ai-chat/hero.webp',
+    alt: 'A shop owner in a sage apron working on a laptop at a wooden flower-shop counter, warm daylight.',
+    width: 2400,
+    height: 1600,
+    focalPoint: '45% 48%',
     needsHighRes: false,
   },
   santaMariaGoogleAds: {

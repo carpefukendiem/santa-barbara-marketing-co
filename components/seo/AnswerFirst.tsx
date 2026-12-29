@@ -8,6 +8,8 @@ type AnswerFirstProps = {
   label?: string;
   /** Keep labels and values at 14px or larger. */
   comfortable?: boolean;
+  /** Body-size fact values, 17px. */
+  largeFacts?: boolean;
 };
 
 /**
@@ -20,6 +22,7 @@ export function AnswerFirst({
   className,
   label = 'Summary',
   comfortable = false,
+  largeFacts = false,
 }: AnswerFirstProps) {
   return (
     <section
@@ -54,9 +57,11 @@ export function AnswerFirst({
                 </dt>
                 <dd
                   className={
-                    comfortable
-                      ? 'mt-1 text-base leading-normal text-ink'
-                      : 'mt-1 text-sm leading-normal text-ink'
+                    largeFacts
+                      ? 'mt-1 text-[17px] leading-normal text-ink'
+                      : comfortable
+                        ? 'mt-1 text-base leading-normal text-ink'
+                        : 'mt-1 text-sm leading-normal text-ink'
                   }
                 >
                   {fact.value}

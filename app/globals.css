@@ -708,6 +708,28 @@ header.site-header a.header-book:hover {
   }
 }
 
+/* AI chat preview: keep shared chrome tap targets at 44px on this route only. */
+body:has(.ai-chat-page) header .header-phone,
+body:has(.ai-chat-page) header .nav-link,
+body:has(.ai-chat-page) footer a,
+body:has(.ai-chat-page) aside[aria-label="Businesses we've worked with"] a {
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+body:has(.ai-chat-page) footer a,
+body:has(.ai-chat-page) aside[aria-label="Businesses we've worked with"] a {
+  display: inline-flex;
+}
+
+@media (min-width: 768px) {
+  body:has(.ai-chat-page) header .header-phone {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   header.site-header,
   .header-wordmark {
