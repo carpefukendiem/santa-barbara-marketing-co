@@ -227,23 +227,23 @@ export function LocalCitationCampaignPage() {
       >
         <div className={styles.wrap}>
           <Reveal>
-            <div className={batch3PhotoStyles.split}>
+            <div className={`${batch3PhotoStyles.split} ${styles.handmadeSplit}`}>
               <Batch3Photo slot="citationBody1" />
               <div>
-            <h2 id="handmade-title">Built by people, one listing at a time.</h2>
-            <p className={styles.sectionLead}>
-              Automated listing tools push the same feed to a fixed set of big
-              sites. Our team logs in, checks what is already there, and fills
-              out each listing by hand, including the local Santa Barbara County
-              directories and the niche sites for your trade.
-            </p>
+                <h2 id="handmade-title">Built by people, one listing at a time.</h2>
+                <p className={styles.sectionLead}>
+                  Automated listing tools push the same feed to a fixed set of big
+                  sites. Our team logs in, checks what is already there, and fills
+                  out each listing by hand, including the local Santa Barbara County
+                  directories and the niche sites for your trade.
+                </p>
+              </div>
+            </div>
             <ul className={styles.pointList}>
               {handmade.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-              </div>
-            </div>
             <h2 id="included-title" className={styles.subhead}>
               What the 3-month build covers
             </h2>

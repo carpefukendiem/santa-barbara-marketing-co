@@ -390,6 +390,12 @@
   color: var(--muted);
 }
 
+@media (min-width: 980px) {
+  div.handmadeSplit {
+    align-items: end;
+  }
+}
+
 .pointList {
   margin: 1.75rem 0 0;
   padding: 0;
