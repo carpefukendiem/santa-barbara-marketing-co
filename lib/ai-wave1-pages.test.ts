@@ -264,7 +264,7 @@ describe('wave 1 AI service pages', () => {
       /\/services\/ai-receptionist/,
     )
     assert.match(
-      read('app/resources/ai-receptionist-vs-answering-service/page.tsx'),
+      read('content/ai-receptionist-vs-answering-service.ts'),
       /\/services\/ai-receptionist/,
     )
     assert.match(

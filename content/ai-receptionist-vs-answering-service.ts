@@ -1,14 +1,18 @@
-import type { AiWave2PageContent } from './types'
+import type { AiWave2PageContent } from './ai-wave2/types'
 
 /** Copy by Word. Do not rewrite these strings. */
-export const aiReceptionistVsAnswering = {
-  "id": "compare",
-  "slug": "ai-receptionist-vs-answering",
-  "path": "/services/ai-receptionist-vs-answering",
+export const aiReceptionistVsAnsweringService = {
+  "id": "compare-resource",
+  "slug": "ai-receptionist-vs-answering-service",
+  "path": "/resources/ai-receptionist-vs-answering-service",
   "title": "AI Receptionist vs. Answering Service: Buyer's Guide",
   "h1": "AI receptionist vs. answering service: how to choose",
   "description": "AI receptionist vs. answering service: a fair buyer's guide from SBMC comparing coverage, intake, booking, handoffs, and records, and when a human desk fits.",
   "breadcrumb": "AI receptionist vs answering service",
+  "parentBreadcrumb": {
+    "label": "Resources",
+    "href": "/resources"
+  },
   "kicker": "AI receptionist vs answering service",
   "lede": "Both options exist to answer the calls your team cannot take. This guide from Santa Barbara Marketing Co compares how each one handles coverage, intake, booking, handoffs, and records, so you can choose the fit for your callers.",
   "quickAnswerLabel": "Quick answer",
@@ -355,126 +359,13 @@ export const aiReceptionistVsAnswering = {
     {
       "label": "AI for auto repair and collision shops",
       "href": "/services/ai-auto-repair-shops"
-    },
-    {
-      "label": "Schedule a call",
-      "href": "/book-a-call"
     }
   ],
   "serviceName": "AI receptionist vs answering service",
   "serviceType": "AI receptionist vs answering service",
   "llmsBlurb": "AI receptionist vs. answering service: a fair buyer's guide from SBMC comparing coverage, intake, booking, handoffs, and records, and when a human desk fits.",
   "schemaKind": "article",
-  "noIndex": true,
-  "parentBreadcrumb": {
-    "label": "Services",
-    "href": "/services"
-  },
-  "interactive": {
-    "kind": "receptionist-compare-toggle",
-    "title": "Side-by-side comparison",
-    "note": "Switch the option. Both columns use the comparison table on this page.",
-    "sides": [
-      {
-        "id": "ai-receptionist",
-        "label": "AI receptionist",
-        "points": [
-          {
-            "label": "Who answers",
-            "value": "An AI voice agent using scripts you approve"
-          },
-          {
-            "label": "Greeting",
-            "value": "Your business name and your wording"
-          },
-          {
-            "label": "After-hours coverage",
-            "value": "Can answer on the hours you set, including nights and weekends"
-          },
-          {
-            "label": "Busy periods",
-            "value": "Can answer calls your team cannot pick up, based on your call setup"
-          },
-          {
-            "label": "Intake",
-            "value": "Consistent questions in a consistent order"
-          },
-          {
-            "label": "Booking",
-            "value": "Can offer calendar openings or callback windows based on your rules"
-          },
-          {
-            "label": "Records",
-            "value": "Call details and transcript logged in our CRM"
-          },
-          {
-            "label": "Emergencies",
-            "value": "Escalates on keywords and rules you set"
-          },
-          {
-            "label": "Empathy and nuance",
-            "value": "Limited; hands off to a person"
-          },
-          {
-            "label": "Unusual requests",
-            "value": "Hands off to a person"
-          },
-          {
-            "label": "Setup",
-            "value": "Done for you by SBMC, with scripts written with your team"
-          }
-        ]
-      },
-      {
-        "id": "answering-service",
-        "label": "Human answering service",
-        "points": [
-          {
-            "label": "Who answers",
-            "value": "Human operators, often shared across client businesses"
-          },
-          {
-            "label": "Greeting",
-            "value": "Your business name or the service's own greeting, depending on the provider"
-          },
-          {
-            "label": "After-hours coverage",
-            "value": "Often available after hours, depending on the provider's staffing and plan"
-          },
-          {
-            "label": "Busy periods",
-            "value": "Depends on operator availability and queue"
-          },
-          {
-            "label": "Intake",
-            "value": "Depends on the operator and the script provided"
-          },
-          {
-            "label": "Booking",
-            "value": "Can book when operators have access to your calendar and rules"
-          },
-          {
-            "label": "Records",
-            "value": "Often a message slip, email, or portal note, depending on the provider"
-          },
-          {
-            "label": "Emergencies",
-            "value": "Operator judgment, guided by your instructions"
-          },
-          {
-            "label": "Empathy and nuance",
-            "value": "A person can respond with empathy and adapt the conversation"
-          },
-          {
-            "label": "Unusual requests",
-            "value": "Operator may handle or relay, depending on instructions"
-          },
-          {
-            "label": "Setup",
-            "value": "You provide scripts and instructions to the provider"
-          }
-        ]
-      }
-    ]
-  }
+  "noIndex": false,
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-28"
 } as const satisfies AiWave2PageContent

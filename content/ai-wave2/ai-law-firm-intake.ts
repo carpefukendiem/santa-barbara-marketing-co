@@ -247,6 +247,10 @@ export const aiLawFirmIntake = {
       "href": "/services/ai-auto-repair-shops"
     },
     {
+      "label": "AI receptionist vs answering service",
+      "href": "/resources/ai-receptionist-vs-answering-service"
+    },
+    {
       "label": "Schedule a call",
       "href": "/book-a-call"
     }

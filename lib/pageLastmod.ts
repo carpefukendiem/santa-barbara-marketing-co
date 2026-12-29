@@ -133,8 +133,7 @@ export function pageLastModified(path: string): Date {
     path === '/services/ai-dental-med-spa' ||
     path === '/services/ai-law-firm-intake' ||
     path === '/services/ai-auto-repair-shops' ||
-    path === '/ventura-ai-automation' ||
-    path === '/services/ai-receptionist-vs-answering'
+    path === '/ventura-ai-automation'
   ) {
     return fromIsoDate('2026-12-28')
   }

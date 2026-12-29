@@ -255,6 +255,10 @@ export const aiAutoRepairShops = {
       "href": "/ventura-ai-automation"
     },
     {
+      "label": "AI receptionist vs answering service",
+      "href": "/resources/ai-receptionist-vs-answering-service"
+    },
+    {
       "label": "Schedule a call",
       "href": "/book-a-call"
     }

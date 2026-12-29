@@ -104,16 +104,16 @@ export const batch6Resources: Resource[] = [
   },
   {
     slug: 'ai-receptionist-vs-answering-service',
-    title: 'AI receptionist vs answering service',
-    metaTitle: 'AI Receptionist vs Answering Service',
+    title: 'AI receptionist vs. answering service: how to choose',
+    metaTitle: 'AI Receptionist vs. Answering Service: Buyer\'s Guide',
     metaDescription:
-      'AI receptionist vs answering service: response time, cost, after-hours coverage, call summaries, transcripts, and booking.',
+      'AI receptionist vs. answering service: a fair buyer\'s guide from SBMC comparing coverage, intake, booking, handoffs, and records, and when a human desk fits.',
     category: 'ai',
     excerpt:
-      'An honest comparison of Voice AI and a human answering service for missed calls, after-hours coverage, and booking.',
+      'A fair buyer\'s guide comparing AI receptionist and answering service coverage, intake, booking, handoffs, and records.',
     readTime: '8 min',
     datePublished: '2026-12-23',
-    dateModified: '2026-12-23',
+    dateModified: '2026-12-28',
     status: 'published',
     relatedServices: ['ai-receptionist', 'ai-automation', 'marketing-automation'],
     relatedLocations: ['santa-barbara-digital-marketing'],

@@ -47,7 +47,7 @@ export function Header() {
     pathname === '/services/ai-law-firm-intake' ||
     pathname === '/services/ai-auto-repair-shops' ||
     pathname === '/ventura-ai-automation' ||
-    pathname === '/services/ai-receptionist-vs-answering';
+    pathname === '/resources/ai-receptionist-vs-answering-service';
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);

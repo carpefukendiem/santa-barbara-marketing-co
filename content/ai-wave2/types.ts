@@ -56,12 +56,6 @@ export type AiWave2IntakeStep = {
   next: string
 }
 
-export type AiWave2CompareSide = {
-  id: 'ai-receptionist' | 'answering-service'
-  label: string
-  points: readonly { label: string; value: string }[]
-}
-
 export type AiWave2Interactive =
   | {
       kind: 'home-services-call-flow'
@@ -98,12 +92,6 @@ export type AiWave2Interactive =
         firstPath: string
       }[]
     }
-  | {
-      kind: 'receptionist-compare-toggle'
-      title: string
-      note: string
-      sides: readonly AiWave2CompareSide[]
-    }
 
 export type AiWave2PageContent = {
   id: string
@@ -122,7 +110,7 @@ export type AiWave2PageContent = {
   ctaHref: '/book-a-call'
   photoSlots: readonly AiWave2PhotoSlot[]
   sections: readonly AiWave2Section[]
-  interactive: AiWave2Interactive
+  interactive?: AiWave2Interactive
   faqs: readonly FaqItem[]
   faqHeading: string
   closeHeading: string
@@ -135,4 +123,6 @@ export type AiWave2PageContent = {
   llmsBlurb: string
   schemaKind: 'service' | 'article'
   noIndex: boolean
+  datePublished?: string
+  dateModified?: string
 }

@@ -1,7 +1,6 @@
 import type { AiWave2Interactive as Interactive } from '@/content/ai-wave2/types'
 import { CallFlowSimulator } from './CallFlowSimulator'
 import { IntakeFlowDemo } from './IntakeFlowDemo'
-import { ReceptionistCompareToggle } from './ReceptionistCompareToggle'
 import { VenturaWorkflowPicker } from './VenturaWorkflowPicker'
 
 export function AiWave2Interactive({
@@ -52,14 +51,6 @@ export function AiWave2Interactive({
           title={interactive.title}
           note={interactive.note}
           options={interactive.options}
-        />
-      )
-    case 'receptionist-compare-toggle':
-      return (
-        <ReceptionistCompareToggle
-          title={interactive.title}
-          note={interactive.note}
-          sides={interactive.sides}
         />
       )
     default: {

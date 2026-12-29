@@ -38,8 +38,8 @@ function schemaFor(page: AiWave2PageContent) {
           headline: page.h1,
           description: page.description,
           url: absoluteUrl(page.path),
-          datePublished: '2026-12-28',
-          dateModified: '2026-12-28',
+          datePublished: page.datePublished ?? '2026-12-28',
+          dateModified: page.dateModified ?? '2026-12-28',
         }),
         breadcrumbs,
         faq,
@@ -107,11 +107,13 @@ export function AiWave2Scaffold({ page }: { page: AiWave2PageContent }) {
         </div>
       </section>
 
-      <section className={styles.interactive}>
-        <div className={styles.wrap}>
-          <AiWave2Interactive interactive={page.interactive} />
-        </div>
-      </section>
+      {page.interactive ? (
+        <section className={styles.interactive}>
+          <div className={styles.wrap}>
+            <AiWave2Interactive interactive={page.interactive} />
+          </div>
+        </section>
+      ) : null}
 
       {page.sections.map((section, index) => {
         const slotId = `body-${(bodyPhotoIndex % 5) + 1}` as const

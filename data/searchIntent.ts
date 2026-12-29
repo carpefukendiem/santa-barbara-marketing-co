@@ -861,12 +861,6 @@ export const extraIntentNotes: Record<string, IntentNote[]> = {
   ],
   '/resources/ai-receptionist-vs-answering-service': [
     {
-      lead: 'AI receptionist cost and virtual receptionist pricing are on',
-      links: [
-        { href: '/resources/ai-receptionist-cost', anchor: 'AI receptionist cost' },
-      ],
-    },
-    {
       lead: 'The commercial AI receptionist service is',
       links: [
         { href: '/services/ai-receptionist', anchor: 'AI receptionist' },

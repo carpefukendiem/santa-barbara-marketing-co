@@ -4,7 +4,6 @@ import { aiAutoRepairShops } from './ai-auto-repair-shops'
 import { aiDentalMedSpa } from './ai-dental-med-spa'
 import { aiLawFirmIntake } from './ai-law-firm-intake'
 import { aiReceptionistHomeServices } from './ai-receptionist-home-services'
-import { aiReceptionistVsAnswering } from './ai-receptionist-vs-answering'
 import type { AiWave2PageContent } from './types'
 import { venturaAiAutomation } from './ventura-ai-automation'
 
@@ -16,7 +15,6 @@ export const AI_WAVE2_PAGES = [
   aiLawFirmIntake,
   aiAutoRepairShops,
   venturaAiAutomation,
-  aiReceptionistVsAnswering,
 ] as const satisfies readonly AiWave2PageContent[]
 
 export const AI_WAVE2_PATHS = AI_WAVE2_PAGES.map((page) => page.path)
@@ -62,6 +60,5 @@ export {
   aiDentalMedSpa,
   aiLawFirmIntake,
   aiReceptionistHomeServices,
-  aiReceptionistVsAnswering,
   venturaAiAutomation,
 }
