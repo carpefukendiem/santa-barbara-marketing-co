@@ -126,6 +126,8 @@ describe('local seo and ai search photo pages', () => {
     assert.match(sticky, /'\/services\/ai-search-optimization'/)
     assert.match(sticky, /'\/services\/local-seo'/)
     assert.match(sticky, /data-sticky-hero/)
+    const scheduleCallOnly = sticky.slice(sticky.indexOf('const scheduleCallOnly'))
+    assert.equal(scheduleCallOnly.includes("pathname === '/services/local-seo'"), false)
     const header = read('components/layout/Header.tsx')
     assert.match(header, /pathname === '\/services\/ai-chat'/)
     assert.match(header, /pathname === '\/services\/ai-search-optimization'/)

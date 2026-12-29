@@ -31,8 +31,20 @@ function visible(text: string): string {
 
 function renderedTitle(title: string, absolute = false): string {
   const value = visible(title)
-  if (absolute || value.endsWith('| SBMC')) return value
+  // The root layout template appends " | SBMC" unless the title is absolute.
+  // A source title that already ends in "| SBMC" still gets the suffix.
+  if (absolute) return value
   return `${value}${TITLE_SUFFIX}`
+}
+
+function assertRenderedTitle(label: string, title: string, absolute = false) {
+  const rendered = renderedTitle(title, absolute)
+  assert.equal(
+    rendered.includes('| SBMC | SBMC'),
+    false,
+    `${label} doubles the suffix: ${rendered}`,
+  )
+  assertLen(label, rendered)
 }
 
 function walk(dir: string, files: string[] = []): string[] {
@@ -86,79 +98,59 @@ describe('public title and H1 length ceiling', () => {
       aiImplementationMeta,
     ]
     for (const meta of flagships) {
-      assertLen(`flagship title ${meta.title}`, renderedTitle(meta.title))
+      assertRenderedTitle(`flagship title ${meta.title}`, meta.title)
       assertLen(`flagship H1 ${meta.h1}`, meta.h1)
     }
 
     for (const location of locations) {
-      assertLen(
-        `/${location.slug} title`,
-        renderedTitle(location.metaTitle),
-      )
+      assertRenderedTitle(`/${location.slug} title`, location.metaTitle)
       assertLen(`/${location.slug} H1`, location.h1)
     }
 
     for (const industry of industries) {
-      assertLen(
-        `/industries/${industry.slug} title`,
-        renderedTitle(industry.metaTitle),
-      )
+      assertRenderedTitle(`/industries/${industry.slug} title`, industry.metaTitle)
       assertLen(`/industries/${industry.slug} H1`, industry.h1)
     }
 
     for (const service of services) {
-      assertLen(
-        `/services/${service.slug} title`,
-        renderedTitle(service.metaTitle),
-      )
+      assertRenderedTitle(`/services/${service.slug} title`, service.metaTitle)
       assertLen(`/services/${service.slug} H1`, service.h1)
     }
 
     for (const service of printServices) {
-      assertLen(
-        `/services/${service.slug} title`,
-        renderedTitle(service.metaTitle),
-      )
+      assertRenderedTitle(`/services/${service.slug} title`, service.metaTitle)
       assertLen(`/services/${service.slug} H1`, service.h1)
     }
-    assertLen(
-      '/services/print-and-apparel title',
-      renderedTitle(printHub.metaTitle),
-    )
+    assertRenderedTitle('/services/print-and-apparel title', printHub.metaTitle)
     assertLen('/services/print-and-apparel H1', printHub.h1)
 
     for (const service of aLaCarteServices) {
-      assertLen(`${service.href} title`, renderedTitle(service.metaTitle))
+      assertRenderedTitle(`${service.href} title`, service.metaTitle)
       assertLen(`${service.href} H1`, service.h1)
     }
 
-    assertLen(
-      '/services/google-ads title',
-      renderedTitle(ppcManagement.metaTitle),
-    )
+    assertRenderedTitle('/services/google-ads title', ppcManagement.metaTitle)
     assertLen('/services/google-ads H1', ppcManagement.h1)
 
     for (const resource of publishedResources) {
-      assertLen(
-        `/resources/${resource.slug} title`,
-        renderedTitle(resource.metaTitle),
-      )
+      assertRenderedTitle(`/resources/${resource.slug} title`, resource.metaTitle)
       assertLen(`/resources/${resource.slug} H1`, resource.title)
     }
 
     for (const study of caseStudies.filter((item) => !item.isPlaceholder)) {
       if (study.slug === 'freds-upholstery') {
-        assertLen(
+        assertRenderedTitle(
           '/work/freds-upholstery title',
-          renderedTitle(fredsCaseStudy.seo.title, true),
+          fredsCaseStudy.seo.title,
+          true,
         )
         assertLen('/work/freds-upholstery H1', fredsCaseStudy.hero.headline)
         continue
       }
       if (study.slug === 'gizzmovest') continue
-      assertLen(
+      assertRenderedTitle(
         `/work/${study.slug} title`,
-        renderedTitle(study.seoTitle ?? `${study.client} | Work`),
+        study.seoTitle ?? `${study.client} | Work`,
       )
       assertLen(`/work/${study.slug} H1`, study.h1 ?? study.client)
     }
@@ -182,13 +174,10 @@ describe('public title and H1 length ceiling', () => {
       for (const match of source.matchAll(titleLiteral)) {
         const title = match[1]
         if (!title || title === 'Service not found') continue
-        assertLen(`${relative} metadata title`, renderedTitle(title, absolute))
+        assertRenderedTitle(`${relative} metadata title`, title, absolute)
       }
       for (const match of source.matchAll(constTitle)) {
-        assertLen(
-          `${relative} const title`,
-          renderedTitle(match[1], absolute),
-        )
+        assertRenderedTitle(`${relative} const title`, match[1], absolute)
       }
       for (const match of source.matchAll(jsxTitle)) {
         // PageHero title= is the visible H1 on those routes.

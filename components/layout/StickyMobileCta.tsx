@@ -130,7 +130,6 @@ export function StickyMobileCta() {
 
   const spanish = pathname === '/es' || pathname.startsWith('/es/');
   const scheduleCallOnly =
-    pathname === '/services/local-seo' ||
     pathname === '/services/ai-chat' ||
     pathname === '/services/ai-search-optimization' ||
     pathname === '/resources/ai-receptionist-cost' ||
