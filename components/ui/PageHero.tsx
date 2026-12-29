@@ -259,10 +259,8 @@ export function PageHero({
             aria-hidden="true"
           />
         </div>
-      ) : (
-        {hideSeal ? null : (
-          <SealWatermark className="absolute top-10 right-0 hidden aspect-square h-auto w-[min(420px,42%)] max-w-full opacity-[0.06] md:block" />
-        )}
+      ) : hideSeal ? null : (
+        <SealWatermark className="absolute top-10 right-0 hidden aspect-square h-auto w-[min(420px,42%)] max-w-full opacity-[0.06] md:block" />
       )}
       <div
         className={cn(
