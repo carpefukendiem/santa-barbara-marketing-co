@@ -1,16 +1,15 @@
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { AiBatch2Photo } from '@/components/ai-wave1/AiBatch2Photo'
 import { AiWave1Close, AiWave1Related } from '@/components/ai-wave1/AiWave1Chrome'
 import { AiWave1Faq } from '@/components/ai-wave1/AiWave1Faq'
-import { AiWave1Photo } from '@/components/ai-wave1/AiWave1Photo'
 import { ReadinessRoadmapPreviewer } from '@/components/ai-wave1/ReadinessRoadmapPreviewer'
 import {
   AI_WAVE1_PATHS,
   aiConsultingFaqs,
   aiConsultingMeta,
   aiConsultingServiceSchema,
-  aiWave1Photos,
 } from '@/data/aiWave1Pages'
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
 import styles from './ai-wave1.module.css'
@@ -37,7 +36,7 @@ export function AiConsultingPage() {
 
       <section className={styles.hero}>
         <div className={`${styles.wrap} ${styles.split}`}>
-          <div>
+          <div className={styles.heroIntro}>
             <Breadcrumbs
               items={[
                 { label: 'Home', href: '/' },
@@ -47,6 +46,11 @@ export function AiConsultingPage() {
             />
             <p className={styles.kicker}>AI readiness audit · strategy</p>
             <h1 className={styles.h1}>{aiConsultingMeta.h1}</h1>
+          </div>
+          <div className={styles.heroPhotoCol}>
+            <AiBatch2Photo slot="consultingHero" priority />
+          </div>
+          <div className={styles.heroRest}>
             <p className={styles.lede}>
               AI consulting for small business starts with how work actually
               moves: phones, forms, calendars, and the CRM. Strategy comes
@@ -56,11 +60,6 @@ export function AiConsultingPage() {
               <Button href="/book-a-call">Schedule a call</Button>
             </div>
           </div>
-          <AiWave1Photo
-            photo={aiWave1Photos.owner}
-            caption="The audit starts with the week you already run."
-            priority
-          />
         </div>
       </section>
 
@@ -88,40 +87,39 @@ export function AiConsultingPage() {
       </section>
 
       <section className={styles.section}>
-        <div className={`${styles.wrap} ${styles.photoSplit}`}>
-          <div>
-            <p className={styles.eyebrow}>What the audit covers</p>
-            <h2 className={styles.h2}>Readiness is operational, not theoretical.</h2>
-            <div className={styles.jobList}>
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}>What the audit covers</p>
+          <h2 className={styles.h2}>Readiness is operational, not theoretical.</h2>
+          <div className={`${styles.photoSplit} ${styles.auditPair}`}>
+            <div>
               <article className={styles.card}>
                 <h3 className={styles.h3}>Where hours leak</h3>
                 <p>Missed phones, slow follow-up, retyped intake, and dropped handoffs.</p>
               </article>
-              <article className={styles.card}>
-                <h3 className={styles.h3}>What is already in place</h3>
-                <p>Phones, calendar, inbox, and whether our CRM can hold the thread.</p>
-              </article>
-              <article className={styles.card}>
-                <h3 className={styles.h3}>What should wait</h3>
-                <p>If the pipes are missing, we say so. A model cannot repair a shared inbox by itself.</p>
-              </article>
             </div>
-            <div className={styles.ctaRow}>
-              <Button href="/book-a-call">Schedule a call</Button>
-            </div>
+            <AiBatch2Photo slot="consultingBody1" />
           </div>
-          <AiWave1Photo photo={aiWave1Photos.team} />
+          <div className={`${styles.photoSplit} ${styles.auditPair}`}>
+            <AiBatch2Photo slot="consultingBody2" />
+            <article className={styles.card}>
+              <h3 className={styles.h3}>What is already in place</h3>
+              <p>Phones, calendar, inbox, and whether our CRM can hold the thread.</p>
+            </article>
+          </div>
+          <div className={`${styles.photoSplit} ${styles.auditPair}`}>
+            <article className={styles.card}>
+              <h3 className={styles.h3}>What should wait</h3>
+              <p>If the pipes are missing, we say so. A model cannot repair a shared inbox by itself.</p>
+            </article>
+            <AiBatch2Photo slot="consultingBody3" />
+          </div>
+          <div className={styles.ctaRow}>
+            <Button href="/book-a-call">Schedule a call</Button>
+          </div>
         </div>
       </section>
 
-      <section className={styles.sectionAlt}>
-        <div className={`${styles.wrap} ${styles.photoRow}`}>
-          <AiWave1Photo photo={aiWave1Photos.contractor} />
-          <AiWave1Photo photo={aiWave1Photos.clinic} />
-        </div>
-      </section>
-
-      <section className={styles.section} id="faq">
+      <section className={styles.sectionAlt} id="faq">
         <div className={styles.wrap}>
           <p className={styles.eyebrow}>Questions</p>
           <h2 className={styles.h2}>AI consulting, answered plainly</h2>

@@ -2,16 +2,15 @@ import Link from 'next/link'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { AiBatch2Photo } from '@/components/ai-wave1/AiBatch2Photo'
 import { AiWave1Close, AiWave1Related } from '@/components/ai-wave1/AiWave1Chrome'
 import { AiWave1Faq } from '@/components/ai-wave1/AiWave1Faq'
-import { AiWave1Photo } from '@/components/ai-wave1/AiWave1Photo'
 import { CallHandlingSimulator } from '@/components/ai-wave1/CallHandlingSimulator'
 import {
   AI_WAVE1_PATHS,
   aiReceptionistFaqs,
   aiReceptionistMeta,
   aiReceptionistServiceSchema,
-  aiWave1Photos,
 } from '@/data/aiWave1Pages'
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
 import styles from './ai-wave1.module.css'
@@ -38,7 +37,7 @@ export function AiReceptionistPage() {
 
       <section className={styles.hero}>
         <div className={`${styles.wrap} ${styles.heroGrid}`}>
-          <div>
+          <div className={styles.heroIntro}>
             <Breadcrumbs
               items={[
                 { label: 'Home', href: '/' },
@@ -48,6 +47,11 @@ export function AiReceptionistPage() {
             />
             <p className={styles.kicker}>AI voice agent · 24/7 answering</p>
             <h1 className={styles.h1}>{aiReceptionistMeta.h1}</h1>
+          </div>
+          <div className={styles.heroPhotoCol}>
+            <AiBatch2Photo slot="receptionistHero" priority />
+          </div>
+          <div className={styles.heroRest}>
             <p className={styles.lede}>
               A 24/7 AI answering service for shops that cannot sit on the
               phone. The voice agent greets, qualifies, books, and escalates.
@@ -62,7 +66,6 @@ export function AiReceptionistPage() {
               <li>Human handoff rules</li>
             </ul>
           </div>
-          <CallHandlingSimulator />
         </div>
       </section>
 
@@ -82,12 +85,14 @@ export function AiReceptionistPage() {
       </section>
 
       <section className={styles.section}>
+        <div className={styles.wrap}>
+          <CallHandlingSimulator />
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt}>
         <div className={`${styles.wrap} ${styles.photoSplit}`}>
-          <AiWave1Photo
-            photo={aiWave1Photos.hotel}
-            caption="The desk is empty. The phone still needs an answer."
-            priority
-          />
+          <AiBatch2Photo slot="receptionistBody1" />
           <div>
             <p className={styles.eyebrow}>The phone gap</p>
             <h2 className={styles.h2}>Voicemail is how a ready caller becomes someone else&apos;s job.</h2>
@@ -100,7 +105,7 @@ export function AiReceptionistPage() {
         </div>
       </section>
 
-      <section className={styles.sectionAlt}>
+      <section className={styles.section}>
         <div className={styles.wrap}>
           <p className={styles.eyebrow}>What the voice agent handles</p>
           <h2 className={styles.h2}>Answer, qualify, book, or escalate.</h2>
@@ -118,15 +123,10 @@ export function AiReceptionistPage() {
               <p>A real opening, a callback window, or an immediate page to on-call.</p>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={`${styles.wrap} ${styles.photoRow}`}>
-          <AiWave1Photo photo={aiWave1Photos.dental} />
-          <AiWave1Photo photo={aiWave1Photos.scheduler} />
-        </div>
-        <div className={styles.wrap}>
+          <div className={styles.photoRow}>
+            <AiBatch2Photo slot="receptionistBody2" />
+            <AiBatch2Photo slot="receptionistBody3" />
+          </div>
           <p className={styles.sectionCopy}>
             Cost and coverage comparisons live on{' '}
             <Link href="/resources/ai-receptionist-cost">AI receptionist cost</Link>

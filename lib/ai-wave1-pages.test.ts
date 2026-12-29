@@ -65,6 +65,8 @@ const PAGE_FILES = [
   'components/ai-wave1/AiWave1Chrome.tsx',
   'components/ai-wave1/AiWave1Photo.tsx',
   'components/ai-wave1/ai-wave1.module.css',
+  'components/ai-wave1/AiBatch2Photo.tsx',
+  'components/site-audit/SiteAuditPhoto.tsx',
 ]
 
 const METAS = [
@@ -214,16 +216,54 @@ describe('wave 1 AI service pages', () => {
 
     for (const relative of [
       'components/ai-wave1/AiAutomationPage.tsx',
-      'components/ai-wave1/AiReceptionistPage.tsx',
       'components/ai-wave1/AiWorkflowPage.tsx',
       'components/ai-wave1/AiAgentsPage.tsx',
-      'components/ai-wave1/AiConsultingPage.tsx',
       'components/ai-wave1/SantaBarbaraAiPage.tsx',
     ]) {
       const text = read(relative)
       const photos = text.match(/AiWave1Photo/g) ?? []
       assert.ok(photos.length >= 2, `${relative} needs multiple photos`)
     }
+
+    const receptionist = read('components/ai-wave1/AiReceptionistPage.tsx')
+    const consulting = read('components/ai-wave1/AiConsultingPage.tsx')
+    const batchPhotos = read('components/ai-wave1/AiBatch2Photo.tsx')
+    assert.match(receptionist, /receptionistHero/)
+    assert.match(receptionist, /receptionistBody1/)
+    assert.match(receptionist, /receptionistBody2/)
+    assert.match(receptionist, /receptionistBody3/)
+    assert.match(receptionist, /CallHandlingSimulator/)
+    assert.equal(receptionist.includes('AiWave1Photo'), false)
+    assert.equal(receptionist.includes('ai-wave1/hotel-desk.webp'), false)
+    assert.equal(receptionist.includes('owner-desk.webp'), false)
+    const receptionistHero = receptionist.slice(
+      receptionist.indexOf('styles.hero'),
+      receptionist.indexOf('<CallHandlingSimulator'),
+    )
+    assert.match(receptionistHero, /receptionistHero/)
+    assert.equal(receptionistHero.includes('CallHandlingSimulator'), false)
+
+    assert.match(consulting, /consultingHero/)
+    assert.match(consulting, /consultingBody1/)
+    assert.match(consulting, /consultingBody2/)
+    assert.match(consulting, /consultingBody3/)
+    assert.equal(consulting.includes('AiWave1Photo'), false)
+    assert.equal(consulting.includes('owner-desk.webp'), false)
+    assert.equal(consulting.includes('team-workshop.webp'), false)
+    const waveCss = read('components/ai-wave1/ai-wave1.module.css')
+    assert.match(waveCss, /\.panelNote \{\n  margin: 0\.65rem 0 0;\n  font-size: 1\.0625rem;/)
+    assert.match(waveCss, /\.outcome \{\n  margin: 1rem 0 0;\n  font-size: 1\.0625rem;/)
+
+    assert.match(
+      batchPhotos,
+      /A smiling receptionist in a dark blazer working at a wooden front desk beside a computer monitor\./,
+    )
+    assert.match(
+      batchPhotos,
+      /Two people reviewing large plans together inside a house with unfinished wooden walls during a renovation\./,
+    )
+    assert.equal(/illustrative/i.test(`${receptionist}\n${consulting}\n${batchPhotos}`), false)
+    assert.equal(batchPhotos.includes('Photo:'), false)
 
     for (const relative of [
       'components/ai-wave1/AiWorkflowPage.tsx',
