@@ -26,4 +26,13 @@ describe('homepage path detection', () => {
     assert.equal(header.includes("pathname === '/'"), false)
     assert.match(header, /isHomepagePath/)
   })
+
+  it('keeps the header phone on one line only on non-home routes', () => {
+    const css = readFileSync(join(ROOT, 'app/globals.css'), 'utf8')
+    assert.match(
+      css,
+      /header\.site-header\[data-solid-navy\] \.header-phone \{\n  white-space: nowrap;\n\}/,
+    )
+    assert.equal(css.includes('header.site-header .header-phone {\n  white-space: nowrap;'), false)
+  })
 })

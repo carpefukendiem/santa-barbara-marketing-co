@@ -508,6 +508,10 @@ header.site-header[data-solid-navy] .header-menu {
   color: #f7f1e6;
 }
 
+header.site-header[data-solid-navy] .header-phone {
+  white-space: nowrap;
+}
+
 header.site-header[data-solid-navy] .header-mark-ink {
   display: none;
 }
