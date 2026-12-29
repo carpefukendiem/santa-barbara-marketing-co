@@ -142,6 +142,12 @@ describe('wave 2 AI service pages', () => {
       ),
       true,
     )
+    assert.match(layouts, /<dd aria-hidden="true" \/>/)
+    assert.equal(layouts.includes('<dd>{field}</dd>'), false)
+    assert.equal(layouts.includes('Typical first workflow'), false)
+    assert.match(layoutCss, /grid-template-columns: 1fr 48px 1fr/)
+    assert.match(layouts, /ticketChips/)
+    assert.match(layouts, /workOrderSteps/)
 
     for (const page of AI_WAVE2_PAGES) {
       assert.equal(page.photoSlots[0]?.id, 'hero')

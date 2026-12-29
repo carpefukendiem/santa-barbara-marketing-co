@@ -352,15 +352,27 @@
 }
 
 .crm dd {
-  margin: 0 0 0.55rem;
-  font-size: 1.0625rem;
-  color: var(--ink);
+  margin: 0.2rem 0 0.7rem;
+  min-height: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.stepItem .crm {
+  max-width: none;
+  margin-top: 0.15rem;
+  padding: 0.75rem;
 }
 
 .connector {
-  height: 2px;
+  width: 2px;
+  height: 28px;
+  justify-self: center;
   background: var(--accent);
   align-self: center;
+}
+
+.recordSplit .crm {
+  margin-top: 0;
 }
 
 .checklist {
@@ -396,18 +408,54 @@
 }
 
 .ticket {
-  background: var(--card);
-  border: 1px dashed var(--muted);
+  margin-top: 1rem;
+  background:
+    radial-gradient(circle at 0 12px, var(--paper) 6px, transparent 7px) left / 14px 22px repeat-y,
+    var(--card);
+  border: 1px solid var(--line);
   border-radius: 4px;
-  padding: 1rem;
+  padding: 1rem 1rem 1rem 1.35rem;
+}
+
+.ticketChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticketChips li {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1rem;
 }
 
 .workOrder {
   border: 1px solid var(--line);
   background:
-    radial-gradient(circle at 0 12px, transparent 7px, #fff 8px) left / 14px 24px repeat-y,
+    radial-gradient(circle at 0 12px, var(--paper) 7px, transparent 8px) left / 14px 24px repeat-y,
     #fff;
   padding: 1rem 1rem 1rem 1.4rem;
+}
+
+.workOrderSteps {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workOrderSteps li {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
 }
 
 .neighborhoodStrip {
@@ -525,12 +573,30 @@
   .heroSplit,
   .heroDental,
   .twoCol,
-  .recordSplit,
   .handles,
   .equalCards,
   .fitCards {
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+
+  .recordSplit {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .recordSplit:has(.connector) {
+    grid-template-columns: 1fr 48px 1fr;
+    align-items: center;
+  }
+
+  .recordSplit .connector {
+    width: 48px;
+    height: 2px;
+  }
+
+  .recordSplit .crm {
+    max-width: none;
   }
 
   .heroLaw {
@@ -586,6 +652,10 @@
 
   .stepRail.horizontal {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .workOrderSteps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .timeline {

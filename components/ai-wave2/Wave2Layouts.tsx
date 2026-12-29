@@ -100,7 +100,7 @@ function CrmRecord({
       {fields.map((field) => (
         <div key={field}>
           <dt>{field}</dt>
-          <dd>{field}</dd>
+          <dd aria-hidden="true" />
         </div>
       ))}
     </dl>
@@ -337,10 +337,12 @@ function HomeBody({ page }: { page: AiWave2PageContent }) {
                 <p className={styles.body}>
                   <strong>{step.lead}</strong> {step.text}
                 </p>
+                {index === 3 ? (
+                  <CrmRecord fields={['Name', 'Address', 'Job type', 'Urgency', 'Next step']} />
+                ) : null}
               </article>
             ))}
           </div>
-          <CrmRecord fields={['Name', 'Address', 'Job type', 'Urgency', 'Next step']} />
         </div>
       </section>
 
@@ -752,9 +754,11 @@ function AutoBody({ page }: { page: AiWave2PageContent }) {
           <div>
             <Wave2Copy page={page} section={counter} />
             <div className={styles.ticket}>
-              <p>Customer at counter</p>
-              <p>Phone ringing</p>
-              <p>Estimate form from website</p>
+              <ul className={styles.ticketChips}>
+                <li>Customer at counter</li>
+                <li>Phone ringing</li>
+                <li>Estimate form from website</li>
+              </ul>
             </div>
             {page.interactive ? <AiWave2Interactive interactive={page.interactive} /> : null}
           </div>
@@ -816,14 +820,7 @@ function AutoBody({ page }: { page: AiWave2PageContent }) {
           />
           <div>
             <Wave2Copy page={page} section={collision} />
-            <dl className={styles.crm}>
-              {['Vehicle', 'Damage described', 'Contact', 'Routed to estimator'].map((field) => (
-                <div key={field}>
-                  <dt>{field}</dt>
-                  <dd>{field}</dd>
-                </div>
-              ))}
-            </dl>
+            <CrmRecord fields={['Vehicle', 'Damage described', 'Contact', 'Routed to estimator']} />
           </div>
         </div>
       </section>
@@ -832,13 +829,13 @@ function AutoBody({ page }: { page: AiWave2PageContent }) {
         <div className={styles.wrap}>
           <h2 className={styles.h2}>{flow.heading}</h2>
           <div className={styles.workOrder}>
-            <ol className={styles.plainSteps}>
+            <ol className={styles.workOrderSteps}>
               {flow.steps.map((step, index) => (
                 <li key={step.lead}>
-                  <strong>
-                    {index + 1}. {step.lead}
-                  </strong>{' '}
-                  {step.text}
+                  <span className={styles.stepNum}>{index + 1}</span>
+                  <p className={styles.body}>
+                    <strong>{step.lead}</strong> {step.text}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -950,7 +947,6 @@ function VenturaBody({ page }: { page: AiWave2PageContent }) {
                     {paragraph}
                   </p>
                 ))}
-                <p className={styles.caption}>Typical first workflow</p>
               </article>
             ))}
           </div>
