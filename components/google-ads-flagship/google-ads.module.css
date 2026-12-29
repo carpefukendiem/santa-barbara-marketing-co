@@ -172,7 +172,7 @@
 .simNote {
   margin: 0.35rem 0 0;
   max-width: 36rem;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.5;
   color: rgb(247 241 230 / 0.78);
 }
@@ -189,7 +189,7 @@
   border: 1px solid rgb(247 241 230 / 0.2);
   background: transparent;
   color: var(--ga-cream);
-  min-height: 2.5rem;
+  min-height: 44px;
   padding: 0.4rem 0.8rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -338,7 +338,7 @@
   color: var(--ga-ochre);
 }
 
-.crmCard h3 {
+.crmCard .crmTitle {
   margin: 0.4rem 0 0;
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -587,7 +587,8 @@
   border: 1px solid var(--ga-line);
   background: var(--ga-cream);
   color: var(--ga-navy);
-  min-height: 2.35rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.35rem 0.7rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -645,7 +646,7 @@
   appearance: none;
   border: 1px solid var(--ga-line);
   background: var(--ga-paper);
-  min-height: 2.35rem;
+  min-height: 44px;
   padding: 0.35rem 0.7rem;
   font-size: 0.875rem;
   cursor: pointer;
@@ -700,11 +701,14 @@
 
 .proofCard p {
   margin: 0.55rem 0 0;
-  font-size: 1rem;
+  font-size: 1.0625rem;
 }
 
 .cardLink {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 0.9rem;
   font-size: 1rem;
   color: var(--ga-tile);
@@ -746,7 +750,8 @@
   border: 0;
   background: transparent;
   color: var(--ga-cream);
-  min-height: 2.6rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.45rem 0.9rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -985,7 +990,10 @@
 }
 
 .closePhone {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 1.1rem;
   color: var(--ga-cream);
   font-size: 1.125rem;

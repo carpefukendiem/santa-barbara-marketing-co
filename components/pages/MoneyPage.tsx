@@ -22,7 +22,6 @@ import {
   webPageSchema,
   type JsonLd as JsonLdType,
 } from '@/lib/schema'
-import { pageBusinessSchema } from '@/lib/pageNap'
 import { absoluteUrl } from '@/lib/utils'
 
 export type MoneyCrumb = { label: string; href?: string }
@@ -109,7 +108,6 @@ export function MoneyPage({
             url,
             inLanguage,
           }),
-          pageBusinessSchema({ url, description, inLanguage }),
           faqPageSchema(faqs, inLanguage),
           ...extraSchema,
         ]}
@@ -132,7 +130,7 @@ export function MoneyPage({
             <Link
               href={languageSwitch.href}
               hrefLang="en-US"
-              className="text-base text-ocean underline underline-offset-4"
+              className="tap-link text-base text-ocean underline underline-offset-4"
             >
               {languageSwitch.label}
             </Link>
@@ -183,7 +181,7 @@ export function RelatedLinks({
         <li key={link.href}>
           <Link
             href={link.href}
-            className="inline-flex rounded-full border border-navy/15 px-4 py-2 text-base text-navy hover:bg-navy hover:text-white"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-navy/15 px-4 py-2 text-base text-navy hover:bg-navy hover:text-white"
           >
             {link.label}
           </Link>

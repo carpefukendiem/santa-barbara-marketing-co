@@ -87,7 +87,7 @@ export function WorkGrid({
             type="button"
             onClick={() => setFilter(item.id)}
             className={cn(
-              'inline-flex items-center rounded-full px-4 py-2 text-sm transition-colors duration-200',
+              'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-4 py-2 text-sm transition-colors duration-200',
               filter === item.id
                 ? 'bg-navy text-cream'
                 : 'border border-navy/15 text-navy hover:bg-navy hover:text-white',
@@ -123,7 +123,7 @@ export function WorkGrid({
                 <div className="px-5 pb-5">
                   <Link
                     href={FREDS_CASE_STUDY_PATH}
-                    className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
+                    className="tap-link text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
                   >
                     Read the full case study
                   </Link>

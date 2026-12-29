@@ -14,6 +14,7 @@ import {
   primaryCta,
   primaryNav,
 } from '@/data/navigation';
+import { isHomepagePath } from '@/lib/homepagePath';
 import { cn, formatPhone, telHref } from '@/lib/utils';
 
 export function Header() {
@@ -28,7 +29,8 @@ export function Header() {
   const locationsPanelId = useId();
   const mobilePanelId = useId();
   const isMinimal = pathname === '/book-a-call';
-  const solidNavy =
+  const isHome = isHomepagePath(pathname);
+  const solidNavyRoute =
     pathname === '/services/local-seo' ||
     pathname === '/santa-barbara-web-design' ||
     pathname === '/santa-barbara-google-ads' ||
@@ -48,6 +50,7 @@ export function Header() {
     pathname === '/services/ai-auto-repair-shops' ||
     pathname === '/ventura-ai-automation' ||
     pathname === '/resources/ai-receptionist-vs-answering-service';
+  const solidNavy = !isHome || solidNavyRoute;
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
@@ -209,7 +212,9 @@ export function Header() {
               <button
                 type="button"
                 className={cn(
-                  'header-menu inline-flex min-h-11 items-center gap-2 rounded-full border px-[15px] py-[9px] text-[12.5px] font-semibold uppercase tracking-[0.14em] min-[1100px]:hidden',
+                  isHome
+                    ? 'header-menu inline-flex min-h-11 items-center gap-2 rounded-full border px-[15px] py-[9px] text-[12.5px] font-semibold uppercase tracking-[0.14em] min-[1100px]:hidden'
+                    : 'header-menu inline-flex min-h-11 items-center gap-2 rounded-full border px-[15px] py-[9px] text-[14px] font-semibold uppercase tracking-[0.14em] min-[1100px]:hidden',
                   overDark
                     ? 'border-[rgba(247,241,230,0.45)] text-[var(--white)]'
                     : 'border-navy/25 text-ink',

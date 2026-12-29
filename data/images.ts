@@ -301,7 +301,7 @@ export const heroes = {
   },
   guideAiReceptionistCost: {
     src: '/images/heroes/hero-guide-ai-receptionist-cost.webp',
-    alt: 'AI receptionist cost guide board comparing SBMC Voice AI at $99/mo with a traditional answering service and a full-time front desk.',
+    alt: 'AI receptionist cost guide board comparing SBMC Voice AI, scoped on a call, with a human answered answering service and a dedicated front desk.',
     width: 1200,
     height: 900,
     focalPoint: '50% 50%',

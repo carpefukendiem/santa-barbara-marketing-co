@@ -6,7 +6,7 @@ export const batch7Resources: Resource[] = [
     title: 'AI receptionist cost',
     metaTitle: 'AI Receptionist Cost',
     metaDescription:
-      'AI receptionist cost and virtual receptionist pricing: SBMC Voice AI at $99/mo versus answering services and front-desk staffing.',
+      'AI receptionist cost and virtual receptionist pricing: SBMC Voice AI scoped on a call versus answering services and front-desk staffing.',
     category: 'ai',
     excerpt:
       'A transparent pricing breakdown of Voice AI, traditional answering services, and a staffed front desk.',
@@ -23,7 +23,7 @@ export const batch7Resources: Resource[] = [
     body: [
       {
         type: 'p',
-        html: 'AI receptionist cost at Santa Barbara Marketing Co is $99/mo for Voice AI and the CRM handoff.',
+        html: 'AI receptionist cost at Santa Barbara Marketing Co is scoped on a call for Voice AI and the CRM handoff.',
       },
     ],
   },

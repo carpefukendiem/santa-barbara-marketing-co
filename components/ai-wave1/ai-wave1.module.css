@@ -100,7 +100,7 @@
   font-size: 0.875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--w-accent);
+  color: #5c470e;
 }
 
 .h1 {
@@ -298,6 +298,8 @@
   border: 1px solid rgb(247 241 230 / 0.28);
   background: transparent;
   color: inherit;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.55rem 0.8rem;
   font: inherit;
   font-size: 0.95rem;
@@ -340,6 +342,8 @@
 
 .sliderRow input[type='range'] {
   width: 100%;
+  height: 44px;
+  min-height: 44px;
 }
 
 .metrics {
@@ -507,7 +511,7 @@
 
 .dayCard p {
   margin: 0.7rem 0 0;
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--w-muted);
 }
@@ -550,14 +554,37 @@
   padding: 2.5rem 0 1rem;
 }
 
-.related p,
-.related a {
+.relatedLabel {
+  margin: 1.25rem 0 0;
   font-size: 1.0625rem;
   line-height: 1.7;
+  color: var(--w-ink);
+}
+
+.relatedLabel:first-child {
+  margin-top: 0;
+}
+
+.relatedList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
   color: var(--w-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .close {
@@ -585,7 +612,10 @@
 }
 
 .closePhone {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 1rem;
   color: #f7f1e6;
   font-size: 1.125rem;

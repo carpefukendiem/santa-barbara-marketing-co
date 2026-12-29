@@ -5,7 +5,7 @@ import { Section } from '@/components/ui/Section';
 import { Heading } from '@/components/ui/Heading';
 import { PricingCard } from '@/components/pricing/PricingCard';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { breadcrumbSchema } from '@/lib/schema';
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { pricingPlan } from '@/data/pricing';
 import { ppcManagement } from '@/data/ppc-management';
@@ -27,7 +27,7 @@ type GetStartedPageProps = {
 export const metadata: Metadata = buildMetadata({
   title: 'Get Started',
   description:
-    'Enroll in the Local Lead Plan from this page. $297/mo, or $2,970/yr with 2 months free. Optional Voice AI, Chat AI, and PPC Management are separate. Payment enrolls you automatically.',
+    'Enroll in the Local Lead Plan. $297/mo, or $2,970/yr with 2 months free. Optional Voice AI, Chat AI, and PPC stay separate.',
   path: '/get-started',
 });
 
@@ -70,10 +70,18 @@ export default async function GetStartedPage({ searchParams }: GetStartedPagePro
         </div>
       ) : null}
       <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Get Started', path: '/get-started' },
-        ])}
+        data={[
+          webPageSchema({
+            path: '/get-started',
+            name: 'Get Started',
+            description:
+              'Enroll in the Local Lead Plan. $297/mo, or $2,970/yr with 2 months free. Optional Voice AI, Chat AI, and PPC stay separate.',
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Get Started', path: '/get-started' },
+          ]),
+        ]}
       />
       <PageHero
         variant="simple"
@@ -92,6 +100,7 @@ export default async function GetStartedPage({ searchParams }: GetStartedPagePro
         overlay={
           checkout !== 'cancelled' && !showAlaCarteBanner
         }
+        hideSeal
         rightSlot={
           <div className="lg:sticky lg:top-8 space-y-4">
             <PricingCard
@@ -100,7 +109,7 @@ export default async function GetStartedPage({ searchParams }: GetStartedPagePro
               addons={checkoutAddons}
             />
             {!ppcSelectable ? (
-              <div className="rounded-xl border border-cream/20 bg-navy/80 px-4 py-4 text-left text-sm text-cream/80">
+              <div className="rounded-xl border border-cream/20 bg-navy/80 px-4 py-4 text-left text-[17px] text-cream/80">
                 <p className="font-medium text-cream">
                   {ppcManagement.name} · {formatUsd(ppcManagement.monthlyAmount)}/mo
                 </p>

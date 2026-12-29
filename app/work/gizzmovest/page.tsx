@@ -13,7 +13,6 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { heroes } from '@/data/images'
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
-import { pageBusinessSchema } from '@/lib/pageNap'
 import { buildMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/utils'
 
@@ -69,11 +68,6 @@ export default function GizzMoVestCaseStudyPage() {
             { name: 'Work', path: '/work' },
             { name: 'GizzMoVest', path },
           ]),
-          pageBusinessSchema({
-            url,
-            description:
-              'Santa Barbara Marketing Co case study for GizzMoVest LLC.',
-          }),
           faqPageSchema(faqs),
           {
             '@context': 'https://schema.org',
@@ -158,7 +152,7 @@ export default function GizzMoVestCaseStudyPage() {
               href="https://gizzmovest.com"
               target="_blank"
               rel="noopener"
-              className="text-lg font-medium text-ocean underline underline-offset-4"
+              className="tap-link text-lg font-medium text-ocean underline underline-offset-4"
             >
               Visit gizzmovest.com
             </a>
@@ -217,15 +211,15 @@ export default function GizzMoVestCaseStudyPage() {
           </ul>
           <p className="mt-8 text-lg leading-relaxed text-stone">
             Related:{' '}
-            <Link href="/santa-barbara-ecommerce-web-design" className="text-ocean underline underline-offset-4">
+            <Link href="/santa-barbara-ecommerce-web-design" className="tap-link text-ocean underline underline-offset-4">
               Santa Barbara ecommerce web design
             </Link>
             {', '}
-            <Link href="/walk-in-websites" className="text-ocean underline underline-offset-4">
+            <Link href="/walk-in-websites" className="tap-link text-ocean underline underline-offset-4">
               Walk-In Websites
             </Link>
             {', '}
-            <Link href="/work" className="text-ocean underline underline-offset-4">
+            <Link href="/work" className="tap-link text-ocean underline underline-offset-4">
               all work
             </Link>
             .

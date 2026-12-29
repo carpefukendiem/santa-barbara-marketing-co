@@ -15,8 +15,8 @@ export function SealWatermark({
       alt=""
       width={size}
       height={size}
-      sizes="(max-width: 768px) 180px, 280px"
-      quality={60}
+      sizes={`(max-width: 768px) 420px, ${size}px`}
+      quality={75}
       loading="lazy"
       decoding="async"
       fetchPriority="low"

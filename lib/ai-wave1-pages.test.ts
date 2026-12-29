@@ -98,6 +98,8 @@ describe('wave 1 AI service pages', () => {
     assert.equal(homepage.includes('HoursSavedEstimator'), false)
 
     const header = read('components/layout/Header.tsx')
+    assert.match(header, /const isHome = isHomepagePath\(pathname\)/)
+    assert.match(header, /const solidNavy = !isHome/)
     assert.match(header, /pathname === '\/services\/ai-automation'/)
     assert.match(header, /pathname === '\/services\/ai-receptionist'/)
     assert.match(header, /pathname === '\/services\/ai-workflow-automation'/)

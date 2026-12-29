@@ -41,7 +41,7 @@ export function KeywordGridAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 className={cn(
-                  'flex w-full items-center justify-between gap-4 text-left font-display text-xl font-normal',
+                  'flex min-h-[44px] w-full items-center justify-between gap-4 text-left font-display text-xl font-normal',
                   isOpen ? 'text-tile' : 'text-ink',
                 )}
                 onClick={() => setOpen(isOpen ? null : index)}

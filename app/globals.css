@@ -494,6 +494,51 @@ header.site-header[data-scrolled] {
   height: 64px;
 }
 
+header.site-header[data-solid-navy],
+header.site-header[data-solid-navy][data-scrolled] {
+  border-bottom-color: rgb(247 241 230 / 0.15);
+  background-color: #0b1f33;
+  background-image: none;
+  color: #f7f1e6;
+}
+
+header.site-header[data-solid-navy] .nav-link,
+header.site-header[data-solid-navy] .header-phone,
+header.site-header[data-solid-navy] .header-menu {
+  color: #f7f1e6;
+}
+
+header.site-header[data-solid-navy] .header-phone {
+  white-space: nowrap;
+}
+
+header.site-header[data-solid-navy] .header-mark-ink {
+  display: none;
+}
+
+header.site-header[data-solid-navy] .header-mark-on-dark {
+  display: block;
+}
+
+body:has(header.site-header[data-solid-navy]) .tap-link,
+body:has(header.site-header[data-solid-navy]) footer ul a,
+body:has(header.site-header[data-solid-navy]) footer address a,
+body:has(header.site-header[data-solid-navy]) aside[aria-label="Businesses we've worked with"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+body:has(header.site-header[data-solid-navy]) h3 > button[aria-expanded][aria-controls] {
+  min-height: 44px;
+}
+
+body:has(header.site-header[data-solid-navy]) div:has(> h3 > button[aria-expanded][aria-controls]) {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
 .header-logo {
   display: block;
   width: 150px;
@@ -546,26 +591,26 @@ header.site-header[data-over-dark] .nav-link[aria-expanded='true'] {
 }
 
 /* Light first section: cream bar and ink type, even though the bar is still unscrolled. */
-body:has([data-light-first]) header.site-header:not([data-scrolled]) {
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) {
   border-bottom-color: var(--rule);
   background-color: rgb(247 241 230 / 0.95);
   background-image: none;
   color: var(--ink);
 }
 
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .nav-link,
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .header-phone,
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .header-menu {
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .nav-link,
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .header-phone,
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .header-menu {
   color: var(--ink);
 }
 
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .nav-link[aria-current='page'],
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .nav-link:hover,
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .nav-link[aria-expanded='true'] {
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .nav-link[aria-current='page'],
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .nav-link:hover,
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .nav-link[aria-expanded='true'] {
   color: var(--ochre-ink);
 }
 
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .header-menu {
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .header-menu {
   border-color: rgb(11 31 51 / 0.25);
 }
 
@@ -581,11 +626,11 @@ header.site-header[data-over-dark] .header-mark-on-dark {
   display: block;
 }
 
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .header-mark-ink {
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .header-mark-ink {
   display: block;
 }
 
-body:has([data-light-first]) header.site-header:not([data-scrolled]) .header-mark-on-dark {
+body:has([data-light-first]) header.site-header:not([data-scrolled]):not([data-solid-navy]) .header-mark-on-dark {
   display: none;
 }
 

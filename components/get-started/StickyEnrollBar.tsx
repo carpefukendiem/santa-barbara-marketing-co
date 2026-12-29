@@ -62,7 +62,7 @@ export function StickyEnrollBar({ targetId, ctaHref }: StickyEnrollBarProps) {
               }
             }}
             className={cn(
-              'inline-flex items-center justify-center rounded-full bg-tile px-5 py-2.5 text-xs font-medium tracking-wide text-cream transition-colors hover:bg-[#a83b27]',
+              'inline-flex min-h-[44px] items-center justify-center rounded-full bg-tile px-5 py-2.5 text-xs font-medium tracking-wide text-cream transition-colors hover:bg-[#a83b27]',
             )}
           >
             Enroll now

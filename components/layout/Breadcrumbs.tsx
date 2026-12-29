@@ -41,6 +41,7 @@ export function Breadcrumbs({
                 <Link
                   href={item.href}
                   className={cn(
+                    'inline-flex min-h-[44px] min-w-[44px] items-center justify-center',
                     light
                       ? 'text-cream/90 underline-offset-2 hover:text-white hover:underline'
                       : 'hover:text-[color:var(--ochre-ink)]',

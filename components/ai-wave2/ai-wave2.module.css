@@ -240,6 +240,35 @@
   font-size: 1rem;
 }
 
+.relatedLabel {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #0b1f33;
+}
+
+.relatedList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: #0b1f33;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .close {
   background: #0b1f33;
   color: #f7f1e6;
@@ -252,7 +281,10 @@
 }
 
 .closePhone {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 1rem;
   font-size: 1.0625rem;
 }

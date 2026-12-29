@@ -166,7 +166,7 @@
 .previewerNote {
   margin: 0.35rem 0 0;
   max-width: 40rem;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.5;
   color: rgb(247 241 230 / 0.78);
 }
@@ -192,7 +192,7 @@
   border: 0;
   background: transparent;
   color: var(--wd-cream);
-  min-height: 2.6rem;
+  min-height: 44px;
   padding: 0.45rem 0.9rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -214,7 +214,7 @@
   border: 1px solid rgb(247 241 230 / 0.2);
   background: transparent;
   color: var(--wd-cream);
-  min-height: 2.5rem;
+  min-height: 44px;
   padding: 0.4rem 0.8rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -319,7 +319,8 @@
   color: var(--wd-ocean);
 }
 
-.siteHero h3 {
+.siteHero h3,
+.siteHero .siteHeadline {
   margin: 0.4rem 0 0;
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -360,7 +361,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  min-height: 2.6rem;
+  min-height: 44px;
   border: 1px solid var(--wd-line);
   padding: 0.4rem 0.6rem;
   font-size: 1rem;
@@ -610,7 +611,8 @@
   border: 1px solid var(--wd-line);
   background: var(--wd-cream);
   color: var(--wd-navy);
-  min-height: 2.35rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.35rem 0.7rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -689,11 +691,14 @@
 
 .proofCard p {
   margin: 0.55rem 0 0;
-  font-size: 1rem;
+  font-size: 1.0625rem;
 }
 
 .cardLink {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 0.9rem;
   font-size: 1rem;
   color: var(--wd-tile);
@@ -734,7 +739,8 @@
   border: 0;
   background: transparent;
   color: var(--wd-cream);
-  min-height: 2.6rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.45rem 0.9rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -1065,7 +1071,10 @@
 }
 
 .closePhone {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 1.1rem;
   color: var(--wd-cream);
   font-size: 1.125rem;

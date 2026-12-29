@@ -165,7 +165,7 @@
 .explorerNote {
   margin: 0.35rem 0 0;
   max-width: 40rem;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.5;
   color: rgb(247 241 230 / 0.78);
 }
@@ -182,7 +182,7 @@
   border: 1px solid rgb(247 241 230 / 0.2);
   background: transparent;
   color: var(--ai-cream);
-  min-height: 2.5rem;
+  min-height: 44px;
   padding: 0.4rem 0.8rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -267,7 +267,8 @@
   color: var(--ai-ocean);
 }
 
-.handoffCard h3 {
+.handoffCard h3,
+.handoffCard .handoffTitle {
   margin: 0.4rem 0 0;
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -276,7 +277,7 @@
 
 .handoffCard p {
   margin: 0.55rem 0 0;
-  font-size: 0.975rem;
+  font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--ai-muted);
 }
@@ -519,7 +520,8 @@
   border: 1px solid var(--ai-line);
   background: var(--ai-paper);
   color: var(--ai-navy);
-  min-height: 2.35rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.35rem 0.7rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -566,7 +568,8 @@
   border: 0;
   background: transparent;
   color: var(--ai-cream);
-  min-height: 2.6rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.45rem 0.9rem;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -594,7 +597,8 @@
   padding: 1.15rem;
 }
 
-.anatomyPanel h3 {
+.anatomyPanel h3,
+.anatomyPanel .anatomyTitle {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.45rem;
@@ -751,7 +755,10 @@
 }
 
 .closePhone {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   margin-top: 1.1rem;
   color: var(--ai-cream);
   font-size: 1.125rem;

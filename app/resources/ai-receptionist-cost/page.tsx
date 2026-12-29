@@ -5,7 +5,6 @@ import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { heroes } from '@/data/images'
-import { ADDONS } from '@/lib/addons'
 import { articleSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/utils'
@@ -15,7 +14,7 @@ const path = '/resources/ai-receptionist-cost'
 export const metadata = buildMetadata({
   title: 'AI Receptionist Cost',
   description:
-    'AI receptionist cost, AI answering service cost, and virtual receptionist pricing: SBMC Voice AI at $99/mo versus traditional answering services and front-desk staffing.',
+    'AI receptionist cost, AI answering service cost, and virtual receptionist pricing compared: SBMC Voice AI versus answering services and front-desk staffing.',
   path,
   image: heroes.guideAiReceptionistCost.src,
   imageWidth: heroes.guideAiReceptionistCost.width,
@@ -25,7 +24,8 @@ export const metadata = buildMetadata({
 const faqs = [
   {
     question: 'How much does an AI receptionist cost?',
-    answer: `Santa Barbara Marketing Co Voice AI and the CRM handoff are $${ADDONS.voice_ai.monthlyAmount}/mo. That is the published price for this agency. Other vendors set their own rates.`,
+    answer:
+      'Santa Barbara Marketing Co scopes Voice AI and the CRM handoff on a call, based on call volume, hours, and handoff rules. Other vendors set their own rates.',
   },
   {
     question: 'How does that compare with a traditional answering service?',
@@ -40,7 +40,7 @@ const faqs = [
   {
     question: 'Where is the comparison of AI and human answering?',
     answer:
-      'The side-by-side of coverage, transcripts, and booking is on /resources/ai-receptionist-vs-answering-service. Website chat is a separate $29/mo add-on on /services/ai-chat.',
+      'The side-by-side of coverage, transcripts, and booking is on /resources/ai-receptionist-vs-answering-service. Website chat is a separate add-on on /services/ai-chat.',
   },
   {
     question: 'How do we start?',
@@ -64,10 +64,10 @@ export default function AiReceptionistCostPage() {
         { label: 'AI receptionist cost' },
       ]}
       image={heroes.guideAiReceptionistCost}
-      answer={`AI receptionist cost at Santa Barbara Marketing Co is $${ADDONS.voice_ai.monthlyAmount}/mo for Voice AI and the CRM handoff. Traditional answering services usually bill a monthly plan plus usage. A front-desk hire is a wage plus coverage gaps. Choose the option that matches after-hours volume and how much judgment the call needs.`}
+      answer="AI receptionist cost at Santa Barbara Marketing Co depends on scope, and we confirm it on a call before any work starts. Traditional answering services usually bill a monthly plan plus usage. A front-desk hire is a wage plus coverage gaps. Choose the option that matches after-hours volume and how much judgment the call needs."
       facts={[
-        { label: 'Voice AI', value: `$${ADDONS.voice_ai.monthlyAmount}/mo` },
-        { label: 'Chat AI', value: `$${ADDONS.chat_ai.monthlyAmount}/mo` },
+        { label: 'Voice AI', value: 'Scoped on a call' },
+        { label: 'Chat AI', value: 'Separate add-on' },
         { label: 'Compare', value: 'Answering service and desk' },
         { label: 'Phone', value: '(805) 307-7600' },
       ]}
@@ -91,7 +91,7 @@ export default function AiReceptionistCostPage() {
           <Heading as="h2">Price the job, not the product name</Heading>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone">
             Virtual receptionist pricing is easy to hide behind setup fees and
-            per-minute math. This guide puts the published SBMC number next to
+            per-minute math. This guide compares how SBMC scopes Voice AI with
             the two alternatives owners actually consider. The coverage
             comparison lives on{' '}
             <Link
@@ -109,7 +109,7 @@ export default function AiReceptionistCostPage() {
               rows={[
                 [
                   'SBMC Voice AI and CRM',
-                  `$${ADDONS.voice_ai.monthlyAmount}/mo`,
+                  'Scoped on a call',
                   'Intake, after-hours answering, and a transcript',
                 ],
                 [
@@ -130,7 +130,7 @@ export default function AiReceptionistCostPage() {
 
       <Section bg="sand">
         <Reveal>
-          <Heading as="h2">What the $99/mo Voice AI price includes</Heading>
+          <Heading as="h2">What SBMC Voice AI includes</Heading>
           <ScopeCards
             items={[
               {
@@ -143,7 +143,7 @@ export default function AiReceptionistCostPage() {
               },
               {
                 title: 'Website chat is separate',
-                body: `If the leak is the site, Chat AI is $${ADDONS.chat_ai.monthlyAmount}/mo on /services/ai-chat.`,
+                body: 'If the leak is the site, Chat AI is a separate add-on on /services/ai-chat.',
               },
               {
                 title: 'When not to buy it',

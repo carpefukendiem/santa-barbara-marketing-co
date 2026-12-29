@@ -128,7 +128,7 @@ function InlineArticleCta() {
       </p>
       <p className="mt-3 text-stone">
         A written look at Search and Maps, competitor gaps, and a 90-day
-        priority list. A person writes it. No contract attached.
+        priority list. A person writes it.
       </p>
       <div className="mt-5">
         <DualCta />

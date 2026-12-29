@@ -27,7 +27,7 @@ export function PrintApparelRow({ industrySlug }: { industrySlug: string }) {
             ) : null}
             <Link
               href={`/services/${service.slug}`}
-              className="underline-offset-8 hover:underline hover:decoration-tile"
+              className="tap-link underline-offset-8 hover:underline hover:decoration-tile"
             >
               {service.name}
             </Link>

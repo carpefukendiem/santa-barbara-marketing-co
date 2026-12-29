@@ -11,16 +11,14 @@ export function AiWave2Related({ currentPath }: { currentPath: string }) {
   return (
     <div className={styles.related}>
       <div className={styles.wrap}>
-        <p>
-          Related AI work:{' '}
-          {links.map((item, index) => (
-            <span key={item.href}>
-              {index > 0 ? ', ' : ''}
+        <p className={styles.relatedLabel}>Related AI work</p>
+        <ul className={styles.relatedList}>
+          {links.map((item) => (
+            <li key={item.href}>
               <Link href={item.href}>{item.label}</Link>
-            </span>
+            </li>
           ))}
-          .
-        </p>
+        </ul>
       </div>
     </div>
   )

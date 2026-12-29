@@ -124,7 +124,39 @@ function assertFresh(label: string, text: string) {
   }
 }
 
+const AI_PAGE_PATHS = [
+  '/resources/ai-receptionist-vs-answering-service',
+  '/services/ai-receptionist-home-services',
+  '/services/ai-dental-med-spa',
+  '/services/ai-law-firm-intake',
+  '/services/ai-auto-repair-shops',
+  '/ventura-ai-automation',
+]
+
+function listingLines(text: string, path: string): string[] {
+  const url = `https://www.sbmc.io${path}`
+  return text.split('\n').filter((line) => line.includes(url))
+}
+
 describe('llms.txt freshness', () => {
+  it('lists the answering-service guide and Wave 2 AI pages with no prices, and omits demos', () => {
+    for (const [label, text] of [
+      ['llms.txt', llms],
+      ['llms-full.txt', llmsFull],
+    ] as const) {
+      assert.equal(text.includes('/demos/'), false, `${label} lists a demo URL`)
+      assert.equal(text.includes('https://www.sbmc.io/demos'), false, `${label} lists /demos`)
+      for (const path of AI_PAGE_PATHS) {
+        const lines = listingLines(text, path)
+        assert.ok(lines.length > 0, `${label} missing ${path}`)
+        for (const line of lines) {
+          assert.equal(/\$\d/.test(line), false, `${label} prices ${path}: ${line}`)
+          assert.equal(/\/mo\b/.test(line), false, `${label} prices ${path}: ${line}`)
+        }
+      }
+    }
+  })
+
   it('keeps /llms.txt aligned with live NAP, offers, routes, and copy rules', () => {
     assertFresh('llms.txt', llms)
   })

@@ -26,7 +26,7 @@ import {
 } from '@/data/fredsUpholsteryCaseStudy';
 import { standardPrimaryCta, standardSecondaryCta } from '@/data/navigation';
 import { serviceHref } from '@/data/services';
-import { breadcrumbSchema, personId } from '@/lib/schema';
+import { breadcrumbSchema, personId, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/utils';
 
@@ -82,6 +82,11 @@ export default async function CaseStudyPage({ params }: Props) {
     <>
       <JsonLd
         data={[
+          webPageSchema({
+            path: `/work/${study.slug}`,
+            name: `${study.client} | Work`,
+            description: `${study.client} in ${study.location}. ${study.summary}`.slice(0, 158),
+          }),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
             { name: 'Work', path: '/work' },
@@ -144,7 +149,7 @@ export default async function CaseStudyPage({ params }: Props) {
               href={study.liveUrl}
               target="_blank"
               rel="noopener"
-              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-tile"
+              className="tap-link text-sm font-medium text-ink underline underline-offset-4 hover:text-tile"
             >
               Visit the live site
             </a>
@@ -154,7 +159,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className="mt-4">
             <Link
               href={FREDS_CASE_STUDY_PATH}
-              className="text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
+              className="tap-link text-sm font-medium text-tile underline underline-offset-4 hover:text-navy"
             >
               Read the full case study
             </Link>

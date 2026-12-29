@@ -294,7 +294,7 @@ export default function FredsUpholsteryCaseStudyPage() {
                   {index > 0 ? ' · ' : null}
                   <Link
                     href={link.href}
-                    className="font-medium text-tile underline underline-offset-4 hover:text-navy"
+                    className="tap-link font-medium text-tile underline underline-offset-4 hover:text-navy"
                   >
                     {link.label}
                   </Link>

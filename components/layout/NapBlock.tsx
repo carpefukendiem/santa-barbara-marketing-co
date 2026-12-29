@@ -43,13 +43,27 @@ export function NapBlock({
       <p className="break-words">{siteCityLine()}</p>
       {phone ? (
         <p>
-          <a href={telHref(phone)} className={cn('break-words', link)}>
+          <a
+            href={telHref(phone)}
+            className={cn(
+              'break-words',
+              link,
+              !isFooter && 'inline-flex min-h-[44px] min-w-[44px] items-center',
+            )}
+          >
             {formatPhone(phone)}
           </a>
         </p>
       ) : null}
       <p>
-        <a href={`mailto:${site.email}`} className={cn('break-words', link)}>
+        <a
+          href={`mailto:${site.email}`}
+          className={cn(
+            'break-words',
+            link,
+            !isFooter && 'inline-flex min-h-[44px] min-w-[44px] items-center',
+          )}
+        >
           {site.email}
         </a>
       </p>

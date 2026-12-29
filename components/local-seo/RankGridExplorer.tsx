@@ -108,9 +108,9 @@ export function RankGridExplorer() {
 
         <article className={styles.packCard}>
           <p className={styles.packQuery}>Maps search: {neighborhood.query}</p>
-          <h3 className={styles.packTitle}>
+          <p className={styles.packTitle}>
             {inPack ? 'Top 3 Map Pack' : 'Outside the Map Pack'}
-          </h3>
+          </p>
           <ol className={styles.packList}>
             {inPack ? (
               <>

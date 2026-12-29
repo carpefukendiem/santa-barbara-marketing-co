@@ -20,14 +20,14 @@ export function CancelBanner({ href, className }: { href: string; className?: st
     >
       <div className="rounded-xl border border-ochre/30 bg-ochre/10 p-4 text-ink backdrop-blur-sm">
         <p className="text-sm">
-          Looks like checkout was cancelled. Want a quick 15‑minute call instead?
+          Looks like checkout was cancelled. Want a quick 20-minute call instead?
         </p>
         <p className="mt-2">
           <Link
             href={href}
-            className="inline-flex items-center justify-center rounded-full bg-tile px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] text-cream uppercase transition-colors hover:bg-[#a83b27]"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-tile px-4 py-2 text-xs font-medium tracking-[0.16em] text-cream uppercase transition-colors hover:bg-[#a83b27]"
           >
-            Book a 15‑minute call
+            Book a 20-minute call
           </Link>
         </p>
       </div>

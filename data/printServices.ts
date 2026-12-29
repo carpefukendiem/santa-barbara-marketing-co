@@ -88,7 +88,7 @@ export const printServices: PrintService[] = [
     cardBlurb: 'Branded pieces people actually keep.',
     metaTitle: 'Promotional Products in Santa Barbara',
     metaDescription:
-      'Branded promotional products for Santa Barbara businesses — pieces worth keeping, sourced and managed by your marketing team.',
+      'Branded promotional products for Santa Barbara businesses, pieces worth keeping, sourced and managed by your marketing team.',
     h1: 'Promotional Products.',
     subhead: 'Branded pieces people actually keep.',
     intro:
@@ -121,7 +121,7 @@ export const printServices: PrintService[] = [
       'An online store for your team’s gear. No inventory, no collecting cash in envelopes.',
     metaTitle: 'Team & Fan Stores in Santa Barbara',
     metaDescription:
-      'Online team stores and fan shops for Santa Barbara schools, clubs, and businesses — no inventory, no collecting cash.',
+      'Online team stores and fan shops for Santa Barbara schools, clubs, and businesses, no inventory, no collecting cash.',
     h1: 'Team & Fan Stores.',
     subhead:
       'An online store for your team’s gear. No inventory, no collecting cash in envelopes.',
@@ -154,7 +154,7 @@ export const printHub = {
   name: 'Print & Apparel',
   metaTitle: 'Print & Apparel Services in Santa Barbara',
   metaDescription:
-    'Screen printing, custom apparel, promotional products, and team stores for Santa Barbara businesses — managed by the same team that runs your marketing.',
+    'Screen printing, custom apparel, promotional products, and team stores for Santa Barbara businesses, managed by the same team that runs your marketing.',
   h1: 'Print & Apparel.',
   subhead:
     'The physical side of your marketing, handled by the same people who run the digital side.',

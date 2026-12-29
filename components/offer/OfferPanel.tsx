@@ -48,14 +48,14 @@ export function OfferPanel({ className }: { className?: string }) {
         <Button
           variant="ghost"
           href={primaryCta.href}
-          className="justify-center whitespace-nowrap text-[13px] sm:text-sm"
+          className="justify-center whitespace-nowrap text-sm"
         >
           Prefer to talk first? Book a call
         </Button>
       </div>
       <div className="mt-4 hidden space-y-2 text-center sm:block">
-        <p className="text-[11px] text-stone">Secure checkout by Stripe</p>
-        <div className="flex items-center justify-center gap-3 text-[10px] text-stone">
+        <p className="text-xs text-stone">Secure checkout by Stripe</p>
+        <div className="flex items-center justify-center gap-3 text-xs text-stone">
           <span className="inline-flex items-center gap-1">
             <svg width="16" height="10" viewBox="0 0 24 14" aria-hidden="true">
               <rect x="1" y="1" width="22" height="12" rx="2" fill="currentColor" className="opacity-20" />
@@ -85,7 +85,7 @@ export function OfferPanel({ className }: { className?: string }) {
             Discover
           </span>
         </div>
-        <p className="text-[11px] text-stone">Cancel anytime with 30-day written notice.</p>
+        <p className="text-xs text-stone">Cancel anytime with 30-day written notice.</p>
       </div>
     </aside>
   );

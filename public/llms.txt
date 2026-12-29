@@ -48,6 +48,7 @@
 - [AI for law firms](https://www.sbmc.io/services/ai-law-firm-intake): AI for law firms from SBMC: answer prospective client calls, collect intake details, book consultations, and follow up by text or email. No legal advice. Schedule a call.
 - [AI for auto repair and collision shops](https://www.sbmc.io/services/ai-auto-repair-shops): AI for auto repair and collision shops from SBMC. Answer calls from the bay, capture estimate requests, book drop-offs, and follow up with drivers by text. Schedule a call.
 - [Ventura AI automation](https://www.sbmc.io/ventura-ai-automation): Ventura AI automation from Santa Barbara Marketing Co: AI call answering, missed-call text back, booking, and CRM follow-up for Ventura businesses. Schedule a call.
+- [AI receptionist vs answering service](https://www.sbmc.io/resources/ai-receptionist-vs-answering-service): AI receptionist vs. answering service: a fair buyer's guide from SBMC comparing coverage, intake, booking, handoffs, and records, and when a human desk fits. Schedule a call.
 - [Industries](https://www.sbmc.io/industries)
 - [Resources](https://www.sbmc.io/resources)
 - [Pricing](https://www.sbmc.io/pricing)
@@ -90,3 +91,181 @@
 - [Pool service marketing in Santa Barbara](https://www.sbmc.io/industries/pool-service)
 - [Painting contractor marketing and SEO](https://www.sbmc.io/industries/painters)
 - [Catering marketing and event lead generation](https://www.sbmc.io/industries/catering)
+
+## Additional indexable pages
+
+### Core pages
+- https://www.sbmc.io/about/ruben-ruiz
+- https://www.sbmc.io/process
+- https://www.sbmc.io/faq
+- https://www.sbmc.io/walk-in-websites
+
+### Services
+- https://www.sbmc.io/services/print-and-apparel
+- https://www.sbmc.io/services/ai-search-optimization
+- https://www.sbmc.io/services/ai-chat
+- https://www.sbmc.io/services/content-marketing
+- https://www.sbmc.io/services/seo
+- https://www.sbmc.io/services/web-design
+- https://www.sbmc.io/services/google-business-profile
+- https://www.sbmc.io/services/conversion-optimization
+- https://www.sbmc.io/services/social-media
+- https://www.sbmc.io/services/marketing-automation
+- https://www.sbmc.io/services/analytics
+- https://www.sbmc.io/services/strategy
+- https://www.sbmc.io/services/review-management
+- https://www.sbmc.io/services/ecommerce-websites
+- https://www.sbmc.io/services/missed-call-text-back
+- https://www.sbmc.io/services/email-sms-marketing
+- https://www.sbmc.io/services/local-service-ads
+- https://www.sbmc.io/services/website-maintenance
+- https://www.sbmc.io/services/website-redesign
+- https://www.sbmc.io/services/screen-printing
+- https://www.sbmc.io/services/custom-apparel
+- https://www.sbmc.io/services/promotional-products
+- https://www.sbmc.io/services/team-stores
+
+### City and regional pages
+- https://www.sbmc.io/santa-barbara-ecommerce-web-design
+- https://www.sbmc.io/santa-barbara-google-maps-seo
+- https://www.sbmc.io/central-coast-google-ads
+- https://www.sbmc.io/santa-maria-google-ads
+- https://www.sbmc.io/santa-barbara-google-ads
+- https://www.sbmc.io/goleta-web-design
+- https://www.sbmc.io/montecito-web-design
+- https://www.sbmc.io/santa-maria-seo
+- https://www.sbmc.io/goleta-google-ads
+- https://www.sbmc.io/montecito-seo
+- https://www.sbmc.io/carpinteria-seo
+- https://www.sbmc.io/santa-maria-web-design
+- https://www.sbmc.io/santa-barbara-social-media
+- https://www.sbmc.io/santa-ynez-valley-web-design
+- https://www.sbmc.io/lompoc-seo
+- https://www.sbmc.io/san-luis-obispo-seo
+- https://www.sbmc.io/santa-barbara-advertising-agency
+- https://www.sbmc.io/santa-ynez-valley-seo
+- https://www.sbmc.io/carpinteria-web-design
+- https://www.sbmc.io/lompoc-web-design
+- https://www.sbmc.io/san-luis-obispo-web-design
+
+### Industries
+- https://www.sbmc.io/industries/home-services
+- https://www.sbmc.io/industries/professional-services
+- https://www.sbmc.io/industries/restaurants-hospitality
+- https://www.sbmc.io/industries/medical-wellness
+- https://www.sbmc.io/industries/real-estate
+- https://www.sbmc.io/industries/hvac
+- https://www.sbmc.io/industries/plumbing
+- https://www.sbmc.io/industries/electricians
+- https://www.sbmc.io/industries/roofing
+- https://www.sbmc.io/industries/contractors
+- https://www.sbmc.io/industries/pest-control
+- https://www.sbmc.io/industries/dentists
+- https://www.sbmc.io/industries/wineries
+- https://www.sbmc.io/industries/martial-arts
+- https://www.sbmc.io/industries/landscaping
+- https://www.sbmc.io/industries/cleaning-services
+- https://www.sbmc.io/industries/chiropractors
+- https://www.sbmc.io/industries/med-spas
+- https://www.sbmc.io/industries/lawyers
+- https://www.sbmc.io/industries/accountants-tax-preparers
+- https://www.sbmc.io/industries/property-management
+- https://www.sbmc.io/industries/hotels-lodging
+- https://www.sbmc.io/industries/wedding-event-venues
+- https://www.sbmc.io/industries/auto-repair
+- https://www.sbmc.io/industries/salons
+- https://www.sbmc.io/industries/gyms-fitness
+- https://www.sbmc.io/industries/ecommerce
+- https://www.sbmc.io/industries/pet-services
+- https://www.sbmc.io/industries/collision-repair
+- https://www.sbmc.io/industries/window-tint
+- https://www.sbmc.io/industries/home-inspection
+- https://www.sbmc.io/industries/moving-and-delivery
+- https://www.sbmc.io/industries/demolition
+- https://www.sbmc.io/industries/upholstery
+- https://www.sbmc.io/industries/executive-services
+- https://www.sbmc.io/industries/junk-removal
+- https://www.sbmc.io/industries/portable-restroom-rental
+- https://www.sbmc.io/industries/solar
+- https://www.sbmc.io/industries/holiday-lighting
+- https://www.sbmc.io/industries/physical-therapy
+- https://www.sbmc.io/industries/veterinarians
+- https://www.sbmc.io/industries/vacation-rentals
+- https://www.sbmc.io/industries/auto-body
+- https://www.sbmc.io/industries/financial-advisors
+
+### Work
+- https://www.sbmc.io/work/enso-mma
+- https://www.sbmc.io/work/101-jiu-jitsu-kickboxing
+- https://www.sbmc.io/work/donahue-inspection
+- https://www.sbmc.io/work/mission-sanitation
+- https://www.sbmc.io/work/freds-upholstery
+- https://www.sbmc.io/work/montecito-electric
+- https://www.sbmc.io/work/junk-dogs
+- https://www.sbmc.io/work/royal-latin-dance-cup
+- https://www.sbmc.io/work/glow-installations
+- https://www.sbmc.io/work/eagle-demolition
+- https://www.sbmc.io/work/mastercraft-motors
+- https://www.sbmc.io/work/the-tint-factory
+- https://www.sbmc.io/work/happys-collision-center
+- https://www.sbmc.io/work/bright-delivery-and-install
+- https://www.sbmc.io/work/paragon-jiu-jitsu
+- https://www.sbmc.io/work/gizzmovest
+- https://www.sbmc.io/work/cushion-foamz
+- https://www.sbmc.io/work/montecito-executive
+
+### Resources
+- https://www.sbmc.io/resources/local-seo-santa-barbara
+- https://www.sbmc.io/resources/google-business-profile-optimization
+- https://www.sbmc.io/resources/how-much-does-seo-cost-santa-barbara
+- https://www.sbmc.io/resources/web-design-cost-santa-barbara
+- https://www.sbmc.io/resources/google-ads-for-local-business
+- https://www.sbmc.io/resources/ai-search-visibility-local-business
+- https://www.sbmc.io/resources/how-to-get-more-google-reviews
+- https://www.sbmc.io/resources/google-ads-cost-santa-barbara
+- https://www.sbmc.io/resources/social-media-management-cost
+- https://www.sbmc.io/resources/facebook-ads-cost-local-business
+- https://www.sbmc.io/resources/shopify-website-cost
+- https://www.sbmc.io/resources/marketing-agency-cost-santa-barbara
+- https://www.sbmc.io/resources/cost-of-a-missed-call
+- https://www.sbmc.io/resources/how-to-respond-to-negative-reviews
+- https://www.sbmc.io/resources/how-to-rank-in-google-maps
+- https://www.sbmc.io/resources/how-long-does-seo-take
+- https://www.sbmc.io/resources/google-business-profile-suspended
+- https://www.sbmc.io/resources/why-your-website-isnt-getting-leads
+- https://www.sbmc.io/resources/speed-to-lead-follow-up-systems
+- https://www.sbmc.io/resources/how-to-choose-a-marketing-agency
+- https://www.sbmc.io/resources/track-calls-and-leads-from-google
+- https://www.sbmc.io/resources/seo-vs-google-ads
+- https://www.sbmc.io/resources/local-services-ads-vs-google-ads
+- https://www.sbmc.io/resources/facebook-ads-vs-google-ads
+- https://www.sbmc.io/resources/wix-squarespace-vs-custom-website
+- https://www.sbmc.io/resources/marketing-to-tourists-vs-locals-santa-barbara
+- https://www.sbmc.io/resources/bilingual-marketing-guide-central-coast
+- https://www.sbmc.io/resources/marketing-a-restaurant-in-santa-barbara
+- https://www.sbmc.io/resources/winery-wine-club-marketing
+- https://www.sbmc.io/resources/contractor-license-advertising-rules-california
+- https://www.sbmc.io/resources/small-business-website-guide
+- https://www.sbmc.io/resources/santa-barbara-small-business-marketing-costs-2027
+- https://www.sbmc.io/resources/how-to-choose-an-seo-company-santa-barbara
+- https://www.sbmc.io/resources/how-to-choose-a-web-designer-santa-barbara
+- https://www.sbmc.io/resources/winery-website-guide-santa-ynez
+- https://www.sbmc.io/resources/funk-zone-business-marketing-guide
+- https://www.sbmc.io/resources/santa-barbara-marketing-calendar
+- https://www.sbmc.io/resources/local-citations-nap-consistency
+- https://www.sbmc.io/resources/schema-markup-local-business
+- https://www.sbmc.io/resources/website-speed-core-web-vitals
+- https://www.sbmc.io/resources/service-area-business-google-maps
+- https://www.sbmc.io/resources/ai-receptionist-vs-answering-service
+- https://www.sbmc.io/resources/website-redesign-without-losing-seo
+- https://www.sbmc.io/resources/ai-receptionist-cost
+- https://www.sbmc.io/resources/crm-cost-small-business
+- https://www.sbmc.io/resources/website-maintenance-cost
+- https://www.sbmc.io/resources/near-me-searches
+- https://www.sbmc.io/resources/ada-website-accessibility-california
+- https://www.sbmc.io/resources/agency-vs-freelancer-vs-in-house
+
+### Legal
+- https://www.sbmc.io/privacy-policy
+- https://www.sbmc.io/terms
+- https://www.sbmc.io/accessibility

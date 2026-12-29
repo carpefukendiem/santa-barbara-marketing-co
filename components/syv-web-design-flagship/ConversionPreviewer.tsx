@@ -91,7 +91,7 @@ export function ConversionPreviewer() {
             </header>
             <div className={styles.siteHero}>
               <p className={styles.siteKicker}>{preset.hours}</p>
-              <h3>{preset.headline}</h3>
+              <p className={styles.siteHeadline}>{preset.headline}</p>
               <p>{preset.offer}</p>
             </div>
             <form

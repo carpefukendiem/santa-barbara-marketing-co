@@ -14,10 +14,8 @@ import { Section } from '@/components/ui/Section'
 import { COMPARE_ADDONS, COMPARE_ALACARTE } from '@/data/compare'
 import { heroes } from '@/data/images'
 import { pricingPlan } from '@/data/pricing'
-import { pageBusinessSchema } from '@/lib/pageNap'
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
-import { absoluteUrl } from '@/lib/utils'
 
 const path = '/compare'
 const title = 'SBMC vs Agencies vs DIY Website Builders'
@@ -61,8 +59,6 @@ const faqs = [
 ]
 
 export default function ComparePage() {
-  const url = absoluteUrl(path)
-
   return (
     <>
       <JsonLd
@@ -72,7 +68,6 @@ export default function ComparePage() {
             { name: 'Home', path: '/' },
             { name: 'Compare', path },
           ]),
-          pageBusinessSchema({ url, description }),
           faqPageSchema(faqs),
         ]}
       />

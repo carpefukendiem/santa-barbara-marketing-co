@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import { FAQAccordion } from '@/components/ui/Accordion';
 import { DualCta } from '@/components/pages/DualCta';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { PageHero } from '@/components/ui/PageHero';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqsByCategory, type FaqItem } from '@/data/faqs';
-import { breadcrumbSchema, faqPageSchema } from '@/lib/schema';
+import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
@@ -38,6 +37,12 @@ export default function FaqPage() {
     <>
       <JsonLd
         data={[
+          webPageSchema({
+            path: '/faq',
+            name: 'Frequently Asked Questions',
+            description:
+              'Clear answers on Local SEO, Google Ads, websites, pricing, and how we work with Santa Barbara County businesses. Book a 20-Minute Call.',
+          }),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
             { name: 'FAQ', path: '/faq' },
@@ -70,7 +75,7 @@ export default function FaqPage() {
       {grouped.map((group) => (
         <Section key={group.category} bg="white" id={group.category} py="py-10 lg:py-12">
           <Reveal>
-            <Eyebrow>{group.title}</Eyebrow>
+            <h2 className="font-display text-3xl text-navy">{group.title}</h2>
             <FAQAccordion className="mt-4" items={group.items} />
           </Reveal>
         </Section>

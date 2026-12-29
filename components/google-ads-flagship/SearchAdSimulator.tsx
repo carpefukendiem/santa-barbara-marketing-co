@@ -54,7 +54,7 @@ export function SearchAdSimulator() {
           <p className={styles.serpQuery}>Google search: {ad.query}</p>
           <p className={styles.sponsored}>Sponsored</p>
           <p className={styles.displayUrl}>{ad.displayUrl}</p>
-          <h3 className={styles.adHeadline}>{ad.headline}</h3>
+          <p className={styles.adHeadline}>{ad.headline}</p>
           <p className={styles.adCopy}>{ad.description}</p>
           <div className={styles.adAssets}>
             <span>{ad.callLabel}</span>
@@ -80,7 +80,7 @@ export function SearchAdSimulator() {
 
         <aside className={styles.crmCard}>
           <p className={styles.crmKicker}>Our CRM</p>
-          <h3>Call attribution</h3>
+          <p className={styles.crmTitle}>Call attribution</p>
           <dl className={styles.crmList}>
             <div>
               <dt>Source</dt>
