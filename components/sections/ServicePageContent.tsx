@@ -194,9 +194,9 @@ export function ServicePageContent({ service }: { service: Service }) {
           {ecommercePhotos ? (
             <>
               <PhotoSplit photoFirst photo={<Batch3Photo slot="ecommerceBody1" />}>
-                <NumberedList className="mt-10" items={includedItems.slice(0, 2)} />
+                <NumberedList className="mt-10" items={includedItems.slice(0, 1)} />
               </PhotoSplit>
-              <NumberedList className="mt-2" items={includedItems.slice(2)} />
+              <NumberedList className="mt-2" items={includedItems.slice(1)} />
             </>
           ) : (
             <NumberedList className="mt-10" items={includedItems} />
@@ -213,7 +213,7 @@ export function ServicePageContent({ service }: { service: Service }) {
               <>
                 <PhotoSplit photoFirst photo={<Batch3Photo slot="gbpBody1" />}>
                   <div className="mt-12 grid gap-10">
-                    {service.process.slice(0, 2).map((step, index) => (
+                    {service.process.slice(0, 1).map((step, index) => (
                       <div key={step.title} className="border-l border-cream/30 pl-6">
                         <p className="font-display text-8xl font-light text-cream/75">
                           {String(index + 1).padStart(2, '0')}
@@ -225,10 +225,10 @@ export function ServicePageContent({ service }: { service: Service }) {
                   </div>
                 </PhotoSplit>
                 <div className="mt-12 grid gap-10 md:grid-cols-2">
-                  {service.process.slice(2).map((step, index) => (
+                  {service.process.slice(1).map((step, index) => (
                     <div key={step.title} className="border-l border-cream/30 pl-6">
                       <p className="font-display text-8xl font-light text-cream/75">
-                        {String(index + 3).padStart(2, '0')}
+                        {String(index + 2).padStart(2, '0')}
                       </p>
                       <h3 className="mt-2 font-display text-3xl text-cream">{step.title}</h3>
                       <p className="mt-3 text-[17px] leading-[1.6] text-cream">{step.body}</p>
