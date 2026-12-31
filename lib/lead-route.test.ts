@@ -224,10 +224,11 @@ describe('POST /api/lead', () => {
     });
 
     const response = await POST(leadRequest('203.0.113.12'));
-    const payload = (await response.json()) as { ok?: boolean };
+    const payload = (await response.json()) as { ok?: boolean; discarded?: boolean };
 
     assert.equal(response.status, 200);
     assert.equal(payload.ok, true);
+    assert.equal(payload.discarded, undefined);
 
     const backup = calls.find((call) => call.url.endsWith('/rest/v1/sbmc_lead_submissions'));
     assert.ok(backup, 'expected backup before CRM delivery');
@@ -259,6 +260,48 @@ describe('POST /api/lead', () => {
       calls.some((call) => call.url === process.env.FAILURE_ALERT_WEBHOOK_URL),
       false,
     );
+  });
+
+  it('discards a honeypot fill with the same success status and no CRM handoff', async () => {
+    process.env.GHL_PRIVATE_TOKEN = 'ghl-token';
+    process.env.GHL_LOCATION_ID = 'loc_test';
+
+    mockFetch((call) => jsonResponse(500, { error: `unexpected ${call.url}` }));
+
+    const response = await POST(
+      leadRequest('203.0.113.14', { company_website: 'https://spam.example' }),
+    );
+    const payload = (await response.json()) as { ok?: boolean; discarded?: boolean };
+
+    assert.equal(response.status, 200);
+    assert.equal(payload.ok, true);
+    assert.equal(payload.discarded, true);
+    assert.equal(calls.length, 0);
+  });
+
+  it('does not mark a normal submit as discarded', async () => {
+    process.env.GHL_PRIVATE_TOKEN = 'ghl-token';
+    process.env.GHL_LOCATION_ID = 'loc_test';
+
+    mockFetch((call) => {
+      if (call.url.includes('/rest/v1/sbmc_lead_submissions') && call.method === 'POST') {
+        return new Response(null, { status: 201 });
+      }
+      if (call.url.includes('/rpc/sbmc_lead_submissions_update_crm')) {
+        return new Response(null, { status: 204 });
+      }
+      if (call.url.includes('leadconnectorhq.com/contacts/upsert')) {
+        return jsonResponse(200, { contact: { id: 'contact_789' } });
+      }
+      return jsonResponse(500, { error: `unexpected ${call.url}` });
+    });
+
+    const response = await POST(leadRequest('203.0.113.15'));
+    const payload = (await response.json()) as { ok?: boolean; discarded?: boolean };
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(payload, { ok: true });
+    assert.equal('discarded' in payload, false);
   });
 
   it('still delivers to the CRM when the backup store is unreachable', async () => {

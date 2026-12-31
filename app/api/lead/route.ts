@@ -34,7 +34,7 @@ export async function POST(request: Request) {
 
   const lead = parsed.data;
   if (lead.company_website) {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, discarded: true });
   }
   if (Date.now() - lead.startedAt < MIN_MS) {
     return NextResponse.json({ ok: false, error: 'Please take a moment and try again.' }, { status: 400 });

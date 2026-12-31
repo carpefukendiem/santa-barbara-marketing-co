@@ -12,6 +12,7 @@ import { track, trackGa4 } from '@/lib/analytics';
 import { recordMarketingEvent } from '@/lib/analytics/beacon';
 import { readClientAttribution } from '@/lib/attribution';
 import { LEAD_UNDELIVERED_MESSAGE } from '@/lib/leadDelivery';
+import { shouldTrackLeadConversion } from '@/lib/leadResponse';
 
 const INTEREST_OPTIONS: Array<{ value: ContactInput['interest']; label: string }> = [
   { value: 'digital', label: 'Digital marketing' },
@@ -52,7 +53,7 @@ export function ContactForm() {
         }),
       });
       const json = (await response.json().catch(() => null)) as
-        | { ok?: boolean; error?: string }
+        | { ok?: boolean; error?: string; discarded?: boolean }
         | null;
       if (!response.ok || !json?.ok) {
         setError(json?.error || LEAD_UNDELIVERED_MESSAGE);
@@ -60,6 +61,9 @@ export function ContactForm() {
         return;
       }
       setStatus('success');
+      if (!shouldTrackLeadConversion(json)) {
+        return;
+      }
       track('lead_submit', { page: pathname, interest: values.interest });
       recordMarketingEvent('form_submit', { form_name: 'contact' });
       trackGa4('generate_lead', {
