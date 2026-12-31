@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { ATTRIBUTION_FIELDS } from '@/lib/attribution';
 
 const honeypot = z.object({
-  company_website: z.string().max(0).optional().or(z.literal('')),
+  company_website: z.string().max(500).optional().or(z.literal('')),
 });
 
 export const interestSchema = z.enum(['digital', 'print', 'both', 'unsure']);

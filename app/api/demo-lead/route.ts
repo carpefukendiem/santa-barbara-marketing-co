@@ -54,7 +54,7 @@ export async function POST(request: Request) {
 
   // Honeypot: pretend success, do not forward
   if (lead.company_website && lead.company_website.trim()) {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, discarded: true });
   }
 
   const webhookUrl = process.env.DEMO_LEAD_WEBHOOK_URL;

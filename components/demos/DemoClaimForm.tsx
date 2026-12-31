@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { recordMarketingEvent } from '@/lib/analytics/beacon'
 import { readClientAttribution } from '@/lib/attribution'
+import { shouldTrackLeadConversion } from '@/lib/leadResponse'
 import { telHref } from '@/lib/utils'
 
 const FALLBACK_PHONE = '(805) 307-7600'
@@ -80,7 +81,12 @@ export function DemoClaimForm({ businessSlug, businessName, hasDemo = true }: De
         return
       }
 
-      recordMarketingEvent('form_submit', { form_name: 'demo_claim' })
+      const json = (await res.json().catch(() => null)) as
+        | { ok?: boolean; discarded?: boolean }
+        | null
+      if (shouldTrackLeadConversion(json)) {
+        recordMarketingEvent('form_submit', { form_name: 'demo_claim' })
+      }
       setFormState('success')
     } catch {
       setFormState('error')
